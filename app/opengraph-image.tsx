@@ -22,27 +22,13 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-          <div
-            style={{
-              width: 84,
-              height: 84,
-              borderRadius: 22,
-              backgroundColor: "#C59B63",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-          >
-            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L12 9" />
-              <path d="M17.64 15 22 10.64" />
-              <path d="m20.91 3.26-6.36 6.36" />
-              <path d="m16.14 8 2.5-2.5a2 2 0 0 0 0-2.83l-.7-.7a2 2 0 0 0-2.83 0l-2.5 2.5" />
-              <path d="m19 12-2.5-2.5" />
-            </svg>
-          </div>
-          <div style={{ display: "flex", fontSize: 34, fontWeight: 800, letterSpacing: 4, color: "#1F1B18" }}>
-            CARPENTER<span style={{ color: "#C59B63", marginLeft: 12 }}>REPAIR</span>
+          <svg width="84" height="84" viewBox="0 0 42 42">
+            <rect width="42" height="42" rx="11" fill="#1F1B18" />
+            <path d="M19 13.5a8 8 0 1 0 0 15" fill="none" stroke="#C59B63" strokeWidth="3.6" strokeLinecap="round" />
+            <path d="M22.5 28.5V13.5h5a4.5 4.5 0 0 1 0 9h-5m4.5 0 4 6" fill="none" stroke="#FFFFFF" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <div style={{ display: "flex", fontSize: 40, fontWeight: 900, color: "#1F1B18" }}>
+            Carpenter<span style={{ color: "#C59B63", marginLeft: 12 }}>Repair</span>
           </div>
         </div>
 

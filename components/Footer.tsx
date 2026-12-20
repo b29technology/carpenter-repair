@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES } from "@/data/services";
@@ -86,13 +87,16 @@ export const Footer: React.FC = () => {
           
           {/* Col 1: Brand & Contact */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="/" className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#C59B63] flex items-center justify-center text-white shadow-md">
-                <Hammer className="w-5 h-5 -rotate-45" />
+            <Link href="/" className="flex items-center gap-3" aria-label="Carpenter Repair Hyderabad – home">
+              <BrandMark className="w-11 h-11 shrink-0" ring />
+              <div className="flex flex-col leading-none">
+                <span className="text-xl font-black text-white tracking-tight">
+                  Carpenter <span className="text-[#C59B63]">Repair</span>
+                </span>
+                <span className="text-[9px] font-bold text-[#A89C8F] tracking-[0.2em] uppercase mt-1">
+                  Hyderabad · Home Service
+                </span>
               </div>
-              <span className="text-xl font-black text-white tracking-wider uppercase font-serif">
-                CARPENTER <span className="text-[#C59B63]">REPAIR</span>
-              </span>
             </Link>
 
             <p className="text-xs text-[#A89C8F] leading-relaxed">

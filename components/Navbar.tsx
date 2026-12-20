@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import BrandMark from "@/components/BrandMark";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
@@ -221,17 +222,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             
-            {/* Logo: Artisanal Woodcraft Crest (Match to reference WOODX) */}
-            <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-full bg-[#C59B63] flex items-center justify-center text-white shadow-xs">
-                <Hammer className="w-4 h-4 -rotate-45" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-lg font-black text-[#1F1B18] tracking-wider uppercase font-serif">
-                  CARPENTER <span className="text-[#C59B63]">REPAIR</span>
+            {/* Logo: "CR" monogram */}
+            <Link href="/" className="flex items-center gap-2.5 group" aria-label="Carpenter Repair Hyderabad – home">
+              <BrandMark className="w-9 h-9 sm:w-10 sm:h-10 shrink-0" />
+              <div className="flex flex-col leading-none">
+                <span className="text-[17px] sm:text-xl font-black text-[#1F1B18] tracking-tight">
+                  Carpenter <span className="text-[#C59B63]">Repair</span>
                 </span>
-                <span className="text-[9px] font-bold text-[#8A7D71] tracking-widest uppercase -mt-0.5">
-                  Hyderabad Home Service
+                <span className="text-[9px] font-bold text-[#8A7D71] tracking-[0.2em] uppercase mt-1">
+                  Hyderabad · Home Service
                 </span>
               </div>
             </Link>
