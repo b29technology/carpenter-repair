@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
+import { getAllSkuRoutes } from "@/app/_lib/catalog";
 
 /**
  * lastModified is a fixed content date (siteConfig.contentLastModified), not the request
@@ -20,6 +21,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...CARPENTER_SERVICES_MASTER.map((service) => ({
       url: `${baseUrl}/services/${service.slug}`,
+      lastModified,
+    })),
+    ...getAllSkuRoutes().map(({ path }) => ({
+      url: `${baseUrl}${path}`,
       lastModified,
     })),
     ...HYDERABAD_AREAS.map((area) => ({

@@ -8,7 +8,7 @@ import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { SiteShell } from "@/app/_components/SiteShell";
 import { PageHeader } from "@/app/_components/PageHeader";
 import { ContactButtons } from "@/app/_components/ContactButtons";
-import { MIN_PRICE, formatINR, getServicePriceRange } from "@/app/_lib/catalog";
+import { MIN_PRICE, formatINR, getServicePriceRange, getSkuPriceRange, groupSkusBySection, skuPath } from "@/app/_lib/catalog";
 import { pageMetadata } from "@/app/_lib/seo";
 
 const TITLE = "Carpenter Services in Hyderabad | Carpenter Repair";
@@ -55,45 +55,72 @@ export default function ServicesHubPage() {
               {CARPENTER_SERVICES_MASTER.map((service) => {
                 const { low } = getServicePriceRange(service);
                 return (
-                  <li key={service.slug}>
-                    <Link
-                      href={`/services/${service.slug}`}
-                      className="group flex flex-col h-full rounded-2xl overflow-hidden bg-[#F9F6F0] border border-[#EFE8DD] hover:border-[#C59B63] transition-colors"
-                    >
-                      <div className="relative aspect-[16/9] bg-[#EFE8DD]">
-                        <Image
-                          src={service.heroImage}
-                          alt={`${service.shortTitle} carpenter service in Hyderabad`}
-                          fill
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-col flex-1 p-5">
-                        <h2 className="text-base sm:text-lg font-black text-[#1F1B18] group-hover:text-[#C59B63] transition-colors">
-                          {service.title}
-                        </h2>
-                        <p className="mt-2 text-xs sm:text-sm text-[#5A5046] leading-relaxed line-clamp-3">
-                          {service.description}
-                        </p>
-                        <div className="mt-4 flex flex-wrap items-center gap-3 text-[11px] text-[#8A7D71]">
-                          <span className="inline-flex items-center gap-1">
-                            <ListChecks className="w-3.5 h-3.5 text-[#C59B63]" /> {service.skus.length} services
-                          </span>
-                          <span className="inline-flex items-center gap-1">
-                            <ShieldCheck className="w-3.5 h-3.5 text-[#C59B63]" /> 30-day guarantee
-                          </span>
-                        </div>
-                        <div className="mt-auto pt-4 flex items-center justify-between">
-                          <span className="text-sm font-black text-[#1F1B18]">
-                            From <span className="text-[#C59B63]">{formatINR(low)}</span>
-                          </span>
-                          <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C59B63]">
-                            View rates <ArrowRight className="w-3.5 h-3.5" />
-                          </span>
-                        </div>
-                      </div>
+                  <li
+                    key={service.slug}
+                    className="group flex flex-col h-full rounded-2xl overflow-hidden bg-[#F9F6F0] border border-[#EFE8DD] hover:border-[#C59B63] transition-colors"
+                  >
+                    <Link href={`/services/${service.slug}`} className="relative block aspect-[16/9] bg-[#EFE8DD]" tabIndex={-1}>
+                      <Image
+                        src={service.heroImage}
+                        alt={`${service.shortTitle} carpenter service in Hyderabad`}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover"
+                      />
                     </Link>
+                    <div className="flex flex-col flex-1 p-5">
+                      <h2 className="text-base sm:text-lg font-black text-[#1F1B18]">
+                        <Link href={`/services/${service.slug}`} className="hover:text-[#C59B63] transition-colors">
+                          {service.title}
+                        </Link>
+                      </h2>
+                      <p className="mt-2 text-xs sm:text-sm text-[#5A5046] leading-relaxed line-clamp-3">
+                        {service.description}
+                      </p>
+                      <div className="mt-4 flex flex-wrap items-center gap-3 text-[11px] text-[#8A7D71]">
+                        <span className="inline-flex items-center gap-1">
+                          <ListChecks className="w-3.5 h-3.5 text-[#C59B63]" /> {service.skus.length} services
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <ShieldCheck className="w-3.5 h-3.5 text-[#C59B63]" /> 30-day guarantee
+                        </span>
+                      </div>
+
+                      <div className="mt-4 pt-4 border-t border-[#EFE8DD] space-y-3">
+                        {groupSkusBySection(service).map((group) => (
+                          <div key={group.section ?? "all"}>
+                            {group.section && (
+                              <h3 className="text-[10px] font-bold uppercase tracking-wider text-[#8A7D71] mb-1.5">{group.section}</h3>
+                            )}
+                            <ul className="space-y-1">
+                              {group.skus.map((sku) => (
+                                <li key={sku.id} className="flex items-baseline justify-between gap-3 text-xs">
+                                  <Link
+                                    href={skuPath(service.slug, sku.id)}
+                                    className="text-[#5A5046] hover:text-[#C59B63] hover:underline transition-colors"
+                                  >
+                                    {sku.name}
+                                  </Link>
+                                  <span className="shrink-0 font-bold text-[#1F1B18]">{formatINR(getSkuPriceRange(sku).low)}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="mt-auto pt-4 flex items-center justify-between">
+                        <span className="text-sm font-black text-[#1F1B18]">
+                          From <span className="text-[#C59B63]">{formatINR(low)}</span>
+                        </span>
+                        <Link
+                          href={`/services/${service.slug}`}
+                          className="inline-flex items-center gap-1 text-xs font-bold text-[#C59B63] hover:underline"
+                        >
+                          View {service.shortTitle.toLowerCase()} rates <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    </div>
                   </li>
                 );
               })}

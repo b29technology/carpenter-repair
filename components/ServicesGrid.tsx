@@ -9,6 +9,7 @@ import {
   Star
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 
 interface ServicesGridProps {
@@ -49,17 +50,26 @@ const HOW_IT_WORKS_STEPS = [
   }
 ];
 
-const QUICK_SERVICE_LINKS = [
-  { label: "Door Repair", slug: "door-repair-and-installation" },
-  { label: "Wardrobe Repair", slug: "wardrobe-and-cupboard-repair" },
-  { label: "Kitchen Repair", slug: "modular-kitchen-cabinets" },
-  { label: "Furniture Repair", slug: "furniture-assembly-and-repair" },
-  { label: "Décor & Mirror", slug: "decor-mirror-installation" },
-  { label: "Shelf & Cabinet", slug: "shelf-and-cabinet-installation" },
-  { label: "Furniture Assembly", slug: "furniture-assembly" },
-  { label: "Wood Polishing", slug: "wood-polishing-and-refurbishing" },
-  { label: "Drilling & Mounting", slug: "general-woodwork-and-drilling" },
-];
+/** Short link labels for known categories; new categories fall back to their shortTitle. */
+const QUICK_LINK_LABELS: Record<string, string> = {
+  "door-repair-and-installation": "Door Repair",
+  "wardrobe-and-cupboard-repair": "Wardrobe Repair",
+  "modular-kitchen-cabinets": "Kitchen Repair",
+  "furniture-assembly-and-repair": "Furniture Repair",
+  "decor-mirror-installation": "Décor & Mirror",
+  "shelf-and-cabinet-installation": "Shelf & Cabinet",
+  "furniture-assembly": "Furniture Assembly",
+  "wood-polishing-and-refurbishing": "Wood Polishing",
+  "general-woodwork-and-drilling": "Drilling & Mounting",
+  "window-and-curtain-fitting": "Window & Curtain",
+  "bathroom-fittings": "Bathroom Fittings",
+  "balcony-fittings": "Balcony Fittings",
+};
+
+const QUICK_SERVICE_LINKS = CARPENTER_SERVICES_MASTER.map((c) => ({
+  label: QUICK_LINK_LABELS[c.slug] ?? c.shortTitle,
+  slug: c.slug,
+}));
 
 // onOpenBooking stays in the props interface for API compatibility; this section only links out.
 export const ServicesGrid: React.FC<ServicesGridProps> = ({
@@ -149,15 +159,15 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
             {QUICK_SERVICE_LINKS.map((srv) => (
               <Link
                 key={srv.slug}
                 href={`/services/${srv.slug}`}
                 className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white border border-[#EFE8DD] text-xs font-semibold text-[#1F1B18] hover:border-[#C59B63] hover:text-[#C59B63] transition-all group"
               >
-                <span>{srv.label}</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#8A7D71] group-hover:text-[#C59B63] transition-colors" />
+                <span className="truncate">{srv.label}</span>
+                <ArrowUpRight className="shrink-0 w-3.5 h-3.5 text-[#8A7D71] group-hover:text-[#C59B63] transition-colors" />
               </Link>
             ))}
           </div>

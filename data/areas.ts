@@ -47,7 +47,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Miyapur?",
-        answer: "Carpenter work in Miyapur starts from ₹100 for small jobs like a hinge or latch fix, on the same citywide rate card we use across Hyderabad. A ₹149 inspection fee applies, but it is fully adjusted in your final bill if you go ahead with the repair after seeing the quote."
+        answer: "Carpenter work in Miyapur starts from ₹89 for small jobs like a hinge or latch fix, on the same citywide rate card we use across Hyderabad. A ₹149 inspection fee applies, but it is fully adjusted in your final bill if you go ahead with the repair after seeing the quote."
       },
       {
         question: "How fast can a carpenter reach Janapriya Nile Valley or Mayuri Nagar?",
@@ -91,7 +91,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter cost in Kukatpally?",
-        answer: "Kukatpally carpentry starts at ₹100 per small job, using the same transparent rate card as the rest of Hyderabad. The ₹149 visit and inspection charge is deducted from your bill once you approve the work, so in practice you only pay for the repair itself and any parts you choose."
+        answer: "Kukatpally carpentry starts at ₹89 per small job, using the same transparent rate card as the rest of Hyderabad. The ₹149 visit and inspection charge is deducted from your bill once you approve the work, so in practice you only pay for the repair itself and any parts you choose."
       },
       {
         question: "How long does a carpenter take to arrive in Kukatpally?",
@@ -135,7 +135,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What do carpenters charge in KPHB Colony?",
-        answer: "Carpenter charges in KPHB Colony start from ₹100 for small fixes such as a drawer, hinge or latch. We follow one Hyderabad-wide rate card, so the price is the same in every phase, and the ₹149 inspection fee is adjusted against your final bill when you go ahead with the work."
+        answer: "Carpenter charges in KPHB Colony start from ₹89 for small fixes such as a drawer, hinge or latch. We follow one Hyderabad-wide rate card, so the price is the same in every phase, and the ₹149 inspection fee is adjusted against your final bill when you go ahead with the work."
       },
       {
         question: "How soon can a carpenter come to my KPHB phase?",
@@ -179,7 +179,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are the carpenter rates in Gachibowli?",
-        answer: "Carpentry in Gachibowli starts from ₹100 for a basic hinge, latch or drawer fix, on our standard Hyderabad rate card. Branded parts such as Blum or Hettich hardware are quoted before any work starts, and the ₹149 inspection fee is adjusted in the final bill."
+        answer: "Carpentry in Gachibowli starts from ₹89 for a basic hinge, latch or drawer fix, on our standard Hyderabad rate card. Branded parts such as Blum or Hettich hardware are quoted before any work starts, and the ₹149 inspection fee is adjusted in the final bill."
       },
       {
         question: "How quickly can a carpenter reach my Gachibowli society?",
@@ -224,7 +224,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much do carpenters charge in Kondapur?",
-        answer: "In Kondapur, carpenter charges start at ₹100 for simple jobs and follow our fixed Hyderabad rate card, so there is no separate locality surcharge. You pay a ₹149 inspection fee at the visit, and it is adjusted in the final bill if you approve the repair."
+        answer: "In Kondapur, carpenter charges start at ₹89 for simple jobs and follow our fixed Hyderabad rate card, so there is no separate locality surcharge. You pay a ₹149 inspection fee at the visit, and it is adjusted in the final bill if you approve the repair."
       },
       {
         question: "What is the carpenter arrival time in Kondapur?",
@@ -269,7 +269,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What does a carpenter cost in Madhapur?",
-        answer: "A carpenter in Madhapur costs from ₹100 for a small repair, based on our standard Hyderabad price list for homes and offices. The ₹149 inspection fee is adjusted in your bill if you proceed, and larger jobs such as workstation rebuilding are quoted in writing before work starts."
+        answer: "A carpenter in Madhapur costs from ₹89 for a small repair, based on our standard Hyderabad price list for homes and offices. The ₹149 inspection fee is adjusted in your bill if you proceed, and larger jobs such as workstation rebuilding are quoted in writing before work starts."
       },
       {
         question: "How fast can a carpenter reach Ayyappa Society or 100 Feet Road?",
@@ -313,7 +313,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Manikonda?",
-        answer: "Carpenter charges in Manikonda start from ₹100 for basic hinge, handle or latch repairs. We use the same rate card across Hyderabad with no surprise extras, and the ₹149 inspection fee is adjusted in your final bill when the work goes ahead, so owners and tenants pay only for the actual repair."
+        answer: "Carpenter charges in Manikonda start from ₹89 for basic hinge, handle or latch repairs. We use the same rate card across Hyderabad with no surprise extras, and the ₹149 inspection fee is adjusted in your final bill when the work goes ahead, so owners and tenants pay only for the actual repair."
       },
       {
         question: "How long does a carpenter take to reach Lanco Hills or Puppalaguda?",
@@ -358,7 +358,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter charge in Nizampet?",
-        answer: "Nizampet carpenter charges start from ₹100 for simple fixes like a drawer runner or hinge, and hydraulic bed gas spring replacement starts from ₹500. These are our standard Hyderabad rates, and the ₹149 inspection fee is adjusted in your final bill once you approve the work."
+        answer: "Nizampet carpenter charges start from ₹89 for simple fixes like a drawer runner or hinge, and hydraulic bed gas spring replacement starts from ₹500. These are our standard Hyderabad rates, and the ₹149 inspection fee is adjusted in your final bill once you approve the work."
       },
       {
         question: "How fast does a carpenter reach Bandari Layout or Nizampet Village?",
@@ -403,7 +403,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Chandanagar?",
-        answer: "Carpentry in Chandanagar starts from ₹100 per small job, under our single Hyderabad rate card. The ₹149 inspection charge is not an extra cost; it is adjusted in your bill when you go ahead with the repair, and bigger jobs are quoted before the carpenter starts."
+        answer: "Carpentry in Chandanagar starts from ₹89 per small job, under our single Hyderabad rate card. The ₹149 inspection charge is not an extra cost; it is adjusted in your bill when you go ahead with the repair, and bigger jobs are quoted before the carpenter starts."
       },
       {
         question: "How soon can a carpenter come to my home in Chandanagar?",
@@ -448,7 +448,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Secunderabad?",
-        answer: "Secunderabad carpenter charges start from ₹100 for small repairs, the same as our citywide Hyderabad rates. Restoration jobs such as French polish or banister repair are quoted after inspection, and the ₹149 inspection fee is adjusted in your final bill if you go ahead."
+        answer: "Secunderabad carpenter charges start from ₹89 for small repairs, the same as our citywide Hyderabad rates. Restoration jobs such as French polish or banister repair are quoted after inspection, and the ₹149 inspection fee is adjusted in your final bill if you go ahead."
       },
       {
         question: "How quickly can a carpenter reach Marredpally or Trimulgherry?",
@@ -493,7 +493,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What do carpenters charge in Hitec City?",
-        answer: "Carpenter visits in Hitec City start from ₹100 for small hinge, handle or latch fixes, on our standard Hyderabad rate card. Designer hardware such as Blum or Salice parts is quoted before we begin, and the ₹149 inspection fee is adjusted in your final bill if you go ahead."
+        answer: "Carpenter visits in Hitec City start from ₹89 for small hinge, handle or latch fixes, on our standard Hyderabad rate card. Designer hardware such as Blum or Salice parts is quoted before we begin, and the ₹149 inspection fee is adjusted in your final bill if you go ahead."
       },
       {
         question: "How fast can a carpenter reach my Hitec City apartment?",
@@ -538,7 +538,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Jubilee Hills?",
-        answer: "Carpentry in Jubilee Hills starts from ₹100 for basic fixes, using the same citywide Hyderabad rate card as every other locality. Larger jobs like pivot door servicing or carving restoration are quoted after inspection, and the ₹149 inspection fee is adjusted in the final bill."
+        answer: "Carpentry in Jubilee Hills starts from ₹89 for basic fixes, using the same citywide Hyderabad rate card as every other locality. Larger jobs like pivot door servicing or carving restoration are quoted after inspection, and the ₹149 inspection fee is adjusted in the final bill."
       },
       {
         question: "How soon can a carpenter come to a Jubilee Hills bungalow?",
@@ -584,7 +584,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter cost in Banjara Hills?",
-        answer: "A carpenter in Banjara Hills costs from ₹100 for small jobs, on our standard Hyderabad rate card with no premium-area surcharge. Restoration, deck coating and counter reinforcement are quoted after inspection, and the ₹149 inspection fee is adjusted in your final bill."
+        answer: "A carpenter in Banjara Hills costs from ₹89 for small jobs, on our standard Hyderabad rate card with no premium-area surcharge. Restoration, deck coating and counter reinforcement are quoted after inspection, and the ₹149 inspection fee is adjusted in your final bill."
       },
       {
         question: "What is the carpenter arrival time in Banjara Hills?",
@@ -629,7 +629,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Begumpet?",
-        answer: "Begumpet carpenter charges start from ₹100 for basic repairs such as a latch, hinge or drawer, on the same Hyderabad-wide rate card. Lock replacement and larger jobs are quoted before work starts, and the ₹149 inspection fee is adjusted in your final bill."
+        answer: "Begumpet carpenter charges start from ₹89 for basic repairs such as a latch, hinge or drawer, on the same Hyderabad-wide rate card. Lock replacement and larger jobs are quoted before work starts, and the ₹149 inspection fee is adjusted in your final bill."
       },
       {
         question: "How quickly can a carpenter reach Prakash Nagar or Chikoti Gardens?",
@@ -674,7 +674,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter charge in Mehdipatnam?",
-        answer: "Carpenter charges in Mehdipatnam start from ₹100 for small repairs, and bed bottom plywood reinforcement starts from ₹350. We use the same rate card across Hyderabad, and the ₹149 inspection fee is adjusted in your bill when you approve the work."
+        answer: "Carpenter charges in Mehdipatnam start from ₹89 for small repairs, and bed bottom plywood reinforcement starts from ₹179. We use the same rate card across Hyderabad, and the ₹149 inspection fee is adjusted in your bill when you approve the work."
       },
       {
         question: "How long does a carpenter take to reach Mehdipatnam homes?",
@@ -720,7 +720,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Attapur?",
-        answer: "Carpentry in Attapur starts from ₹100 for basic jobs, under our single Hyderabad rate card, with no extra charge for distance along the expressway. The ₹149 inspection fee is adjusted in the final bill when you go ahead with the repair."
+        answer: "Carpentry in Attapur starts from ₹89 for basic jobs, under our single Hyderabad rate card, with no extra charge for distance along the expressway. The ₹149 inspection fee is adjusted in the final bill when you go ahead with the repair."
       },
       {
         question: "How fast can a carpenter come to my Attapur home?",
@@ -765,7 +765,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter cost in Uppal?",
-        answer: "A carpenter in Uppal costs from ₹100 for small jobs such as a hinge or latch, and wall-mounted pooja mandir installation starts from ₹400. We follow one Hyderabad rate card with no travel surcharge, and the ₹149 inspection fee is adjusted in your final bill."
+        answer: "A carpenter in Uppal costs from ₹89 for small jobs such as a hinge or latch, and wall-mounted pooja mandir installation starts from ₹179. We follow one Hyderabad rate card with no travel surcharge, and the ₹149 inspection fee is adjusted in your final bill."
       },
       {
         question: "What is the carpenter arrival time in Uppal?",
@@ -811,7 +811,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What do carpenters charge in Dilsukhnagar?",
-        answer: "Carpenters in Dilsukhnagar charge from ₹100 for small repairs like a hinge or drawer, based on our standard Hyderabad rate card. Hostel owners booking bulk work get a written quote first, and the ₹149 inspection fee is adjusted in the final bill."
+        answer: "Carpenters in Dilsukhnagar charge from ₹89 for small repairs like a hinge or drawer, based on our standard Hyderabad rate card. Hostel owners booking bulk work get a written quote first, and the ₹149 inspection fee is adjusted in the final bill."
       },
       {
         question: "How soon can a carpenter reach Kamala Nagar or Chaitanyapuri?",
@@ -857,7 +857,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter charge in LB Nagar?",
-        answer: "In LB Nagar, carpenter charges start from ₹100 for small fixes such as a hinge, latch or drawer. Our rate card is the same across Hyderabad, so Vanasthalipuram and Mansoorabad pay the same, and the ₹149 inspection fee is adjusted against your final bill."
+        answer: "In LB Nagar, carpenter charges start from ₹89 for small fixes such as a hinge, latch or drawer. Our rate card is the same across Hyderabad, so Vanasthalipuram and Mansoorabad pay the same, and the ₹149 inspection fee is adjusted against your final bill."
       },
       {
         question: "How long until a carpenter arrives in LB Nagar?",
@@ -902,7 +902,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter cost in Kompally?",
-        answer: "Carpentry in Kompally starts from ₹100 for basic fixes like a hinge or latch, on the same rate card we use across Hyderabad. Villa jobs such as deck staining or double-door realignment are quoted after inspection, and the ₹149 inspection fee is adjusted in your final bill."
+        answer: "Carpentry in Kompally starts from ₹89 for basic fixes like a hinge or latch, on the same rate card we use across Hyderabad. Villa jobs such as deck staining or double-door realignment are quoted after inspection, and the ₹149 inspection fee is adjusted in your final bill."
       },
       {
         question: "How soon can a carpenter reach a Kompally villa?",
@@ -948,7 +948,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Sainikpuri?",
-        answer: "Sainikpuri carpentry starts from ₹100 for small jobs on our standard Hyderabad rate card. The ₹149 inspection fee is adjusted in your final bill, and senior citizens and retired defence personnel in Sainikpuri and Defence Colony get a flat 10% discount on labour charges."
+        answer: "Sainikpuri carpentry starts from ₹89 for small jobs on our standard Hyderabad rate card. The ₹149 inspection fee is adjusted in your final bill, and senior citizens and retired defence personnel in Sainikpuri and Defence Colony get a flat 10% discount on labour charges."
       },
       {
         question: "How long does a carpenter take to reach Sainikpuri or A.S. Rao Nagar?",
@@ -994,7 +994,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter charge in Tolichowki?",
-        answer: "Carpenter charges in Tolichowki start from ₹100 for small repairs, and a sliding wardrobe door and track overhaul starts from ₹450. We follow our citywide Hyderabad rate card, and the ₹149 inspection fee is adjusted in your final bill if you go ahead."
+        answer: "Carpenter charges in Tolichowki start from ₹89 for small repairs, and a sliding wardrobe door and track overhaul starts from ₹319. We follow our citywide Hyderabad rate card, and the ₹149 inspection fee is adjusted in your final bill if you go ahead."
       },
       {
         question: "How quickly can a carpenter reach Paramount Colony or Shaikpet?",
@@ -1040,7 +1040,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What do carpenters charge in Hafeezpet?",
-        answer: "In Hafeezpet, carpenter charges start from ₹100 for basic jobs, on the same rate card as the rest of Hyderabad. Curtain rod and blind installation starts from ₹200 for ceiling-mounted channels. The ₹149 inspection fee is adjusted in your final bill once you approve the work."
+        answer: "In Hafeezpet, carpenter charges start from ₹89 for basic jobs, on the same rate card as the rest of Hyderabad. Curtain rod installation starts from ₹179 for a single rod with two brackets. The ₹149 inspection fee is adjusted in your final bill once you approve the work."
       },
       {
         question: "How fast does a carpenter arrive in Hafeezpet?",
@@ -1086,7 +1086,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Bachupally?",
-        answer: "Carpenter charges in Bachupally start from ₹100 for small jobs like fixing a hinge or hanging a frame, on our standard Hyderabad rate card. Move-in fittings are priced per item from the same card, and the ₹149 inspection fee is adjusted in your final bill."
+        answer: "Carpenter charges in Bachupally start from ₹89 for small jobs like fixing a hinge or hanging a frame, on our standard Hyderabad rate card. Move-in fittings are priced per item from the same card, and the ₹149 inspection fee is adjusted in your final bill."
       },
       {
         question: "How soon can a carpenter come to my Bachupally flat?",
@@ -1132,7 +1132,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much do carpenters charge in Nallagandla?",
-        answer: "Carpentry in Nallagandla starts from ₹100 for basic fixes, using our standard Hyderabad rate card. Branded hardware such as Hettich or Hafele parts is quoted before work begins, and the ₹149 inspection fee is adjusted in your final bill when you go ahead."
+        answer: "Carpentry in Nallagandla starts from ₹89 for basic fixes, using our standard Hyderabad rate card. Branded hardware such as Hettich or Hafele parts is quoted before work begins, and the ₹149 inspection fee is adjusted in your final bill when you go ahead."
       },
       {
         question: "How fast can you reach Aparna Sarovar or Aparna CyberLife in Nallagandla?",
@@ -1177,7 +1177,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Osman Nagar?",
-        answer: "In Osman Nagar, carpenter charges start from ₹100 for small fixes, and door lock replacement and installation starts from ₹300. These are our standard Hyderabad rates, and the ₹149 inspection fee is adjusted in your final bill once you approve the work."
+        answer: "In Osman Nagar, carpenter charges start from ₹89 for small fixes, and door lock replacement and installation starts from ₹109. These are our standard Hyderabad rates, and the ₹149 inspection fee is adjusted in your final bill once you approve the work."
       },
       {
         question: "How fast can a carpenter arrive at Aparna Cyber4 or Muppa Melody in Osman Nagar?",
@@ -1222,7 +1222,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Ameenpur?",
-        answer: "Carpentry in Ameenpur starts from ₹100 for basic jobs, and swollen door planing starts from ₹150. We use the same citywide rate card as the rest of Hyderabad, so lake-side homes pay no extra, and the ₹149 inspection fee is adjusted in your final bill."
+        answer: "Carpentry in Ameenpur starts from ₹89 for basic jobs, and swollen door planing starts from ₹269. We use the same citywide rate card as the rest of Hyderabad, so lake-side homes pay no extra, and the ₹149 inspection fee is adjusted in your final bill."
       },
       {
         question: "How long does a carpenter take to reach Ameenpur homes?",
@@ -1267,7 +1267,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Tellapur?",
-        answer: "Carpenter charges in Tellapur start from ₹100 for basic repairs, and a sliding wardrobe door and track overhaul starts from ₹450. These are our standard Hyderabad rates with no gated-community premium, and the ₹149 inspection fee is adjusted in your final bill when you go ahead."
+        answer: "Carpenter charges in Tellapur start from ₹89 for basic repairs, and a sliding wardrobe door and track overhaul starts from ₹319. These are our standard Hyderabad rates with no gated-community premium, and the ₹149 inspection fee is adjusted in your final bill when you go ahead."
       },
       {
         question: "How fast is carpenter dispatch to My Home Sayuk or Godrej Touch in Tellapur?",
@@ -1312,7 +1312,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter cost in Tellapur Thanda?",
-        answer: "A carpenter in Tellapur Thanda costs from ₹100 for small repairs, and lock replacement and installation starts from ₹300. We use one citywide Hyderabad rate card, and the ₹149 inspection fee is adjusted in your final bill once you approve the job, so there are no hidden charges."
+        answer: "A carpenter in Tellapur Thanda costs from ₹89 for small repairs, and lock replacement and installation starts from ₹109. We use one citywide Hyderabad rate card, and the ₹149 inspection fee is adjusted in your final bill once you approve the job, so there are no hidden charges."
       },
       {
         question: "How soon can a carpenter come to Tellapur Thanda?",
@@ -1357,7 +1357,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Ilapur Thanda?",
-        answer: "Carpentry in Ilapur Thanda starts from ₹100 for simple fixes like a loose hinge or kitchen shutter, the same rate as anywhere in Hyderabad, with no extra travel charge. The ₹149 inspection fee is adjusted in your final bill when you decide to go ahead."
+        answer: "Carpentry in Ilapur Thanda starts from ₹89 for simple fixes like a loose hinge or kitchen shutter, the same rate as anywhere in Hyderabad, with no extra travel charge. The ₹149 inspection fee is adjusted in your final bill when you decide to go ahead."
       },
       {
         question: "How long does a carpenter take to reach Ilapur Thanda?",
@@ -1402,7 +1402,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Pragathi Nagar?",
-        answer: "Pragathi Nagar carpenter charges start from ₹100 for basic repairs like a hinge, latch or drawer. We use the same citywide rate card for every locality, and the ₹149 inspection fee is adjusted in your final bill if you go ahead, so you pay only for the actual work."
+        answer: "Pragathi Nagar carpenter charges start from ₹89 for basic repairs like a hinge, latch or drawer. We use the same citywide rate card for every locality, and the ₹149 inspection fee is adjusted in your final bill if you go ahead, so you pay only for the actual work."
       },
       {
         question: "How fast can your carpenter reach Ramky One Harmony or Merlion Galaxia?",
@@ -1447,7 +1447,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What do carpenters charge in the Financial District?",
-        answer: "Carpenter charges in the Financial District start from ₹100 for basic jobs, on our standard Hyderabad rate card. Imported Blum, Hafele or Hettich parts are quoted before any work begins, and the ₹149 inspection fee is adjusted in your final bill when you approve the repair."
+        answer: "Carpenter charges in the Financial District start from ₹89 for basic jobs, on our standard Hyderabad rate card. Imported Blum, Hafele or Hettich parts are quoted before any work begins, and the ₹149 inspection fee is adjusted in your final bill when you approve the repair."
       },
       {
         question: "How quickly can a carpenter reach Nanakramguda towers?",
@@ -1492,7 +1492,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Narsingi?",
-        answer: "In Narsingi, carpenter charges start from ₹100 for small repairs, and sliding door wheel and track servicing starts from ₹250. Our rate card is the same across Hyderabad, and the ₹149 inspection fee is adjusted in your final bill once you approve the work, with no hidden charges."
+        answer: "In Narsingi, carpenter charges start from ₹89 for small repairs, and sliding door wheel and track servicing starts from ₹269. Our rate card is the same across Hyderabad, and the ₹149 inspection fee is adjusted in your final bill once you approve the work, with no hidden charges."
       },
       {
         question: "How quickly can a carpenter arrive at My Home Avatar or Rajapushpa Provincia?",
@@ -1537,7 +1537,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "What are carpenter charges in Nigampally?",
-        answer: "Carpentry in Nigampally starts from ₹100 for small jobs like a loose hinge or cupboard wheel, on the same Hyderabad rate card we use everywhere. The ₹149 inspection fee is adjusted in your final bill when you approve the work, and every price is confirmed before we start."
+        answer: "Carpentry in Nigampally starts from ₹89 for small jobs like a loose hinge or cupboard wheel, on the same Hyderabad rate card we use everywhere. The ₹149 inspection fee is adjusted in your final bill when you approve the work, and every price is confirmed before we start."
       },
       {
         question: "How long does a carpenter take to reach Nigampally?",
@@ -1582,7 +1582,7 @@ export const HYDERABAD_AREAS: AreaData[] = [
     localFaqs: [
       {
         question: "How much does a carpenter charge in Patancheru?",
-        answer: "Patancheru carpenter charges start from ₹100 for basic repairs, and hydraulic bed gas spring replacement starts from ₹500. We use the same citywide rate card even on the outer edge of Hyderabad, and the ₹149 inspection fee is adjusted in your final bill."
+        answer: "Patancheru carpenter charges start from ₹89 for basic repairs, and hydraulic bed gas spring replacement starts from ₹500. We use the same citywide rate card even on the outer edge of Hyderabad, and the ₹149 inspection fee is adjusted in your final bill."
       },
       {
         question: "How fast can a carpenter arrive at Sansa County or Indresham in Patancheru?",

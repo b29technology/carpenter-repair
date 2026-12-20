@@ -7,22 +7,28 @@ import { doorRepairAndInstallation } from "./categories/door-repair-and-installa
 import { wardrobeAndCupboardRepair } from "./categories/wardrobe-and-cupboard-repair";
 import { decorMirrorInstallation } from "./categories/decor-mirror-installation";
 import { shelfAndCabinetInstallation } from "./categories/shelf-and-cabinet-installation";
+import { windowAndCurtainFitting } from "./categories/window-and-curtain-fitting";
+import { bathroomFittings } from "./categories/bathroom-fittings";
+import { balconyFittings } from "./categories/balcony-fittings";
 import { modularKitchenCabinets } from "./categories/modular-kitchen-cabinets";
 import { furnitureAssemblyAndRepair } from "./categories/furniture-assembly-and-repair";
+import { furnitureAssembly } from "./categories/furniture-assembly";
 import { generalWoodworkAndDrilling } from "./categories/general-woodwork-and-drilling";
 import { woodPolishingAndRefurbishing } from "./categories/wood-polishing-and-refurbishing";
-import { furnitureAssembly } from "./categories/furniture-assembly";
 
 export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
   doorRepairAndInstallation,
   wardrobeAndCupboardRepair,
   decorMirrorInstallation,
   shelfAndCabinetInstallation,
+  windowAndCurtainFitting,
+  bathroomFittings,
+  balconyFittings,
   modularKitchenCabinets,
   furnitureAssemblyAndRepair,
+  furnitureAssembly,
   generalWoodworkAndDrilling,
   woodPolishingAndRefurbishing,
-  furnitureAssembly,
 ];
 
 export function getServiceBySlug(slug: string): ServiceCategory | undefined {

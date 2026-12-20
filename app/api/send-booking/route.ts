@@ -1,13 +1,14 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { buildBookingTelegramMessage, sendTelegramNotification } from "@/lib/telegram";
-import { validateBooking, type BookingData } from "@/lib/booking-validation";
+import { bookingOptionsTotal, validateBooking, type BookingData } from "@/lib/booking-validation";
 import { escapeHtml } from "@/lib/escape-html";
 import { createRateLimiter, getClientIp, isAllowedOrigin } from "@/lib/request-guard";
 
 export const runtime = "nodejs";
 
-const MAX_BODY_BYTES = 10_000;
+// Room for up to 20 selected options (validated individually in validateBooking).
+const MAX_BODY_BYTES = 16_000;
 // 5 bookings per IP per 10 minutes (per server instance — best effort on serverless).
 const bookingLimiter = createRateLimiter(5, 10 * 60 * 1000);
 
@@ -28,6 +29,37 @@ function row(label: string, value: string, valueStyle = "color: #1F1B18; font-we
                   <td width="35%" style="padding: 8px 0; color: #73675C; font-weight: 600;">${escapeHtml(label)}</td>
                   <td width="65%" style="padding: 8px 0; ${valueStyle}">${value}</td>
                 </tr>`;
+}
+
+const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+/** HTML block listing the selected options (all values escaped). */
+function optionsHtml(b: BookingData): string {
+  if (b.options.length === 0) return "";
+  const e = escapeHtml;
+  const items = b.options
+    .map(
+      (o) => `<tr>
+                  <td style="padding: 6px 0; color: #1F1B18;">${e(o.name)}${o.qty > 1 ? ` &times; ${o.qty}` : ""}</td>
+                  <td align="right" style="padding: 6px 0; color: #1F1B18; font-weight: 700;">${e(inr(o.price * o.qty))}</td>
+                </tr>`
+    )
+    .join("");
+  return `<tr>
+            <td style="padding: 0 28px 24px 28px;">
+              <h2 style="font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #8A7D71; margin: 0 0 12px 0; border-bottom: 1px solid #F0EAE1; padding-bottom: 8px;">
+                Selected Options
+              </h2>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="font-size: 14px; line-height: 1.5;">
+                ${items}
+                <tr>
+                  <td style="padding: 10px 0 0 0; border-top: 1px solid #F0EAE1; color: #73675C; font-weight: 700;">Estimated total</td>
+                  <td align="right" style="padding: 10px 0 0 0; border-top: 1px solid #F0EAE1; color: #16A34A; font-weight: 800;">${e(inr(bookingOptionsTotal(b.options)))}</td>
+                </tr>
+              </table>
+              <p style="margin: 8px 0 0 0; font-size: 12px; color: #8A7D71;">Final bill after inspection; hardware extra.</p>
+            </td>
+          </tr>`;
 }
 
 function buildEmail(b: BookingData, recipient: string) {
@@ -103,6 +135,7 @@ function buildEmail(b: BookingData, recipient: string) {
               </table>
             </td>
           </tr>
+          ${optionsHtml(b)}
           <tr>
             <td style="background-color: #FAF6EF; padding: 18px 28px; border-top: 1px solid #EFE8DD; text-align: center;">
               <p style="margin: 0; font-size: 12px; color: #8A7D71;">
@@ -127,6 +160,13 @@ function buildEmail(b: BookingData, recipient: string) {
     `Category: ${b.service}`,
     `Required Service: ${b.subService}`,
     b.price ? `Estimated Rate: ${b.price}` : null,
+    ...(b.options.length > 0
+      ? [
+          "Selected Options:",
+          ...b.options.map((o) => `  - ${o.name}${o.qty > 1 ? ` x${o.qty}` : ""}: ${inr(o.price * o.qty)}`),
+          `Estimated Total: ${inr(bookingOptionsTotal(b.options))} (final after inspection; hardware extra)`,
+        ]
+      : []),
     `Preferred Date: ${b.preferredDate}`,
     `Time Slot: ${b.preferredSlot}`,
     `Property Type: ${b.propertyType}`,

@@ -3,44 +3,63 @@
 import React, { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
+import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { Check, ArrowUpRight, ShieldCheck, Clock, Hammer } from "lucide-react";
 
 interface RepairOption {
   id: string;
   name: string;
   category: string;
+  categorySlug: string;
   basePrice: number;
   unit: string;
 }
 
-const REPAIR_OPTIONS: RepairOption[] = [
-  { id: "door-hinge", name: "Door Hinge Tightening & Realignment", category: "Door", basePrice: 200, unit: "per door" },
-  { id: "door-planing", name: "Swollen Wooden Door Sanding / Planing", category: "Door", basePrice: 300, unit: "per door" },
-  { id: "door-lock", name: "Main / Bedroom Door Lock Installation", category: "Door", basePrice: 150, unit: "per lock" },
-  { id: "wardrobe-roller", name: "Sliding Wardrobe Door Overhaul", category: "Wardrobe", basePrice: 500, unit: "per shutter" },
-  { id: "wardrobe-hinge", name: "Soft-Close Hydraulic Hinge Fitting", category: "Wardrobe", basePrice: 250, unit: "per pair" },
-  { id: "drawer-channel", name: "Telescopic Drawer Channel Repair", category: "Kitchen & Wardrobe", basePrice: 300, unit: "per drawer" },
-  { id: "kitchen-tandem", name: "Tandem Box Kitchen Runner Overhaul", category: "Kitchen", basePrice: 500, unit: "per box" },
-  { id: "sink-plywood", name: "Under-Sink Water Damage Ply Repair", category: "Kitchen", basePrice: 800, unit: "per cabinet" },
-  { id: "bed-hydraulic", name: "Hydraulic Bed Gas Strut Lift Replacement", category: "Furniture", basePrice: 500, unit: "pair (2 struts)" },
-  { id: "bed-creaking", name: "Bed Creak / Slat Reinforcement", category: "Furniture", basePrice: 350, unit: "per bed" },
-  { id: "ikea-assembly", name: "Flat-Pack Wardrobe / Furniture Assembly", category: "Assembly", basePrice: 600, unit: "per unit" },
-  { id: "wall-drilling", name: "Wall Drilling & Shelf / Mirror Mounting", category: "Drilling", basePrice: 150, unit: "up to 2 points" },
-  { id: "curtain-rod", name: "Curtain Rod Bracket Installation", category: "Drilling", basePrice: 200, unit: "per window" },
-  { id: "door-polish", name: "Teak Main Door PU Polish Refurbish", category: "Polish", basePrice: 1500, unit: "per side" }
-];
+/** Every SKU in the live catalog (new categories appear automatically); price = SKU starting price. */
+const REPAIR_OPTIONS: RepairOption[] = CARPENTER_SERVICES_MASTER.flatMap((cat) =>
+  cat.skus.map((sku) => ({
+    id: sku.id,
+    name: sku.name,
+    category: cat.shortTitle,
+    categorySlug: cat.slug,
+    basePrice: sku.numericPrice,
+    unit: sku.timeEstimate,
+  }))
+);
+
+const ESTIMATOR_CATEGORIES = CARPENTER_SERVICES_MASTER.filter((c) => c.skus.length > 0).map((c) => ({
+  slug: c.slug,
+  label: c.shortTitle,
+}));
+
+/** Up to two cheapest SKUs of a category as the starting selection. */
+function defaultSelection(categorySlug: string): string[] {
+  const picks = REPAIR_OPTIONS.filter((r) => r.categorySlug === categorySlug)
+    .sort((x, y) => x.basePrice - y.basePrice)
+    .slice(0, 2)
+    .map((r) => r.id);
+  return picks.length > 0 ? picks : REPAIR_OPTIONS.slice(0, 1).map((r) => r.id);
+}
 
 interface PriceEstimatorProps {
   onOpenBooking?: () => void;
   defaultArea?: string;
+  /** Category to show first (e.g. the current service page's slug). */
+  defaultCategorySlug?: string;
 }
 
 export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
   onOpenBooking,
-  defaultArea = ""
+  defaultArea = "",
+  defaultCategorySlug
 }) => {
-  const [selectedRepairs, setSelectedRepairs] = useState<string[]>(["door-planing", "door-hinge"]);
+  const initialCategory =
+    ESTIMATOR_CATEGORIES.find((c) => c.slug === defaultCategorySlug)?.slug ?? ESTIMATOR_CATEGORIES[0]?.slug ?? "";
+  const [activeCategory, setActiveCategory] = useState<string>(initialCategory);
+  const [selectedRepairs, setSelectedRepairs] = useState<string[]>(() => defaultSelection(initialCategory));
   const [userArea, setUserArea] = useState<string>(defaultArea);
+
+  const visibleRepairs = REPAIR_OPTIONS.filter((r) => r.categorySlug === activeCategory);
 
   const toggleRepair = (id: string) => {
     if (selectedRepairs.includes(id)) {
@@ -58,7 +77,7 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
   }, 0);
 
   const whatsappText = encodeURIComponent(
-    `Hello, I calculated an estimate of ₹${calculatedTotal} for carpentry repairs in ${userArea || "Hyderabad"}. Please confirm booking & technician arrival.`
+    `Hello, I calculated an estimate of ₹${calculatedTotal.toLocaleString("en-IN")} (starting prices) for ${selectedRepairs.length} carpentry job(s) in ${userArea || "Hyderabad"}. Please confirm booking & technician arrival.`
   );
 
   return (
@@ -84,11 +103,34 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
           
           {/* Left Repair Selector Grid */}
           <div className="lg:col-span-8">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A7D71] mb-4">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A7D71] mb-3">
               Select Services Needed:
             </h3>
+            <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-3 no-scrollbar" role="group" aria-label="Service category">
+              {ESTIMATOR_CATEGORIES.map((cat) => {
+                const count = REPAIR_OPTIONS.filter(
+                  (r) => r.categorySlug === cat.slug && selectedRepairs.includes(r.id)
+                ).length;
+                return (
+                  <button
+                    key={cat.slug}
+                    type="button"
+                    aria-pressed={activeCategory === cat.slug}
+                    onClick={() => setActiveCategory(cat.slug)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                      activeCategory === cat.slug
+                        ? "bg-[#C59B63] text-white shadow-2xs font-bold"
+                        : "bg-[#F9F6F0] text-[#5A5046] hover:bg-[#EFE8DD] border border-[#EFE8DD]"
+                    }`}
+                  >
+                    {cat.label}
+                    {count > 0 && <span className="ml-1.5 text-[10px] font-black">({count})</span>}
+                  </button>
+                );
+              })}
+            </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {REPAIR_OPTIONS.map((repair) => {
+              {visibleRepairs.map((repair) => {
                 const isSelected = selectedRepairs.includes(repair.id);
                 return (
                   <div
@@ -131,7 +173,7 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
 
                     <div className="text-right shrink-0">
                       <span className="text-sm font-black text-[#1F1B18]">
-                        ₹{repair.basePrice}
+                        <span className="text-[10px] font-semibold text-[#8A7D71] mr-0.5">from</span>₹{repair.basePrice.toLocaleString("en-IN")}
                       </span>
                     </div>
                   </div>
@@ -181,7 +223,7 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
                   return (
                     <div key={id} className="flex justify-between items-center text-[#D8CEBF]">
                       <span className="truncate pr-2">{item.name}</span>
-                      <span className="font-bold text-white shrink-0">₹{item.basePrice}</span>
+                      <span className="font-bold text-white shrink-0">₹{item.basePrice.toLocaleString("en-IN")}</span>
                     </div>
                   );
                 })}
@@ -196,8 +238,9 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
                 <div>
                   <span className="text-xs text-[#A89C8F] block">Total Estimated Labor:</span>
                   <span className="text-3xl font-black text-[#C59B63]">
-                    ₹{calculatedTotal}
+                    ₹{calculatedTotal.toLocaleString("en-IN")}
                   </span>
+                  <span className="text-[10px] text-[#A89C8F] block">Starting prices; final bill after inspection, hardware extra</span>
                 </div>
                 <div className="text-right text-[11px] text-[#4ADE80] font-semibold">
                   ✓ ₹149 Fee Waived / Adjusted

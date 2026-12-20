@@ -722,6 +722,234 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
       typicalResponseTime: "25–35 minutes",
       seasonalAdvice: "Never apply wood polish on rainy or overly humid days as moisture blush turns clear coats cloudy. We use climate-controlled heat lamps during humid spells."
     }
+  },
+
+  "window-and-curtain-fitting": {
+    slug: "window-and-curtain-fitting",
+    processHeading: "How we fit curtain rods, blinds and mosquito nets – step by step",
+    issuesHeading: "Common curtain and window problems we fix in Hyderabad homes",
+    faqHeading: "Curtain rod, blinds & window repair FAQs – Hyderabad",
+    overviewSummary: "Curtain rod and blinds fitting, mosquito net installation, window latch, hook and handle fixing, hinge and misalignment repair, and window AC frame work for Hyderabad apartments and independent houses.",
+    workflow: [
+      {
+        stepNumber: "01",
+        title: "Window Survey & Measurement",
+        duration: "5-10 mins",
+        description: "We measure the window opening, lintel height and recess depth, and check whether the wall above is concrete, brick or AAC block before choosing brackets and plugs.",
+        proTip: "Rod brackets should sit 10–15 cm beyond each side of the window so open curtains do not block daylight."
+      },
+      {
+        stepNumber: "02",
+        title: "Marking & Level Check",
+        duration: "5 mins",
+        description: "Bracket and frame points are marked with a cross-line laser so rods, blinds and net frames sit perfectly horizontal, even when the window frame itself is slightly out of square.",
+        proTip: "We level to the ceiling line, not the window frame, because the eye reads the ceiling as the reference."
+      },
+      {
+        stepNumber: "03",
+        title: "Drilling, Anchoring & Fitting",
+        duration: "10-40 mins",
+        description: "We drill with the correct bit for the wall, seat nylon plugs or metal anchors, then fix the brackets, blind headrail, net frame, latch or AC frame and tighten every screw.",
+        proTip: "A third centre bracket is needed for rods longer than about 6 feet or for heavy blackout curtains."
+      },
+      {
+        stepNumber: "04",
+        title: "Operation Test & Clean-up",
+        duration: "5 mins",
+        description: "We slide curtains, roll blinds, open and close windows and test net closures, then vacuum drill dust and hand over with our 30-day guarantee.",
+        proTip: "Motorised blinds are paired with the remote and tested for top and bottom limits before we leave."
+      }
+    ],
+    symptoms: [
+      {
+        symptom: "Curtain rod sagging in the middle or brackets pulling out of the wall",
+        rootCause: "Long rod with only two brackets, or plugs set in crumbling plaster instead of the solid wall behind it.",
+        engineeredSolution: "Re-drilling into solid masonry with longer plugs and adding a centre support bracket.",
+        recommendedHardware: "8mm nylon plugs with 50mm screws, centre support bracket"
+      },
+      {
+        symptom: "Mosquitoes entering through window gaps during the monsoon",
+        rootCause: "No net, a torn net or a loose velcro or frame that leaves gaps at corners.",
+        engineeredSolution: "Fitting a properly sized fixed, velcro or roller mosquito net that seals all four sides.",
+        recommendedHardware: "Fibreglass or SS mesh with aluminium frame or self-adhesive velcro strip"
+      },
+      {
+        symptom: "Wooden or casement window will not close or rubs the frame",
+        rootCause: "Hinge screws loosened or timber swelled with monsoon humidity, dropping the shutter out of line.",
+        engineeredSolution: "Re-fixing or replacing hinges, re-plugging stripped screw holes and easing the rubbing edge.",
+        recommendedHardware: "SS 304 butt hinges, hardwood dowels, window stay and latch"
+      },
+      {
+        symptom: "Gaping hole left in the window after removing an old window AC",
+        rootCause: "The AC opening was cut into the glazing or frame and was never closed.",
+        engineeredSolution: "Closing the opening with a fitted wooden or board panel, or building a new AC frame for a replacement unit.",
+        recommendedHardware: "Marine ply or pre-laminated board panel, wooden battens, silicone sealant"
+      }
+    ],
+    professionalTools: [
+      { name: "Cross-Line Laser Level", spec: "Self-levelling, ±0.3mm/m", purpose: "Keeping rods, blinds and net frames perfectly horizontal" },
+      { name: "SDS Rotary Hammer Drill", spec: "2–3J impact energy", purpose: "Clean holes in concrete lintels above windows" },
+      { name: "Steel Measuring Tape & Recess Gauge", spec: "5m, mm graduations", purpose: "Accurate made-to-measure blinds and net sizing" },
+      { name: "Cordless Drill-Driver", spec: "18V, adjustable clutch", purpose: "Fixing latches, handles and hinges without stripping screws" }
+    ],
+    compatibleMaterials: ["RCC Lintels & Concrete Walls", "Solid Brick", "AAC Blocks", "Aluminium & UPVC Window Frames", "Teak & Hardwood Window Frames"],
+    hyderabadContext: {
+      hotspots: ["Gachibowli", "Kondapur", "Kokapet", "Tellapur", "Kukatpally", "Secunderabad"],
+      typicalResponseTime: "25–35 minutes",
+      seasonalAdvice: "Fit mosquito nets before the July–October monsoon, when dengue and malaria cases rise in Hyderabad. West-facing windows benefit from blackout blinds against the afternoon sun."
+    }
+  },
+
+  "bathroom-fittings": {
+    slug: "bathroom-fittings",
+    processHeading: "How we install bathroom fittings on tiled walls – step by step",
+    issuesHeading: "Common bathroom fitting problems we fix in Hyderabad homes",
+    faqHeading: "Bathroom fittings installation FAQs – Hyderabad",
+    overviewSummary: "Towel racks, soap holders, grab rods, bathroom mirrors, mirror cabinets and corner or glass shelves fitted on glazed and vitrified tiles without cracking, using rust-resistant fixings suited to Hyderabad's hard water.",
+    workflow: [
+      {
+        stepNumber: "01",
+        title: "Pipe Check & Position Marking",
+        duration: "5 mins",
+        description: "We confirm where concealed water lines run, usually vertically above taps and mixers, and mark fitting heights so towels, mirrors and shelves sit at a comfortable reach.",
+        proTip: "We never drill directly above or below a concealed mixer; that is where the hot and cold lines run."
+      },
+      {
+        stepNumber: "02",
+        title: "Tile-Safe Drilling",
+        duration: "5-15 mins",
+        description: "Masking tape goes on the tile, then a tile or diamond bit drills without hammer action until it passes the glaze, after which we switch to masonry drilling for the wall behind.",
+        proTip: "Drilling in the grout line, where the layout allows, avoids any risk to the tile face."
+      },
+      {
+        stepNumber: "03",
+        title: "Anchoring & Fixing",
+        duration: "10-25 mins",
+        description: "Nylon plugs are seated behind the tile, then stainless steel screws fix the accessory, mirror clips or cabinet hanging rail, with silicone where water could get behind.",
+        proTip: "Stainless 304 screws do not stain the tiles with rust streaks the way zinc screws do in humid bathrooms."
+      },
+      {
+        stepNumber: "04",
+        title: "Load Test & Clean-up",
+        duration: "5 mins",
+        description: "We level-check mirrors and cabinets, load-test racks and grab rods by hand, wipe off drill marks and clear the dust before handing over with our 30-day guarantee.",
+        proTip: "A towel rack should take a firm pull; if it flexes, the plug was not deep enough."
+      }
+    ],
+    symptoms: [
+      {
+        symptom: "Tile cracked while fixing a towel rack or soap holder",
+        rootCause: "Drilling with hammer mode on or with a masonry bit directly on the glazed surface.",
+        engineeredSolution: "Tile-specific bits in rotary mode, masking tape on the glaze and controlled drill speed.",
+        recommendedHardware: "Diamond or carbide tile bits, 6mm nylon plugs"
+      },
+      {
+        symptom: "Towel rack or holder working loose and wobbling",
+        rootCause: "Short plugs that only gripped the tile adhesive layer, not the wall behind.",
+        engineeredSolution: "Re-drilling to full depth with longer plugs and re-fixing with stainless screws.",
+        recommendedHardware: "8mm × 50mm nylon plugs, SS 304 screws"
+      },
+      {
+        symptom: "Rust streaks running down the tiles from fittings",
+        rootCause: "Plated steel screws corroding in steam and Hyderabad's hard borewell and tanker water.",
+        engineeredSolution: "Replacing screws with stainless 304 and sealing screw heads where water collects.",
+        recommendedHardware: "SS 304 screws and caps, neutral-cure silicone"
+      },
+      {
+        symptom: "Mirror cabinet tilting forward or doors misaligned",
+        rootCause: "Cabinet hung on two small screws with no rail, or hinges never adjusted after hanging.",
+        engineeredSolution: "Re-hanging on a level rail or four fixing points and adjusting the door hinges.",
+        recommendedHardware: "Hanging rail or 4 × 8mm plugs, soft-close cabinet hinges"
+      }
+    ],
+    professionalTools: [
+      { name: "Diamond & Carbide Tile Bits", spec: "6mm and 8mm", purpose: "Drilling vitrified and ceramic tiles without chipping" },
+      { name: "Cordless Drill with Rotary Mode", spec: "18V, hammer-off setting", purpose: "Controlled tile drilling before masonry drilling" },
+      { name: "Pipe & Cable Detector", spec: "Metal and live-wire sensing", purpose: "Avoiding concealed water lines and wiring behind tiles" },
+      { name: "Spirit Level & Laser", spec: "600mm level, cross-line laser", purpose: "Level mirrors, cabinets, shelves and towel racks" }
+    ],
+    compatibleMaterials: ["Vitrified Tiles", "Ceramic Glazed Tiles", "Natural Stone & Marble Cladding", "Brick and Concrete Wet Walls", "Stainless Steel & Aluminium Accessories"],
+    hyderabadContext: {
+      hotspots: ["Kondapur", "Madhapur", "Miyapur", "Kukatpally", "Manikonda", "LB Nagar"],
+      typicalResponseTime: "25–35 minutes",
+      seasonalAdvice: "Hard borewell and tanker water in many Hyderabad areas corrodes plated fittings quickly. Choose stainless 304 accessories, and let us use stainless screws so they last."
+    }
+  },
+
+  "balcony-fittings": {
+    slug: "balcony-fittings",
+    processHeading: "How we install balcony cloth hangers and ceiling hooks – step by step",
+    issuesHeading: "Common balcony fitting problems we fix in Hyderabad apartments",
+    faqHeading: "Balcony cloth hanger & ceiling hook FAQs – Hyderabad",
+    overviewSummary: "Wall-mounted and ceiling-mounted cloth drying hangers, pulley dryers, drying ropes, and ceiling hooks for swings and hanging planters, anchored safely into balcony slabs and walls across Hyderabad.",
+    workflow: [
+      {
+        stepNumber: "01",
+        title: "Slab & Wall Check",
+        duration: "5 mins",
+        description: "We check whether the ceiling is a solid RCC slab or has a false ceiling or drip-line beam, and locate electrical conduits before deciding anchor points.",
+        proTip: "Never anchor a swing or pulley dryer into a false ceiling or plaster layer; it must go into the concrete slab."
+      },
+      {
+        stepNumber: "02",
+        title: "Layout & Marking",
+        duration: "5-10 mins",
+        description: "We mark positions so dryer rods run parallel to the balcony edge, clear the door swing and window, and get the most sunlight across the clothes.",
+        proTip: "Keeping a hanger 30–40 cm in from the grill stops clothes from blowing into the grill in strong wind."
+      },
+      {
+        stepNumber: "03",
+        title: "Anchoring & Assembly",
+        duration: "15-60 mins",
+        description: "We drill into the slab or wall, set nylon plugs or steel anchor bolts to suit the load, then assemble the hanger frame, pulleys, rods, rope or hook.",
+        proTip: "Swing hooks use steel expansion anchors, not plastic plugs, because the load swings and pulls downward."
+      },
+      {
+        stepNumber: "04",
+        title: "Load Test & Hand-over",
+        duration: "5 mins",
+        description: "We run pulleys up and down, tension the rope, load-test hooks, clear the dust and explain safe load limits, backed by our 30-day guarantee.",
+        proTip: "A wet load of clothes on a 6-rod dryer can weigh 10–15 kg, so we test with real weight."
+      }
+    ],
+    symptoms: [
+      {
+        symptom: "Ceiling cloth dryer pulley jams or one rod hangs lower than the others",
+        rootCause: "Rope slipped off a pulley wheel or rods were threaded unevenly during fitting.",
+        engineeredSolution: "Re-threading the rope, levelling each rod and checking pulley brackets are tight.",
+        recommendedHardware: "Nylon or polyester braided rope, replacement pulley wheel"
+      },
+      {
+        symptom: "Wall hanger brackets pulling out of the balcony wall",
+        rootCause: "Plugs fitted into plaster or into a hollow parapet instead of solid masonry.",
+        engineeredSolution: "Re-anchoring into solid wall with longer plugs or metal anchors at new points.",
+        recommendedHardware: "10mm nylon plugs or steel sleeve anchors"
+      },
+      {
+        symptom: "Swing hook bending or swing feels unsafe",
+        rootCause: "Hook fixed with a plastic plug or into a thin beam edge.",
+        engineeredSolution: "Installing a steel expansion anchor hook into the RCC slab away from edges.",
+        recommendedHardware: "M10/M12 steel eye-hook expansion anchor"
+      },
+      {
+        symptom: "Clothes rope sagging and touching the floor",
+        rootCause: "Rope stretched over time or end hooks fixed too close together without tensioning.",
+        engineeredSolution: "Refitting firm end hooks and re-tensioning with a fresh non-stretch rope.",
+        recommendedHardware: "SS hooks, coated steel or polyester rope"
+      }
+    ],
+    professionalTools: [
+      { name: "SDS Rotary Hammer Drill", spec: "2–3J impact energy", purpose: "Drilling RCC balcony slabs for anchors" },
+      { name: "Telescopic Ladder", spec: "Aluminium, anti-slip feet", purpose: "Safe ceiling work on high-rise balconies" },
+      { name: "Steel Anchor Set", spec: "M8–M12 expansion anchors", purpose: "Load-rated fixing for swings and pulley dryers" },
+      { name: "Laser Level", spec: "Cross-line, self-levelling", purpose: "Parallel, level dryer rods and brackets" }
+    ],
+    compatibleMaterials: ["RCC Ceiling Slabs", "Solid Brick Walls", "AAC Block Walls", "Stainless Steel & Aluminium Dryers", "Powder-Coated Steel Hangers"],
+    hyderabadContext: {
+      hotspots: ["Gachibowli", "Kokapet", "Narsingi", "Kondapur", "Miyapur", "Bachupally"],
+      typicalResponseTime: "25–35 minutes",
+      seasonalAdvice: "During the monsoon, ceiling pulley dryers let clothes dry high up in covered balconies. In summer, west-facing balconies dry clothes fast, so wall hangers that fold away work well."
+    }
   }
 };
 

@@ -2,7 +2,18 @@ import { siteConfig } from "@/config/site";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { HOME_FAQS, PRICING_FAQS } from "@/data/faqs";
-import { LOCALITIES_COUNT, MIN_PRICE, formatINR, getAreasByZone, getServicePriceRange } from "@/app/_lib/catalog";
+import {
+  LOCALITIES_COUNT,
+  MIN_PRICE,
+  formatINR,
+  formatSkuPriceRange,
+  getAreasByZone,
+  getServicePriceRange,
+  getSkuFaqs,
+  getSkuPriceRange,
+  groupSkusBySection,
+  skuPath,
+} from "@/app/_lib/catalog";
 
 const U = siteConfig.url;
 
@@ -35,11 +46,17 @@ export function buildLlmsTxt() {
     "",
     "## Services",
     "",
-    ...CARPENTER_SERVICES_MASTER.map((s) => {
+    ...CARPENTER_SERVICES_MASTER.flatMap((s) => {
       const { low } = getServicePriceRange(s);
-      return `- [${s.title}](${U}/services/${s.slug}): from ${formatINR(low)}. ${firstSentence(s.description)}`;
+      return [
+        `### [${s.title}](${U}/services/${s.slug})`,
+        "",
+        `From ${formatINR(low)}. ${firstSentence(s.description)}`,
+        "",
+        ...s.skus.map((sku) => `- [${sku.name}](${U}${skuPath(s.slug, sku.id)}): ${formatSkuPriceRange(sku)}, ${sku.timeEstimate}`),
+        "",
+      ];
     }),
-    "",
     "## Key pages",
     "",
     `- [Home](${U}): overview, services, reviews and FAQs`,
@@ -94,10 +111,23 @@ export function buildLlmsFullTxt() {
   for (const s of CARPENTER_SERVICES_MASTER) {
     const { low, high } = getServicePriceRange(s);
     lines.push(`### ${s.title}`, "", `Page: ${U}/services/${s.slug}`, `Price range: ${formatINR(low)} – ${formatINR(high)}`, "", s.description, "");
-    for (const sku of s.skus) {
-      lines.push(`- **${sku.name}** — starts at ${formatINR(sku.numericPrice)} · time: ${sku.timeEstimate} · warranty: ${sku.warranty}`);
-      lines.push(`  ${sku.description}`);
-      for (const b of sku.bullets ?? []) lines.push(`  - ${b}`);
+    for (const group of groupSkusBySection(s)) {
+      if (group.section) lines.push(`#### ${group.section}`, "");
+      for (const sku of group.skus) {
+        const { low, high } = getSkuPriceRange(sku);
+        const price = high > low ? `${formatINR(low)} – ${formatINR(high)}` : `starts at ${formatINR(low)}`;
+        lines.push(`- **[${sku.name}](${U}${skuPath(s.slug, sku.id)})** — ${price} · time: ${sku.timeEstimate} · warranty: ${sku.warranty}`);
+        lines.push(`  ${sku.description}`);
+        for (const b of sku.bullets ?? []) lines.push(`  - ${b}`);
+        for (const g of sku.optionGroups ?? []) {
+          lines.push(`  - ${g.name}${g.isAddOn ? " (add-ons)" : ""}:`);
+          for (const o of g.options) {
+            lines.push(`    - ${o.name}: ${formatINR(o.price)}${o.unit ? ` ${o.unit}` : ""} · ${o.duration}${o.note ? ` — ${o.note}` : ""}`);
+          }
+        }
+        for (const f of sku.seo?.faqs?.length ? getSkuFaqs(sku) : []) lines.push(`  - Q: ${f.question}`, `    A: ${f.answer}`);
+      }
+      lines.push("");
     }
     if (s.faqs.length) {
       lines.push("", `FAQs — ${s.shortTitle}:`, "");

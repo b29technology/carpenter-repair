@@ -25,7 +25,11 @@ import {
   Sparkles,
   Package,
   ShieldCheck,
-  CheckCircle2
+  CheckCircle2,
+  AppWindow,
+  Bath,
+  Shirt,
+  Wrench
 } from "lucide-react";
 
 interface NavbarProps {
@@ -56,94 +60,119 @@ function fromPrice(slug: string, fallback: string): string {
   return `From ₹${min.toLocaleString("en-IN")}`;
 }
 
-const SERVICE_GROUPS: ServiceGroup[] = [
+/** Icon per category iconName (from data); unknown names fall back to Hammer. */
+const ICONS_BY_NAME: Record<string, React.ComponentType<{ className?: string }>> = {
+  DoorOpen,
+  Archive,
+  Maximize2,
+  LayoutGrid,
+  Utensils,
+  Armchair,
+  Sparkles,
+  Package,
+  Hammer,
+  AppWindow,
+  Bath,
+  Shirt,
+};
+
+interface NavItemSeed {
+  slug: string;
+  name: string;
+  desc: string;
+  fallbackPrice: string;
+  badge?: string;
+}
+
+const GROUP_SEEDS: { title: string; tagline: string; icon: React.ComponentType<{ className?: string }>; items: NavItemSeed[] }[] = [
   {
     title: "Flat-Pack & Mounting",
-    tagline: "IKEA assembly, shelves & mirrors",
+    tagline: "IKEA assembly, shelves, mirrors & curtains",
     icon: Package,
-    services: [
-      {
-        slug: "furniture-assembly",
-        name: "Furniture Assembly",
-        desc: "Beds, wardrobes, dining, IKEA & Wakefit",
-        badge: "POPULAR",
-        price: fromPrice("furniture-assembly", "From ₹199"),
-        icon: Package,
-      },
-      {
-        slug: "shelf-and-cabinet-installation",
-        name: "Shelf & Cabinet Install",
-        desc: "TV wall units, floating shelves & cabinets",
-        price: fromPrice("shelf-and-cabinet-installation", "From ₹149"),
-        icon: LayoutGrid,
-      },
-      {
-        slug: "decor-mirror-installation",
-        name: "Décor & Mirror Hanging",
-        desc: "Heavy mirrors, art frames & curtain rods",
-        price: fromPrice("decor-mirror-installation", "From ₹129"),
-        icon: Maximize2,
-      },
+    items: [
+      { slug: "furniture-assembly", name: "Furniture Assembly", desc: "Beds, wardrobes, dining, IKEA & Wakefit", badge: "POPULAR", fallbackPrice: "From ₹199" },
+      { slug: "shelf-and-cabinet-installation", name: "Shelf & Cabinet Install", desc: "TV wall units, floating shelves & cabinets", fallbackPrice: "From ₹149" },
+      { slug: "decor-mirror-installation", name: "Décor & Mirror Hanging", desc: "Heavy mirrors, art frames & wall décor", fallbackPrice: "From ₹129" },
+      { slug: "window-and-curtain-fitting", name: "Window & Curtain Fitting", desc: "Curtain rods, blinds & window mesh", fallbackPrice: "From ₹99" },
     ],
   },
   {
-    title: "Doors & Storage Repair",
-    tagline: "Locks, sliding tracks & kitchens",
+    title: "Doors, Storage & Bath",
+    tagline: "Locks, sliding tracks, kitchens & bathrooms",
     icon: DoorOpen,
-    services: [
-      {
-        slug: "door-repair-and-installation",
-        name: "Wooden Door Services",
-        desc: "Locks, planing swollen doors & hinges",
-        badge: "TOP RATED",
-        price: fromPrice("door-repair-and-installation", "From ₹100"),
-        icon: DoorOpen,
-      },
-      {
-        slug: "wardrobe-and-cupboard-repair",
-        name: "Wardrobe & Cupboard",
-        desc: "Sliding channels, hydraulic hinges & drawers",
-        price: fromPrice("wardrobe-and-cupboard-repair", "From ₹149"),
-        icon: Archive,
-      },
-      {
-        slug: "modular-kitchen-cabinets",
-        name: "Modular Kitchen Repair",
-        desc: "Tandem baskets, lift-up shutters & alignment",
-        price: fromPrice("modular-kitchen-cabinets", "From ₹249"),
-        icon: Utensils,
-      },
+    items: [
+      { slug: "door-repair-and-installation", name: "Wooden Door Services", desc: "Locks, planing swollen doors & hinges", badge: "TOP RATED", fallbackPrice: "From ₹100" },
+      { slug: "wardrobe-and-cupboard-repair", name: "Wardrobe & Cupboard", desc: "Sliding channels, hydraulic hinges & drawers", fallbackPrice: "From ₹149" },
+      { slug: "modular-kitchen-cabinets", name: "Modular Kitchen Repair", desc: "Tandem baskets, lift-up shutters & alignment", fallbackPrice: "From ₹249" },
+      { slug: "bathroom-fittings", name: "Bathroom Fittings", desc: "Towel rods, bathroom cabinets & accessories", fallbackPrice: "From ₹99" },
     ],
   },
   {
-    title: "Bed Fixing & Woodwork",
-    tagline: "Bed frames, drilling & polishing",
+    title: "Woodwork & Balcony",
+    tagline: "Bed frames, drilling, polishing & dryers",
     icon: Hammer,
-    services: [
-      {
-        slug: "furniture-assembly-and-repair",
-        name: "Furniture & Bed Repair",
-        desc: "Loose joints, squeaky beds, table legs",
-        price: fromPrice("furniture-assembly-and-repair", "From ₹199"),
-        icon: Armchair,
-      },
-      {
-        slug: "general-woodwork-and-drilling",
-        name: "Drilling & Minor Woodwork",
-        desc: "SDS concrete drilling & heavy wall anchors",
-        price: fromPrice("general-woodwork-and-drilling", "From ₹99"),
-        icon: Hammer,
-      },
-      {
-        slug: "wood-polishing-and-refurbishing",
-        name: "Polishing & Refurbishing",
-        desc: "PU, Melamine & Teak wood rejuvenation",
-        price: fromPrice("wood-polishing-and-refurbishing", "From ₹499"),
-        icon: Sparkles,
-      },
+    items: [
+      { slug: "furniture-assembly-and-repair", name: "Furniture & Bed Repair", desc: "Loose joints, squeaky beds, table legs", fallbackPrice: "From ₹199" },
+      { slug: "general-woodwork-and-drilling", name: "Drilling & Minor Woodwork", desc: "Concrete drilling & heavy wall anchors", fallbackPrice: "From ₹99" },
+      { slug: "wood-polishing-and-refurbishing", name: "Polishing & Refurbishing", desc: "PU, Melamine & Teak wood rejuvenation", fallbackPrice: "From ₹499" },
+      { slug: "balcony-fittings", name: "Balcony Fittings", desc: "Cloth dryer hangers, hooks & balcony nets", fallbackPrice: "From ₹99" },
     ],
   },
 ];
+
+/**
+ * Mega-menu groups built from the live catalog: seeded items only appear when the
+ * category exists in data, and any category not seeded lands in "More Services".
+ */
+function buildServiceGroups(): ServiceGroup[] {
+  const bySlug = new Map(CARPENTER_SERVICES_MASTER.map((c) => [c.slug, c]));
+  const used = new Set<string>();
+  const groups: ServiceGroup[] = GROUP_SEEDS.map((g) => ({
+    title: g.title,
+    tagline: g.tagline,
+    icon: g.icon,
+    services: g.items
+      .filter((it) => bySlug.has(it.slug))
+      .map((it) => {
+        used.add(it.slug);
+        const cat = bySlug.get(it.slug)!;
+        return {
+          slug: it.slug,
+          name: it.name,
+          desc: it.desc,
+          badge: it.badge,
+          price: fromPrice(it.slug, it.fallbackPrice),
+          icon: ICONS_BY_NAME[cat.iconName] ?? Hammer,
+        };
+      }),
+  })).filter((g) => g.services.length > 0);
+
+  const extra = CARPENTER_SERVICES_MASTER.filter((c) => !used.has(c.slug));
+  if (extra.length > 0) {
+    groups.push({
+      title: "More Services",
+      tagline: "Other carpentry work",
+      icon: Wrench,
+      services: extra.map((c) => ({
+        slug: c.slug,
+        name: c.shortTitle,
+        desc: c.title,
+        price: fromPrice(c.slug, c.startingPrice),
+        icon: ICONS_BY_NAME[c.iconName] ?? Hammer,
+      })),
+    });
+  }
+  return groups;
+}
+
+const SERVICE_GROUPS: ServiceGroup[] = buildServiceGroups();
+
+const MEGA_MENU_COLS: Record<number, string> = {
+  1: "md:grid-cols-1",
+  2: "md:grid-cols-2",
+  3: "md:grid-cols-3",
+  4: "md:grid-cols-4",
+};
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -245,7 +274,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
                 {isServicesDropdownOpen && (
                   <div 
-                    className="absolute top-full -left-48 lg:-left-56 xl:-left-64 w-[860px] max-w-[92vw] bg-white rounded-3xl shadow-2xl border border-[#EFE8DD] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+                    className={`absolute top-full -left-48 lg:-left-56 xl:-left-64 ${SERVICE_GROUPS.length > 3 ? "w-[1080px]" : "w-[860px]"} max-w-[92vw] bg-white rounded-3xl shadow-2xl border border-[#EFE8DD] overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200`}
                     onMouseEnter={() => setIsServicesDropdownOpen(true)}
                     onMouseLeave={() => setIsServicesDropdownOpen(false)}
                   >
@@ -274,7 +303,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                     </div>
 
                     {/* Mega Menu 3-Column Body */}
-                    <div className="p-5 grid grid-cols-1 md:grid-cols-3 gap-5 bg-[#FCFBF9]/60">
+                    <div className={`p-5 grid grid-cols-1 ${MEGA_MENU_COLS[Math.min(SERVICE_GROUPS.length, 4)] ?? "md:grid-cols-3"} gap-5 bg-[#FCFBF9]/60`}>
                       {SERVICE_GROUPS.map((group) => {
                         const GroupIcon = group.icon;
                         return (

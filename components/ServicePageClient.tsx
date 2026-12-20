@@ -18,6 +18,8 @@ import { Footer } from "@/components/Footer";
 import { LiveProofToaster } from "@/components/LiveProofToaster";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { BookingModal } from "@/components/BookingModal";
+import { SkuDetailsSheet, countSkuOptions, formatSkuPriceRange, skuHref } from "@/components/SkuDetailsSheet";
+import type { SelectedOption } from "@/lib/booking-options";
 import { 
   ShieldCheck, 
   Clock, 
@@ -27,7 +29,6 @@ import {
   Hammer, 
   Star, 
   Plus, 
-  Minus, 
   Sparkles, 
   ChevronRight, 
   Wrench, 
@@ -38,7 +39,8 @@ import {
   Award,
   Sliders,
   X,
-  MapPin
+  MapPin,
+  ListChecks
 } from "lucide-react";
 
 interface ServicePageClientProps {
@@ -54,6 +56,9 @@ type ServiceHeadingOverrides = {
 
 const formatInr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
+const sectionAnchor = (name: string) =>
+  `section-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}`;
+
 export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service }) => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const defaultSku = service.skus && service.skus.length > 0
@@ -61,7 +66,9 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
     : null;
   const [selectedSubService, setSelectedSubService] = useState<string>(defaultSku?.name || service.shortTitle);
   const [selectedPrice, setSelectedPrice] = useState<string>(defaultSku?.price || service.startingPrice);
-  const [itemQuantities, setItemQuantities] = useState<Record<string, number>>({});
+  const [selectedSkuId, setSelectedSkuId] = useState<string>("");
+  const [selectedOptions, setSelectedOptions] = useState<SelectedOption[]>([]);
+  const [sheetSku, setSheetSku] = useState<ServiceSku | null>(null);
 
   const techProfile = getServiceTechnicalProfile(service.slug) as
     | (ServiceTechnicalProfile & ServiceHeadingOverrides)
@@ -94,34 +101,164 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
     return getTestimonialsByServiceCategory(service.shortTitle || service.title);
   }, [service]);
 
-  // Handle quantity addition / reduction
-  const handleAdd = (sku: ServiceSku) => {
-    setItemQuantities((prev) => {
-      const current = prev[sku.id] || 0;
-      return { ...prev, [sku.id]: current + 1 };
-    });
-    setSelectedSubService(sku.name);
-    setSelectedPrice(sku.price);
+  /** Opens the booking modal for a SKU (or the category default), optionally with picked options. */
+  const openBooking = (sku: ServiceSku | null, options: SelectedOption[] = []) => {
+    setSelectedSubService(sku?.name || defaultSku?.name || service.shortTitle);
+    setSelectedPrice(sku?.price || defaultSku?.price || service.startingPrice);
+    setSelectedSkuId(sku?.id || "");
+    setSelectedOptions(options);
     setIsBookingOpen(true);
   };
 
-  const handleDecrement = (id: string) => {
-    setItemQuantities((prev) => {
-      const current = prev[id] || 0;
-      if (current <= 1) {
-        const copy = { ...prev };
-        delete copy[id];
-        return copy;
+  /** SKUs with options open the View-details sheet so customers pick options; others go straight to booking. */
+  const handleChooseSku = (sku: ServiceSku) => {
+    if (countSkuOptions(sku) > 0) setSheetSku(sku);
+    else openBooking(sku);
+  };
+
+  const closeSheet = React.useCallback(() => setSheetSku(null), []);
+
+  // Group SKUs under section headings (category.sections order) when the data provides them.
+  const skuSections = React.useMemo(() => {
+    const hasSections = service.skus.some((s) => s.section);
+    if (!hasSections) return null;
+    const groups = new Map<string, ServiceSku[]>();
+    for (const name of service.sections ?? []) groups.set(name, []);
+    const rest: ServiceSku[] = [];
+    for (const sku of service.skus) {
+      if (!sku.section) {
+        rest.push(sku);
+        continue;
       }
-      return { ...prev, [id]: current - 1 };
-    });
+      const list = groups.get(sku.section);
+      if (list) list.push(sku);
+      else groups.set(sku.section, [sku]);
+    }
+    const out = Array.from(groups, ([name, skus]) => ({ name, skus })).filter((g) => g.skus.length > 0);
+    if (rest.length > 0) out.push({ name: "More services", skus: rest });
+    return out;
+  }, [service]);
+
+  const renderSkuCard = (sku: ServiceSku, Heading: "h3" | "h4") => {
+    const optionCount = countSkuOptions(sku);
+    return (
+      <div
+        key={sku.id}
+        className="bg-white rounded-2xl border border-[#EFE8DD] p-5 flex flex-col justify-between hover:shadow-md transition-all group relative overflow-hidden"
+      >
+        <div className="flex gap-4">
+          {/* Left Details */}
+          <div className="flex-1 min-w-0">
+            {sku.isPackage && (
+              <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E8F5E9] text-[#07794C] text-[10px] font-bold tracking-wider uppercase mb-1.5">
+                <Sparkles className="w-3 h-3 text-[#07794C]" />
+                <span>PACKAGE</span>
+              </div>
+            )}
+
+            <Heading className="text-base font-bold text-[#1F1B18] leading-snug">
+              <Link href={skuHref(sku)} className="hover:text-[#C59B63] transition-colors">
+                {sku.name}
+              </Link>
+            </Heading>
+
+            {/* Rating (only for SKUs with real booking history) */}
+            {sku.rating !== undefined && (
+              <div className="flex items-center gap-1.5 mt-1 text-xs">
+                <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#F3ECE1] text-[#7A4B1A] font-bold text-[10px]">
+                  <Star className="w-3 h-3 fill-[#C59B63] text-[#C59B63]" />
+                  <span>{sku.rating.toFixed(2)}</span>
+                </div>
+                {sku.reviewsCount && <span className="text-[#8A7D71] text-[11px]">({sku.reviewsCount})</span>}
+              </div>
+            )}
+
+            {/* Price & Duration */}
+            <div className="flex items-center gap-2 mt-2">
+              <span className="text-base font-black text-[#1F1B18]">{sku.price}</span>
+              <span className="text-xs text-[#8A7D71] flex items-center gap-1 font-medium">
+                • <Clock className="w-3 h-3 text-[#C59B63]" /> {sku.timeEstimate}
+              </span>
+            </div>
+
+            <p className="mt-2 text-xs text-[#5A5046] leading-relaxed">{sku.description}</p>
+
+            {sku.bullets && sku.bullets.length > 0 && (
+              <ul className="mt-2 space-y-1 text-[11px] text-[#5A5046]">
+                {sku.bullets.map((b, idx) => (
+                  <li key={idx} className="flex items-start gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C59B63] mt-1 shrink-0" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {optionCount > 0 && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8A7D71]">
+                  <ListChecks className="w-3 h-3 text-[#C59B63]" />
+                  {optionCount} options
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSheetSku(sku)}
+                  aria-haspopup="dialog"
+                  className="text-[11px] font-bold text-[#C59B63] hover:text-[#B58A52] hover:underline cursor-pointer"
+                >
+                  View details
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Right Thumbnail & Add Button */}
+          <div className="flex flex-col items-center shrink-0">
+            <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#F9F6F0] border border-[#EFE8DD]">
+              <Image
+                src={sku.imageUrl}
+                alt={sku.name}
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-300"
+                sizes="112px"
+              />
+            </div>
+            <div className="mt-2 w-20">
+              <button
+                type="button"
+                onClick={() => handleChooseSku(sku)}
+                aria-haspopup={optionCount > 0 ? "dialog" : undefined}
+                aria-label={`Add ${sku.name}`}
+                className="w-full py-1.5 rounded-lg bg-white border border-[#C59B63] text-[#7A4B1A] hover:bg-[#F9F6F0] text-xs font-bold shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer"
+              >
+                <span>Add</span>
+                <Plus className="w-3 h-3 text-[#C59B63]" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="mt-4 pt-3 border-t border-[#EFE8DD] flex items-center justify-between text-xs">
+          <span className="text-[#8A7D71] flex items-center gap-1">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#C59B63]" /> {sku.warranty} Warranty Included
+          </span>
+          <button
+            type="button"
+            onClick={() => handleChooseSku(sku)}
+            className="text-[#C59B63] hover:underline font-bold cursor-pointer"
+          >
+            Book Visit →
+          </button>
+        </div>
+      </div>
+    );
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F9F6F0] text-[#1F1B18]">
       
       {/* Header */}
-      <Navbar onOpenBooking={() => setIsBookingOpen(true)} />
+      <Navbar onOpenBooking={() => openBooking(null)} />
 
       <main className="flex-1">
         
@@ -178,11 +315,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-4 pt-6">
                   <button
-                    onClick={() => {
-                      setSelectedSubService(defaultSku?.name || service.shortTitle);
-                      setSelectedPrice(defaultSku?.price || service.startingPrice);
-                      setIsBookingOpen(true);
-                    }}
+                    onClick={() => openBooking(null)}
                     className="inline-flex items-center gap-3 pl-6 pr-2 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#C59B63] hover:bg-[#B58A52] shadow-sm active:scale-95 transition-all cursor-pointer"
                   >
                     <span>Book {service.shortTitle} Visit</span>
@@ -232,7 +365,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                       <div className="text-base font-black text-[#1F1B18]">Starts from {startingPriceLabel}</div>
                     </div>
                     <button
-                      onClick={() => setIsBookingOpen(true)}
+                      onClick={() => openBooking(null)}
                       className="px-4 py-2 rounded-xl bg-[#C59B63] text-white text-xs font-bold shadow-2xs hover:bg-[#B58A52] transition-colors cursor-pointer"
                     >
                       Instant Book
@@ -262,142 +395,39 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
               </p>
             </div>
 
-            {/* SKU Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-              {service.skus.map((sku) => {
-                const qty = itemQuantities[sku.id] || 0;
-                return (
-                  <div
-                    key={sku.id}
-                    className="bg-white rounded-2xl border border-[#EFE8DD] p-5 flex flex-col justify-between hover:shadow-md transition-all group relative overflow-hidden"
-                  >
-                    <div className="flex gap-4">
-                      {/* Left Details */}
-                      <div className="flex-1">
-                        
-                        {/* Package Tag */}
-                        {sku.isPackage && (
-                          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#E8F5E9] text-[#07794C] text-[10px] font-bold tracking-wider uppercase mb-1.5">
-                            <Sparkles className="w-3 h-3 text-[#07794C]" />
-                            <span>PACKAGE</span>
-                          </div>
-                        )}
-
-                        <h3 className="text-base font-bold text-[#1F1B18] group-hover:text-[#C59B63] transition-colors leading-snug">
-                          {sku.name}
-                        </h3>
-
-                        {/* Rating */}
-                        {sku.rating !== undefined && (
-                          <div className="flex items-center gap-1.5 mt-1 text-xs">
-                            <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#F3ECE1] text-[#7A4B1A] font-bold text-[10px]">
-                              <Star className="w-3 h-3 fill-[#C59B63] text-[#C59B63]" />
-                              <span>{sku.rating.toFixed(2)}</span>
-                            </div>
-                            <span className="text-[#8A7D71] text-[11px]">({sku.reviewsCount})</span>
-                          </div>
-                        )}
-
-                        {/* Price & Duration */}
-                        <div className="flex items-center gap-2 mt-2">
-                          <span className="text-base font-black text-[#1F1B18]">
-                            {sku.price}
-                          </span>
-                          <span className="text-xs text-[#8A7D71] flex items-center gap-1 font-medium">
-                            • <Clock className="w-3 h-3 text-[#C59B63]" /> {sku.timeEstimate}
-                          </span>
-                        </div>
-
-                        {/* Description */}
-                        <p className="mt-2 text-xs text-[#5A5046] leading-relaxed">
-                          {sku.description}
-                        </p>
-
-                        {/* Bullets if any */}
-                        {sku.bullets && sku.bullets.length > 0 && (
-                          <ul className="mt-2 space-y-1 text-[11px] text-[#5A5046]">
-                            {sku.bullets.map((b, idx) => (
-                              <li key={idx} className="flex items-start gap-1.5">
-                                <span className="w-1.5 h-1.5 rounded-full bg-[#C59B63] mt-1 shrink-0" />
-                                <span>{b}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-
-                        {sku.optionsCount && (
-                          <div className="mt-2 text-[10px] font-semibold text-[#8A7D71]">
-                            {sku.optionsCount} options available
-                          </div>
-                        )}
-
-                      </div>
-
-                      {/* Right Thumbnail & Add Button */}
-                      <div className="flex flex-col items-center shrink-0">
-                        <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden bg-[#F9F6F0] border border-[#EFE8DD]">
-                          <Image
-                            src={sku.imageUrl}
-                            alt={sku.name}
-                            fill
-                            className="object-cover group-hover:scale-105 transition-transform duration-300"
-                            sizes="112px"
-                          />
-                        </div>
-
-                        {/* Add / Count Controls */}
-                        <div className="mt-2 w-20">
-                          {qty === 0 ? (
-                            <button
-                              onClick={() => handleAdd(sku)}
-                              className="w-full py-1.5 rounded-lg bg-white border border-[#C59B63] text-[#7A4B1A] hover:bg-[#F9F6F0] text-xs font-bold shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer"
-                            >
-                              <span>Add</span>
-                              <Plus className="w-3 h-3 text-[#C59B63]" />
-                            </button>
-                          ) : (
-                            <div className="w-full py-1 rounded-lg bg-[#C59B63] text-white flex items-center justify-between px-2 text-xs font-bold shadow-2xs">
-                              <button
-                                onClick={() => handleDecrement(sku.id)}
-                                className="hover:scale-125 transition-transform cursor-pointer"
-                                aria-label="Decrease quantity"
-                              >
-                                <Minus className="w-3 h-3" />
-                              </button>
-                              <span>{qty}</span>
-                              <button
-                                onClick={() => handleAdd(sku)}
-                                className="hover:scale-125 transition-transform cursor-pointer"
-                                aria-label="Increase quantity"
-                              >
-                                <Plus className="w-3 h-3" />
-                              </button>
-                            </div>
-                          )}
-                        </div>
+            {skuSections ? (
+              <>
+                {/* Section jump links */}
+                <nav aria-label={`${service.shortTitle} service sections`} className="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+                  {skuSections.map((sec) => (
+                    <a
+                      key={sec.name}
+                      href={`#${sectionAnchor(sec.name)}`}
+                      className="px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-[#F9F6F0] text-[#5A5046] hover:bg-[#EFE8DD] hover:text-[#1F1B18] border border-[#EFE8DD] transition-all"
+                    >
+                      {sec.name} <span className="text-[#8A7D71] font-normal">({sec.skus.length})</span>
+                    </a>
+                  ))}
+                </nav>
+                <div className="space-y-10">
+                  {skuSections.map((sec) => (
+                    <div key={sec.name} id={sectionAnchor(sec.name)} className="scroll-mt-24">
+                      <h3 className="text-lg sm:text-xl font-black text-[#1F1B18] tracking-tight mb-4 flex items-center gap-2">
+                        <span className="w-1.5 h-5 rounded-full bg-[#C59B63]" aria-hidden="true" />
+                        {sec.name}
+                      </h3>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                        {sec.skus.map((sku) => renderSkuCard(sku, "h4"))}
                       </div>
                     </div>
-
-                    <div className="mt-4 pt-3 border-t border-[#EFE8DD] flex items-center justify-between text-xs">
-                      <span className="text-[#8A7D71] flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5 text-[#C59B63]" /> 30-Day Warranty Included
-                      </span>
-                      <button
-                        onClick={() => {
-                          setSelectedSubService(sku.name);
-                          setSelectedPrice(sku.price);
-                          setIsBookingOpen(true);
-                        }}
-                        className="text-[#C59B63] hover:underline font-bold"
-                      >
-                        Book Visit →
-                      </button>
-                    </div>
-
-                  </div>
-                );
-              })}
-            </div>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+                {service.skus.map((sku) => renderSkuCard(sku, "h3"))}
+              </div>
+            )}
 
           </div>
         </section>
@@ -420,7 +450,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                   <thead>
                     <tr className="bg-[#F3ECE1]/60 border-b border-[#EFE8DD] text-[#1F1B18] font-bold text-[11px] uppercase tracking-wider">
                       <th scope="col" className="py-3 px-4">Service</th>
-                      <th scope="col" className="py-3 px-4 text-right">Starting price</th>
+                      <th scope="col" className="py-3 px-4 text-right">Price</th>
                       <th scope="col" className="py-3 px-4 hidden sm:table-cell">Time</th>
                       <th scope="col" className="py-3 px-4">Warranty</th>
                       <th scope="col" className="py-3 px-4 text-center"><span className="sr-only">Book</span></th>
@@ -430,10 +460,14 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                     {service.skus.map((sku) => (
                       <tr key={sku.id} className="hover:bg-[#F9F6F0]/60 transition-colors">
                         <th scope="row" className="py-3 px-4 font-bold text-[#1F1B18]">
-                          {sku.name}
+                          <Link href={skuHref(sku)} className="hover:text-[#C59B63] hover:underline transition-colors">
+                            {sku.name}
+                          </Link>
                         </th>
-                        <td className="py-3 px-4 text-right">
-                          <span className="font-black text-sm text-[#1F1B18]">{formatInr(sku.numericPrice)}</span>
+                        <td className="py-3 px-4 text-right whitespace-nowrap">
+                          <span className="font-black text-sm text-[#1F1B18]">
+                            {formatSkuPriceRange(sku) ?? formatInr(sku.numericPrice)}
+                          </span>
                         </td>
                         <td className="py-3 px-4 hidden sm:table-cell text-[#5A5046]">
                           <span className="flex items-center gap-1">
@@ -447,11 +481,8 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                         </td>
                         <td className="py-3 px-4 text-center">
                           <button
-                            onClick={() => {
-                              setSelectedSubService(sku.name);
-                              setSelectedPrice(sku.price);
-                              setIsBookingOpen(true);
-                            }}
+                            type="button"
+                            onClick={() => handleChooseSku(sku)}
                             className="px-3 py-1 rounded-full bg-[#C59B63] hover:bg-[#B58A52] text-white text-[11px] font-bold shadow-2xs active:scale-95 transition-all cursor-pointer whitespace-nowrap"
                           >
                             Book
@@ -821,7 +852,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
         )}
 
         {/* SECTION 9: ESTIMATOR */}
-        <PriceEstimator onOpenBooking={() => setIsBookingOpen(true)} />
+        <PriceEstimator onOpenBooking={() => openBooking(null)} defaultCategorySlug={service.slug} />
 
         {/* SECTION 10: DYNAMIC REVIEWS FOR THIS SERVICE */}
         <RotatingReviews reviews={serviceReviews} areaName="Hyderabad" />
@@ -841,7 +872,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
       <LiveProofToaster />
 
       {/* Mobile Sticky Bar */}
-      <MobileStickyBar onOpenBooking={() => setIsBookingOpen(true)} />
+      <MobileStickyBar onOpenBooking={() => openBooking(null)} />
 
       {/* Booking Modal with auto-filled service, sub-service, and price */}
       <BookingModal
@@ -850,6 +881,20 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
         preselectedService={service.shortTitle}
         preselectedSubService={selectedSubService}
         preselectedPrice={selectedPrice}
+        preselectedSkuId={selectedSkuId}
+        preselectedOptions={selectedOptions}
+      />
+
+      {/* UC-style "View details" sheet for SKUs with options */}
+      <SkuDetailsSheet
+        sku={sheetSku}
+        isOpen={sheetSku !== null}
+        onClose={closeSheet}
+        onBook={(selected) => {
+          const sku = sheetSku;
+          setSheetSku(null);
+          openBooking(sku, selected);
+        }}
       />
 
     </div>

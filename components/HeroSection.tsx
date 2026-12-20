@@ -120,7 +120,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     const activeCategory = CARPENTER_SERVICES.find((s) => s.slug === formData.serviceSlug);
     if (!activeCategory) return [];
 
-    return activeCategory.subServices.map((sub) => ({
+    return (activeCategory.skus.length > 0 ? activeCategory.skus : activeCategory.subServices ?? []).map((sub) => ({
       value: sub.id,
       label: sub.name,
       badge: sub.price,
@@ -132,7 +132,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const selectedAreaName = selectedAreaObj ? selectedAreaObj.name : "Hyderabad";
   const selectedServiceObj = CARPENTER_SERVICES.find((s) => s.slug === formData.serviceSlug);
   const selectedServiceName = selectedServiceObj ? selectedServiceObj.shortTitle : "Carpentry";
-  const selectedSubObj = selectedServiceObj?.subServices.find((sub) => sub.id === formData.subService);
+  const selectedSubObj = (selectedServiceObj?.skus.length ? selectedServiceObj.skus : selectedServiceObj?.subServices ?? []).find((sub) => sub.id === formData.subService);
   const subServiceName = selectedSubObj ? selectedSubObj.name : "Doorstep Inspection";
   const propertyLabel =
     PROPERTY_TYPE_OPTIONS.find((o) => o.value === formData.propertyType)?.label ?? PROPERTY_TYPE_OPTIONS[0].label;

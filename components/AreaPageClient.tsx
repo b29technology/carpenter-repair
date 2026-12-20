@@ -18,6 +18,7 @@ import { Footer } from "@/components/Footer";
 import { LiveProofToaster } from "@/components/LiveProofToaster";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { BookingModal } from "@/components/BookingModal";
+import type { SelectedOption } from "@/lib/booking-options";
 import { 
   MapPin, 
   Clock, 
@@ -40,7 +41,10 @@ const SERVICE_LINK_LABELS: Record<string, string> = {
   "furniture-assembly-and-repair": "Furniture repair",
   "general-woodwork-and-drilling": "Drilling & wall mounting",
   "wood-polishing-and-refurbishing": "Wood polishing",
-  "furniture-assembly": "Furniture assembly"
+  "furniture-assembly": "Furniture assembly",
+  "window-and-curtain-fitting": "Curtain rod & window fitting",
+  "bathroom-fittings": "Bathroom fittings installation",
+  "balcony-fittings": "Balcony cloth dryer & fittings"
 };
 
 interface AreaPageClientProps {
@@ -68,11 +72,19 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
   const [selectedService, setSelectedService] = useState<string>("");
   const [selectedSubService, setSelectedSubService] = useState<string>("");
   const [selectedPrice, setSelectedPrice] = useState<string>("");
+  const [selectedOptions, setSelectedOptions] = useState<SelectedOption[]>([]);
 
-  const handleOpenBooking = (serviceName?: string, skuName?: string, price?: string) => {
+  const handleOpenBooking = (
+    serviceName?: string,
+    skuName?: string,
+    price?: string,
+    _areaName?: string,
+    options?: SelectedOption[]
+  ) => {
     setSelectedService(serviceName || "");
     setSelectedSubService(skuName || "");
     setSelectedPrice(price || "");
+    setSelectedOptions(options ?? []);
     setIsBookingOpen(true);
   };
 
@@ -301,6 +313,7 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
         preselectedService={selectedService}
         preselectedSubService={selectedSubService}
         preselectedPrice={selectedPrice}
+        preselectedOptions={selectedOptions}
       />
 
     </div>

@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { ServicePageClient } from "@/components/ServicePageClient";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { formatINR, getServicePriceRange } from "@/app/_lib/catalog";
-import { pageMetadata } from "@/app/_lib/seo";
+import { clampText, pageMetadata } from "@/app/_lib/seo";
 
 interface ServicePageProps {
   params: Promise<{ service: string }>;
@@ -24,14 +24,17 @@ function serviceTitle(service: ServiceCategory) {
     `${service.shortTitle} Carpenter in Hyderabad | Carpenter Repair`,
     `${service.shortTitle} Carpenter in Hyderabad`,
   ];
-  return candidates.find((t) => t && t.length <= 60) ?? candidates[candidates.length - 1];
+  return candidates.find((t) => t && t.length <= 60) ?? clampText(candidates[candidates.length - 1], 60);
 }
 
 /** metaDescription from data when it fits in 158 chars, otherwise generated from data. */
 function serviceDescription(service: ServiceCategory) {
   if (service.metaDescription && service.metaDescription.length <= 158) return service.metaDescription;
   const { low } = getServicePriceRange(service);
-  return `Book a ${service.shortTitle.toLowerCase()} carpenter in Hyderabad from ${formatINR(low)}. Doorstep visit in 30 mins, fixed-price quote & 30-day guarantee. Call or WhatsApp today.`;
+  return clampText(
+    `Book a ${service.shortTitle.toLowerCase()} carpenter in Hyderabad from ${formatINR(low)}. Doorstep visit in 30 mins, fixed-price quote & 30-day guarantee. Call or WhatsApp today.`,
+    158
+  );
 }
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {

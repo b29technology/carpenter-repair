@@ -18,6 +18,7 @@ import { LiveProofToaster } from "@/components/LiveProofToaster";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { BookingModal } from "@/components/BookingModal";
 import { HOME_FAQS } from "@/data/faqs";
+import type { SelectedOption } from "@/lib/booking-options";
 
 export function HomePageClient() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -25,6 +26,7 @@ export function HomePageClient() {
   const [selectedSubService, setSelectedSubService] = useState<string>("");
   const [selectedPrice, setSelectedPrice] = useState<string>("");
   const [selectedArea, setSelectedArea] = useState<string>("");
+  const [selectedOptions, setSelectedOptions] = useState<SelectedOption[]>([]);
 
   const homepageReviews = React.useMemo(() => {
     return [
@@ -36,7 +38,14 @@ export function HomePageClient() {
     ];
   }, []);
 
-  const handleOpenBooking = (serviceName?: string, skuName?: string, price?: string, areaName?: string) => {
+  const handleOpenBooking = (
+    serviceName?: string,
+    skuName?: string,
+    price?: string,
+    areaName?: string,
+    options?: SelectedOption[]
+  ) => {
+    setSelectedOptions(options ?? []);
     setSelectedService(serviceName || "");
     setSelectedSubService(skuName || "");
     setSelectedPrice(price || "");
@@ -98,6 +107,7 @@ export function HomePageClient() {
         preselectedSubService={selectedSubService}
         preselectedPrice={selectedPrice}
         preselectedArea={selectedArea}
+        preselectedOptions={selectedOptions}
       />
 
     </div>

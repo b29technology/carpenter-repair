@@ -2,7 +2,16 @@ import React from "react";
 import { siteConfig } from "@/config/site";
 import { CARPENTER_SERVICES_MASTER, getServiceBySlug } from "@/data/servicesMaster";
 import { HYDERABAD_AREAS, getAreaBySlug } from "@/data/areas";
-import { PRICE_RANGE, MIN_PRICE, MAX_PRICE, getServicePriceRange } from "@/app/_lib/catalog";
+import {
+  PRICE_RANGE,
+  MIN_PRICE,
+  MAX_PRICE,
+  getServicePriceRange,
+  getSkuInCategory,
+  getSkuOptions,
+  getSkuPriceRange,
+  skuPath,
+} from "@/app/_lib/catalog";
 
 /**
  * SchemaMarkup — one JSON-LD @graph per page.
@@ -13,7 +22,7 @@ import { PRICE_RANGE, MIN_PRICE, MAX_PRICE, getServicePriceRange } from "@/app/_
  *   - WebSite                      {url}/#website
  * Page entities (@ids based on the page URL):
  *   - WebPage (or CollectionPage / AboutPage / ContactPage)  {pageUrl}#webpage
- *   - Service (service + area pages)                          {pageUrl}#service
+ *   - Service (service, SKU + area pages)                     {pageUrl}#service
  *   - OfferCatalog (pricing page)                             {pageUrl}#catalog
  *   - ItemList (hub pages)                                    {pageUrl}#list
  *   - FAQPage                                                 {pageUrl}#faq
@@ -25,7 +34,7 @@ import { PRICE_RANGE, MIN_PRICE, MAX_PRICE, getServicePriceRange } from "@/app/_
 type PageSchemaType = "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
 
 interface SchemaMarkupProps {
-  type?: "home" | "area" | "service" | "pricing" | "page";
+  type?: "home" | "area" | "service" | "sku" | "pricing" | "page";
   /** Site-relative path of the page, e.g. "/services/door-repair-and-installation". Defaults from slugs. */
   path?: string;
   /** Page title / name for the WebPage node. */
@@ -34,6 +43,8 @@ interface SchemaMarkupProps {
   pageType?: PageSchemaType;
   areaSlug?: string;
   serviceSlug?: string;
+  /** SKU id (type "sku"; serviceSlug must be the SKU's category slug). */
+  skuId?: string;
   faqs?: { question: string; answer: string }[];
   breadcrumbs?: { name: string; url: string }[];
   /** Optional ItemList for hub pages. */
@@ -44,6 +55,9 @@ const BASE = siteConfig.url;
 const BUSINESS_ID = `${BASE}/#business`;
 const ORG_ID = `${BASE}/#organization`;
 const WEBSITE_ID = `${BASE}/#website`;
+
+/** Absolute URL for a site path or pass-through for absolute URLs. */
+const absolute = (url: string) => (url.startsWith("http") ? url : `${BASE}${url.startsWith("/") ? url : `/${url}`}`);
 
 const hyderabadPlace = {
   "@type": "Place",
@@ -151,16 +165,21 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   pageType,
   areaSlug,
   serviceSlug,
+  skuId,
   faqs = [],
   breadcrumbs = [],
   itemList = [],
 }) => {
-  const service = type === "service" && serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
+  const category = (type === "service" || type === "sku") && serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
+  const service = type === "service" ? category : undefined;
+  const sku = type === "sku" && category && skuId ? getSkuInCategory(category, skuId) : undefined;
   const area = type === "area" && areaSlug ? getAreaBySlug(areaSlug) : undefined;
 
   const resolvedPath =
     path ??
-    (service
+    (sku && category
+      ? skuPath(category.slug, sku.id)
+      : service
       ? `/services/${service.slug}`
       : area
       ? `/hyderabad/${area.slug}`
@@ -181,12 +200,13 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
     "@type": pageType ?? "WebPage",
     "@id": `${idBase}#webpage`,
     url: pageUrl,
-    name: pageName ?? service?.title ?? (area ? `Carpenter in ${area.name}, Hyderabad` : siteConfig.name),
+    name: pageName ?? sku?.name ?? service?.title ?? (area ? `Carpenter in ${area.name}, Hyderabad` : siteConfig.name),
     ...(pageDescription ? { description: pageDescription } : {}),
     inLanguage: "en-IN",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": BUSINESS_ID },
-    primaryImageOfPage: { "@type": "ImageObject", url: siteConfig.ogImage },
+    primaryImageOfPage: { "@type": "ImageObject", url: sku ? absolute(sku.imageUrl) : siteConfig.ogImage },
+    ...(sku ? { mainEntity: { "@id": `${idBase}#service` } } : {}),
     ...(hasBreadcrumbs ? { breadcrumb: { "@id": `${idBase}#breadcrumbs` } } : {}),
   });
 
@@ -214,18 +234,71 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: `${service.shortTitle} rate card – Hyderabad`,
-        itemListElement: service.skus.map((sku) => ({
+        itemListElement: service.skus.map((s) => ({
           "@type": "Offer",
-          name: sku.name,
-          price: sku.numericPrice,
+          name: s.name,
+          price: getSkuPriceRange(s).low,
           priceCurrency: "INR",
+          url: `${BASE}${skuPath(service.slug, s.id)}`,
           itemOffered: {
             "@type": "Service",
-            name: sku.name,
-            description: sku.description,
+            name: s.name,
+            description: s.description,
+            url: `${BASE}${skuPath(service.slug, s.id)}`,
           },
         })),
       },
+    });
+  }
+
+  // SKU child page — one Service with its option-level offers
+  if (sku && category) {
+    const { low, high } = getSkuPriceRange(sku);
+    const options = getSkuOptions(sku);
+    graph.push({
+      "@type": "Service",
+      "@id": `${idBase}#service`,
+      name: sku.name,
+      serviceType: sku.name,
+      category: category.shortTitle,
+      description: sku.seo?.intro?.split(/\n+/)[0]?.trim() || sku.description,
+      image: absolute(sku.imageUrl),
+      url: pageUrl,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: hyderabadPlace,
+      offers:
+        high > low || options.length > 1
+          ? {
+              "@type": "AggregateOffer",
+              priceCurrency: "INR",
+              lowPrice: low,
+              highPrice: high,
+              offerCount: Math.max(options.length, 1),
+              availability: "https://schema.org/InStock",
+              url: pageUrl,
+            }
+          : {
+              "@type": "Offer",
+              priceCurrency: "INR",
+              price: low,
+              availability: "https://schema.org/InStock",
+              url: pageUrl,
+            },
+      ...(options.length > 0
+        ? {
+            hasOfferCatalog: {
+              "@type": "OfferCatalog",
+              name: `${sku.name} – price list, Hyderabad`,
+              itemListElement: options.map((o) => ({
+                "@type": "Offer",
+                name: o.name,
+                price: o.price,
+                priceCurrency: "INR",
+                itemOffered: { "@type": "Service", name: o.name },
+              })),
+            },
+          }
+        : {}),
     });
   }
 
@@ -273,12 +346,13 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
         "@type": "OfferCatalog",
         name: s.title,
         url: `${BASE}/services/${s.slug}`,
-        itemListElement: s.skus.map((sku) => ({
+        itemListElement: s.skus.map((item) => ({
           "@type": "Offer",
-          name: sku.name,
-          price: sku.numericPrice,
+          name: item.name,
+          price: getSkuPriceRange(item).low,
           priceCurrency: "INR",
-          itemOffered: { "@type": "Service", name: sku.name },
+          url: `${BASE}${skuPath(s.slug, item.id)}`,
+          itemOffered: { "@type": "Service", name: item.name, url: `${BASE}${skuPath(s.slug, item.id)}` },
         })),
       })),
     });

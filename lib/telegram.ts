@@ -26,6 +26,8 @@ export interface BookingEventData {
   pagePath?: string;
   referrer?: string;
   device?: string;
+  /** Options picked in the SKU "View details" sheet (already validated). */
+  options?: { name: string; price: number; qty: number }[];
 }
 
 export interface UserClickEventData {
@@ -126,6 +128,23 @@ export function buildBookingTelegramMessage(data: BookingEventData): string {
   const callLink = validPhone ? `tel:+91${digits}` : "";
   const waLink = validPhone ? `https://wa.me/91${digits}` : "";
 
+  const options = Array.isArray(data.options) ? data.options.slice(0, 20) : [];
+  const inr = (n: number) => `₹${Math.round(Number(n) || 0).toLocaleString("en-IN")}`;
+  const optionsTotal = options.reduce((sum, o) => sum + (Number(o.price) || 0) * (Number(o.qty) || 0), 0);
+  const optionLines: (string | null)[] =
+    options.length > 0
+      ? [
+          `🧾 <b>Selected options:</b>`,
+          ...options.map(
+            (o) =>
+              `  • ${field(o.name, 100)}${Number(o.qty) > 1 ? ` ×${Number(o.qty)}` : ""} — ${escapeHtml(
+                inr((Number(o.price) || 0) * (Number(o.qty) || 0))
+              )}`
+          ),
+          `💵 <b>Estimated total:</b> <b>${escapeHtml(inr(optionsTotal))}</b> <i>(final after inspection; hardware extra)</i>`,
+        ]
+      : [];
+
   const lines = [
     `🚨 <b>NEW CARPENTER BOOKING!</b>`,
     `━━━━━━━━━━━━━━━━━━━━`,
@@ -135,6 +154,7 @@ export function buildBookingTelegramMessage(data: BookingEventData): string {
     `🔨 <b>Service:</b> ${field(data.service, 100, "General Carpentry")}`,
     `📦 <b>Task / SKU:</b> <b>${field(data.subService, 100, "Doorstep Inspection")}</b>`,
     data.price ? `💰 <b>Estimated Rate:</b> ${field(data.price, 40)}` : null,
+    ...optionLines,
     `📅 <b>Date:</b> ${field(data.preferredDate, 60, "Today")}`,
     `⏰ <b>Time Slot:</b> ${field(data.preferredSlot, 60, "Immediate")}`,
     `🏠 <b>Property:</b> ${field(data.propertyType, 60, "Not specified")}`,

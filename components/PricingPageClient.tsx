@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
+import { MIN_PRICE, formatSkuPriceRange, skuPath } from "@/app/_lib/catalog";
 
 // Components
 import { Navbar } from "@/components/Navbar";
@@ -16,6 +17,7 @@ import { Footer } from "@/components/Footer";
 import { LiveProofToaster } from "@/components/LiveProofToaster";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { BookingModal } from "@/components/BookingModal";
+import type { SelectedOption } from "@/lib/booking-options";
 import { 
   ShieldCheck, 
   Clock, 
@@ -43,7 +45,7 @@ const formatInr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const ALL_SKUS = CARPENTER_SERVICES_MASTER.flatMap((cat) =>
   cat.skus.map((sku) => ({ sku, category: cat }))
 );
-const MIN_PRICE_LABEL = formatInr(Math.min(...ALL_SKUS.map(({ sku }) => sku.numericPrice)));
+const MIN_PRICE_LABEL = formatInr(MIN_PRICE);
 
 const PRICING_PILLARS = [
   {
@@ -78,8 +80,16 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
   const [selectedSubService, setSelectedSubService] = useState<string>("");
   const [selectedPrice, setSelectedPrice] = useState<string>("");
   const [selectedArea, setSelectedArea] = useState<string>("");
+  const [selectedOptions, setSelectedOptions] = useState<SelectedOption[]>([]);
 
-  const handleOpenBooking = (serviceName?: string, skuName?: string, price?: string, areaName?: string) => {
+  const handleOpenBooking = (
+    serviceName?: string,
+    skuName?: string,
+    price?: string,
+    areaName?: string,
+    options?: SelectedOption[],
+  ) => {
+    setSelectedOptions(options ?? []);
     setSelectedService(serviceName || "");
     setSelectedSubService(skuName || "");
     setSelectedPrice(price || "");
@@ -243,7 +253,7 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
                     <tr className="bg-[#F3ECE1]/60 border-b border-[#EFE8DD] text-[#1F1B18] font-bold text-[11px] uppercase tracking-wider">
                       <th scope="col" className="py-3 px-4">Category</th>
                       <th scope="col" className="py-3 px-4">Service</th>
-                      <th scope="col" className="py-3 px-4 text-right">Starting price</th>
+                      <th scope="col" className="py-3 px-4 text-right">Price</th>
                       <th scope="col" className="py-3 px-4 hidden sm:table-cell">Time</th>
                       <th scope="col" className="py-3 px-4 hidden sm:table-cell">Warranty</th>
                     </tr>
@@ -260,10 +270,15 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
                           </Link>
                         </td>
                         <th scope="row" className="py-2.5 px-4 font-bold text-[#1F1B18]">
-                          {sku.name}
+                          <Link
+                            href={skuPath(category.slug, sku.id)}
+                            className="hover:text-[#C59B63] hover:underline transition-colors"
+                          >
+                            {sku.name}
+                          </Link>
                         </th>
                         <td className="py-2.5 px-4 text-right font-black text-[#1F1B18] whitespace-nowrap">
-                          {formatInr(sku.numericPrice)}
+                          {formatSkuPriceRange(sku)}
                         </td>
                         <td className="py-2.5 px-4 hidden sm:table-cell text-[#5A5046] whitespace-nowrap">
                           {sku.timeEstimate}
@@ -398,6 +413,7 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
         preselectedSubService={selectedSubService}
         preselectedPrice={selectedPrice}
         preselectedArea={selectedArea}
+        preselectedOptions={selectedOptions}
       />
 
     </div>

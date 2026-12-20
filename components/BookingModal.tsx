@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER, getAllSkus, ServiceSku } from "@/data/servicesMaster";
 import { trackUserAction } from "@/lib/analytics";
+import { selectedOptionsTotal, summarizeSelectedOptions, type SelectedOption } from "@/lib/booking-options";
 import {
   NAME_MAX,
   NOTES_MAX,
@@ -28,7 +29,9 @@ import {
   Search,
   Check,
   Zap,
-  Calendar
+  Calendar,
+  Trash2,
+  ListChecks
 } from "lucide-react";
 
 interface BookingModalProps {
@@ -38,7 +41,13 @@ interface BookingModalProps {
   preselectedService?: string;
   preselectedSubService?: string;
   preselectedPrice?: string;
+  /** SKU id chosen on a card / View-details sheet (used when preselectedSubService is empty). */
+  preselectedSkuId?: string;
+  /** Options picked in the SKU's View-details sheet; shown as "Selected services" and sent with the lead. */
+  preselectedOptions?: SelectedOption[];
 }
+
+const formatInr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 type FieldErrors = { name?: string; phone?: string; notes?: string; customDate?: string };
 
@@ -110,7 +119,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   preselectedArea = "",
   preselectedService = "",
   preselectedSubService = "",
-  preselectedPrice = ""
+  preselectedPrice = "",
+  preselectedSkuId = "",
+  preselectedOptions
 }) => {
   // Form fields
   const [name, setName] = useState("");
@@ -121,6 +132,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [price, setPrice] = useState(preselectedPrice);
   const [notes, setNotes] = useState("");
   const [company, setCompany] = useState(""); // honeypot — must stay empty
+  const [options, setOptions] = useState<SelectedOption[]>([]);
   
   // Date & Time states
   const [visitDate, setVisitDate] = useState("Today");
@@ -149,14 +161,27 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   // Apply preselected values whenever the modal opens or its preselection changes.
   // Adjusting state during render (instead of in an effect) avoids a cascading re-render.
   const openKey = isOpen
-    ? [preselectedArea, preselectedService, preselectedSubService, preselectedPrice].join("\u0001")
+    ? [
+        preselectedArea,
+        preselectedService,
+        preselectedSubService,
+        preselectedPrice,
+        preselectedSkuId,
+        JSON.stringify(preselectedOptions ?? []),
+      ].join("\u0001")
     : null;
   const [appliedKey, setAppliedKey] = useState<string | null>(null);
   if (openKey !== appliedKey) {
     const justOpened = appliedKey === null;
     setAppliedKey(openKey);
     if (openKey !== null) {
-      const pre = resolvePreselection(preselectedArea, preselectedService, preselectedSubService, preselectedPrice);
+      const pre = resolvePreselection(
+        preselectedArea,
+        preselectedService,
+        preselectedSubService || preselectedSkuId,
+        preselectedPrice
+      );
+      setOptions((preselectedOptions ?? []).slice(0, 20));
       if (pre.area !== undefined) setArea(pre.area);
       if (pre.service !== undefined) setService(pre.service);
       if (pre.subService !== undefined) setSubService(pre.subService);
@@ -311,6 +336,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     );
     const canonical = cat ? cat.shortTitle : newService;
     setService(canonical);
+    setOptions([]);
 
     // Auto-select starting repair SKU for this category
     if (cat && cat.skus.length > 0) {
@@ -326,6 +352,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   // Handle subService change
   const handleSubServiceChange = (sku: ServiceSku) => {
+    // Options belong to one SKU; drop them if the customer switches to another SKU.
+    setOptions((prev) => prev.filter((o) => o.skuId === sku.id));
     setSubService(sku.name);
     setPrice(sku.price);
     setService(sku.categoryTitle);
@@ -334,6 +362,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   // Safe early return strictly AFTER all hooks
   if (!isOpen) return null;
+
+  const optionsTotal = selectedOptionsTotal(options);
+  // With options picked, the lead carries the estimated total instead of the SKU's "Starts at" label.
+  const effectivePrice = options.length > 0 ? `Est. ${formatInr(optionsTotal)}` : price;
+
+  const removeOption = (o: SelectedOption) =>
+    setOptions((prev) => prev.filter((x) => !(x.skuId === o.skuId && x.optionId === o.optionId)));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -373,7 +408,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       `• *Locality / Area:* ${finalArea}`,
       `• *Category:* ${finalService}`,
       `• *Selected Repair / Product:* ${finalSubService}`,
-      ...(price ? [`• *Estimated Labor Rate:* ${price}`] : []),
+      ...(options.length > 0
+        ? [
+            `• *Selected Options:* ${summarizeSelectedOptions(options)}`,
+            `• *Estimated Total:* ${formatInr(optionsTotal)} (final bill after inspection; hardware extra)`,
+          ]
+        : price
+          ? [`• *Estimated Labor Rate:* ${price}`]
+          : []),
       `• *Preferred Visit Date:* ${finalDate}`,
       `• *Arrival Time Slot:* ${preferredSlot}`,
       `• *Society / Landmark / Notes:* ${notes.trim() || "Doorstep visit requested"}`,
@@ -399,7 +441,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
           area: finalArea,
           service: finalService,
           subService: finalSubService,
-          price: price || "",
+          price: effectivePrice || "",
+          ...(options.length > 0 ? { options } : {}),
           preferredDate: finalDate,
           preferredSlot,
           notes,
@@ -515,6 +558,47 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 />
               </div>
               
+              {/* Selected options from the View-details sheet */}
+              {options.length > 0 && (
+                <section aria-labelledby="booking-modal-selected-title" className="rounded-2xl border border-[#EFE8DD] bg-white overflow-hidden shadow-2xs">
+                  <div className="px-3.5 py-2.5 bg-[#F9F6F0] border-b border-[#EFE8DD] flex items-center justify-between gap-2">
+                    <h3 id="booking-modal-selected-title" className="flex items-center gap-1.5 text-xs font-black text-[#1F1B18]">
+                      <ListChecks className="w-3.5 h-3.5 text-[#C59B63]" />
+                      <span>Selected services</span>
+                    </h3>
+                    <span className="text-[10.5px] text-[#8A7D71] truncate">{subService}</span>
+                  </div>
+                  <ul className="divide-y divide-[#F4EFE6]">
+                    {options.map((o) => (
+                      <li key={`${o.skuId}:${o.optionId}`} className="px-3.5 py-2 flex items-center gap-3">
+                        <div className="flex-1 min-w-0">
+                          <div className="text-xs font-semibold text-[#1F1B18] truncate">{o.name}</div>
+                          <div className="text-[10.5px] text-[#8A7D71]">
+                            {formatInr(o.price)} × {o.qty}
+                          </div>
+                        </div>
+                        <span className="text-xs font-black text-[#1F1B18] shrink-0">{formatInr(o.price * o.qty)}</span>
+                        <button
+                          type="button"
+                          onClick={() => removeOption(o)}
+                          className="p-1.5 rounded-lg text-[#8A7D71] hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer shrink-0"
+                          aria-label={`Remove ${o.name}`}
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="px-3.5 py-2.5 border-t border-[#EFE8DD] bg-[#FCFBF8]">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold text-[#5A5046]">Estimated total</span>
+                      <span className="text-sm font-black text-[#07794C]">{formatInr(optionsTotal)}</span>
+                    </div>
+                    <p className="mt-0.5 text-[10.5px] text-[#8A7D71]">Final bill after inspection; hardware extra.</p>
+                  </div>
+                </section>
+              )}
+
               {/* Selected Product / Service Auto-Selected Banner */}
               {(subService || service) && (
                 <div className="p-3.5 rounded-2xl bg-[#F9F6F0] border border-[#EFE8DD] flex items-center justify-between gap-3 shadow-2xs">
@@ -525,7 +609,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <div className="min-w-0">
                       <div className="font-bold text-[#1F1B18] text-xs sm:text-sm truncate">
                         <span>{subService || service}</span>
-                        {price && <span className="text-[#07794C] ml-2 font-black">({price})</span>}
+                        {effectivePrice && <span className="text-[#07794C] ml-2 font-black">({effectivePrice})</span>}
                       </div>
                       <div className="text-[11px] text-[#8A7D71] flex items-center gap-1.5 mt-0.5 truncate">
                         {service && subService && subService !== service && (
@@ -754,7 +838,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               </div>
 
-              {/* Row 3: CUSTOM SPECIFIC REPAIR / PRODUCT SKU DROPDOWN (Searchable Across All 46+ Services) */}
+              {/* Row 3: CUSTOM SPECIFIC REPAIR / PRODUCT SKU DROPDOWN (searchable across every SKU in the catalog) */}
               <div className="relative">
                 <label htmlFor="booking-modal-subservice" className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
@@ -784,7 +868,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <>
                         <Tag className="w-3.5 h-3.5 text-[#C59B63] shrink-0" />
                         <span className="truncate">{subService}</span>
-                        {price && <span className="text-[#07794C] font-black shrink-0">({price})</span>}
+                        {effectivePrice && <span className="text-[#07794C] font-black shrink-0">({effectivePrice})</span>}
                       </>
                     ) : (
                       "-- Select Specific Repair or Package --"
@@ -801,7 +885,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                         <Search className="w-3.5 h-3.5 text-[#8A7D71] absolute left-2.5 top-2.5" />
                         <input
                           type="text"
-                          placeholder="Search all 46+ repairs (e.g. combo, hinge, lock, sliding, bed, shelf)..."
+                          placeholder={`Search all ${allMasterSkus.length} services (e.g. combo, hinge, lock, curtain, bed, shelf)...`}
                           aria-label="Search repairs and services"
                           value={skuSearch}
                           onChange={(e) => setSkuSearch(e.target.value)}

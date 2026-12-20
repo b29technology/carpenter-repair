@@ -37,6 +37,24 @@ export const BOOKING_DATE_PRESETS = ["Today", "Tomorrow", "Day After Tomorrow", 
 const ALLOWED_PAGE_HOSTS = new Set(["carpenterrepair.com", "www.carpenterrepair.com"]);
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1"]);
 
+/** Limits for the optional "selected options" list sent from a SKU's View-details sheet. */
+export const OPTIONS_MAX_ITEMS = 20;
+export const OPTION_ID_MAX = 80;
+export const OPTION_NAME_MAX = 100;
+export const OPTION_PRICE_MAX = 100_000;
+export const OPTION_QTY_MAX = 10;
+
+const KEBAB_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Same shape as SelectedOption in lib/booking-options.ts (kept local so this file has no imports). */
+export interface BookingOption {
+  skuId: string;
+  optionId: string;
+  name: string;
+  price: number;
+  qty: number;
+}
+
 export interface BookingData {
   name: string;
   phone: string; // 10 digits, starts 6-9
@@ -53,9 +71,18 @@ export interface BookingData {
   pagePath: string;
   referrer: string;
   device: string;
+  /** Options picked in the View-details sheet (empty when none). */
+  options: BookingOption[];
 }
 
-export type BookingField = "name" | "phone" | "preferredDate" | "preferredSlot" | "propertyType" | "notes";
+export type BookingField =
+  | "name"
+  | "phone"
+  | "preferredDate"
+  | "preferredSlot"
+  | "propertyType"
+  | "notes"
+  | "options";
 
 export type BookingValidationResult =
   | { ok: true; data: BookingData }
@@ -132,6 +159,42 @@ function isValidDate(value: string): boolean {
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(value);
 }
 
+function isKebabId(value: unknown): value is string {
+  return typeof value === "string" && value.length > 0 && value.length <= OPTION_ID_MAX && KEBAB_RE.test(value);
+}
+
+function isIntInRange(value: unknown, min: number, max: number): value is number {
+  return typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
+}
+
+/**
+ * Validates the optional `options` array. Missing / null → []. Anything malformed
+ * (wrong type, too many items, bad id, over-long name, non-integer or out-of-range
+ * price/qty) → null so the whole booking is rejected.
+ */
+export function validateOptions(value: unknown): BookingOption[] | null {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value) || value.length > OPTIONS_MAX_ITEMS) return null;
+  const out: BookingOption[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+    const o = item as Record<string, unknown>;
+    if (!isKebabId(o.skuId) || !isKebabId(o.optionId)) return null;
+    if (typeof o.name !== "string") return null;
+    const name = toText(o.name, 10_000);
+    if (name.length === 0 || name.length > OPTION_NAME_MAX) return null;
+    if (!isIntInRange(o.price, 0, OPTION_PRICE_MAX)) return null;
+    if (!isIntInRange(o.qty, 1, OPTION_QTY_MAX)) return null;
+    out.push({ skuId: o.skuId, optionId: o.optionId, name, price: o.price, qty: o.qty });
+  }
+  return out;
+}
+
+/** Estimated total in ₹ for validated options. */
+export function bookingOptionsTotal(options: BookingOption[]): number {
+  return options.reduce((sum, o) => sum + o.price * o.qty, 0);
+}
+
 /** Full validation of a booking payload. Unknown/missing optional fields get safe defaults. */
 export function validateBooking(raw: unknown): BookingValidationResult {
   const input = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
@@ -159,6 +222,9 @@ export function validateBooking(raw: unknown): BookingValidationResult {
     errors.propertyType = "Please choose a valid property type.";
   }
 
+  const options = validateOptions(input.options);
+  if (!options) errors.options = "Please re-select your service options.";
+
   if (Object.keys(errors).length > 0) return { ok: false, errors };
 
   return {
@@ -179,6 +245,7 @@ export function validateBooking(raw: unknown): BookingValidationResult {
       pagePath: toText(input.pagePath, 200),
       referrer: toText(input.referrer, 300),
       device: toText(input.device, 60),
+      options: options as BookingOption[],
     },
   };
 }

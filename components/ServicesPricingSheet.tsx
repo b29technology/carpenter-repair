@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { CARPENTER_SERVICES_MASTER, ServiceSku } from "@/data/servicesMaster";
+import type { SelectedOption } from "@/lib/booking-options";
+import { SkuDetailsSheet, countSkuOptions, formatSkuPriceRange, skuHref } from "@/components/SkuDetailsSheet";
 import { 
   Clock, 
   ShieldCheck, 
@@ -12,16 +14,23 @@ import {
   FileText, 
   Star, 
   Plus, 
-  Minus, 
   Sparkles, 
   LayoutList, 
   LayoutGrid,
   Info,
-  MapPin
+  MapPin,
+  ListChecks
 } from "lucide-react";
 
 interface ServicesPricingSheetProps {
-  onOpenBooking?: (serviceName?: string, skuName?: string, price?: string, areaName?: string) => void;
+  /** options = picks from the SKU "View details" sheet (empty/undefined when booked without options). */
+  onOpenBooking?: (
+    serviceName?: string,
+    skuName?: string,
+    price?: string,
+    areaName?: string,
+    options?: SelectedOption[]
+  ) => void;
   areaName?: string;
   initialCategory?: string;
   hideHeader?: boolean;
@@ -33,6 +42,32 @@ interface ServicesPricingSheetProps {
 
 const COMPACT_SKUS_PER_CATEGORY = 3;
 
+/** Short pill labels for known categories; new categories fall back to their shortTitle. */
+const CATEGORY_PILL_LABELS: Record<string, string> = {
+  "furniture-assembly": "Furniture Assembly",
+  "door-repair-and-installation": "Door Repairs",
+  "wardrobe-and-cupboard-repair": "Wardrobe Repairs",
+  "modular-kitchen-cabinets": "Kitchen Repairs",
+  "decor-mirror-installation": "Décor & Mirror",
+  "shelf-and-cabinet-installation": "Shelves & Cabinets",
+  "furniture-assembly-and-repair": "Furniture Repairs",
+  "general-woodwork-and-drilling": "Drilling & Mounting",
+  "wood-polishing-and-refurbishing": "Wood Polishing",
+  "window-and-curtain-fitting": "Window & Curtain",
+  "bathroom-fittings": "Bathroom Fittings",
+  "balcony-fittings": "Balcony Fittings",
+};
+
+/** Accepts a category slug, shortTitle or title and returns its slug ("All" otherwise). */
+function resolveCategoryKey(value: string): string {
+  const v = value.trim().toLowerCase();
+  if (!v || v === "all") return "All";
+  const cat = CARPENTER_SERVICES_MASTER.find(
+    (c) => c.slug === v || c.shortTitle.toLowerCase() === v || c.title.toLowerCase() === v
+  );
+  return cat ? cat.slug : "All";
+}
+
 export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
   onOpenBooking,
   areaName = "Hyderabad",
@@ -41,10 +76,11 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
   compact = false,
   hideTableView = false
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => resolveCategoryKey(initialCategory));
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [viewMode, setViewMode] = useState<"cards" | "table">("cards");
-  const [itemQuantities, setItemQuantities] = useState<Record<string, number>>({});
+  const [sheetSku, setSheetSku] = useState<ServiceSku | null>(null);
+  const closeSheet = React.useCallback(() => setSheetSku(null), []);
 
   // Flatten all SKUs across all categories
   const allSkus = React.useMemo(() => {
@@ -56,10 +92,7 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
   // Filtered SKUs based on search and category tab
   const filteredSkus = React.useMemo(() => {
     return allSkus.filter((sku) => {
-      const matchesCategory =
-        selectedCategory === "All" ||
-        sku.categoryTitle.toLowerCase().includes(selectedCategory.toLowerCase()) ||
-        sku.categorySlug.toLowerCase().includes(selectedCategory.toLowerCase());
+      const matchesCategory = selectedCategory === "All" || sku.categorySlug === selectedCategory;
       
       const matchesSearch =
         searchQuery.trim() === "" ||
@@ -71,42 +104,18 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
     });
   }, [allSkus, selectedCategory, searchQuery]);
 
-  // Handle quantity addition / reduction
-  const handleAdd = (sku: ServiceSku) => {
-    setItemQuantities((prev) => {
-      const current = prev[sku.id] || 0;
-      const next = current + 1;
-      return { ...prev, [sku.id]: next };
-    });
-    // Trigger booking modal with auto-populated parameters
-    if (onOpenBooking) {
-      onOpenBooking(sku.categoryTitle, sku.name, sku.price, areaName);
+  /** SKUs with options open the View-details sheet; others go straight to the booking form. */
+  const handleChooseSku = (sku: ServiceSku) => {
+    if (countSkuOptions(sku) > 0) {
+      setSheetSku(sku);
+      return;
     }
-  };
-
-  const handleDecrement = (id: string) => {
-    setItemQuantities((prev) => {
-      const current = prev[id] || 0;
-      if (current <= 1) {
-        const copy = { ...prev };
-        delete copy[id];
-        return copy;
-      }
-      return { ...prev, [id]: current - 1 };
-    });
+    onOpenBooking?.(sku.categoryTitle, sku.name, sku.price, areaName);
   };
 
   const categories = [
     { key: "All", label: "All Services" },
-    { key: "furniture-assembly", label: "Furniture Assembly" },
-    { key: "Wooden Door", label: "Door Repairs" },
-    { key: "Cupboard & Drawer", label: "Wardrobe Repairs" },
-    { key: "Modular Kitchen", label: "Kitchen Repairs" },
-    { key: "Décor & Mirror", label: "Décor & Mirror" },
-    { key: "Shelf & Cabinet", label: "Shelves & Cabinets" },
-    { key: "Furniture & Bed", label: "Furniture Repairs" },
-    { key: "General Drilling", label: "Drilling & Mounting" },
-    { key: "Wood Polishing", label: "Wood Polishing" },
+    ...CARPENTER_SERVICES_MASTER.map((c) => ({ key: c.slug, label: CATEGORY_PILL_LABELS[c.slug] ?? c.shortTitle })),
   ];
 
   return (
@@ -186,6 +195,8 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
           {categories.map((cat) => (
             <button
               key={cat.key}
+              type="button"
+              aria-pressed={selectedCategory === cat.key}
               onClick={() => setSelectedCategory(cat.key)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedCategory === cat.key
@@ -220,7 +231,7 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
             Both views are always rendered (SEO: full rate table is in the HTML); inactive view is hidden via CSS. */}
         <div className={viewMode === "cards" || hideTableView ? "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" : "hidden"}>
             {filteredSkus.map((sku) => {
-              const qty = itemQuantities[sku.id] || 0;
+              const optionCount = countSkuOptions(sku);
               return (
                 <div
                   key={sku.id}
@@ -228,7 +239,7 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                 >
                   <div className="flex gap-4">
                     {/* Left Details */}
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                       
                       {/* Package Tag if applicable */}
                       {sku.isPackage && (
@@ -239,8 +250,10 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                       )}
 
                       {/* SKU Title */}
-                      <p className="text-sm sm:text-base font-bold text-[#1F1B18] group-hover:text-[#C59B63] transition-colors leading-snug">
-                        {sku.name}
+                      <p className="text-sm sm:text-base font-bold text-[#1F1B18] leading-snug">
+                        <Link href={skuHref(sku)} className="hover:text-[#C59B63] transition-colors">
+                          {sku.name}
+                        </Link>
                       </p>
 
                       {/* Rating & Review Count */}
@@ -250,7 +263,7 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                             <Star className="w-3 h-3 fill-[#C59B63] text-[#C59B63]" />
                             <span>{sku.rating.toFixed(2)}</span>
                           </div>
-                          <span className="text-[#8A7D71] text-[11px]">({sku.reviewsCount})</span>
+                          {sku.reviewsCount && <span className="text-[#8A7D71] text-[11px]">({sku.reviewsCount})</span>}
                         </div>
                       )}
 
@@ -276,10 +289,21 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                         </ul>
                       )}
 
-                      {/* Options Count tag */}
-                      {sku.optionsCount && (
-                        <div className="mt-2 text-[10px] font-semibold text-[#8A7D71]">
-                          {sku.optionsCount} service options available
+                      {/* Options count + View details */}
+                      {optionCount > 0 && (
+                        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8A7D71]">
+                            <ListChecks className="w-3 h-3 text-[#C59B63]" />
+                            {optionCount} options
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setSheetSku(sku)}
+                            aria-haspopup="dialog"
+                            className="text-[11px] font-bold text-[#C59B63] hover:text-[#B58A52] hover:underline cursor-pointer"
+                          >
+                            View details
+                          </button>
                         </div>
                       )}
 
@@ -299,33 +323,16 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
 
                       {/* Add Button with Counter */}
                       <div className="mt-2 w-20">
-                        {qty === 0 ? (
-                          <button
-                            onClick={() => handleAdd(sku)}
-                            className="w-full py-1.5 rounded-lg bg-white border border-[#C59B63] text-[#7A4B1A] hover:bg-[#F9F6F0] text-xs font-bold shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer"
-                          >
-                            <span>Add</span>
-                            <Plus className="w-3 h-3 text-[#C59B63]" />
-                          </button>
-                        ) : (
-                          <div className="w-full py-1 rounded-lg bg-[#C59B63] text-white flex items-center justify-between px-2 text-xs font-bold shadow-2xs">
-                            <button
-                              onClick={() => handleDecrement(sku.id)}
-                              className="hover:scale-125 transition-transform cursor-pointer"
-                              aria-label="Decrease quantity"
-                            >
-                              <Minus className="w-3 h-3" />
-                            </button>
-                            <span>{qty}</span>
-                            <button
-                              onClick={() => handleAdd(sku)}
-                              className="hover:scale-125 transition-transform cursor-pointer"
-                              aria-label="Increase quantity"
-                            >
-                              <Plus className="w-3 h-3" />
-                            </button>
-                          </div>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => handleChooseSku(sku)}
+                          aria-haspopup={optionCount > 0 ? "dialog" : undefined}
+                          aria-label={`Add ${sku.name}`}
+                          className="w-full py-1.5 rounded-lg bg-white border border-[#C59B63] text-[#7A4B1A] hover:bg-[#F9F6F0] text-xs font-bold shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer"
+                        >
+                          <span>Add</span>
+                          <Plus className="w-3 h-3 text-[#C59B63]" />
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -340,7 +347,8 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                         {sku.categoryTitle}
                       </span>
                       <button
-                        onClick={() => handleAdd(sku)}
+                        type="button"
+                        onClick={() => handleChooseSku(sku)}
                         className="text-[#C59B63] hover:text-[#B58A52] font-bold text-[11px] flex items-center gap-0.5 cursor-pointer"
                       >
                         <span>Book Visit</span>
@@ -364,7 +372,7 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                     <th className="py-3 px-4 hidden sm:table-cell">Category</th>
                     <th className="py-3 px-4 hidden md:table-cell">Estimated Time</th>
                     <th className="py-3 px-4">Warranty</th>
-                    <th className="py-3 px-4 text-right">Fixed Labor Rate</th>
+                    <th className="py-3 px-4 text-right">Labour Rate</th>
                     <th className="py-3 px-4 text-center">Action</th>
                   </tr>
                 </thead>
@@ -373,7 +381,9 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                     <tr key={sku.id} className="hover:bg-[#F9F6F0]/60 transition-colors">
                       <td className="py-3 px-4">
                         <div className="font-bold text-[#1F1B18] flex items-center gap-2">
-                          <span>{sku.name}</span>
+                          <Link href={skuHref(sku)} className="hover:text-[#C59B63] hover:underline transition-colors">
+                            {sku.name}
+                          </Link>
                           {sku.isPackage && (
                             <span className="px-1.5 py-0.2 rounded bg-[#E8F5E9] text-[#07794C] text-[9px] font-bold uppercase">
                               Pkg
@@ -400,12 +410,13 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                           <ShieldCheck className="w-3.5 h-3.5" /> {sku.warranty}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-right">
-                        <span className="font-black text-sm text-[#1F1B18]">{sku.fixedRate}</span>
+                      <td className="py-3 px-4 text-right whitespace-nowrap">
+                        <span className="font-black text-sm text-[#1F1B18]">{formatSkuPriceRange(sku) ?? sku.fixedRate}</span>
                       </td>
                       <td className="py-3 px-4 text-center">
                         <button
-                          onClick={() => onOpenBooking && onOpenBooking(sku.categoryTitle, sku.name, sku.price, areaName)}
+                          type="button"
+                          onClick={() => handleChooseSku(sku)}
                           className="px-3 py-1 rounded-full bg-[#C59B63] hover:bg-[#B58A52] text-white text-[11px] font-bold shadow-2xs active:scale-95 transition-all cursor-pointer whitespace-nowrap"
                         >
                           Book Visit
@@ -443,6 +454,17 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
         </div>
 
       </div>
+
+      <SkuDetailsSheet
+        sku={sheetSku}
+        isOpen={sheetSku !== null}
+        onClose={closeSheet}
+        onBook={(selected) => {
+          const sku = sheetSku;
+          setSheetSku(null);
+          if (sku) onOpenBooking?.(sku.categoryTitle, sku.name, sku.price, areaName, selected);
+        }}
+      />
     </section>
   );
 };
