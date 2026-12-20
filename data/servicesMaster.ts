@@ -3,7 +3,7 @@
  * Built for Local Craftsman Authority, High-Converting Booking Flows & Transparent Rounded Pricing.
  * 
  * Pricing Standard: Clean, rounded Indian currency amounts (₹100, ₹150, ₹200, ₹250, ₹300, ₹350, ₹400, ₹450, ₹500, etc.)
- * Local Image Assets: Served locally from /images/services/*.webp
+ * Local Image Assets: Served locally from /images/carpentry/*.webp
  * Realistic Reviews: Verified local Hyderabad booking counts.
  */
 
@@ -53,7 +53,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Door repair in Hyderabad from ₹100: swollen door planing, hinge & lock fixing, sliding door rollers, new door fitting. 30-day guarantee. Book a carpenter now.",
     iconName: "DoorOpen",
     startingPrice: "₹100",
-    heroImage: "/images/services/wooden-door-combo.webp",
+    heroImage: "/images/carpentry/wooden-door-combo.webp",
     description: "Whether your wooden main door scrapes the tile flooring during monsoon, the mortise lock latch is jammed, or you need heavy sliding door rollers replaced, our certified Hyderabad carpenters arrive in 30 minutes with genuine replacement hardware.",
     highIntentKeywords: [
       "door carpenter near me",
@@ -89,7 +89,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Includes planing, lock servicing, hinge alignment, and rubber buffer install",
           "Compatible with solid teak, flush doors, and heavy entrance doors across Hyderabad"
         ],
-        imageUrl: "/images/services/wooden-door-combo.webp",
+        imageUrl: "/images/carpentry/wooden-door-combo.webp",
         description: "All-in-one overhaul for wooden main and bedroom doors across Hyderabad homes. Includes bottom clearance planing, strike plate realignment, hinge tightening with hardwood dowels, and noise-dampening buffers in Miyapur, Kukatpally, and Kondapur.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -110,7 +110,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Hinge screw re-anchoring into masonry door frame with structural wood anchors",
           "Latch alignment so the door closes smoothly with a light finger push"
         ],
-        imageUrl: "/images/services/door-repair.webp",
+        imageUrl: "/images/carpentry/door-repair.webp",
         description: "Fast doorstep fix for door scraping, creaking sounds, latch misalignment, or minor wooden shutter adjustments across high-rise apartments in Gachibowli, Hitec City, and Madhapur.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -131,7 +131,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Installation of 3 to 4 heavy-duty Grade 304 stainless steel ball-bearing hinges",
           "Lock pocket routing and handles/tower bolt installation"
         ],
-        imageUrl: "/images/services/new-door-install.webp",
+        imageUrl: "/images/carpentry/new-door-install.webp",
         description: "Complete frame fitting, mortise chiseling, hinge mounting, and flush/teak door hanging for newly renovated flats and independent villas across Jubilee Hills, Banjara Hills, and Manikonda.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -152,7 +152,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Tower bolt, aldrop, and night latch realignments",
           "Lubrication with graphite anti-friction powder for long-lasting smoothness"
         ],
-        imageUrl: "/images/services/door-locks-latches.webp",
+        imageUrl: "/images/carpentry/door-locks-latches.webp",
         description: "Quick repair of jammed mortise locks, sticky key cylinders, and displaced strike plates on Godrej, Europa, and Yale locks in Secunderabad, Begumpet, and Ameerpet homes.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -173,7 +173,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Chisels precision cavities without chipping expensive surface veneer or laminate",
           "Includes deadbolt testing and duplicate key verification"
         ],
-        imageUrl: "/images/services/door-lock-replace.webp",
+        imageUrl: "/images/carpentry/door-lock-replace.webp",
         description: "Professional replacement and installation of high-security Godrej, Europa 14-pin dimple key, Yale, and smart biometric locks for main doors across Tellapur, Nallagandla, and Financial District.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -194,7 +194,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Uses 3-inch high-tensile screws driven deep into structural brick/masonry",
           "Hardwood dowel plugging to reinforce stripped screw pockets"
         ],
-        imageUrl: "/images/services/door-hinges.webp",
+        imageUrl: "/images/carpentry/door-hinges.webp",
         description: "Replacing worn-out butt hinges with 4-inch Grade 304 stainless steel ball-bearing hinges to eliminate door sagging and squeaking in KPHB Colony, Pragathi Nagar, and Nizampet.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -215,7 +215,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Stainless steel mosquito mesh wooden frame fitting for balcony doors",
           "Heavy-duty rubber weatherstrip seal on bottom edge to block dust & insects"
         ],
-        imageUrl: "/images/services/door-mesh-accessories.webp",
+        imageUrl: "/images/carpentry/door-mesh-accessories.webp",
         description: "Fitting brass magnetic door catches, wide-angle peep holes, draft stoppers, and insect protection mesh frames on balcony and entrance doors across Hyderabad.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -235,7 +235,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Seals planed timber edge with moisture-resistant polyurethane coat",
           "Guarantees 5mm clearance over vitrified and Italian marble tiles"
         ],
-        imageUrl: "/images/services/swollen-door-planing.webp",
+        imageUrl: "/images/carpentry/swollen-door-planing.webp",
         description: "Precision planing with Stanley block planes to shave swollen, sticking bathroom and bedroom wooden doors during Hyderabad monsoons, preventing costly floor scratch damage.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -255,7 +255,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Cleans, degreases, and realigns top and bottom aluminum tracking channels",
           "Restores finger-tip smooth gliding with zero track derailment"
         ],
-        imageUrl: "/images/services/sliding-door-track.webp",
+        imageUrl: "/images/carpentry/sliding-door-track.webp",
         description: "Heavy sliding balcony glass and wooden door roller replacement. We install 80kg-rated tandem nylon/steel ball-bearing carriages and level deformed tracks across Hyderabad high-rises.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -275,7 +275,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Adjusts dual-valve sweep speed and latching speed for silent closure",
           "Prevents door slamming from sudden wind gusts in high-rise balconies"
         ],
-        imageUrl: "/images/services/hydraulic-door-closer.webp",
+        imageUrl: "/images/carpentry/hydraulic-door-closer.webp",
         description: "Installation and hydraulic valve calibration for commercial and residential overhead door closers. Ensures controlled, soft closure without frame vibration across Hyderabad properties.",
         categoryTitle: "Wooden Door",
         categorySlug: "door-repair-and-installation"
@@ -329,7 +329,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Wardrobe & cupboard repair in Hyderabad from ₹100. Sliding door tracks, soft-close hinges, drawer channels & locks fixed at home. 30-day guarantee. Book now.",
     iconName: "Archive",
     startingPrice: "₹100",
-    heroImage: "/images/services/cupboard-combo.webp",
+    heroImage: "/images/carpentry/cupboard-combo.webp",
     description: "From stuck 3-door sliding wardrobes and drooping hydraulic soft-close hinges to bent telescopic drawer channels and damaged cupboard locks, our Hyderabad carpenters restore bedroom woodwork flawlessly.",
     highIntentKeywords: [
       "wardrobe carpenter near me",
@@ -363,7 +363,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Includes screw tightening, channel lubrication, and gap balancing",
           "Covers up to 3 wardrobe doors and 2 drawers in a single visit"
         ],
-        imageUrl: "/images/services/cupboard-combo.webp",
+        imageUrl: "/images/carpentry/cupboard-combo.webp",
         description: "Comprehensive package servicing all hinges, channels, handles, and locks across bedroom wardrobes in Kondapur, Gachibowli, Miyapur, and Manikonda.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -384,7 +384,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Installation of magnetic door catches and internal hanging rods",
           "Reinforcement of loose wardrobe shelves with heavy metal L-brackets"
         ],
-        imageUrl: "/images/services/cupboard-repair.webp",
+        imageUrl: "/images/carpentry/cupboard-repair.webp",
         description: "Realignment of sagging cupboard shutters, magnet catchers, internal shelves, and hanger rods for modular wardrobes across Hyderabad homes.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -405,7 +405,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Drawer central lock mechanism installation for study tables and offices",
           "Precision keyhole drilling with zero veneer chipping"
         ],
-        imageUrl: "/images/services/cupboard-locks.webp",
+        imageUrl: "/images/carpentry/cupboard-locks.webp",
         description: "Installation and replacement of multi-lever wardrobe cupboard locks and safe locker locks in Hitec City, Madhapur, and Jubilee Hills.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -426,7 +426,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Replaces broken wooden runners or worn plastic guide glides",
           "Tightens loose handles and reinforces cracked drawer bottom ply"
         ],
-        imageUrl: "/images/services/drawer-repair.webp",
+        imageUrl: "/images/carpentry/drawer-repair.webp",
         description: "Fixing stuck, jammed, or sagging drawers, tightening handles, and replacing wooden runners in bedroom wardrobes across Hyderabad.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -446,7 +446,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Reinforces stripped particle board holes with stainless steel hinge repair plates",
           "Eliminates door banging with silky-smooth silent closure"
         ],
-        imageUrl: "/images/services/hydraulic-hinge-replace.webp",
+        imageUrl: "/images/carpentry/hydraulic-hinge-replace.webp",
         description: "Replacement of failed wardrobe auto soft-close hinges with Hettich or Ebco hydraulic clip-on hinges. Includes hinge repair plate reinforcement for damaged particle board.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -466,7 +466,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Cleans, degreases, and realigns aluminum sliding tracks",
           "Calibrates top guide pins to eliminate door overlapping and rattling"
         ],
-        imageUrl: "/images/services/sliding-wardrobe-roller.webp",
+        imageUrl: "/images/carpentry/sliding-wardrobe-roller.webp",
         description: "Complete repair of 2-door and 3-door sliding wardrobes in Hyderabad apartments. We fit anti-jump ball-bearing rollers and balance shutter height for effortless sliding.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -486,7 +486,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Replaces jammed or loose ball bearings with zinc-plated slide rails",
           "Allows 100% full-depth pull-out for effortless storage access"
         ],
-        imageUrl: "/images/services/telescopic-drawer-channel.webp",
+        imageUrl: "/images/carpentry/telescopic-drawer-channel.webp",
         description: "Upgrading sticking drawers to smooth full-extension telescopic ball-bearing channels (Ebco / Godrej) across bedrooms and home study units in Hyderabad.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -506,7 +506,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Precision strike plate cutting for smooth deadbolt engagement",
           "Supplied with 3 computerized or brass keys"
         ],
-        imageUrl: "/images/services/wardrobe-lock-replace.webp",
+        imageUrl: "/images/carpentry/wardrobe-lock-replace.webp",
         description: "Replacing damaged, lost-key, or jammed wardrobe locker locks with genuine Godrej multi-lever locksets across Hyderabad residential societies.",
         categoryTitle: "Cupboard & Drawer",
         categorySlug: "wardrobe-and-cupboard-repair"
@@ -552,7 +552,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Mirror installation in Hyderabad from ₹150; wall art, clocks & photo frames from ₹100. Laser-levelled, tile-safe drilling. 30-day guarantee. Book a carpenter.",
     iconName: "Maximize2",
     startingPrice: "₹100",
-    heroImage: "/images/services/decor-combo.webp",
+    heroImage: "/images/carpentry/decor-combo.webp",
     description: "Hang your artwork, heavy vanity mirrors, photo frames, and ceiling swings securely with laser-guided precision and specialized porcelain tile drill bits across Hyderabad homes.",
     highIntentKeywords: [
       "mirror installation carpenter near me",
@@ -586,7 +586,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Dust-free masonry drilling with industrial heavy-load wall anchors",
           "Covers up to 3 decorative items in a single rapid visit"
         ],
-        imageUrl: "/images/services/decor-combo.webp",
+        imageUrl: "/images/carpentry/decor-combo.webp",
         description: "Multi-point precision hanging for wall decor, family galleries, and decorative pieces in Kondapur, Gachibowli, Miyapur, and Banjara Hills.",
         categoryTitle: "Décor & Mirror",
         categorySlug: "decor-mirror-installation"
@@ -607,7 +607,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Items such as photo frames, clocks, key holder etc.",
           "Includes heavy nylon rawlplug and brass screw"
         ],
-        imageUrl: "/images/services/decor-small.webp",
+        imageUrl: "/images/carpentry/decor-small.webp",
         description: "Mounting small wall clocks, picture frames, key hangers, and small display accents with laser-leveled accuracy across Hyderabad flats.",
         categoryTitle: "Décor & Mirror",
         categorySlug: "decor-mirror-installation"
@@ -628,7 +628,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Includes items such as large canvas, decorative wall panels, oversized clocks",
           "Dual heavy anchor points to prevent tilting over time"
         ],
-        imageUrl: "/images/services/decor-large.webp",
+        imageUrl: "/images/carpentry/decor-large.webp",
         description: "Secure heavy wall mounting for canvas artwork, oversized clocks, metallic wall art, and wall accents in Jubilee Hills, Madhapur, and Manikonda.",
         categoryTitle: "Décor & Mirror",
         categorySlug: "decor-mirror-installation"
@@ -649,7 +649,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Level-calibrated mounting with rubber safety vibration spacers",
           "Supports heavy vanity mirrors up to 25kg"
         ],
-        imageUrl: "/images/services/mirror-installation.webp",
+        imageUrl: "/images/carpentry/mirror-installation.webp",
         description: "Bathroom vanity, washbasin, and bedroom dressing mirror mounting with specialized non-crack tile drills across Hyderabad.",
         categoryTitle: "Décor & Mirror",
         categorySlug: "decor-mirror-installation"
@@ -669,7 +669,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Anchored securely into reinforced concrete ceiling slabs with anchor bolts",
           "Proof-tested for 150kg+ dynamic load capacity"
         ],
-        imageUrl: "/images/services/ceiling-hook.webp",
+        imageUrl: "/images/carpentry/ceiling-hook.webp",
         description: "Heavy anchor fastening for ceiling swings (jhula), pendant lights, hanging planters, and ceiling drying racks in apartment balconies across Hyderabad.",
         categoryTitle: "Décor & Mirror",
         categorySlug: "decor-mirror-installation"
@@ -715,7 +715,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Shelf installation in Hyderabad from ₹100. Floating shelves, wall cabinets, TV unit & microwave bracket mounting by carpenters. Book a doorstep visit now.",
     iconName: "LayoutGrid",
     startingPrice: "₹100",
-    heroImage: "/images/services/shelf-installation.webp",
+    heroImage: "/images/carpentry/shelf-installation.webp",
     description: "Maximize your vertical storage with perfectly leveled floating wall shelves, modular display cabinets, and sleek floating TV entertainment centers across Hyderabad.",
     highIntentKeywords: [
       "carpenter to build shelves near me",
@@ -747,7 +747,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Multi-point laser alignment for wall shelves and small wall-hung cabinets",
           "Includes heavy-duty nylon expansion anchors and level check"
         ],
-        imageUrl: "/images/services/cupboard-combo.webp",
+        imageUrl: "/images/carpentry/cupboard-combo.webp",
         description: "Integrated mounting combo for wall display shelves, utility racks, and overhead units in Kondapur, Gachibowli, and Miyapur.",
         categoryTitle: "Shelf & Cabinet",
         categorySlug: "shelf-and-cabinet-installation"
@@ -768,7 +768,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Concealed bracket rods with 1.5° upward anti-sag angle",
           "Tested to support heavy books and decorative planters"
         ],
-        imageUrl: "/images/services/shelf-installation.webp",
+        imageUrl: "/images/carpentry/shelf-installation.webp",
         description: "Mounting wooden, glass, and metal wall shelves with concealed heavy steel brackets across Hyderabad living rooms and bedrooms.",
         categoryTitle: "Shelf & Cabinet",
         categorySlug: "shelf-and-cabinet-installation"
@@ -788,7 +788,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Anchored into concrete or brick using heavy coach lag screws",
           "Door shutter alignment and magnetic catch calibration"
         ],
-        imageUrl: "/images/services/wall-cabinet-install.webp",
+        imageUrl: "/images/carpentry/wall-cabinet-install.webp",
         description: "Sturdy wall hanging for overhead modular kitchen cabinets, bathroom medicine cabinets, and wooden utility boxes across Hyderabad.",
         categoryTitle: "Shelf & Cabinet",
         categorySlug: "shelf-and-cabinet-installation"
@@ -808,7 +808,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Concealed wire routing grommet cutting for power and HDMI cords",
           "Heavy anchor bolt fixing tested for 50kg+ dynamic load"
         ],
-        imageUrl: "/images/services/tv-unit-mounting.webp",
+        imageUrl: "/images/carpentry/tv-unit-mounting.webp",
         description: "Mounting modular TV consoles, entertainment backdrops, and floating media units with hidden cable routing in Hitec City, Madhapur, and Tellapur.",
         categoryTitle: "Shelf & Cabinet",
         categorySlug: "shelf-and-cabinet-installation"
@@ -828,7 +828,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Zero visible brackets for sleek minimalist modern aesthetic",
           "Upward camber calibration to prevent sag under heavy book loads"
         ],
-        imageUrl: "/images/services/floating-wall-shelf.webp",
+        imageUrl: "/images/carpentry/floating-wall-shelf.webp",
         description: "Precision installation of minimalist floating wall shelves using internal concealed steel support rods across Hyderabad residences.",
         categoryTitle: "Shelf & Cabinet",
         categorySlug: "shelf-and-cabinet-installation"
@@ -848,7 +848,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Laser-aligned horizontal tray arms with vibration dampeners",
           "Rated to support convection microwaves up to 35kg"
         ],
-        imageUrl: "/images/services/microwave-bracket-install.webp",
+        imageUrl: "/images/carpentry/microwave-bracket-install.webp",
         description: "Heavy-duty microwave oven wall bracket mounting for modular kitchens. Frees up kitchen counter space safely across Hyderabad apartments.",
         categoryTitle: "Shelf & Cabinet",
         categorySlug: "shelf-and-cabinet-installation"
@@ -894,7 +894,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Modular kitchen repair in Hyderabad from ₹200. Tandem drawers, lift-up flaps, wire baskets & water-damaged sink cabinets fixed. 30-day guarantee. Book now.",
     iconName: "Utensils",
     startingPrice: "₹200",
-    heroImage: "/images/services/tandem-box-repair.webp",
+    heroImage: "/images/carpentry/tandem-box-repair.webp",
     description: "Restore smooth functioning to your kitchen. We repair sagging wall cabinets, misaligned soft-close tandem boxes, overhead lift gas jacks, and water-damaged sink bases across Hyderabad.",
     highIntentKeywords: [
       "modular kitchen carpenter near me",
@@ -927,7 +927,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Restores smooth glide and soft-close damping for heavy cookware storage",
           "Front bracket tilt recalibration to eliminate drawer drag"
         ],
-        imageUrl: "/images/services/tandem-box-repair.webp",
+        imageUrl: "/images/carpentry/tandem-box-repair.webp",
         description: "Service or replace heavy cookware tandem drawer slides with soft-close damping in Miyapur, Kukatpally, Gachibowli, and Kondapur kitchens.",
         categoryTitle: "Modular Kitchen",
         categorySlug: "modular-kitchen-cabinets"
@@ -947,7 +947,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Replaces base with 100% boiling-waterproof BWP Grade 710 marine plywood",
           "Installs aluminum moisture-barrier protective drip sheet"
         ],
-        imageUrl: "/images/services/sink-cabinet-restoration.webp",
+        imageUrl: "/images/carpentry/sink-cabinet-restoration.webp",
         description: "Remove rotting plywood beneath the kitchen sink and replace with 100% waterproof BWP Marine Plywood in Jubilee Hills, Banjara Hills, and Manikonda.",
         categoryTitle: "Modular Kitchen",
         categorySlug: "modular-kitchen-cabinets"
@@ -967,7 +967,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Calibrates Blum Aventos / Hafele flap stays to stay open at any angle",
           "Prevents heavy overhead shutters from crashing down on fingers"
         ],
-        imageUrl: "/images/services/hydraulic-lift-flap.webp",
+        imageUrl: "/images/carpentry/hydraulic-lift-flap.webp",
         description: "Install new pneumatic gas jacks (100N - 250N) for lift-up frosted glass and acrylic shutters across Hyderabad modular kitchens.",
         categoryTitle: "Modular Kitchen",
         categorySlug: "modular-kitchen-cabinets"
@@ -987,7 +987,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Degreases and lubricates stainless steel ball-bearing runners",
           "Replaces broken clip-on fascia brackets"
         ],
-        imageUrl: "/images/services/modular-wire-basket.webp",
+        imageUrl: "/images/carpentry/modular-wire-basket.webp",
         description: "Straighten tilted thali, cup-and-saucer, or bottle pull-out racks and re-tension sliding runners in Secunderabad and Madhapur homes.",
         categoryTitle: "Modular Kitchen",
         categorySlug: "modular-kitchen-cabinets"
@@ -1007,7 +1007,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Tightens loose cabinet knobs, G-profile handles, and edge profiles",
           "Applies rubber bumper buffers for silent closure"
         ],
-        imageUrl: "/images/services/kitchen-cabinet-alignment.webp",
+        imageUrl: "/images/carpentry/kitchen-cabinet-alignment.webp",
         description: "Adjust hinge screws to eliminate uneven shutter gaps and tighten loose knobs and handles in modular kitchens across Hyderabad.",
         categoryTitle: "Modular Kitchen",
         categorySlug: "modular-kitchen-cabinets"
@@ -1027,7 +1027,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Installs rubber anti-vibration gaskets to reduce kitchen motor hum",
           "Laminate matching to blend seamlessly with surrounding wall cabinets"
         ],
-        imageUrl: "/images/services/chimney-wooden-duct.webp",
+        imageUrl: "/images/carpentry/chimney-wooden-duct.webp",
         description: "Custom wooden boxing around kitchen chimney exhaust duct pipes with anti-vibration damping across Hyderabad apartments.",
         categoryTitle: "Modular Kitchen",
         categorySlug: "modular-kitchen-cabinets"
@@ -1073,7 +1073,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Furniture repair in Hyderabad from ₹300. Hydraulic bed gas springs, sofa frames, sagging beds & loose dining chairs fixed at home. 30-day guarantee. Book now.",
     iconName: "Armchair",
     startingPrice: "₹300",
-    heroImage: "/images/services/hydraulic-bed-gas-spring.webp",
+    heroImage: "/images/carpentry/hydraulic-bed-gas-spring.webp",
     description: "From hydraulic storage beds that won't lift to creaking dining chairs, loose mortise joints, sagging bed bases and broken sofa frames, our craftsmen repair your existing furniture at home across Hyderabad.",
     highIntentKeywords: [
       "furniture repair near me",
@@ -1107,7 +1107,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Matched to heavy orthopedic king and queen mattresses",
           "Restores finger-light lifting and stable stay-open mechanism"
         ],
-        imageUrl: "/images/services/hydraulic-bed-gas-spring.webp",
+        imageUrl: "/images/carpentry/hydraulic-bed-gas-spring.webp",
         description: "Fit heavy-duty hydraulic gas struts (up to 400N) to effortlessly lift heavy orthopedic mattresses in Kondapur, Gachibowli, Miyapur, and Kukatpally.",
         categoryTitle: "Furniture & Bed",
         categorySlug: "furniture-assembly-and-repair"
@@ -1127,7 +1127,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Torque-limited screwdrivers prevent particle board core stripping",
           "Anti-tip wall anchoring included for safety"
         ],
-        imageUrl: "/images/services/ikea-furniture-repair.webp",
+        imageUrl: "/images/carpentry/ikea-furniture-repair.webp",
         description: "Expert assembly of wardrobes, study tables, bookshelves, and shoe cabinets following exact manual specs in Hitec City, Madhapur, and Jubilee Hills.",
         categoryTitle: "Furniture & Bed",
         categorySlug: "furniture-assembly-and-repair"
@@ -1147,7 +1147,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Replaces sagged elastic webbing with heavy-tension bands",
           "Tightens loose wooden sofa armrests and legs"
         ],
-        imageUrl: "/images/services/sofa-frame-repair.webp",
+        imageUrl: "/images/carpentry/sofa-frame-repair.webp",
         description: "Open bottom dust cover, reinforce snapped sal-wood framework, and replace sagged elastic webbing for living room sofas in Hyderabad.",
         categoryTitle: "Furniture & Bed",
         categorySlug: "furniture-assembly-and-repair"
@@ -1167,7 +1167,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Adds heavy center support beam and adjustable middle legs",
           "Eliminates mattress sagging and creaking noises completely"
         ],
-        imageUrl: "/images/services/bed-plywood-reinforcement.webp",
+        imageUrl: "/images/carpentry/bed-plywood-reinforcement.webp",
         description: "Replace cracked base ply with sturdy 18mm hardwood plywood to stop mattress sagging and bed squeaks in Secunderabad and Banjara Hills.",
         categoryTitle: "Furniture & Bed",
         categorySlug: "furniture-assembly-and-repair"
@@ -1187,7 +1187,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Injects high-tensile waterproof polyurethane wood adhesive",
           "Clamps under 200kg pressure with bar clamps for rock-solid stability"
         ],
-        imageUrl: "/images/services/dining-table-chair-joint.webp",
+        imageUrl: "/images/carpentry/dining-table-chair-joint.webp",
         description: "Dismantle loose mortise & tenon joints, apply industrial adhesive, and clamp for sturdy leveling on dining sets across Hyderabad.",
         categoryTitle: "Furniture & Bed",
         categorySlug: "furniture-assembly-and-repair"
@@ -1233,7 +1233,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Wall drilling in Hyderabad from ₹150, TV wall mount from ₹349. Curtain rods, cloth hangers & pooja mandir fitting, dust-free. Call or book a carpenter now.",
     iconName: "Hammer",
     startingPrice: "₹150",
-    heroImage: "/images/services/precision-wall-drilling.webp",
+    heroImage: "/images/carpentry/precision-wall-drilling.webp",
     description: "Clean, dust-free precision drilling into reinforced concrete, brick, and AAC blocks using rotary hammer drills with vacuum collars across Hyderabad.",
     highIntentKeywords: [
       "carpenter for drilling near me",
@@ -1266,7 +1266,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Includes heavy-gauge Fischer virgin nylon expansion plugs and screws",
           "Laser plumb check to prevent tilted holes"
         ],
-        imageUrl: "/images/services/precision-wall-drilling.webp",
+        imageUrl: "/images/carpentry/precision-wall-drilling.webp",
         description: "Clean dust-free drilling into concrete, brick, or aerated block walls with heavy-load rawlplugs in Miyapur, Kondapur, and Gachibowli.",
         categoryTitle: "General Drilling",
         categorySlug: "general-woodwork-and-drilling"
@@ -1286,7 +1286,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Laser leveling ensures 100% horizontal alignment above window lintels",
           "Heavy wall anchor plugs resist repeated curtain pulling strain"
         ],
-        imageUrl: "/images/services/curtain-rod-blinds.webp",
+        imageUrl: "/images/carpentry/curtain-rod-blinds.webp",
         description: "Fit single/double curtain rods and roller blinds straight and sturdy with level verification across Hyderabad high-rise apartments.",
         categoryTitle: "General Drilling",
         categorySlug: "general-woodwork-and-drilling"
@@ -1306,7 +1306,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "High-tensile steel expansion anchor bolts rated for 60kg+ load",
           "Perfect horizontal leveling aligned with room Vastu orientation"
         ],
-        imageUrl: "/images/services/pooja-mandir-mounting.webp",
+        imageUrl: "/images/carpentry/pooja-mandir-mounting.webp",
         description: "Mount heavy wooden or marble pooja mandapams with high-tensile metal anchor fasteners in Kukatpally, Manikonda, and Banjara Hills.",
         categoryTitle: "General Drilling",
         categorySlug: "general-woodwork-and-drilling"
@@ -1326,7 +1326,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Stainless steel ceiling anchors and heavy brass pulley wheels",
           "Smooth nylon rope threading with anti-slip wall cleat"
         ],
-        imageUrl: "/images/services/balcony-cloth-hanger.webp",
+        imageUrl: "/images/carpentry/balcony-cloth-hanger.webp",
         description: "6-pipe pulley-operated ceiling cloth drying hanger installation with brass pulleys and nylon cords in apartment balconies across Hyderabad.",
         categoryTitle: "General Drilling",
         categorySlug: "general-woodwork-and-drilling"
@@ -1346,7 +1346,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Laser-level horizontal alignment with safety lock-screw fastening",
           "Tested to support LED/OLED screens up to 45kg safely"
         ],
-        imageUrl: "/images/services/tv-wall-mount-install.webp",
+        imageUrl: "/images/carpentry/tv-wall-mount-install.webp",
         description: "Precision laser-aligned wall bracket installation for 32-inch to 75-inch smart TVs into concrete and brick walls across Hyderabad flats.",
         categoryTitle: "General Drilling",
         categorySlug: "general-woodwork-and-drilling"
@@ -1392,7 +1392,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Wood polishing in Hyderabad from ₹500. Teak main door PU polish, dining table refinishing, French polish & scratch repair at home. Book a carpenter now.",
     iconName: "Sparkles",
     startingPrice: "₹500",
-    heroImage: "/images/services/teak-main-door-pu-polish.webp",
+    heroImage: "/images/carpentry/teak-main-door-pu-polish.webp",
     description: "Restore aged, scratched, or sun-faded teakwood doors and dining tables to showroom luster with French spirit polish, melamine, or luxury Italian PU finishes across Hyderabad.",
     highIntentKeywords: [
       "polish carpenter near me",
@@ -1425,7 +1425,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Teak wood stain re-infusion to restore rich golden-brown luster",
           "Dual coat exterior Polyurethane (PU) with UV blockers against sun and rain"
         ],
-        imageUrl: "/images/services/teak-main-door-pu-polish.webp",
+        imageUrl: "/images/carpentry/teak-main-door-pu-polish.webp",
         description: "Complete sanding, wood stain matching, and dual coat exterior PU application to protect against sun and rain in Jubilee Hills, Banjara Hills, and Madhapur.",
         categoryTitle: "Wood Polishing",
         categorySlug: "wood-polishing-and-refurbishing"
@@ -1445,7 +1445,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Applies heat and chemical-resistant Asian Paints Melamine clear coat",
           "Restores glass-smooth dining surface with matte or gloss finish"
         ],
-        imageUrl: "/images/services/dining-table-top-refurbishment.webp",
+        imageUrl: "/images/carpentry/dining-table-top-refurbishment.webp",
         description: "Remove surface stains, buff out micro-scratches, and seal with heat-resistant melamine coat for dining tables in Kondapur, Gachibowli, and Secunderabad.",
         categoryTitle: "Wood Polishing",
         categorySlug: "wood-polishing-and-refurbishing"
@@ -1465,7 +1465,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Grain line drawing to blend seamlessly with surrounding natural wood",
           "Localized clear coat feathering with zero visible patch lines"
         ],
-        imageUrl: "/images/services/wood-scratch-dent-fill.webp",
+        imageUrl: "/images/carpentry/wood-scratch-dent-fill.webp",
         description: "Apply color-matched wood putty, micro-sand, and touch up clear coat on furniture scuffs across Hyderabad flats.",
         categoryTitle: "Wood Polishing",
         categorySlug: "wood-polishing-and-refurbishing"
@@ -1485,7 +1485,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Builds deep, amber, 3D grain glow on ancestral rosewood and teak",
           "Completely free of toxic chemical spray fumes"
         ],
-        imageUrl: "/images/services/french-spirit-polish.webp",
+        imageUrl: "/images/carpentry/french-spirit-polish.webp",
         description: "Traditional hand-rubbed shellac and spirit polish to bring rich luster to rosewood & vintage teak in heritage Hyderabad homes.",
         categoryTitle: "Wood Polishing",
         categorySlug: "wood-polishing-and-refurbishing"
@@ -1505,7 +1505,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Teak wood stain re-touching and protective clear lacquer sealing",
           "Gold leaf or metallic paint highlighting on intricate carvings"
         ],
-        imageUrl: "/images/services/teak-mandir-polish.webp",
+        imageUrl: "/images/carpentry/teak-mandir-polish.webp",
         description: "Restoring natural glow and luster to wooden pooja mandaps, carved temple arches, and pooja drawers across Hyderabad residences.",
         categoryTitle: "Wood Polishing",
         categorySlug: "wood-polishing-and-refurbishing"
@@ -1551,7 +1551,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Furniture assembly in Hyderabad from ₹199. Beds, wardrobes, dining & study tables from IKEA, Pepperfry & HomeTown assembled at home. Book a carpenter now.",
     iconName: "Package",
     startingPrice: "₹199",
-    heroImage: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/images/carpentry/furniture-assembly-hero.webp",
     description: "Professional flat-pack and knock-down furniture assembly at your doorstep in Hyderabad. From single beds to 4-door wardrobes, modular study tables to extendable dining sets — our carpenters bring all tools, read every manual, and leave zero loose bolts.",
     highIntentKeywords: [
       "furniture assembly near me",
@@ -1583,7 +1583,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.84,
         reviewsCount: "3,812 reviews",
         optionsCount: 2,
-        imageUrl: "/images/services/single-bed-assembly.webp",
+        imageUrl: "/images/carpentry/single-bed-assembly.webp",
         description: "Single or twin bed frame assembly in Hyderabad — headboard bolting, centre support leg fitting, wooden slat alignment and anti-squeak rubber pad placement. Ideal for kids rooms and PG accommodations across Kondapur, Gachibowli, and Madhapur.",
         categoryTitle: "Wooden Bed",
         categorySlug: "furniture-assembly"
@@ -1599,7 +1599,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.87,
         reviewsCount: "11,240 reviews",
         optionsCount: 2,
-        imageUrl: "/images/services/double-bed-assembly.webp",
+        imageUrl: "/images/carpentry/double-bed-assembly.webp",
         description: "Queen and king-size wooden double bed assembly in Hyderabad — all bolt connections torque-tightened, centre support legs levelled on tiles or marble, headboard plumb-aligned, slat platform gap-checked for mattress compatibility. Popular in 2BHK and 3BHK flats across Banjara Hills, Jubilee Hills, and Kukatpally.",
         categoryTitle: "Wooden Bed",
         categorySlug: "furniture-assembly"
@@ -1619,7 +1619,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Hydraulic piston mechanism fitting & pressure calibration",
           "Storage base box assembly with under-bed access"
         ],
-        imageUrl: "/images/services/hydraulic-bed-assembly.webp",
+        imageUrl: "/images/carpentry/hydraulic-bed-assembly.webp",
         description: "Hydraulic lift-up storage bed expert assembly in Hyderabad — metal base box, dual piston pair fitting, pressure-calibration so lid stays open hands-free, wooden slat platform, and headboard. Handles HomeTown, Pepperfry, Urban Ladder, and Durian hydraulic beds.",
         categoryTitle: "Wooden Bed",
         categorySlug: "furniture-assembly"
@@ -1635,7 +1635,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.79,
         reviewsCount: "427 reviews",
         optionsCount: 3,
-        imageUrl: "/images/services/day-bed-assembly.webp",
+        imageUrl: "/images/carpentry/day-bed-assembly.webp",
         description: "Day bed and diwan assembly in Hyderabad — flat wooden platform, bolster back-support rail, pull-out trundle drawer if present, and non-slip rubber leg feet. Commonly requested for balcony reading nooks and study rooms in Hyderabad apartments.",
         categoryTitle: "Wooden Bed",
         categorySlug: "furniture-assembly"
@@ -1650,7 +1650,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.83,
         reviewsCount: "561 reviews",
-        imageUrl: "/images/services/bunk-bed-assembly.webp",
+        imageUrl: "/images/carpentry/bunk-bed-assembly.webp",
         description: "Loft and bunk bed assembly in Hyderabad — upper and lower frame bolting, safety guardrail anchor point testing, integrated ladder rungs, and wall anti-tip bracket drilling on request. Popular for children rooms in gated communities across Miyapur, Bachupally, and Chandanagar.",
         categoryTitle: "Wooden Bed",
         categorySlug: "furniture-assembly"
@@ -1666,7 +1666,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.84,
         reviewsCount: "876 reviews",
-        imageUrl: "/images/services/single-door-wardrobe-assembly.webp",
+        imageUrl: "/images/carpentry/single-door-wardrobe-assembly.webp",
         description: "Single-door hinged wardrobe assembly in Hyderabad — side panel dowel joining, back board slot-fitting, fixed and adjustable shelf placement, hanging rail bracket fixing, 3D-adjustable cup hinge mounting, and handle alignment. Ideal for 1BHK apartments in Ameerpet, SR Nagar, and Mehdipatnam.",
         categoryTitle: "Wardrobe",
         categorySlug: "furniture-assembly"
@@ -1681,7 +1681,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.83,
         reviewsCount: "1,634 reviews",
-        imageUrl: "/images/services/double-door-wardrobe-assembly.webp",
+        imageUrl: "/images/carpentry/double-door-wardrobe-assembly.webp",
         description: "Two-door wardrobe full assembly in Hyderabad — carcass panel joining, back panel fixing, internal shelf and hanging rail setup, soft-close hinge fitting with door gap equalization, mirror panel mounting if included, and handle placement. Standard for master bedrooms in Hyderabad 2BHK and 3BHK housing.",
         categoryTitle: "Wardrobe",
         categorySlug: "furniture-assembly"
@@ -1696,7 +1696,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.81,
         reviewsCount: "2,891 reviews",
-        imageUrl: "/images/services/three-door-wardrobe-assembly.webp",
+        imageUrl: "/images/carpentry/three-door-wardrobe-assembly.webp",
         description: "3-door wardrobe complete assembly in Hyderabad — full carcass construction, three hinged door mounting with soft-close cup hinges, internal drawer unit assembly, trouser hanging rail, top cornice fitting, and final door gap calibration. Handles Godrej, Spacewood, Zuari, and Nilkamal wardrobes.",
         categoryTitle: "Wardrobe",
         categorySlug: "furniture-assembly"
@@ -1711,7 +1711,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.79,
         reviewsCount: "1,473 reviews",
-        imageUrl: "/images/services/four-door-wardrobe-assembly.webp",
+        imageUrl: "/images/carpentry/four-door-wardrobe-assembly.webp",
         description: "Large 4-door wardrobe expert assembly in Hyderabad — all panels joined and squared, four hinged or bi-fold doors with independent hinge adjustment, pull-out drawer assembly, adjustable shelf pin placement, and anti-tilt wall anchor drilling. Suited for luxury apartments in Jubilee Hills, Gachibowli, and Tellapur.",
         categoryTitle: "Wardrobe",
         categorySlug: "furniture-assembly"
@@ -1730,7 +1730,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Top & bottom track leveling for whisper-smooth glide",
           "Anti-jump door stopper fitting"
         ],
-        imageUrl: "/images/services/sliding-wardrobe-assembly.webp",
+        imageUrl: "/images/carpentry/sliding-wardrobe-assembly.webp",
         description: "Sliding door wardrobe assembly in Hyderabad — aluminium top and bottom track installation, door panel hanging on nylon roller system, stopper clip fitting, soft-brush seal placement, and internal shelf and hanging rod setup. Handles 2-door and 3-door sliding units from HomeTown, Pepperfry, and Durian.",
         categoryTitle: "Wardrobe",
         categorySlug: "furniture-assembly"
@@ -1747,7 +1747,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.85,
         reviewsCount: "1,847 reviews",
         optionsCount: 3,
-        imageUrl: "/images/services/dining-table-assembly.webp",
+        imageUrl: "/images/carpentry/dining-table-assembly.webp",
         description: "4 to 8-seater wooden dining table assembly in Hyderabad — tabletop and base frame bolting, tapered leg fitting with level bubble verification, anti-scratch floor pads, and wobble-test on marble, tile, or wooden floors. Covers HomeTown, Pepperfry, Urban Ladder, and IKEA dining table models.",
         categoryTitle: "Dining & Kitchen",
         categorySlug: "furniture-assembly"
@@ -1763,7 +1763,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.78,
         reviewsCount: "298 reviews",
         optionsCount: 2,
-        imageUrl: "/images/services/extendable-dining-table.webp",
+        imageUrl: "/images/carpentry/extendable-dining-table.webp",
         description: "Extendable butterfly-leaf dining table assembly in Hyderabad — central sliding mechanism fitting and smoothness check, leaf hinge alignment, rubber edge stopper installation, and leg leveling. Ideal for compact Hyderabad apartments where 4-seater expands to 8-seater for guests.",
         categoryTitle: "Dining & Kitchen",
         categorySlug: "furniture-assembly"
@@ -1779,7 +1779,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.85,
         reviewsCount: "698 reviews",
         optionsCount: 2,
-        imageUrl: "/images/services/dining-chair-assembly.webp",
+        imageUrl: "/images/carpentry/dining-chair-assembly.webp",
         description: "Dining chair assembly service in Hyderabad — backrest-to-seat joint bolting, all four leg socket tightening, rubber non-slip foot pad fitting, and structural stability check. Supports wooden, metal-legged, and upholstered dining chair models. Priced per chair.",
         categoryTitle: "Dining & Kitchen",
         categorySlug: "furniture-assembly"
@@ -1799,7 +1799,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Table + chairs assembled together as a set",
           "Final arrangement and level check included"
         ],
-        imageUrl: "/images/services/dining-set-assembly.webp",
+        imageUrl: "/images/carpentry/dining-set-assembly.webp",
         description: "Complete dining set assembly in Hyderabad — table base and top fixed, all chairs assembled and ergonomically aligned at equal height, final floor level verification. Best value when booking table plus 4 or 6 chairs together. Covers sets from Pepperfry, HomeTown, and IKEA.",
         categoryTitle: "Dining & Kitchen",
         categorySlug: "furniture-assembly"
@@ -1814,7 +1814,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.78,
         reviewsCount: "834 reviews",
-        imageUrl: "/images/services/utensil-rack-assembly.webp",
+        imageUrl: "/images/carpentry/utensil-rack-assembly.webp",
         description: "Kitchen utensil rack assembly and wall-mounting in Hyderabad — anchor point marking, concrete or drywall drilling, stainless steel wall plug insertion, rack bracket mounting, and 15 kg load test. Handles freestanding and wall-mounted utensil racks, dish drainers, and spice holder units.",
         categoryTitle: "Dining & Kitchen",
         categorySlug: "furniture-assembly"
@@ -1829,7 +1829,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.83,
         reviewsCount: "38 reviews",
-        imageUrl: "/images/services/bar-trolley-assembly.webp",
+        imageUrl: "/images/carpentry/bar-trolley-assembly.webp",
         description: "Bar trolley and wine cart assembly in Hyderabad — frame bolt tightening, glass holder rack fitting, tempered glass shelf placement, bottle holder rail mounting, and castor wheel locking mechanism check. Popular in premium residences in Banjara Hills, Jubilee Hills, and Hitech City.",
         categoryTitle: "Dining & Kitchen",
         categorySlug: "furniture-assembly"
@@ -1846,7 +1846,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.89,
         reviewsCount: "7,318 reviews",
         optionsCount: 3,
-        imageUrl: "/images/services/study-table-assembly.webp",
+        imageUrl: "/images/carpentry/study-table-assembly.webp",
         description: "Study table and computer desk assembly in Hyderabad — desktop panel fixing, side pedestal drawer unit assembly, CPU tower holder mounting, cable management grommet installation, and leveling foot adjustment. Covers L-shaped, corner, and straight desk variants from Flipkart, Amazon, and Pepperfry brands.",
         categoryTitle: "Tables & Chairs",
         categorySlug: "furniture-assembly"
@@ -1861,7 +1861,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         warranty: "30 Days",
         rating: 4.86,
         reviewsCount: "2,104 reviews",
-        imageUrl: "/images/services/office-chair-assembly.webp",
+        imageUrl: "/images/carpentry/office-chair-assembly.webp",
         description: "Ergonomic office and study chair assembly in Hyderabad — 5-star base snap fitting, pneumatic gas lift cylinder insertion, tilt mechanism lock setup, armrest height bracket assembly, backrest lumbar support tightening, and load test up to 120 kg. Handles gaming chairs, mesh back chairs, and executive chairs from Green Soul, Featherlite, and Quint.",
         categoryTitle: "Tables & Chairs",
         categorySlug: "furniture-assembly"
@@ -1881,7 +1881,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
           "Wall-mounted floating unit or floor-standing unit",
           "Cable management channel fitting"
         ],
-        imageUrl: "/images/services/tv-unit-assembly.webp",
+        imageUrl: "/images/carpentry/tv-unit-assembly.webp",
         description: "TV unit and entertainment console assembly in Hyderabad — side panel carcass, adjustable shelf fitting, back panel groove mounting, hinged or open door assembly, and optional wall anchor for anti-topple safety. Handles floor-standing and wall-floating TV units from Pepperfry, HomeTown, and Wakefit.",
         categoryTitle: "Tables & Chairs",
         categorySlug: "furniture-assembly"
@@ -1897,7 +1897,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
         rating: 4.87,
         reviewsCount: "1,289 reviews",
         optionsCount: 2,
-        imageUrl: "/images/services/bookshelf-assembly.webp",
+        imageUrl: "/images/carpentry/bookshelf-assembly.webp",
         description: "Bookshelf and open display unit assembly in Hyderabad — upright panel dowel joining, adjustable shelf pin placement, back panel slot fitting, and wall anti-tip anchor drilling. Handles 3-shelf, 5-shelf, and ladder-style bookracks from IKEA (KALLAX, BILLY), Pepperfry, and Wakefit.",
         categoryTitle: "Tables & Chairs",
         categorySlug: "furniture-assembly"
