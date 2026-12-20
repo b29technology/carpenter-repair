@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ServiceSku, SkuOption, SkuOptionGroup } from "@/data/catalogTypes";
 import { selectedOptionsTotal, type SelectedOption } from "@/lib/booking-options";
+import { optionImageSrc } from "@/data/optionImages";
 import { X, Clock, ShieldCheck, Plus, Minus, ArrowUpRight, Check, Info } from "lucide-react";
 
 export interface SkuDetailsSheetProps {
@@ -292,8 +293,11 @@ export const SkuDetailsSheet: React.FC<SkuDetailsSheetProps> = ({ sku, isOpen, o
                                   value={option.id}
                                   checked={checked}
                                   onChange={() => setOptionQty(group, option, 1)}
-                                  className="mt-0.5 w-4 h-4 accent-[#C59B63] shrink-0 cursor-pointer"
+                                  className="mt-0.5 w-4 h-4 accent-[#C59B63] shrink-0 cursor-pointer self-center"
                                 />
+                                <span className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden bg-[#F9F6F0] border border-[#EFE8DD]">
+                                  <Image src={optionImageSrc(sku.id, option.id, sku.imageUrl)} alt="" fill sizes="56px" className="object-cover" />
+                                </span>
                                 <span className="flex-1 min-w-0">
                                   <span className="block text-xs sm:text-[13px] font-bold text-[#1F1B18]">{option.name}</span>
                                   {meta && <span className="block text-[11px] text-[#8A7D71] mt-0.5">{meta}</span>}
@@ -308,6 +312,9 @@ export const SkuDetailsSheet: React.FC<SkuDetailsSheetProps> = ({ sku, isOpen, o
                         }
                         return (
                           <li key={option.id} className={`flex items-center gap-3 px-3.5 py-3 ${q > 0 ? "bg-[#F9F6F0]" : "bg-white"}`}>
+                            <span className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden bg-[#F9F6F0] border border-[#EFE8DD]">
+                                  <Image src={optionImageSrc(sku.id, option.id, sku.imageUrl)} alt="" fill sizes="56px" className="object-cover" />
+                                </span>
                             <div className="flex-1 min-w-0">
                               <div className="text-xs sm:text-[13px] font-bold text-[#1F1B18]">{option.name}</div>
                               {meta && <div className="text-[11px] text-[#8A7D71] mt-0.5">{meta}</div>}

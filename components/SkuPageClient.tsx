@@ -6,6 +6,7 @@ import Link from "next/link";
 import { getServiceBySlug, type ServiceSku, type SkuOption } from "@/data/servicesMaster";
 import { siteConfig } from "@/config/site";
 import type { SelectedOption } from "@/lib/booking-options";
+import { optionImageSrc } from "@/data/optionImages";
 import {
   formatINR,
   formatSkuPriceRange,
@@ -308,11 +309,18 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
                         {group.options.map((option) => (
                           <tr key={option.id} className="hover:bg-[#F9F6F0]/60 transition-colors">
                             <th scope="row" className="py-3 px-4 font-bold text-[#1F1B18]">
-                              {option.name}
-                              {option.note && (
-                                <span className="block mt-0.5 text-[11px] font-normal text-[#8A7D71]">{option.note}</span>
-                              )}
-                              <span className="sm:hidden block mt-0.5 text-[11px] font-normal text-[#8A7D71]">{option.duration}</span>
+                              <span className="flex items-center gap-3">
+                                <span className="relative w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-xl overflow-hidden bg-[#F9F6F0] border border-[#EFE8DD]">
+                                  <Image src={optionImageSrc(sku.id, option.id, sku.imageUrl)} alt={option.name} fill sizes="56px" className="object-cover" />
+                                </span>
+                                <span className="min-w-0">
+                                  {option.name}
+                                  {option.note && (
+                                    <span className="block mt-0.5 text-[11px] font-normal text-[#8A7D71]">{option.note}</span>
+                                  )}
+                                  <span className="sm:hidden block mt-0.5 text-[11px] font-normal text-[#8A7D71]">{option.duration}</span>
+                                </span>
+                              </span>
                             </th>
                             <td className="py-3 px-4 text-right whitespace-nowrap">
                               <span className="font-black text-sm text-[#1F1B18]">{formatINR(option.price)}</span>
