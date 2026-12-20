@@ -244,13 +244,15 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                       </p>
 
                       {/* Rating & Review Count */}
-                      <div className="flex items-center gap-1.5 mt-1 text-xs">
-                        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#F3ECE1] text-[#7A4B1A] font-bold text-[10px]">
-                          <Star className="w-3 h-3 fill-[#C59B63] text-[#C59B63]" />
-                          <span>{sku.rating.toFixed(2)}</span>
+                      {sku.rating !== undefined && (
+                        <div className="flex items-center gap-1.5 mt-1 text-xs">
+                          <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-[#F3ECE1] text-[#7A4B1A] font-bold text-[10px]">
+                            <Star className="w-3 h-3 fill-[#C59B63] text-[#C59B63]" />
+                            <span>{sku.rating.toFixed(2)}</span>
+                          </div>
+                          <span className="text-[#8A7D71] text-[11px]">({sku.reviewsCount})</span>
                         </div>
-                        <span className="text-[#8A7D71] text-[11px]">({sku.reviewsCount})</span>
-                      </div>
+                      )}
 
                       {/* Price & Duration */}
                       <div className="flex items-center gap-2 mt-2">
