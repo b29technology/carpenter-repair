@@ -370,6 +370,20 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const removeOption = (o: SelectedOption) =>
     setOptions((prev) => prev.filter((x) => !(x.skuId === o.skuId && x.optionId === o.optionId)));
 
+  // Optional quick option picker for the selected SKU (customers can also just book the visit).
+  const currentSku = allMasterSkus.find((s) => s.name === subService) ?? null;
+  const allQuickOptions = currentSku?.optionGroups?.flatMap((g) => g.options) ?? [];
+  const quickOptions = allQuickOptions.length > 1 ? allQuickOptions : [];
+  const toggleQuickOption = (opt: { id: string; name: string; price: number }) => {
+    if (!currentSku) return;
+    setOptions((prev) => {
+      const exists = prev.some((x) => x.skuId === currentSku.id && x.optionId === opt.id);
+      if (exists) return prev.filter((x) => !(x.skuId === currentSku.id && x.optionId === opt.id));
+      if (prev.length >= 20) return prev;
+      return [...prev, { skuId: currentSku.id, optionId: opt.id, name: opt.name, price: opt.price, qty: 1 }];
+    });
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submittingRef.current) return;
@@ -559,7 +573,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
               
               {/* Selected options from the View-details sheet */}
-              {options.length > 0 && (
+              {options.length > 0 && quickOptions.length === 0 && (
                 <section aria-labelledby="booking-modal-selected-title" className="rounded-2xl border border-[#EFE8DD] bg-white overflow-hidden shadow-2xs">
                   <div className="px-3.5 py-2.5 bg-[#F9F6F0] border-b border-[#EFE8DD] flex items-center justify-between gap-2">
                     <h3 id="booking-modal-selected-title" className="flex items-center gap-1.5 text-xs font-black text-[#1F1B18]">
@@ -623,6 +637,42 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     Auto-Selected
                   </span>
                 </div>
+              )}
+
+              {quickOptions.length > 0 && currentSku && (
+                <fieldset className="rounded-2xl border border-[#EFE8DD] bg-white p-3.5 shadow-2xs">
+                  <legend className="px-1 text-xs font-black text-[#1F1B18]">
+                    What needs to be done? <span className="font-medium text-[#8A7D71]">(optional)</span>
+                  </legend>
+                  <div className="mt-1.5 flex flex-wrap gap-2">
+                    {quickOptions.map((opt) => {
+                      const on = options.some((x) => x.skuId === currentSku.id && x.optionId === opt.id);
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          aria-pressed={on}
+                          onClick={() => toggleQuickOption(opt)}
+                          className={`px-2.5 py-1.5 rounded-full border text-[11px] font-semibold transition-colors cursor-pointer ${
+                            on
+                              ? "bg-[#1F1B18] border-[#1F1B18] text-white"
+                              : "bg-[#F9F6F0] border-[#EFE8DD] text-[#5A5046] hover:border-[#C59B63]"
+                          }`}
+                        >
+                          {opt.name} · {formatInr(opt.price)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {options.length > 0 ? (
+                    <p className="mt-2 text-xs font-bold text-[#1F1B18]">
+                      Estimated: <span className="text-[#07794C]">{formatInr(optionsTotal)}</span>
+                      <span className="ml-1 font-normal text-[10.5px] text-[#8A7D71]">· final bill after inspection, hardware extra</span>
+                    </p>
+                  ) : (
+                    <p className="mt-2 text-[10.5px] text-[#8A7D71]">Not sure? Skip this — the carpenter will check and quote on visit.</p>
+                  )}
+                </fieldset>
               )}
 
               {/* Row 1: Name & Mobile Number */}

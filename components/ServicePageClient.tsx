@@ -20,6 +20,8 @@ import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { BookingModal } from "@/components/BookingModal";
 import { SkuDetailsSheet, countSkuOptions, formatSkuPriceRange, skuHref } from "@/components/SkuDetailsSheet";
 import type { SelectedOption } from "@/lib/booking-options";
+import { optionImageSrc } from "@/data/optionImages";
+import { interiorLinkForRepairCategory } from "@/data/interiorLinks";
 import { 
   ShieldCheck, 
   Clock, 
@@ -27,8 +29,7 @@ import {
   Phone, 
   ArrowUpRight, 
   Hammer, 
-  Star, 
-  Plus, 
+  Star,  
   Sparkles, 
   ChevronRight, 
   Wrench, 
@@ -110,13 +111,11 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
     setIsBookingOpen(true);
   };
 
-  /** SKUs with options open the View-details sheet so customers pick options; others go straight to booking. */
-  const handleChooseSku = (sku: ServiceSku) => {
-    if (countSkuOptions(sku) > 0) setSheetSku(sku);
-    else openBooking(sku);
-  };
+  /** "Book" always opens the booking form directly; options can be picked inside it (optional). */
+  const handleChooseSku = (sku: ServiceSku) => openBooking(sku);
 
   const closeSheet = React.useCallback(() => setSheetSku(null), []);
+  const interiorLink = interiorLinkForRepairCategory(service.slug);
 
   // Group SKUs under section headings (category.sections order) when the data provides them.
   const skuSections = React.useMemo(() => {
@@ -175,41 +174,14 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
 
             {/* Price & Duration */}
             <div className="flex items-center gap-2 mt-2">
-              <span className="text-base font-black text-[#1F1B18]">{sku.price}</span>
-              <span className="text-xs text-[#8A7D71] flex items-center gap-1 font-medium">
+              <span className="text-base font-black text-[#1F1B18] whitespace-nowrap">{sku.price}</span>
+              <span className="text-xs text-[#8A7D71] flex items-center gap-1 font-medium whitespace-nowrap">
                 • <Clock className="w-3 h-3 text-[#C59B63]" /> {sku.timeEstimate}
               </span>
             </div>
 
-            <p className="mt-2 text-xs text-[#5A5046] leading-relaxed">{sku.description}</p>
+            <p className="mt-2 text-xs text-[#5A5046] leading-relaxed line-clamp-2">{sku.description}</p>
 
-            {sku.bullets && sku.bullets.length > 0 && (
-              <ul className="mt-2 space-y-1 text-[11px] text-[#5A5046]">
-                {sku.bullets.map((b, idx) => (
-                  <li key={idx} className="flex items-start gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#C59B63] mt-1 shrink-0" />
-                    <span>{b}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {optionCount > 0 && (
-              <div className="mt-2.5 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#8A7D71]">
-                  <ListChecks className="w-3 h-3 text-[#C59B63]" />
-                  {optionCount} options
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setSheetSku(sku)}
-                  aria-haspopup="dialog"
-                  className="text-[11px] font-bold text-[#C59B63] hover:text-[#B58A52] hover:underline cursor-pointer"
-                >
-                  View details
-                </button>
-              </div>
-            )}
           </div>
 
           {/* Right Thumbnail & Add Button */}
@@ -227,28 +199,68 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
               <button
                 type="button"
                 onClick={() => handleChooseSku(sku)}
-                aria-haspopup={optionCount > 0 ? "dialog" : undefined}
-                aria-label={`Add ${sku.name}`}
-                className="w-full py-1.5 rounded-lg bg-white border border-[#C59B63] text-[#7A4B1A] hover:bg-[#F9F6F0] text-xs font-bold shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer"
+                aria-haspopup="dialog"
+                aria-label={`Book ${sku.name}`}
+                className="w-full py-1.5 rounded-lg bg-[#C59B63] hover:bg-[#B58A52] text-white text-xs font-bold shadow-2xs active:scale-95 transition-all flex items-center justify-center gap-1 cursor-pointer"
               >
-                <span>Add</span>
-                <Plus className="w-3 h-3 text-[#C59B63]" />
+                <span>Book</span>
               </button>
             </div>
           </div>
+        </div>
+
+        <div>
+          {optionCount > 1 ? (
+            <div className="mt-2.5">
+              <ul className="rounded-xl border border-[#EFE8DD] divide-y divide-[#F4EFE6] overflow-hidden">
+                {(sku.optionGroups ?? [])
+                  .flatMap((g) => g.options)
+                  .slice(0, 4)
+                  .map((o) => (
+                    <li key={o.id} className="flex items-center justify-between gap-2 px-2 py-1.5 bg-[#FCFBF8] text-[11px]">
+                      <span className="flex items-center gap-2 min-w-0">
+                        <span className="relative w-9 h-9 shrink-0 rounded-lg overflow-hidden border border-[#EFE8DD] bg-white">
+                          <Image src={optionImageSrc(sku.id, o.id, sku.imageUrl)} alt={o.name} fill sizes="36px" className="object-cover" />
+                        </span>
+                        <span className="text-[#5A5046] font-medium truncate">{o.name}</span>
+                      </span>
+                      <span className="font-black text-[#1F1B18] shrink-0">₹{o.price.toLocaleString("en-IN")}</span>
+                    </li>
+                  ))}
+              </ul>
+              {optionCount > 4 && (
+                <button
+                  type="button"
+                  onClick={() => setSheetSku(sku)}
+                  aria-haspopup="dialog"
+                  className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-bold text-[#C59B63] hover:text-[#B58A52] hover:underline cursor-pointer"
+                >
+                  <ListChecks className="w-3 h-3" />+{optionCount - 4} more options
+                </button>
+              )}
+            </div>
+          ) : (
+            sku.bullets &&
+            sku.bullets.length > 0 && (
+              <ul className="mt-2 space-y-1 text-[11px] text-[#5A5046]">
+                {sku.bullets.slice(0, 2).map((b, idx) => (
+                  <li key={idx} className="flex items-start gap-1.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#C59B63] mt-1 shrink-0" />
+                    <span className="line-clamp-1">{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+          )}
         </div>
 
         <div className="mt-4 pt-3 border-t border-[#EFE8DD] flex items-center justify-between text-xs">
           <span className="text-[#8A7D71] flex items-center gap-1">
             <ShieldCheck className="w-3.5 h-3.5 text-[#C59B63]" /> {sku.warranty} Warranty Included
           </span>
-          <button
-            type="button"
-            onClick={() => handleChooseSku(sku)}
-            className="text-[#C59B63] hover:underline font-bold cursor-pointer"
-          >
-            Book Visit →
-          </button>
+          <Link href={skuHref(sku)} className="text-[#C59B63] hover:underline font-bold">
+            Full details →
+          </Link>
         </div>
       </div>
     );
@@ -294,6 +306,15 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                 <p className="mt-4 text-base sm:text-lg text-[#5A5046] leading-relaxed">
                   {service.description}
                 </p>
+
+                {interiorLink && (
+                  <Link
+                    href={interiorLink.href}
+                    className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-[#C59B63] hover:text-[#B58A52] hover:underline"
+                  >
+                    {interiorLink.label} →
+                  </Link>
+                )}
 
                 {/* Rating badge & Quick Stats */}
                 <div className="mt-5 flex flex-wrap items-center gap-4 text-xs font-semibold text-[#5A5046]">

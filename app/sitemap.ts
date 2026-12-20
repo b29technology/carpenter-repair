@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { getAllSkuRoutes } from "@/app/_lib/catalog";
+import { INTERIOR_SERVICES, interiorPath } from "@/data/interiors";
 
 /**
  * lastModified is a fixed content date (siteConfig.contentLastModified), not the request
@@ -12,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = siteConfig.url.replace(/\/+$/, "");
   const lastModified = siteConfig.contentLastModified;
 
-  const staticPaths = ["/", "/services", "/pricing", "/hyderabad", "/about", "/contact"];
+  const staticPaths = ["/", "/services", "/interiors", "/pricing", "/hyderabad", "/about", "/contact"];
 
   return [
     ...staticPaths.map((path) => ({
@@ -25,6 +26,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...getAllSkuRoutes().map(({ path }) => ({
       url: `${baseUrl}${path}`,
+      lastModified,
+    })),
+    ...INTERIOR_SERVICES.map((s) => ({
+      url: `${baseUrl}${interiorPath(s.slug)}`,
       lastModified,
     })),
     ...HYDERABAD_AREAS.map((area) => ({

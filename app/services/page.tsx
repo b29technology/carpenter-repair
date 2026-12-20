@@ -51,6 +51,18 @@ export default function ServicesHubPage() {
 
         <section className="py-10 sm:py-12 bg-white border-b border-[#EFE8DD]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Link
+              href="/interiors"
+              className="group mb-6 flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 rounded-2xl bg-[#F9F6F0] border border-[#EFE8DD] hover:border-[#C59B63] transition-colors"
+            >
+              <span className="text-xs sm:text-sm text-[#5A5046]">
+                <span className="font-black text-[#1F1B18]">New: Interiors &amp; Wooden Work.</span> Modular kitchens, wardrobes,
+                TV units and full home interiors — free site visit and quote.
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-[#C59B63] group-hover:underline">
+                Explore interiors <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </Link>
             <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {CARPENTER_SERVICES_MASTER.map((service) => {
                 const { low } = getServicePriceRange(service);

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES } from "@/data/services";
+import { INTERIOR_SCOPE_LABELS, INTERIOR_SLUGS } from "@/lib/booking-validation";
 import { trackUserAction } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { 
@@ -66,6 +67,7 @@ function getSocialIcon(profile: SocialProfile): IconType {
 
 const FOOTER_NAV_LINKS = [
   { href: "/services", label: "All Services" },
+  { href: "/interiors", label: "Interiors" },
   { href: "/hyderabad", label: "Areas We Serve" },
   { href: "/pricing", label: "Pricing" },
   { href: "/about", label: "About Us" },
@@ -178,6 +180,25 @@ export const Footer: React.FC = () => {
                     className="text-[#A89C8F] hover:text-[#C59B63] transition-colors"
                   >
                     {service.shortTitle}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 2b: Interiors */}
+          <div className="lg:col-span-3 lg:col-start-5 space-y-3 lg:order-last">
+            <h2 className="text-xs font-bold text-white uppercase tracking-wider">
+              <Link href="/interiors" className="hover:text-[#C59B63] transition-colors">Interiors &amp; Wooden Work</Link>
+            </h2>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+              {INTERIOR_SLUGS.map((slug) => (
+                <li key={slug}>
+                  <Link
+                    href={`/interiors/${slug}`}
+                    className="text-[#A89C8F] hover:text-[#C59B63] transition-colors"
+                  >
+                    {INTERIOR_SCOPE_LABELS[slug]}
                   </Link>
                 </li>
               ))}

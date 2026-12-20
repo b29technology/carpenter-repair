@@ -2,6 +2,7 @@ import { siteConfig } from "@/config/site";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { HOME_FAQS, PRICING_FAQS } from "@/data/faqs";
+import { INTERIORS_HUB, INTERIOR_PROCESS, INTERIOR_SERVICES, interiorPath } from "@/data/interiors";
 import {
   LOCALITIES_COUNT,
   MIN_PRICE,
@@ -31,6 +32,9 @@ const FACTS = [
   `- Payment: UPI, cards, net banking or cash after the job is done`,
 ];
 
+const INTERIORS_NOTE =
+  "Interior design and custom woodwork (modular kitchens, wardrobes, TV units, full 1–3BHK and villa interiors). Prices on quote only — no published rates or packages; every job starts with a free site visit and an itemised written quote.";
+
 const firstSentence = (text: string) => {
   const m = text.match(/^.*?[.!?](\s|$)/);
   return (m ? m[0] : text).trim();
@@ -57,10 +61,17 @@ export function buildLlmsTxt() {
         "",
       ];
     }),
+    "## Interiors & Wooden Work (prices on quote)",
+    "",
+    `[Interiors hub](${U}${INTERIORS_HUB.path}): ${INTERIORS_NOTE}`,
+    "",
+    ...INTERIOR_SERVICES.map((s) => `- [${s.title}](${U}${interiorPath(s.slug)}): ${s.cardDescription} Prices on quote.`),
+    "",
     "## Key pages",
     "",
     `- [Home](${U}): overview, services, reviews and FAQs`,
     `- [All services](${U}/services): every service category with starting prices`,
+    `- [Interiors](${U}${INTERIORS_HUB.path}): interior design & wooden work, free site visit, prices on quote`,
     `- [Rate card / pricing](${U}/pricing): full carpenter price list for Hyderabad`,
     `- [Service areas](${U}/hyderabad): all Hyderabad localities we serve`,
     `- [About](${U}/about): ${siteConfig.experienceYears} years in Hyderabad, how a job works`,
@@ -135,6 +146,31 @@ export function buildLlmsFullTxt() {
     }
     lines.push("");
   }
+
+  lines.push(
+    "## Interiors & Wooden Work (prices on quote)",
+    "",
+    `Page: ${U}${INTERIORS_HUB.path}`,
+    "",
+    INTERIORS_NOTE,
+    "",
+    INTERIORS_HUB.intro,
+    "",
+    "How an interior job works:",
+    "",
+    ...INTERIOR_PROCESS.map((st, i) => `${i + 1}. ${st.title}: ${st.desc}`),
+    ""
+  );
+  for (const s of INTERIOR_SERVICES) {
+    lines.push(`### ${s.title}`, "", `Page: ${U}${interiorPath(s.slug)}`, "Pricing: on quote after a free site visit (no published rates).", "", s.intro.replace(/\n\s*\n/g, " "), "");
+    lines.push(`Typical timeline: ${s.timeline}`, "", "What we build:", ...s.whatWeBuild.map((w) => `- ${w}`), "");
+    lines.push("Materials:", ...s.materials.map((m) => `- ${m.name}: ${m.use}`), "");
+    for (const f of s.faqs) lines.push(`- Q: ${f.question}`, `  A: ${f.answer}`);
+    lines.push("");
+  }
+  lines.push("FAQs — Interiors:", "");
+  for (const f of INTERIORS_HUB.faqs) lines.push(`- Q: ${f.question}`, `  A: ${f.answer}`);
+  lines.push("");
 
   lines.push("## Areas served", "");
   for (const { zone, areas } of getAreasByZone()) {

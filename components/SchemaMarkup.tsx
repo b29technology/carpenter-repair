@@ -2,6 +2,7 @@ import React from "react";
 import { siteConfig } from "@/config/site";
 import { CARPENTER_SERVICES_MASTER, getServiceBySlug } from "@/data/servicesMaster";
 import { HYDERABAD_AREAS, getAreaBySlug } from "@/data/areas";
+import { INTERIORS_HUB, getInteriorBySlug } from "@/data/interiors";
 import {
   PRICE_RANGE,
   MIN_PRICE,
@@ -28,13 +29,17 @@ import {
  *   - FAQPage                                                 {pageUrl}#faq
  *   - BreadcrumbList                                          {pageUrl}#breadcrumbs
  *
+ * Interiors pages (type "interiorsHub" / "interior") use the same business @id but a
+ * reduced business node: no priceRange, offer catalog or aggregateRating, and their
+ * Service nodes carry NO offers/prices (prices are given on quote only).
+ *
  * FAQ text passed in must be the exact text rendered on the page.
  */
 
 type PageSchemaType = "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
 
 interface SchemaMarkupProps {
-  type?: "home" | "area" | "service" | "sku" | "pricing" | "page";
+  type?: "home" | "area" | "service" | "sku" | "pricing" | "page" | "interiorsHub" | "interior";
   /** Site-relative path of the page, e.g. "/services/door-repair-and-installation". Defaults from slugs. */
   path?: string;
   /** Page title / name for the WebPage node. */
@@ -45,6 +50,8 @@ interface SchemaMarkupProps {
   serviceSlug?: string;
   /** SKU id (type "sku"; serviceSlug must be the SKU's category slug). */
   skuId?: string;
+  /** Interior page slug (type "interior"). */
+  interiorSlug?: string;
   faqs?: { question: string; answer: string }[];
   breadcrumbs?: { name: string; url: string }[];
   /** Optional ItemList for hub pages. */
@@ -157,6 +164,17 @@ const businessEntity = {
   ...sameAs,
 };
 
+/** Business node for Interiors pages: same @id, without rates, offer catalog or ratings. */
+const {
+  priceRange: _priceRange,
+  hasOfferCatalog: _offerCatalog,
+  aggregateRating: _aggregateRating,
+  ...interiorBusinessEntity
+} = businessEntity;
+void _priceRange;
+void _offerCatalog;
+void _aggregateRating;
+
 export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   type = "home",
   path,
@@ -166,6 +184,7 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   areaSlug,
   serviceSlug,
   skuId,
+  interiorSlug,
   faqs = [],
   breadcrumbs = [],
   itemList = [],
@@ -174,6 +193,8 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   const service = type === "service" ? category : undefined;
   const sku = type === "sku" && category && skuId ? getSkuInCategory(category, skuId) : undefined;
   const area = type === "area" && areaSlug ? getAreaBySlug(areaSlug) : undefined;
+  const interior = type === "interior" && interiorSlug ? getInteriorBySlug(interiorSlug) : undefined;
+  const isInteriors = type === "interior" || type === "interiorsHub";
 
   const resolvedPath =
     path ??
@@ -185,12 +206,21 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
       ? `/hyderabad/${area.slug}`
       : type === "pricing"
       ? "/pricing"
+      : interior
+      ? `/interiors/${interior.slug}`
+      : type === "interiorsHub"
+      ? INTERIORS_HUB.path
       : "/");
   const pageUrl = resolvedPath === "/" ? BASE : `${BASE}${resolvedPath}`;
   // Home page node ids hang off "{BASE}/#..." to match the canonical "https://carpenterrepair.com"
   const idBase = resolvedPath === "/" ? `${BASE}/` : pageUrl;
 
-  const graph: Record<string, unknown>[] = [businessEntity, organizationEntity, websiteEntity];
+  const graph: Record<string, unknown>[] = [
+    isInteriors ? interiorBusinessEntity : businessEntity,
+    organizationEntity,
+    websiteEntity,
+  ];
+  const interiorImage = interior ? interior.heroImage : type === "interiorsHub" ? INTERIORS_HUB.heroImage : undefined;
 
   const hasBreadcrumbs = breadcrumbs.length > 1;
   const hasFaqs = faqs.length > 0;
@@ -205,8 +235,11 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
     inLanguage: "en-IN",
     isPartOf: { "@id": WEBSITE_ID },
     about: { "@id": BUSINESS_ID },
-    primaryImageOfPage: { "@type": "ImageObject", url: sku ? absolute(sku.imageUrl) : siteConfig.ogImage },
-    ...(sku ? { mainEntity: { "@id": `${idBase}#service` } } : {}),
+    primaryImageOfPage: {
+      "@type": "ImageObject",
+      url: sku ? absolute(sku.imageUrl) : interiorImage ? absolute(interiorImage) : siteConfig.ogImage,
+    },
+    ...(sku || isInteriors ? { mainEntity: { "@id": `${idBase}#service` } } : {}),
     ...(hasBreadcrumbs ? { breadcrumb: { "@id": `${idBase}#breadcrumbs` } } : {}),
   });
 
@@ -331,6 +364,35 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
         availability: "https://schema.org/InStock",
         url: pageUrl,
       },
+    });
+  }
+
+  // Interiors — Service without offers (prices on quote only)
+  if (interior) {
+    graph.push({
+      "@type": "Service",
+      "@id": `${idBase}#service`,
+      name: interior.title,
+      serviceType: interior.shortTitle,
+      category: "Interior design and wooden work",
+      description: interior.metaDescription,
+      image: absolute(interior.heroImage),
+      url: pageUrl,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: hyderabadPlace,
+    });
+  }
+  if (type === "interiorsHub") {
+    graph.push({
+      "@type": "Service",
+      "@id": `${idBase}#service`,
+      name: INTERIORS_HUB.h1,
+      serviceType: "Interior design and wooden work",
+      description: INTERIORS_HUB.metaDescription,
+      image: absolute(INTERIORS_HUB.heroImage),
+      url: pageUrl,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: hyderabadPlace,
     });
   }
 

@@ -9,13 +9,21 @@ import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 interface MobileStickyBarProps {
   onOpenBooking?: () => void;
   areaName?: string;
+  /** Label for the booking button (default "Book Visit"). */
+  bookLabel?: string;
+  /** Prefilled WhatsApp text (overrides the default / area message). */
+  whatsappText?: string;
 }
 
 export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
   onOpenBooking,
-  areaName
+  areaName,
+  bookLabel = "Book Visit",
+  whatsappText: customWhatsappText
 }) => {
-  const whatsappText = areaName
+  const whatsappText = customWhatsappText
+    ? encodeURIComponent(customWhatsappText)
+    : areaName
     ? encodeURIComponent(`Hello, I need carpenter service in ${areaName}, Hyderabad. Please share availability & estimate.`)
     : encodeURIComponent(siteConfig.whatsappMessage);
 
@@ -64,7 +72,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
           onClick={() => {
             trackUserAction({
               eventType: "MODAL_OPEN",
-              buttonLabel: "Mobile Sticky - Book Visit",
+              buttonLabel: `Mobile Sticky - ${bookLabel}`,
               area: areaName,
             });
             onOpenBooking?.();
@@ -72,7 +80,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
           className="flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-[#C59B63] text-white active:scale-95 transition-all text-center cursor-pointer"
         >
           <Calendar className="w-4 h-4 mb-0.5" />
-          <span className="text-[11px] font-bold">Book Visit</span>
+          <span className="text-[11px] font-bold">{bookLabel}</span>
         </button>
       </div>
     </div>

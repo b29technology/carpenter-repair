@@ -99,6 +99,10 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
   const related = getRelatedSkus(category, sku, 6);
   const areas = getTopAreas(8);
   const intro = sku.seo?.intro?.trim() || sku.description;
+  // Short answer-first lead in the hero; the rest of the intro goes to "About" below (still server-rendered).
+  const introSentences = intro.match(/[^.!?]+[.!?]+(?:\s+|$)/g) ?? [intro];
+  const introLead = introSentences.slice(0, 2).join("").trim();
+  const introRest = introSentences.slice(2).join("").trim();
   const whatsappHref = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(
     `Hello, I need ${sku.name} in Hyderabad. Please share availability & estimate.`
   )}`;
@@ -151,7 +155,7 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
         </div>
 
         {/* Hero */}
-        <section className="py-12 lg:py-16 border-b border-[#EFE8DD] bg-[#F9F6F0]">
+        <section className="py-6 sm:py-12 lg:py-16 border-b border-[#EFE8DD] bg-[#F9F6F0]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7">
@@ -160,9 +164,20 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
                   <span>{category.shortTitle} • Starts from {formatINR(low)}</span>
                 </div>
 
-                <h1 className="text-3xl sm:text-5xl font-black text-[#1F1B18] tracking-tight leading-tight">{h1}</h1>
+                <h1 className="text-3xl sm:text-5xl font-black text-[#1F1B18] tracking-tight leading-tight">
+                  {(() => {
+                    const m = h1.match(/^(.*?)\s+(in Hyderabad.*)$/i);
+                    return m ? (
+                      <>
+                        {m[1]} <span className="text-[#C59B63]">{m[2]}</span>
+                      </>
+                    ) : (
+                      h1
+                    );
+                  })()}
+                </h1>
 
-                <p className="mt-4 text-sm sm:text-base text-[#5A5046] leading-relaxed whitespace-pre-line">{intro}</p>
+                <p className="mt-4 text-sm sm:text-base text-[#5A5046] leading-relaxed whitespace-pre-line">{introLead}</p>
 
                 {/* Price / time / warranty pills */}
                 <div className="mt-5 flex flex-wrap items-center gap-3 text-xs font-semibold text-[#5A5046]">
@@ -215,8 +230,8 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
                 </div>
               </div>
 
-              <div className="lg:col-span-5">
-                <div className="relative rounded-3xl overflow-hidden shadow-lg border border-[#EFE8DD] aspect-4/3 sm:aspect-16/10 lg:aspect-square bg-white">
+              <div className="lg:col-span-5 order-first lg:order-none">
+                <div className="relative rounded-3xl overflow-hidden shadow-lg border border-[#EFE8DD] aspect-16/10 lg:aspect-square bg-white">
                   <Image
                     src={sku.imageUrl}
                     alt={`${sku.name} by a carpenter in Hyderabad`}
@@ -363,6 +378,15 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
             </p>
           </div>
         </section>
+
+        {introRest && (
+          <section className="py-10 bg-white border-b border-[#EFE8DD]">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+              <h2 className="text-xl sm:text-2xl font-black text-[#1F1B18] tracking-tight">About {sku.name.toLowerCase()} in Hyderabad</h2>
+              <p className="mt-3 text-sm sm:text-base text-[#5A5046] leading-relaxed whitespace-pre-line">{introRest}</p>
+            </div>
+          </section>
+        )}
 
         {/* What's included / not included */}
         <section className="py-12 bg-[#F9F6F0] border-b border-[#EFE8DD]">

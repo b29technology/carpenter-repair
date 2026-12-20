@@ -12,6 +12,7 @@ import { ServicesGrid } from "@/components/ServicesGrid";
 import { PriceEstimator } from "@/components/PriceEstimator";
 import { RotatingReviews } from "@/components/RotatingReviews";
 import { AreaDirectoryGrid } from "@/components/AreaDirectoryGrid";
+import { InteriorsTeaser } from "@/components/InteriorsTeaser";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { LiveProofToaster } from "@/components/LiveProofToaster";
@@ -75,6 +76,9 @@ export function HomePageClient() {
 
         {/* 4. Services Grid (Visual Cards with Real Photography) */}
         <ServicesGrid onOpenBooking={handleOpenBooking} />
+
+        {/* 4b. Interiors teaser (links to /interiors) */}
+        <InteriorsTeaser />
 
         {/* 5. Interactive Cost Estimator */}
         <PriceEstimator onOpenBooking={() => handleOpenBooking()} />

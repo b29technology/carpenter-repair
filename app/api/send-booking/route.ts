@@ -1,7 +1,19 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { buildBookingTelegramMessage, sendTelegramNotification } from "@/lib/telegram";
-import { bookingOptionsTotal, validateBooking, type BookingData } from "@/lib/booking-validation";
+import {
+  buildBookingTelegramMessage,
+  buildInteriorQuoteTelegramMessage,
+  sendTelegramNotification,
+} from "@/lib/telegram";
+import { buildInteriorQuoteEmail } from "@/lib/interior-quote-email";
+import {
+  bookingOptionsTotal,
+  getLeadType,
+  validateBooking,
+  validateInteriorQuote,
+  type BookingData,
+  type InteriorQuoteData,
+} from "@/lib/booking-validation";
 import { escapeHtml } from "@/lib/escape-html";
 import { createRateLimiter, getClientIp, isAllowedOrigin } from "@/lib/request-guard";
 
@@ -183,7 +195,9 @@ function buildEmail(b: BookingData, recipient: string) {
   return { subject, html, text };
 }
 
-async function sendEmail(b: BookingData): Promise<boolean> {
+type Lead = { kind: "booking"; data: BookingData } | { kind: "interior-quote"; data: InteriorQuoteData };
+
+async function sendEmail(lead: Lead): Promise<boolean> {
   const recipient = (process.env.NOTIFICATION_RECIPIENT_EMAIL || "").trim();
   const smtpUser = (process.env.SMTP_USER || "").trim();
   const smtpPass = (process.env.SMTP_PASS || "").trim().replace(/\s+/g, "");
@@ -206,7 +220,8 @@ async function sendEmail(b: BookingData): Promise<boolean> {
       socketTimeout: 15_000,
     });
 
-    const { subject, html, text } = buildEmail(b, recipient);
+    const { subject, html, text } =
+      lead.kind === "interior-quote" ? buildInteriorQuoteEmail(lead.data, recipient) : buildEmail(lead.data, recipient);
     await transporter.sendMail({
       from: { name: "Carpenter Repair Hyderabad", address: smtpUser },
       to: recipient,
@@ -222,9 +237,11 @@ async function sendEmail(b: BookingData): Promise<boolean> {
   }
 }
 
-async function sendTelegram(b: BookingData): Promise<boolean> {
+async function sendTelegram(lead: Lead): Promise<boolean> {
   try {
-    return await sendTelegramNotification(buildBookingTelegramMessage(b));
+    return await sendTelegramNotification(
+      lead.kind === "interior-quote" ? buildInteriorQuoteTelegramMessage(lead.data) : buildBookingTelegramMessage(lead.data)
+    );
   } catch (err) {
     console.error("[send-booking] Telegram delivery failed:", err);
     return false;
@@ -270,13 +287,27 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
-    const result = validateBooking(raw);
-    if (!result.ok) {
-      return fail(400, "Invalid booking details.", { fields: Object.keys(result.errors) });
+    const leadType = getLeadType(raw);
+    if (!leadType) {
+      return fail(400, "Invalid booking details.", { fields: ["leadType"] });
     }
 
-    const booking = result.data;
-    const [emailSent, telegramSent] = await Promise.all([sendEmail(booking), sendTelegram(booking)]);
+    let lead: Lead;
+    if (leadType === "interior-quote") {
+      const quote = validateInteriorQuote(raw);
+      if (!quote.ok) {
+        return fail(400, "Invalid quote details.", { fields: Object.keys(quote.errors) });
+      }
+      lead = { kind: "interior-quote", data: quote.data };
+    } else {
+      const result = validateBooking(raw);
+      if (!result.ok) {
+        return fail(400, "Invalid booking details.", { fields: Object.keys(result.errors) });
+      }
+      lead = { kind: "booking", data: result.data };
+    }
+
+    const [emailSent, telegramSent] = await Promise.all([sendEmail(lead), sendTelegram(lead)]);
 
     if (!emailSent && !telegramSent) {
       console.error("[send-booking] No notification channel succeeded for booking from", ip);

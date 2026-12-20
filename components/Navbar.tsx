@@ -466,6 +466,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               </div>
 
               <Link 
+                href="/interiors" 
+                className="text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
+              >
+                Interiors
+              </Link>
+
+              <Link 
                 href="/pricing" 
                 className="text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
               >
@@ -624,6 +631,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 View all 35+ Hyderabad areas →
               </Link>
 
+              <Link
+                href="/interiors"
+                className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                <span>Interiors &amp; Wooden Work</span>
+                <span className="text-[10px] font-bold text-[#C59B63]">Free site visit</span>
+              </Link>
               <Link
                 href="/pricing"
                 className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"

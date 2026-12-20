@@ -7,6 +7,7 @@
 
 import { escapeHtml } from "./escape-html";
 import type { TrackEventType } from "./analytics";
+import { INTERIOR_SCOPE_LABELS, type InteriorQuoteData } from "./booking-validation";
 
 export const TELEGRAM_MAX_CHARS = 3500;
 
@@ -205,4 +206,45 @@ export function buildClickEventTelegramMessage(data: UserClickEventData): string
   ];
 
   return lines.filter((l) => l !== null).join("\n").trim();
+}
+
+/**
+ * Formats an interior quote request (leadType "interior-quote") for Telegram.
+ * Expects already-validated data; every value is escaped and truncated.
+ */
+export function buildInteriorQuoteTelegramMessage(data: InteriorQuoteData): string {
+  const digits = String(data.phone ?? "").replace(/\D/g, "").slice(-10);
+  const validPhone = /^[6-9]\d{9}$/.test(digits);
+  const callLink = validPhone ? `tel:+91${digits}` : "";
+  const waLink = validPhone ? `https://wa.me/91${digits}` : "";
+  const scope = (Array.isArray(data.scope) ? data.scope : [])
+    .slice(0, 15)
+    .map((s) => INTERIOR_SCOPE_LABELS[s] ?? s);
+
+  const lines = [
+    `🏠 <b>NEW INTERIOR QUOTE REQUEST</b>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `👤 <b>Customer:</b> <code>${field(data.name, 60, "Customer")}</code>`,
+    `📱 <b>Phone:</b> <code>${validPhone ? `+91 ${digits}` : "Not provided"}</code>`,
+    `📍 <b>Area:</b> ${field(data.area, 100, "Hyderabad")}`,
+    `🏢 <b>Property:</b> ${field(data.propertyType, 40)}`,
+    `🪚 <b>Scope:</b> ${field(scope.join(", "), 600, "Not specified")}`,
+    `🔑 <b>Possession:</b> ${field(data.possession, 60)}`,
+    `🗓 <b>Timeline:</b> ${field(data.timeline, 60)}`,
+    `💼 <b>Customer budget:</b> ${field(data.budget, 40, "Not specified")}`,
+    `📝 <b>Message:</b> <i>"${field(data.message, 500, "None")}"</i>`,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🌐 <b>Page URL:</b> <code>${field(data.pageUrl || data.pagePath, 300, "/")}</code>`,
+    `🧭 <b>Referrer:</b> <code>${field(data.referrer, 300, "Direct / Internal")}</code>`,
+    `📱 <b>Device:</b> ${field(data.device, 60, "Browser")}`,
+    `📋 <b>Source:</b> <i>${field(data.source, 100, "Interior Quote Form")}</i>`,
+    `⏱ <b>Time:</b> ${escapeHtml(istTimestamp())}`,
+    ``,
+    [callLink ? `📞 <a href="${callLink}">Call Customer</a>` : "", waLink ? `💬 <a href="${waLink}">WhatsApp Chat</a>` : ""]
+      .filter(Boolean)
+      .join(" | "),
+  ];
+
+  return lines.join("\n").trim();
 }

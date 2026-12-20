@@ -11,6 +11,8 @@ interface FaqSectionProps {
   areaName?: string;
   /** Optional H2 text, e.g. "Door repair FAQs – Hyderabad". Defaults to "Frequently Asked Questions". */
   heading?: string;
+  /** Optional line under the heading (defaults to the repair-service subtitle). */
+  subtitle?: string;
 }
 
 /**
@@ -21,7 +23,8 @@ interface FaqSectionProps {
 export const FaqSection: React.FC<FaqSectionProps> = ({
   faqs,
   areaName = "Hyderabad",
-  heading
+  heading,
+  subtitle
 }) => {
   return (
     <section id="faqs" className="py-10 sm:py-12 bg-[#F9F6F0] border-b border-[#EFE8DD]">
@@ -43,7 +46,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             )}
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-[#5A5046]">
-            Clear answers about doorstep visits, genuine hardware replacement, warranty, and rates across {areaName}.
+            {subtitle ?? `Clear answers about doorstep visits, genuine hardware replacement, warranty, and rates across ${areaName}.`}
           </p>
         </div>
 

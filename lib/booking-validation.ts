@@ -56,6 +56,8 @@ export interface BookingOption {
 }
 
 export interface BookingData {
+  /** Repair bookings never set this (or set "booking"); interior quotes use InteriorQuoteData. */
+  leadType?: "booking";
   name: string;
   phone: string; // 10 digits, starts 6-9
   area: string;
@@ -248,4 +250,170 @@ export function validateBooking(raw: unknown): BookingValidationResult {
       options: options as BookingOption[],
     },
   };
+}
+
+/* -------------------------------------------------------------------------- */
+/* Interior quote requests (leadType "interior-quote")                         */
+/* -------------------------------------------------------------------------- */
+
+/** Which form a lead came from. Missing → "booking" (the doorstep repair form). */
+export type LeadType = "booking" | "interior-quote";
+
+/** Interior & Wooden Work pages (slug → short label). Keep in sync with data/interiors.ts. */
+export const INTERIOR_SCOPE_LABELS = {
+  "1bhk-interior-design": "1BHK Interiors",
+  "2bhk-interior-design": "2BHK Interiors",
+  "3bhk-interior-design": "3BHK Interiors",
+  "villa-interior-design": "Villa Interiors",
+  "modular-kitchen-design": "Modular Kitchen",
+  "wardrobe-design": "Wardrobes",
+  "tv-unit-design": "TV Unit",
+  "bedroom-interior-design": "Bedroom Interiors",
+  "living-room-interior-design": "Living Room Interiors",
+  "pooja-room-design": "Pooja Room",
+  "kids-room-study-design": "Kids Room & Study",
+  "wall-panelling-design": "Wall Panelling",
+  "custom-furniture": "Custom Furniture",
+  "office-interior-design": "Office Interiors",
+  "home-renovation-woodwork": "Renovation Woodwork",
+} as const;
+
+export type InteriorSlug = keyof typeof INTERIOR_SCOPE_LABELS;
+export const INTERIOR_SLUGS = Object.keys(INTERIOR_SCOPE_LABELS) as InteriorSlug[];
+
+export const isInteriorSlug = (value: unknown): value is InteriorSlug =>
+  typeof value === "string" && Object.prototype.hasOwnProperty.call(INTERIOR_SCOPE_LABELS, value);
+
+export const QUOTE_PROPERTY_TYPES = ["1 BHK", "2 BHK", "3 BHK", "4 BHK+", "Villa", "Office/Shop"] as const;
+export const QUOTE_POSSESSION_STATUSES = ["Ready", "Under construction", "Renovating existing home"] as const;
+export const QUOTE_TIMELINES = ["ASAP", "1–3 months", "3–6 months", "Just exploring"] as const;
+/** The customer's own approximate budget (optional) — not a price we quote. */
+export const QUOTE_BUDGETS = ["Under 2L", "2–5L", "5–10L", "10L+", "Not sure"] as const;
+export const QUOTE_AREA_MIN = 2;
+
+export interface InteriorQuoteData {
+  leadType: "interior-quote";
+  name: string;
+  phone: string; // 10 digits, starts 6-9
+  area: string;
+  propertyType: (typeof QUOTE_PROPERTY_TYPES)[number];
+  scope: InteriorSlug[];
+  possession: (typeof QUOTE_POSSESSION_STATUSES)[number];
+  timeline: (typeof QUOTE_TIMELINES)[number];
+  /** "" when the customer skipped it. */
+  budget: (typeof QUOTE_BUDGETS)[number] | "";
+  message: string;
+  source: string;
+  pageUrl: string;
+  pagePath: string;
+  referrer: string;
+  device: string;
+}
+
+export type InteriorQuoteField =
+  | "leadType"
+  | "name"
+  | "phone"
+  | "area"
+  | "propertyType"
+  | "scope"
+  | "possession"
+  | "timeline"
+  | "budget"
+  | "message";
+
+export type InteriorQuoteValidationResult =
+  | { ok: true; data: InteriorQuoteData }
+  | { ok: false; errors: Partial<Record<InteriorQuoteField, string>> };
+
+function pickEnum<T extends readonly string[]>(list: T, value: unknown): T[number] | null {
+  return typeof value === "string" && (list as readonly string[]).includes(value) ? (value as T[number]) : null;
+}
+
+/**
+ * Validates the optional-but-strict `scope` list: an array of 1–15 known interior slugs.
+ * Duplicates are dropped. Anything else → null.
+ */
+export function validateInteriorScope(value: unknown): InteriorSlug[] | null {
+  if (!Array.isArray(value) || value.length === 0 || value.length > INTERIOR_SLUGS.length) return null;
+  const out: InteriorSlug[] = [];
+  for (const item of value) {
+    if (!isInteriorSlug(item)) return null;
+    if (!out.includes(item)) out.push(item);
+  }
+  return out;
+}
+
+/** Full validation of an interior quote request (leadType must be "interior-quote"). */
+export function validateInteriorQuote(raw: unknown): InteriorQuoteValidationResult {
+  const input = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+  const errors: Partial<Record<InteriorQuoteField, string>> = {};
+
+  if (input.leadType !== "interior-quote") errors.leadType = "Invalid request.";
+
+  const nameErr = validateName(input.name);
+  if (nameErr) errors.name = nameErr;
+
+  const phone = normalizeIndianMobile(input.phone);
+  if (!phone) errors.phone = "Please enter a valid 10-digit Indian mobile number.";
+
+  const area = typeof input.area === "string" ? toText(input.area, 1000) : "";
+  if (area.length < QUOTE_AREA_MIN || area.length > FIELD_MAX) errors.area = "Please choose or enter your area.";
+
+  const propertyType = pickEnum(QUOTE_PROPERTY_TYPES, input.propertyType);
+  if (!propertyType) errors.propertyType = "Please choose a property type.";
+
+  const scope = validateInteriorScope(input.scope);
+  if (!scope) errors.scope = "Please choose at least one interior service.";
+
+  const possession = pickEnum(QUOTE_POSSESSION_STATUSES, input.possession);
+  if (!possession) errors.possession = "Please choose the possession status.";
+
+  const timeline = pickEnum(QUOTE_TIMELINES, input.timeline);
+  if (!timeline) errors.timeline = "Please choose when you want to start.";
+
+  let budget: InteriorQuoteData["budget"] = "";
+  if (input.budget !== undefined && input.budget !== null && input.budget !== "") {
+    const b = pickEnum(QUOTE_BUDGETS, input.budget);
+    if (b) budget = b;
+    else errors.budget = "Please choose a budget range or leave it blank.";
+  }
+
+  if (input.message !== undefined && input.message !== null && typeof input.message !== "string") {
+    errors.message = "Invalid message.";
+  } else {
+    const messageErr = validateNotes(input.message);
+    if (messageErr) errors.message = messageErr;
+  }
+
+  if (Object.keys(errors).length > 0) return { ok: false, errors };
+
+  return {
+    ok: true,
+    data: {
+      leadType: "interior-quote",
+      name: toText(input.name, NAME_MAX),
+      phone: phone as string,
+      area,
+      propertyType: propertyType as InteriorQuoteData["propertyType"],
+      scope: scope as InteriorSlug[],
+      possession: possession as InteriorQuoteData["possession"],
+      timeline: timeline as InteriorQuoteData["timeline"],
+      budget,
+      message: toText(input.message, NOTES_MAX, true),
+      source: toText(input.source, FIELD_MAX) || "Interior Quote Form",
+      pageUrl: sanitizePageUrl(input.pageUrl),
+      pagePath: toText(input.pagePath, 200),
+      referrer: toText(input.referrer, 300),
+      device: toText(input.device, 60),
+    },
+  };
+}
+
+/** Reads `leadType` from a raw payload: missing → "booking", unknown value → null (reject). */
+export function getLeadType(raw: unknown): LeadType | null {
+  const v = raw && typeof raw === "object" ? (raw as Record<string, unknown>).leadType : undefined;
+  if (v === undefined || v === null || v === "booking") return "booking";
+  if (v === "interior-quote") return "interior-quote";
+  return null;
 }
