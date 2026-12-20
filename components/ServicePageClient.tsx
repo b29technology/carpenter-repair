@@ -168,7 +168,6 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                   <Star className="w-3 h-3 fill-[#C59B63] text-[#C59B63]" />
                   <span>{sku.rating.toFixed(2)}</span>
                 </div>
-                {sku.reviewsCount && <span className="text-[#8A7D71] text-[11px]">({sku.reviewsCount})</span>}
               </div>
             )}
 
