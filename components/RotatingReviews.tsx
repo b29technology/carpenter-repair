@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { ReviewItem } from "@/data/testimonials";
+import { getAvatarForName } from "@/data/reviewsMaster";
 import { 
   Star, 
   CheckCircle2, 
@@ -21,14 +22,7 @@ interface RotatingReviewsProps {
   areaName?: string;
 }
 
-const REAL_AVATARS = [
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop"
-];
+
 
 const PAGE_SIZE = 6;
 
@@ -173,7 +167,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full overflow-hidden relative border border-[#C59B63]">
                     <Image
-                      src={activeReview.avatarUrl ?? REAL_AVATARS[featuredIndex % REAL_AVATARS.length]}
+                      src={activeReview.avatarUrl ?? getAvatarForName(activeReview.name)}
                       alt={activeReview.name}
                       fill
                       sizes="40px"
@@ -223,7 +217,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
         )}
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {visibleReviews.map((review, idx) => (
+          {visibleReviews.map((review) => (
             <div
               key={review.id}
               className="bg-white p-5 rounded-2xl border border-[#EFE8DD] shadow-2xs flex flex-col justify-between"
@@ -245,7 +239,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
               <div className="mt-4 pt-2.5 border-t border-[#EFE8DD] flex items-center gap-2">
                 <div className="w-7 h-7 rounded-full overflow-hidden relative border border-[#C59B63]">
                   <Image
-                    src={review.avatarUrl ?? REAL_AVATARS[(idx + 1) % REAL_AVATARS.length]}
+                    src={review.avatarUrl ?? getAvatarForName(review.name)}
                     alt={review.name}
                     fill
                     sizes="28px"

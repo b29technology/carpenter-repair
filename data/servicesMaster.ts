@@ -53,7 +53,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Door repair in Hyderabad from ₹100: swollen door planing, hinge & lock fixing, sliding door rollers, new door fitting. 30-day guarantee. Book a carpenter now.",
     iconName: "DoorOpen",
     startingPrice: "₹100",
-    heroImage: "/images/carpentry/wooden-door-combo.webp",
+    heroImage: "/images/hero/cat-door.webp",
     description: "Whether your wooden main door scrapes the tile flooring during monsoon, the mortise lock latch is jammed, or you need heavy sliding door rollers replaced, our certified Hyderabad carpenters arrive in 30 minutes with genuine replacement hardware.",
     highIntentKeywords: [
       "door carpenter near me",
@@ -329,7 +329,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Wardrobe & cupboard repair in Hyderabad from ₹100. Sliding door tracks, soft-close hinges, drawer channels & locks fixed at home. 30-day guarantee. Book now.",
     iconName: "Archive",
     startingPrice: "₹100",
-    heroImage: "/images/carpentry/cupboard-combo.webp",
+    heroImage: "/images/hero/cat-wardrobe.webp",
     description: "From stuck 3-door sliding wardrobes and drooping hydraulic soft-close hinges to bent telescopic drawer channels and damaged cupboard locks, our Hyderabad carpenters restore bedroom woodwork flawlessly.",
     highIntentKeywords: [
       "wardrobe carpenter near me",
@@ -552,7 +552,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Mirror installation in Hyderabad from ₹150; wall art, clocks & photo frames from ₹100. Laser-levelled, tile-safe drilling. 30-day guarantee. Book a carpenter.",
     iconName: "Maximize2",
     startingPrice: "₹100",
-    heroImage: "/images/carpentry/decor-combo.webp",
+    heroImage: "/images/hero/cat-decor.webp",
     description: "Hang your artwork, heavy vanity mirrors, photo frames, and ceiling swings securely with laser-guided precision and specialized porcelain tile drill bits across Hyderabad homes.",
     highIntentKeywords: [
       "mirror installation carpenter near me",
@@ -715,7 +715,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Shelf installation in Hyderabad from ₹100. Floating shelves, wall cabinets, TV unit & microwave bracket mounting by carpenters. Book a doorstep visit now.",
     iconName: "LayoutGrid",
     startingPrice: "₹100",
-    heroImage: "/images/carpentry/shelf-installation.webp",
+    heroImage: "/images/hero/cat-shelf.webp",
     description: "Maximize your vertical storage with perfectly leveled floating wall shelves, modular display cabinets, and sleek floating TV entertainment centers across Hyderabad.",
     highIntentKeywords: [
       "carpenter to build shelves near me",
@@ -894,7 +894,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Modular kitchen repair in Hyderabad from ₹200. Tandem drawers, lift-up flaps, wire baskets & water-damaged sink cabinets fixed. 30-day guarantee. Book now.",
     iconName: "Utensils",
     startingPrice: "₹200",
-    heroImage: "/images/carpentry/tandem-box-repair.webp",
+    heroImage: "/images/hero/cat-kitchen.webp",
     description: "Restore smooth functioning to your kitchen. We repair sagging wall cabinets, misaligned soft-close tandem boxes, overhead lift gas jacks, and water-damaged sink bases across Hyderabad.",
     highIntentKeywords: [
       "modular kitchen carpenter near me",
@@ -1073,7 +1073,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Furniture repair in Hyderabad from ₹300. Hydraulic bed gas springs, sofa frames, sagging beds & loose dining chairs fixed at home. 30-day guarantee. Book now.",
     iconName: "Armchair",
     startingPrice: "₹300",
-    heroImage: "/images/carpentry/hydraulic-bed-gas-spring.webp",
+    heroImage: "/images/hero/cat-furniture-repair.webp",
     description: "From hydraulic storage beds that won't lift to creaking dining chairs, loose mortise joints, sagging bed bases and broken sofa frames, our craftsmen repair your existing furniture at home across Hyderabad.",
     highIntentKeywords: [
       "furniture repair near me",
@@ -1233,7 +1233,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Wall drilling in Hyderabad from ₹150, TV wall mount from ₹349. Curtain rods, cloth hangers & pooja mandir fitting, dust-free. Call or book a carpenter now.",
     iconName: "Hammer",
     startingPrice: "₹150",
-    heroImage: "/images/carpentry/precision-wall-drilling.webp",
+    heroImage: "/images/hero/cat-drilling.webp",
     description: "Clean, dust-free precision drilling into reinforced concrete, brick, and AAC blocks using rotary hammer drills with vacuum collars across Hyderabad.",
     highIntentKeywords: [
       "carpenter for drilling near me",
@@ -1392,7 +1392,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Wood polishing in Hyderabad from ₹500. Teak main door PU polish, dining table refinishing, French polish & scratch repair at home. Book a carpenter now.",
     iconName: "Sparkles",
     startingPrice: "₹500",
-    heroImage: "/images/carpentry/teak-main-door-pu-polish.webp",
+    heroImage: "/images/hero/cat-polish.webp",
     description: "Restore aged, scratched, or sun-faded teakwood doors and dining tables to showroom luster with French spirit polish, melamine, or luxury Italian PU finishes across Hyderabad.",
     highIntentKeywords: [
       "polish carpenter near me",
@@ -1551,7 +1551,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     metaDescription: "Furniture assembly in Hyderabad from ₹199. Beds, wardrobes, dining & study tables from IKEA, Pepperfry & HomeTown assembled at home. Book a carpenter now.",
     iconName: "Package",
     startingPrice: "₹199",
-    heroImage: "/images/carpentry/furniture-assembly-hero.webp",
+    heroImage: "/images/hero/cat-assembly.webp",
     description: "Professional flat-pack and knock-down furniture assembly at your doorstep in Hyderabad. From single beds to 4-door wardrobes, modular study tables to extendable dining sets — our carpenters bring all tools, read every manual, and leave zero loose bolts.",
     highIntentKeywords: [
       "furniture assembly near me",

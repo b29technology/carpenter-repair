@@ -33,6 +33,7 @@ export default function ServicesHubPage() {
       />
       <SiteShell>
         <PageHeader
+          image={{ src: "/images/hero/page-services.webp", alt: "Carpentry tools, hinges, locks and drawer channels used by Carpenter Repair" }}
           crumbs={[
             { name: "Home", href: "/" },
             { name: "Services", href: "/services" },

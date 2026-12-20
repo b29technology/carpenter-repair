@@ -58,6 +58,7 @@ export default function AboutPage() {
       />
       <SiteShell>
         <PageHeader
+          image={{ src: "/images/hero/page-about.webp", alt: "Carpenter Repair technicians with tool bags at a Hyderabad apartment" }}
           crumbs={[
             { name: "Home", href: "/" },
             { name: "About Us", href: "/about" },

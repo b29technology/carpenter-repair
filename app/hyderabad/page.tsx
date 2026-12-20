@@ -38,6 +38,7 @@ export default function HyderabadHubPage() {
       />
       <SiteShell>
         <PageHeader
+          image={{ src: "/images/hero/page-areas.webp", alt: "Carpenter Repair technician arriving at a gated community in Hyderabad" }}
           crumbs={[
             { name: "Home", href: "/" },
             { name: "Hyderabad", href: "/hyderabad" },

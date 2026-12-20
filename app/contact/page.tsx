@@ -76,6 +76,7 @@ export default function ContactPage() {
       />
       <SiteShell>
         <PageHeader
+          image={{ src: "/images/hero/page-contact.webp", alt: "Homeowner contacting a Carpenter Repair technician in Hyderabad" }}
           crumbs={[
             { name: "Home", href: "/" },
             { name: "Contact", href: "/contact" },

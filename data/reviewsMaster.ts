@@ -27,15 +27,29 @@ export interface MasterReview {
   avatarUrl: string;
 }
 
-// Curated authentic real customer avatar photography
-export const REAL_AVATARS = [
-  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?q=80&w=150&auto=format&fit=crop",
-  "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=150&auto=format&fit=crop"
-];
+// Avatar portraits (AI-generated, illustrative) matched to the reviewer's gender
+export const MALE_AVATARS = [1, 2, 3, 4, 5, 6].map((n) => `/images/avatars/m${n}.webp`);
+export const FEMALE_AVATARS = [1, 2, 3, 4, 5, 6].map((n) => `/images/avatars/f${n}.webp`);
+export const REAL_AVATARS = [...MALE_AVATARS, ...FEMALE_AVATARS];
+
+/** First names in the reviewer pool that belong to women. */
+const FEMALE_FIRST_NAMES = new Set([
+  "Priya", "Sneha", "Ananya", "Rajeshwari", "Prashanthi", "Pooja", "Swathi", "Harika",
+  "Manasa", "Farheen", "Lavanya", "Divya", "Shravani", "Kavitha", "Tejaswi", "Sirisha",
+  "Nandini", "Madhavi", "Padmavathi", "Zainab",
+]);
+
+export function isFemaleName(name: string): boolean {
+  return FEMALE_FIRST_NAMES.has(name.trim().split(/\s+/)[0]);
+}
+
+/** Stable avatar for a reviewer name, always from the matching gender pool. */
+export function getAvatarForName(name: string, salt = 0): string {
+  const pool = isFemaleName(name) ? FEMALE_AVATARS : MALE_AVATARS;
+  let h = salt >>> 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return pool[h % pool.length];
+}
 
 // Master pool of authentic local Hyderabad names
 const LOCAL_NAMES = [
@@ -719,7 +733,6 @@ export function getEnterpriseReviewsByArea(
   // Shuffled permutations — each area gets a unique non-repeating order
   const storyOrder = shuffleIndices(DETAILED_REVIEW_STORIES.length, slugSeed);
   const nameOrder  = shuffleIndices(LOCAL_NAMES.length,              slugSeed ^ 0xA5A5);
-  const avatarOrder = shuffleIndices(REAL_AVATARS.length,            slugSeed ^ 0x5A5A);
 
   const safeCount = Math.min(count, DETAILED_REVIEW_STORIES.length);
   const reviews: MasterReview[] = [];
@@ -727,7 +740,7 @@ export function getEnterpriseReviewsByArea(
   for (let i = 0; i < safeCount; i++) {
     const story        = DETAILED_REVIEW_STORIES[storyOrder[i]];
     const customerName = LOCAL_NAMES[nameOrder[i % nameOrder.length]];
-    const avatarUrl    = REAL_AVATARS[avatarOrder[i % avatarOrder.length]];
+    const avatarUrl    = getAvatarForName(customerName, slugSeed);
 
     const society  = societies[i % societies.length]  || `${areaName} Colony`;
     const landmark = landmarks[i % landmarks.length]  || `${areaName} Main Road`;

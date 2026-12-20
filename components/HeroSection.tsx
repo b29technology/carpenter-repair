@@ -34,6 +34,8 @@ interface HeroSectionProps {
   responseTime?: string;
   landmarks?: string[];
   onOpenBooking?: () => void;
+  /** Optional photo for the hero mini feature (defaults to the homepage photo). */
+  heroImage?: { src: string; alt: string };
 }
 
 /**
@@ -66,6 +68,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   subtitle,
   areaName,
   responseTime = "30 Mins",
+  heroImage = { src: "/images/hero/carpenter-at-work.webp", alt: "Carpenter repairing furniture at a home in Hyderabad" },
 }) => {
   // Comprehensive Booking Form State
   const [formData, setFormData] = useState(() => ({
@@ -234,7 +237,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <div className="flex -space-x-1.5">
                 <div className="w-6 h-6 rounded-full border border-white overflow-hidden relative">
                   <Image 
-                    src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=120&auto=format&fit=crop" 
+                    src="/images/avatars/f1.webp" 
                     alt="" 
                     fill 
                     sizes="24px"
@@ -243,7 +246,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </div>
                 <div className="w-6 h-6 rounded-full border border-white overflow-hidden relative">
                   <Image 
-                    src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop" 
+                    src="/images/avatars/m1.webp" 
                     alt="" 
                     fill 
                     sizes="24px"
@@ -302,8 +305,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Workshop Photo Mini Feature */}
             <div className="relative rounded-2xl overflow-hidden shadow-xs border border-[#EFE8DD] aspect-[16/7] hidden sm:block">
               <Image
-                src="/images/hero/carpenter-at-work.webp"
-                alt="Carpenter repairing furniture at a home in Hyderabad"
+                src={heroImage.src}
+                alt={heroImage.alt}
                 fill
                 loading="eager"
                 fetchPriority="high"

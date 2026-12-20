@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 
@@ -164,6 +165,17 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
                 </a>
               </div>
 
+            </div>
+
+            <div className="mt-10 max-w-5xl mx-auto relative rounded-3xl overflow-hidden shadow-lg border border-[#EFE8DD] aspect-16/9 sm:aspect-[16/7] bg-white">
+              <Image
+                src="/images/hero/page-pricing.webp"
+                alt="Carpenter explaining a fixed-price quote to a Hyderabad homeowner"
+                fill
+                preload
+                className="object-cover"
+                sizes="(max-width: 1024px) 100vw, 1024px"
+              />
             </div>
           </div>
         </section>

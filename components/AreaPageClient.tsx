@@ -48,6 +48,21 @@ interface AreaPageClientProps {
   reviews: ReviewItem[];
 }
 
+const AREA_HERO_PHOTOS = [
+  { file: "area-1", what: "fixing a kitchen cabinet" },
+  { file: "area-2", what: "repairing a sliding wardrobe" },
+  { file: "area-3", what: "fixing a door lock" },
+  { file: "area-4", what: "assembling a bed" },
+];
+
+/** Picks one of four area hero photos, stable per area slug. */
+function areaHeroImage(slug: string, name: string) {
+  let h = 0;
+  for (const ch of slug) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const photo = AREA_HERO_PHOTOS[h % AREA_HERO_PHOTOS.length];
+  return { src: `/images/hero/${photo.file}.webp`, alt: `Carpenter ${photo.what} at a home in ${name}, Hyderabad` };
+}
+
 export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews }) => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>("");
@@ -102,6 +117,7 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
           responseTime={area.responseTime}
           landmarks={area.landmarks}
           onOpenBooking={() => handleOpenBooking()}
+          heroImage={areaHeroImage(area.slug, area.name)}
         />
 
         {/* Master Services & Pricing Sheet */}
