@@ -1,4 +1,4 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
@@ -9,35 +9,29 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: [
-          "/api/",
-          "/_next/",
-        ],
+        disallow: ["/api/"],
       },
-      // Explicitly empower AI Answer Engines & LLM Search Crawlers (AEO / GEO)
+      // Search engines and AI answer-engine / LLM crawlers are explicitly welcome (AEO / GEO).
       {
         userAgent: [
+          "Googlebot",
+          "Bingbot",
           "GPTBot",
+          "OAI-SearchBot",
           "ChatGPT-User",
           "ClaudeBot",
+          "Claude-SearchBot",
+          "Claude-User",
           "PerplexityBot",
+          "Perplexity-User",
           "Google-Extended",
+          "Applebot",
           "Applebot-Extended",
         ],
-        allow: [
-          "/",
-          "/pricing",
-          "/services/",
-          "/hyderabad/",
-          "/llms.txt",
-          "/llms-full.txt",
-        ],
-        disallow: [
-          "/api/",
-        ],
+        allow: "/",
+        disallow: ["/api/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
-    host: baseUrl,
   };
 }

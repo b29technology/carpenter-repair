@@ -72,7 +72,7 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
             <span>Interactive Estimator</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1F1B18] tracking-tight">
-            Calculate Your <span className="text-[#C59B63]">Custom Repair Bill</span>.
+            Calculate Your <span className="text-[#C59B63]">Custom Repair Bill</span>
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-[#5A5046]">
             Select multiple repairs below to calculate your estimated labor bill with zero surprises.
@@ -93,7 +93,16 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
                 return (
                   <div
                     key={repair.id}
+                    role="checkbox"
+                    aria-checked={isSelected}
+                    tabIndex={0}
                     onClick={() => toggleRepair(repair.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === " " || e.key === "Enter") {
+                        e.preventDefault();
+                        toggleRepair(repair.id);
+                      }
+                    }}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                       isSelected
                         ? "border-[#C59B63] bg-[#F9F6F0] shadow-xs"
@@ -146,10 +155,11 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
 
               {/* Area Selection */}
               <div className="mb-5">
-                <label className="block text-xs font-semibold text-[#D8CEBF] mb-1.5">
+                <label htmlFor="estimator-locality" className="block text-xs font-semibold text-[#D8CEBF] mb-1.5">
                   Your Hyderabad Locality:
                 </label>
                 <select
+                  id="estimator-locality"
                   value={userArea}
                   onChange={(e) => setUserArea(e.target.value)}
                   className="w-full px-3 py-2.5 rounded-xl bg-[#2D2621] border border-[#4A3E35] text-xs font-medium text-white focus:outline-hidden focus:ring-2 focus:ring-[#C59B63]"

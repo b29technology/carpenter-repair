@@ -1,7 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { AreaData } from "@/data/areas";
+import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { ReviewItem } from "@/data/testimonials";
 
 // Components
@@ -18,14 +20,28 @@ import { MobileStickyBar } from "@/components/MobileStickyBar";
 import { BookingModal } from "@/components/BookingModal";
 import { 
   MapPin, 
-  ShieldCheck, 
   Clock, 
   AlertCircle, 
   CheckCircle2, 
   Building2, 
-  Phone
+  Phone,
+  ChevronRight,
+  Wrench
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+
+/** Short, natural anchor-text labels for each service page (fallback: shortTitle). */
+const SERVICE_LINK_LABELS: Record<string, string> = {
+  "door-repair-and-installation": "Door repair",
+  "wardrobe-and-cupboard-repair": "Wardrobe & cupboard repair",
+  "decor-mirror-installation": "Mirror & décor fitting",
+  "shelf-and-cabinet-installation": "Shelf & TV unit installation",
+  "modular-kitchen-cabinets": "Modular kitchen repair",
+  "furniture-assembly-and-repair": "Furniture repair",
+  "general-woodwork-and-drilling": "Drilling & wall mounting",
+  "wood-polishing-and-refurbishing": "Wood polishing",
+  "furniture-assembly": "Furniture assembly"
+};
 
 interface AreaPageClientProps {
   area: AreaData;
@@ -52,15 +68,36 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
       <Navbar onOpenBooking={() => handleOpenBooking()} />
 
       <main className="flex-1">
+
+        {/* Breadcrumb Navigation */}
+        <div className="bg-white border-b border-[#EFE8DD] py-2.5">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav aria-label="Breadcrumb">
+              <ol className="flex items-center gap-2 text-xs text-[#8A7D71]">
+                <li>
+                  <Link href="/" className="hover:text-[#C59B63] transition-colors">Home</Link>
+                </li>
+                <li aria-hidden="true"><ChevronRight className="w-3 h-3 text-[#C59B63]" /></li>
+                <li>
+                  <Link href="/hyderabad" className="hover:text-[#C59B63] transition-colors">Hyderabad</Link>
+                </li>
+                <li aria-hidden="true"><ChevronRight className="w-3 h-3 text-[#C59B63]" /></li>
+                <li>
+                  <span aria-current="page" className="font-bold text-[#1F1B18]">{area.name}</span>
+                </li>
+              </ol>
+            </nav>
+          </div>
+        </div>
         
         {/* Localized Hero Section with Form Above the Fold */}
         <HeroSection
           title={
             <>
-              Modern Carpentry in <span className="text-[#C59B63]">{area.name}</span>, Hyderabad.
+              Carpenter in <span className="text-[#C59B63]">{area.name}</span>, Hyderabad
             </>
           }
-          subtitle={`Verified doorstep carpenter repair service across ${area.name} (Pin ${area.pincode}). 25-35 minute doorstep arrival for sliding wardrobes, door repairs, modular kitchen tandem drawers, and lock fitting.`}
+          subtitle={`Doorstep carpenter for ${area.name} (PIN ${area.pincode}) – door repair, sliding wardrobes, modular kitchen drawers and lock fitting, usually at your door in ${area.responseTime}.`}
           areaName={area.name}
           responseTime={area.responseTime}
           landmarks={area.landmarks}
@@ -68,7 +105,7 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
         />
 
         {/* Master Services & Pricing Sheet */}
-        <ServicesPricingSheet onOpenBooking={handleOpenBooking} areaName={area.name} />
+        <ServicesPricingSheet onOpenBooking={handleOpenBooking} areaName={area.name} compact />
 
         {/* Anti-Doorway Unique Localized Information Module */}
         <section className="py-10 sm:py-12 bg-white border-b border-[#EFE8DD]">
@@ -89,7 +126,7 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
                     </h2>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#5A5046] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#5A5046] leading-relaxed whitespace-pre-line">
                     {area.uniqueDescription}
                   </p>
 
@@ -123,6 +160,34 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
                         </div>
                       ))}
                     </div>
+                  </div>
+
+                  {/* In-body links to the main service pages */}
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A7D71] mb-2 flex items-center gap-1.5">
+                      <Wrench className="w-3.5 h-3.5 text-[#C59B63]" />
+                      Carpenter Services Available in {area.name}:
+                    </h3>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      {CARPENTER_SERVICES_MASTER.map((svc) => (
+                        <li key={svc.slug}>
+                          <Link
+                            href={`/services/${svc.slug}`}
+                            className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white border border-[#EFE8DD] text-xs font-semibold text-[#1F1B18] hover:border-[#C59B63] hover:text-[#C59B63] transition-colors"
+                          >
+                            <span>{SERVICE_LINK_LABELS[svc.slug] || svc.shortTitle} in {area.name}</span>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#C59B63] shrink-0" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="mt-3 text-xs text-[#5A5046]">
+                      Same fixed rates as the rest of Hyderabad – see the{" "}
+                      <Link href="/pricing" className="font-bold text-[#C59B63] hover:underline">
+                        full carpenter price list
+                      </Link>
+                      .
+                    </p>
                   </div>
 
                 </div>
@@ -194,11 +259,12 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
         {/* Area Directory for Cross-Navigation */}
         <AreaDirectoryGrid 
           currentAreaSlug={area.slug} 
-          title={`Other Localities Near ${area.name} We Serve`}
+          nearbyLimit={6}
+          title={`Other Localities Near ${area.name}`}
         />
 
         {/* Area Specific Localized FAQs */}
-        <FaqSection faqs={area.localFaqs} areaName={area.name} />
+        <FaqSection faqs={area.localFaqs} areaName={area.name} heading={`Carpenter in ${area.name} – FAQs`} />
 
       </main>
 

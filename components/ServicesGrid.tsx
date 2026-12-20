@@ -61,8 +61,8 @@ const QUICK_SERVICE_LINKS = [
   { label: "Drilling & Mounting", slug: "general-woodwork-and-drilling" },
 ];
 
+// onOpenBooking stays in the props interface for API compatibility; this section only links out.
 export const ServicesGrid: React.FC<ServicesGridProps> = ({
-  onOpenBooking,
   areaName
 }) => {
   return (
@@ -76,7 +76,7 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
             <span>How It Works</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1F1B18] tracking-tight">
-            Carpenter at Your Door in <span className="text-[#C59B63]">3 Simple Steps</span>.
+            Carpenter at Your Door in <span className="text-[#C59B63]">3 Simple Steps</span>
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-[#5A5046]">
             Book online or by phone. Our certified carpenter arrives within 30 minutes across {areaName || "Hyderabad"} with all tools and hardware needed.
@@ -160,6 +160,11 @@ export const ServicesGrid: React.FC<ServicesGridProps> = ({
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#8A7D71] group-hover:text-[#C59B63] transition-colors" />
               </Link>
             ))}
+          </div>
+          <div className="mt-4 text-center">
+            <Link href="/services" className="text-xs font-bold text-[#C59B63] hover:underline">
+              View all carpentry services →
+            </Link>
           </div>
         </div>
 

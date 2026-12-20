@@ -5,6 +5,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES } from "@/data/services";
+import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { trackUserAction } from "@/lib/analytics";
 import { 
   Phone, 
@@ -47,6 +48,14 @@ interface ServiceGroup {
   services: ServiceNavSubItem[];
 }
 
+/** "From ₹X" label using the real lowest SKU price of a service (keeps menu prices in sync with the rate card). */
+function fromPrice(slug: string, fallback: string): string {
+  const svc = CARPENTER_SERVICES_MASTER.find((s) => s.slug === slug);
+  if (!svc || svc.skus.length === 0) return fallback;
+  const min = Math.min(...svc.skus.map((s) => s.numericPrice));
+  return `From ₹${min.toLocaleString("en-IN")}`;
+}
+
 const SERVICE_GROUPS: ServiceGroup[] = [
   {
     title: "Flat-Pack & Mounting",
@@ -58,21 +67,21 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         name: "Furniture Assembly",
         desc: "Beds, wardrobes, dining, IKEA & Wakefit",
         badge: "POPULAR",
-        price: "From ₹199",
+        price: fromPrice("furniture-assembly", "From ₹199"),
         icon: Package,
       },
       {
         slug: "shelf-and-cabinet-installation",
         name: "Shelf & Cabinet Install",
         desc: "TV wall units, floating shelves & cabinets",
-        price: "From ₹149",
+        price: fromPrice("shelf-and-cabinet-installation", "From ₹149"),
         icon: LayoutGrid,
       },
       {
         slug: "decor-mirror-installation",
         name: "Décor & Mirror Hanging",
         desc: "Heavy mirrors, art frames & curtain rods",
-        price: "From ₹129",
+        price: fromPrice("decor-mirror-installation", "From ₹129"),
         icon: Maximize2,
       },
     ],
@@ -87,21 +96,21 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         name: "Wooden Door Services",
         desc: "Locks, planing swollen doors & hinges",
         badge: "TOP RATED",
-        price: "From ₹100",
+        price: fromPrice("door-repair-and-installation", "From ₹100"),
         icon: DoorOpen,
       },
       {
         slug: "wardrobe-and-cupboard-repair",
         name: "Wardrobe & Cupboard",
         desc: "Sliding channels, hydraulic hinges & drawers",
-        price: "From ₹149",
+        price: fromPrice("wardrobe-and-cupboard-repair", "From ₹149"),
         icon: Archive,
       },
       {
         slug: "modular-kitchen-cabinets",
         name: "Modular Kitchen Repair",
         desc: "Tandem baskets, lift-up shutters & alignment",
-        price: "From ₹249",
+        price: fromPrice("modular-kitchen-cabinets", "From ₹249"),
         icon: Utensils,
       },
     ],
@@ -115,21 +124,21 @@ const SERVICE_GROUPS: ServiceGroup[] = [
         slug: "furniture-assembly-and-repair",
         name: "Furniture & Bed Repair",
         desc: "Loose joints, squeaky beds, table legs",
-        price: "From ₹199",
+        price: fromPrice("furniture-assembly-and-repair", "From ₹199"),
         icon: Armchair,
       },
       {
         slug: "general-woodwork-and-drilling",
         name: "Drilling & Minor Woodwork",
         desc: "SDS concrete drilling & heavy wall anchors",
-        price: "From ₹99",
+        price: fromPrice("general-woodwork-and-drilling", "From ₹99"),
         icon: Hammer,
       },
       {
         slug: "wood-polishing-and-refurbishing",
         name: "Polishing & Refurbishing",
         desc: "PU, Melamine & Teak wood rejuvenation",
-        price: "From ₹499",
+        price: fromPrice("wood-polishing-and-refurbishing", "From ₹499"),
         icon: Sparkles,
       },
     ],
@@ -148,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
         <div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-white/80" /> Mon - Sun : 8:00 AM - 9:30 PM
+              <Clock className="w-3.5 h-3.5 text-white/80" /> {siteConfig.workingHours}
             </span>
             <span className="hidden md:flex items-center gap-1.5 text-white/90">
               <MapPin className="w-3.5 h-3.5 text-white/80" /> Hyderabad & Secunderabad Central Hubs
@@ -201,7 +210,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               </Link>
 
               <Link 
-                href="/#about" 
+                href="/about" 
                 className="text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
               >
                 About Us
@@ -216,17 +225,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 }}
                 onMouseLeave={() => setIsServicesDropdownOpen(false)}
               >
-                <button 
-                  onClick={() => {
-                    setIsServicesDropdownOpen(!isServicesDropdownOpen);
-                    setIsAreaDropdownOpen(false);
-                  }}
-                  className="flex items-center gap-1.5 text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors py-2 cursor-pointer focus:outline-none"
-                  aria-expanded={isServicesDropdownOpen}
-                >
-                  <span>Services</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-[#8A7D71] transition-transform duration-200 ${isServicesDropdownOpen ? "rotate-180 text-[#C59B63]" : ""}`} />
-                </button>
+                <div className="flex items-center gap-1.5 text-sm font-semibold text-[#5A5046] py-2">
+                  <Link href="/services" className="hover:text-[#C59B63] transition-colors">
+                    Services
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsServicesDropdownOpen(!isServicesDropdownOpen);
+                      setIsAreaDropdownOpen(false);
+                    }}
+                    className="cursor-pointer focus:outline-none"
+                    aria-expanded={isServicesDropdownOpen}
+                    aria-label="Show services menu"
+                  >
+                    <ChevronDown className={`w-3.5 h-3.5 text-[#8A7D71] transition-transform duration-200 ${isServicesDropdownOpen ? "rotate-180 text-[#C59B63]" : ""}`} />
+                  </button>
+                </div>
 
                 {isServicesDropdownOpen && (
                   <div 
@@ -244,7 +259,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                           Carpentry & Woodwork Catalog
                         </span>
                         <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FAF6F0] text-[#8A7D71] border border-[#EFE8DD]">
-                          9 Specialized Hubs
+                          {CARPENTER_SERVICES_MASTER.length} Service Categories
                         </span>
                       </div>
 
@@ -342,6 +357,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
                       <div className="flex items-center gap-3">
                         <Link
+                          href="/services"
+                          onClick={() => setIsServicesDropdownOpen(false)}
+                          className="text-xs font-bold text-[#C59B63] hover:text-[#B58A52] flex items-center gap-1 hover:underline"
+                        >
+                          <span>All Services</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
                           href="/pricing"
                           onClick={() => setIsServicesDropdownOpen(false)}
                           className="text-xs font-bold text-[#C59B63] hover:text-[#B58A52] flex items-center gap-1 hover:underline"
@@ -364,17 +387,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 }}
                 onMouseLeave={() => setIsAreaDropdownOpen(false)}
               >
-                <button 
-                  onClick={() => {
-                    setIsAreaDropdownOpen(!isAreaDropdownOpen);
-                    setIsServicesDropdownOpen(false);
-                  }}
-                  className="flex items-center gap-1 text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors py-2 cursor-pointer focus:outline-none"
-                  aria-expanded={isAreaDropdownOpen}
-                >
-                  <MapPin className="w-3.5 h-3.5 text-[#C59B63]" />
-                  Hyderabad Areas <ChevronDown className={`w-3.5 h-3.5 text-[#8A7D71] transition-transform duration-200 ${isAreaDropdownOpen ? "rotate-180 text-[#C59B63]" : ""}`} />
-                </button>
+                <div className="flex items-center gap-1 text-sm font-semibold text-[#5A5046] py-2">
+                  <Link href="/hyderabad" className="flex items-center gap-1 hover:text-[#C59B63] transition-colors">
+                    <MapPin className="w-3.5 h-3.5 text-[#C59B63]" />
+                    Hyderabad Areas
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsAreaDropdownOpen(!isAreaDropdownOpen);
+                      setIsServicesDropdownOpen(false);
+                    }}
+                    className="cursor-pointer focus:outline-none"
+                    aria-expanded={isAreaDropdownOpen}
+                    aria-label="Show areas menu"
+                  >
+                    <ChevronDown className={`w-3.5 h-3.5 text-[#8A7D71] transition-transform duration-200 ${isAreaDropdownOpen ? "rotate-180 text-[#C59B63]" : ""}`} />
+                  </button>
+                </div>
 
                 {isAreaDropdownOpen && (
                   <div className="absolute top-full -left-20 w-[520px] bg-white rounded-2xl shadow-xl border border-[#EFE8DD] p-4 grid grid-cols-3 gap-2 z-50">
@@ -395,11 +425,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                     ))}
                     <div className="col-span-3 pt-2 text-center border-t border-[#EFE8DD]">
                       <Link 
-                        href="/#areas" 
+                        href="/hyderabad" 
                         className="text-xs font-bold text-[#C59B63] hover:underline"
                         onClick={() => setIsAreaDropdownOpen(false)}
                       >
-                        Explore All 25+ Hyderabad Localities →
+                        Explore All 35+ Hyderabad Localities →
                       </Link>
                     </div>
                   </div>
@@ -437,8 +467,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                   <Phone className="w-3.5 h-3.5" />
                   <span>{siteConfig.phone}</span>
                 </span>
-                <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white text-[10px] font-bold">
-                  24/7
+                <span className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center text-white" aria-hidden="true">
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </a>
             </div>
@@ -482,11 +512,18 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 Home
               </Link>
               <Link
-                href="/#about"
+                href="/about"
                 className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 About Us
+              </Link>
+              <Link
+                href="/services"
+                className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                All Services
               </Link>
 
               {/* Mobile Services Section with Rich Cards */}
@@ -550,6 +587,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                   </Link>
                 ))}
               </div>
+              <Link
+                href="/hyderabad"
+                className="block px-3 py-2 text-xs font-bold text-[#C59B63] hover:underline"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                View all 35+ Hyderabad areas →
+              </Link>
 
               <Link
                 href="/pricing"

@@ -10,43 +10,35 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const DEFAULT_TITLE = "Carpenter Repair Hyderabad | Doorstep Carpenter in 30 Min";
+
+// Search-engine verification tokens — only emitted when the env vars are set (e.g. in Vercel).
+const verificationOther: Record<string, string> = {};
+if (process.env.BING_SITE_VERIFICATION) {
+  verificationOther["msvalidate.01"] = process.env.BING_SITE_VERIFICATION;
+}
+const verification: Metadata["verification"] =
+  process.env.GOOGLE_SITE_VERIFICATION || Object.keys(verificationOther).length > 0
+    ? {
+        ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+        ...(Object.keys(verificationOther).length > 0 ? { other: verificationOther } : {}),
+      }
+    : undefined;
+
+/**
+ * Root metadata. Canonical URLs are NOT set here — every page sets its own
+ * self-referencing `alternates.canonical` (see app/_lib/seo.ts), so a page can
+ * never inherit the homepage canonical. Icons come from app/icon.tsx,
+ * app/apple-icon.tsx and public/favicon.ico; the manifest from app/manifest.ts.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: "Carpenter Repair Hyderabad | Doorstep Carpenter in 30 Mins",
-    template: "%s | Carpenter Repair Hyderabad",
+    default: DEFAULT_TITLE,
+    template: "%s | Carpenter Repair",
   },
   description: siteConfig.description,
-  keywords: [
-    "carpenter repair hyderabad",
-    "carpenter near me hyderabad",
-    "doorstep carpenter hyderabad",
-    "carpenter miyapur",
-    "carpenter kukatpally",
-    "carpenter gachibowli",
-    "carpenter kondapur",
-    "carpenter manikonda",
-    "carpenter secunderabad",
-    "carpenter kphb",
-    "carpenter nizampet",
-    "carpenter tellapur",
-    "carpenter financial district",
-    "door repair carpenter near me",
-    "swollen door carpenter hyderabad",
-    "sliding door repair hyderabad",
-    "wardrobe carpenter near me",
-    "soft close hinge repair hyderabad",
-    "modular kitchen carpenter hyderabad",
-    "tandem box repair hyderabad",
-    "furniture carpenter near me",
-    "hydraulic bed repair hyderabad",
-    "ikea assembly hyderabad",
-    "wall drilling mounting hyderabad",
-    "wood polishing hyderabad",
-    "carpenter home service hyderabad",
-    "carpenter repair service hyderabad",
-    "carpenter 30 minute hyderabad",
-  ],
+  applicationName: siteConfig.name,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
@@ -56,38 +48,28 @@ export const metadata: Metadata = {
     email: true,
   },
   openGraph: {
-    title: "Carpenter Repair Hyderabad | Doorstep Carpenter Service in 30 Mins",
+    title: DEFAULT_TITLE,
     description: siteConfig.description,
     url: siteConfig.url,
     siteName: siteConfig.name,
     locale: "en_IN",
     type: "website",
+    images: [{ url: siteConfig.ogImage, width: 1200, height: 630, alt: "Carpenter Repair Hyderabad – Doorstep Carpenter Service" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Carpenter Repair Hyderabad | 30-Min Doorstep Home Service",
+    title: DEFAULT_TITLE,
     description: siteConfig.description,
+    images: [siteConfig.ogImage],
   },
+  // No index/follow here (they are the default). Leaving them out avoids a conflicting
+  // "index, follow" next to the automatic "noindex" on 404 pages.
   robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
-    apple: [
-      { url: "/apple-icon", sizes: "180x180", type: "image/png" },
-    ],
-  },
-  manifest: "/manifest.webmanifest",
+  ...(verification ? { verification } : {}),
 };
 
 export default function RootLayout({
@@ -96,13 +78,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} font-sans scroll-smooth antialiased`}>
+    <html lang="en-IN" className={`${inter.variable} font-sans scroll-smooth antialiased`}>
       <head>
         <meta name="geo.region" content="IN-TG" />
         <meta name="geo.placename" content="Hyderabad" />
         <meta name="geo.position" content={`${siteConfig.geo.latitude};${siteConfig.geo.longitude}`} />
         <meta name="ICBM" content={`${siteConfig.geo.latitude}, ${siteConfig.geo.longitude}`} />
-        <link rel="canonical" href={siteConfig.url} />
       </head>
       <body className="min-h-full flex flex-col bg-white text-slate-900 selection:bg-amber-100 selection:text-amber-900">
         <ScrollToTop />

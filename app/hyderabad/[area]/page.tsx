@@ -1,10 +1,11 @@
-import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { HYDERABAD_AREAS, getAreaBySlug } from "@/data/areas";
+import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
+import { HYDERABAD_AREAS, getAreaBySlug, type AreaData } from "@/data/areas";
 import { getTestimonialsByArea } from "@/data/testimonials";
 import { siteConfig } from "@/config/site";
 import { AreaPageClient } from "@/components/AreaPageClient";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
+import { pageMetadata } from "@/app/_lib/seo";
 
 interface AreaPageProps {
   params: Promise<{ area: string }>;
@@ -16,46 +17,40 @@ export async function generateStaticParams() {
   }));
 }
 
+function areaTitle(area: AreaData) {
+  const full = `Carpenter in ${area.name}, Hyderabad | Doorstep Repair`;
+  return full.length <= 60 ? full : `Carpenter in ${area.name}, Hyderabad`;
+}
+
+/** Unique per-area description (landmarks + PIN) kept within 140–158 chars where possible. */
+function areaDescription(area: AreaData) {
+  const time = area.responseTime.replace(/\s*-\s*/, "–");
+  const [l1, l2] = area.landmarks;
+  const near = (marks: (string | undefined)[]) => marks.filter(Boolean).join(" & ");
+  const variants = [
+    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${near([l1, l2])}. Door, wardrobe & kitchen repair in ${time}, 30-day guarantee. Book now.`,
+    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${near([l1])}. Door, wardrobe & kitchen repair in ${time}, 30-day guarantee. Book now.`,
+    `Carpenter in ${area.name} (${area.pincode}) near ${near([l1])}. Door, wardrobe & kitchen repair, 30-day guarantee. Call to book.`,
+    `Carpenter in ${area.name}, Hyderabad ${area.pincode}. Door, wardrobe & kitchen repair, 30-day guarantee. Call to book.`,
+  ];
+  const d = variants.find((v) => v.length <= 158) ?? variants[variants.length - 1];
+  // Pad short descriptions towards the 140–158 char sweet spot
+  return d.length < 140 && d.endsWith("Book now.") ? d.replace(/Book now\.$/, "Book a visit now.") : d;
+}
+
 export async function generateMetadata({ params }: AreaPageProps): Promise<Metadata> {
   const { area: areaSlug } = await params;
   const area = getAreaBySlug(areaSlug);
 
   if (!area) {
-    return {
-      title: "Carpenter Services in Hyderabad | Carpenter Repair",
-      description: "Professional doorstep carpenter services across Hyderabad.",
-    };
+    return { title: { absolute: "Area Not Found | Carpenter Repair" } };
   }
 
-  const title = `Best Carpenter in ${area.name}, Hyderabad | Door, Wardrobe & Kitchen Repair (${area.responseTime} Visit)`;
-  const description = `Looking for a skilled carpenter in ${area.name}, Hyderabad (Pin ${area.pincode})? Express ${area.responseTime} doorstep visit for sliding wardrobe repair, swollen doors, modular kitchen tandem box, Godrej locks & furniture assembly. 30-day warranty.`;
-
-  return {
-    title,
-    description,
-    keywords: [
-      `carpenter in ${area.name.toLowerCase()}`,
-      `carpenter ${area.name.toLowerCase()}`,
-      `carpenters in ${area.name.toLowerCase()} hyderabad`,
-      `carpenter near me ${area.name.toLowerCase()}`,
-      `door carpenter in ${area.name.toLowerCase()}`,
-      `wardrobe carpenter ${area.name.toLowerCase()}`,
-      `kitchen carpenter ${area.name.toLowerCase()}`,
-      `furniture repair in ${area.name.toLowerCase()}`,
-      `carpenter charges in ${area.name.toLowerCase()}`,
-    ],
-    openGraph: {
-      title,
-      description,
-      url: `${siteConfig.url}/hyderabad/${area.slug}`,
-      siteName: siteConfig.name,
-      locale: "en_IN",
-      type: "website",
-    },
-    alternates: {
-      canonical: `${siteConfig.url}/hyderabad/${area.slug}`,
-    },
-  };
+  return pageMetadata({
+    title: areaTitle(area),
+    description: areaDescription(area),
+    path: `/hyderabad/${area.slug}`,
+  });
 }
 
 export default async function AreaPage({ params }: AreaPageProps) {
@@ -66,21 +61,26 @@ export default async function AreaPage({ params }: AreaPageProps) {
     notFound();
   }
 
+  // Mixed-case URLs (e.g. /hyderabad/Miyapur) -> canonical lowercase URL
+  if (areaSlug !== area.slug) {
+    permanentRedirect(`/hyderabad/${area.slug}`);
+  }
+
   // Generate 20-35 authentic localized reviews for this area (count is seeded per area slug)
   const reviews = getTestimonialsByArea(area.slug);
 
   return (
     <>
-      {/* Search Engine Schema specifically for this locality */}
+      {/* Locality Service node (provided by the single sitewide business), breadcrumbs & FAQs */}
       <SchemaMarkup
         type="area"
-        areaName={area.name}
         areaSlug={area.slug}
-        pincode={area.pincode}
+        pageName={areaTitle(area)}
+        pageDescription={areaDescription(area)}
         faqs={area.localFaqs}
         breadcrumbs={[
           { name: "Home", url: siteConfig.url },
-          { name: "Hyderabad", url: `${siteConfig.url}/#areas` },
+          { name: "Hyderabad", url: `${siteConfig.url}/hyderabad` },
           { name: area.name, url: `${siteConfig.url}/hyderabad/${area.slug}` },
         ]}
       />

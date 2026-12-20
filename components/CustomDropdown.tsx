@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef, useEffect, useId } from "react";
 import { ChevronDown, Check, Search } from "lucide-react";
 
 /**
@@ -23,6 +23,8 @@ interface CustomDropdownProps {
   searchable?: boolean;
   required?: boolean;
   className?: string;
+  /** Optional id for the trigger button (a generated id is used otherwise). */
+  id?: string;
 }
 
 /**
@@ -38,8 +40,12 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
   label,
   searchable = false,
   required = false,
-  className = ""
+  className = "",
+  id
 }) => {
+  const generatedId = useId();
+  const triggerId = id ?? `dropdown-${generatedId}`;
+  const listboxId = `${triggerId}-listbox`;
   const [isOpen, setIsOpen] = useState(false);
   const [searchFilter, setSearchFilter] = useState("");
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -83,17 +89,26 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
   return (
     <div className={`relative ${className}`} ref={dropdownRef}>
       {label && (
-        <label className="block text-[11px] font-bold text-[#1F1B18] mb-1">
-          {label} {required && <span className="text-[#C59B63]">*</span>}
+        <label htmlFor={triggerId} className="block text-[11px] font-bold text-[#1F1B18] mb-1">
+          {label} {required && <span className="text-[#C59B63]" aria-hidden="true">*</span>}
         </label>
       )}
 
       {/* Trigger Button */}
       <button
+        id={triggerId}
         type="button"
         onClick={() => setIsOpen(!isOpen)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && isOpen) {
+            e.preventDefault();
+            setIsOpen(false);
+            setSearchFilter("");
+          }
+        }}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
+        aria-controls={isOpen ? listboxId : undefined}
         className={`w-full px-3 py-2 rounded-xl border text-xs text-left flex items-center justify-between transition-all cursor-pointer ${
           isOpen
             ? "border-[#C59B63] bg-white ring-2 ring-[#C59B63]/20 shadow-xs"
@@ -125,7 +140,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
 
       {/* Floating Menu */}
       {isOpen && (
-        <div className="absolute top-full left-0 right-0 mt-1 z-50 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl overflow-hidden animate-in fade-in slide-in-from-top-1 duration-150 max-h-60 flex flex-col">
+        <div className="absolute top-full left-0 right-0 mt-1 z-50 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl overflow-hidden transition-[opacity,translate] duration-150 starting:opacity-0 starting:-translate-y-1 max-h-60 flex flex-col">
           
           {/* Search Bar inside Dropdown */}
           {searchable && (
@@ -136,6 +151,14 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
                   ref={searchInputRef}
                   type="text"
                   placeholder="Type to filter..."
+                  aria-label={label ? `Filter ${label}` : "Filter options"}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape") {
+                      e.preventDefault();
+                      setIsOpen(false);
+                      setSearchFilter("");
+                    }
+                  }}
                   value={searchFilter}
                   onChange={(e) => setSearchFilter(e.target.value)}
                   className="w-full pl-8 pr-2 py-1 rounded-lg border border-[#EFE8DD] text-xs text-[#1F1B18] bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]"
@@ -145,7 +168,7 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
           )}
 
           {/* Options List */}
-          <ul className="overflow-y-auto py-1 divide-y divide-[#F9F6F0] text-xs" role="listbox">
+          <ul id={listboxId} className="overflow-y-auto py-1 divide-y divide-[#F9F6F0] text-xs" role="listbox" aria-label={label}>
             {filteredOptions.length > 0 ? (
               filteredOptions.map((option) => {
                 const isSelected = option.value === value;
@@ -154,7 +177,14 @@ export const CustomDropdown: React.FC<CustomDropdownProps> = ({
                     key={option.value}
                     role="option"
                     aria-selected={isSelected}
+                    tabIndex={0}
                     onClick={() => handleSelect(option.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSelect(option.value);
+                      }
+                    }}
                     className={`px-3 py-2 flex items-center justify-between cursor-pointer transition-colors ${
                       isSelected
                         ? "bg-[#F9F6F0] text-[#C59B63] font-bold"

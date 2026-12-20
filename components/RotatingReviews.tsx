@@ -48,11 +48,6 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
     );
   }, [reviews, activeCategory]);
 
-  useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-    setFeaturedIndex(0);
-  }, [activeCategory]);
-
   const activeReview = filteredReviews[featuredIndex] ?? filteredReviews[0] ?? reviews[0];
 
   useEffect(() => {
@@ -109,7 +104,11 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
           {categories.map((cat) => (
             <button
               key={cat}
-              onClick={() => setActiveCategory(cat)}
+              onClick={() => {
+                setActiveCategory(cat);
+                setVisibleCount(PAGE_SIZE);
+                setFeaturedIndex(0);
+              }}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 activeCategory === cat
                   ? "bg-[#C59B63] text-white shadow-2xs"
@@ -151,7 +150,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
 
               <div>
                 <h3 className="text-lg sm:text-xl font-bold text-[#1F1B18]">
-                  "{activeReview.title}"
+                  &ldquo;{activeReview.title}&rdquo;
                 </h3>
                 <p className="mt-2 text-xs sm:text-sm text-[#5A5046] leading-relaxed">
                   {activeReview.comment}
@@ -165,7 +164,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
                     <span>Response from Woodcraft Master Craftsman:</span>
                   </div>
                   <p className="text-[11px] text-[#5A5046] pl-5 italic">
-                    "{activeReview.technicianResponse}"
+                    &ldquo;{activeReview.technicianResponse}&rdquo;
                   </p>
                 </div>
               )}
@@ -177,6 +176,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
                       src={activeReview.avatarUrl ?? REAL_AVATARS[featuredIndex % REAL_AVATARS.length]}
                       alt={activeReview.name}
                       fill
+                      sizes="40px"
                       className="object-cover"
                     />
                   </div>
@@ -239,7 +239,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
                 </div>
                 <h4 className="text-xs font-bold text-[#1F1B18] mb-1 line-clamp-1">{review.title}</h4>
                 <p className="text-[11px] text-[#5A5046] leading-relaxed line-clamp-3">
-                  "{review.comment}"
+                  &ldquo;{review.comment}&rdquo;
                 </p>
               </div>
               <div className="mt-4 pt-2.5 border-t border-[#EFE8DD] flex items-center gap-2">
@@ -248,6 +248,7 @@ export const RotatingReviews: React.FC<RotatingReviewsProps> = ({
                     src={review.avatarUrl ?? REAL_AVATARS[(idx + 1) % REAL_AVATARS.length]}
                     alt={review.name}
                     fill
+                    sizes="28px"
                     className="object-cover"
                   />
                 </div>

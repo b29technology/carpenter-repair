@@ -9,11 +9,14 @@ import {
   ThumbsUp,
   Hammer,
   Check,
-  X,
-  Layers,
-  Sparkles,
-  Zap
+  X
 } from "lucide-react";
+import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
+
+/** Real lowest published labour price across the whole rate card. */
+const MIN_PRICE_LABEL = `₹${Math.min(
+  ...CARPENTER_SERVICES_MASTER.flatMap((c) => c.skus.map((s) => s.numericPrice))
+).toLocaleString("en-IN")}`;
 
 interface AboutSectionProps {
   onOpenBooking?: () => void;
@@ -108,7 +111,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
             <span>Why Carpenter Repair</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1F1B18] tracking-tight">
-            Hyderabad&apos;s Most <span className="text-[#C59B63]">Trusted Carpenter</span> Service.
+            Hyderabad&apos;s Most <span className="text-[#C59B63]">Trusted Carpenter</span> Service
           </h2>
           <p className="mt-3 text-xs sm:text-sm text-[#5A5046]">
             With two decades of woodwork expertise, Carpenter Repair delivers precision craftsmanship 
@@ -195,7 +198,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
                       <span className="flex items-center gap-1.5"><X className="w-3.5 h-3.5 shrink-0" /> Arbitrary fluctuating quotes & haggling</span>
                     </td>
                     <td className="py-3 px-4 text-[#07794C] font-bold bg-emerald-50/30">
-                      <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 shrink-0" /> Fixed published labor rates from ₹99</span>
+                      <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 shrink-0" /> Fixed published labor rates from {MIN_PRICE_LABEL}</span>
                     </td>
                   </tr>
                   <tr>

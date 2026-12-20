@@ -21,6 +21,12 @@ export interface ServiceToolItem {
 
 export interface ServiceTechnicalProfile {
   slug: string;
+  /** Keyword-led H2 for the step-by-step workflow section. */
+  processHeading?: string;
+  /** Keyword-led H2 for the symptoms / common problems section. */
+  issuesHeading?: string;
+  /** Keyword-led H2 for the FAQ section. */
+  faqHeading?: string;
   overviewSummary: string;
   workflow: ServiceWorkflowStep[];
   symptoms: ServiceSymptomSolution[];
@@ -36,6 +42,9 @@ export interface ServiceTechnicalProfile {
 export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile> = {
   "door-repair-and-installation": {
     slug: "door-repair-and-installation",
+    processHeading: "How we repair wooden doors – step by step",
+    issuesHeading: "Common door problems we fix in Hyderabad homes",
+    faqHeading: "Door repair FAQs – Hyderabad",
     overviewSummary: "Our certified Hyderabad door carpenters resolve door scraping, swollen frames, loose hinges, and jammed locks using Stanley smoothing planes, digital plumb levels, and genuine Godrej/Europa hardware.",
     workflow: [
       {
@@ -109,6 +118,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "wardrobe-and-cupboard-repair": {
     slug: "wardrobe-and-cupboard-repair",
+    processHeading: "How we repair wardrobes and cupboards – step by step",
+    issuesHeading: "Common wardrobe and cupboard problems we fix in Hyderabad",
+    faqHeading: "Wardrobe & cupboard repair FAQs – Hyderabad",
     overviewSummary: "Expert repair of sliding wardrobe channels, hydraulic soft-close hinges, jammed drawers, and loose cupboard shelves across Hyderabad homes.",
     workflow: [
       {
@@ -182,6 +194,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "furniture-assembly": {
     slug: "furniture-assembly",
+    processHeading: "How we assemble furniture at your home – step by step",
+    issuesHeading: "Common furniture assembly problems we solve in Hyderabad",
+    faqHeading: "Furniture assembly FAQs – Hyderabad",
     overviewSummary: "Flawless assembly of flat-pack and knock-down furniture from IKEA, Wakefit, Pepperfry, HomeTown, and Amazon with zero stripped screws and 30-day warranty.",
     workflow: [
       {
@@ -255,6 +270,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "decor-mirror-installation": {
     slug: "decor-mirror-installation",
+    processHeading: "How we install mirrors and wall decor – step by step",
+    issuesHeading: "Common mirror and wall hanging problems we fix in Hyderabad",
+    faqHeading: "Mirror & decor installation FAQs – Hyderabad",
     overviewSummary: "Secure, laser-level hanging of heavy mirrors, luxury art frames, wall clocks, and curtain rods into concrete, brick, and AAC blocks across Hyderabad.",
     workflow: [
       {
@@ -328,6 +346,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "shelf-and-cabinet-installation": {
     slug: "shelf-and-cabinet-installation",
+    processHeading: "How we install shelves and wall cabinets – step by step",
+    issuesHeading: "Common shelf and TV unit mounting problems we fix in Hyderabad",
+    faqHeading: "Shelf & cabinet installation FAQs – Hyderabad",
     overviewSummary: "Heavy-duty wall mounting of floating shelves, TV wall units, microwave brackets, bathroom vanity cabinets, and modular wall cubes across Hyderabad.",
     workflow: [
       {
@@ -401,6 +422,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "modular-kitchen-cabinets": {
     slug: "modular-kitchen-cabinets",
+    processHeading: "How we repair modular kitchen cabinets – step by step",
+    issuesHeading: "Common modular kitchen problems we fix in Hyderabad homes",
+    faqHeading: "Modular kitchen repair FAQs – Hyderabad",
     overviewSummary: "Precision repair of modular kitchen tandem boxes, soft-close hydraulic lift-ups, corner carousel baskets, and water-damaged sink cabinets across Hyderabad.",
     workflow: [
       {
@@ -474,6 +498,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "furniture-assembly-and-repair": {
     slug: "furniture-assembly-and-repair",
+    processHeading: "How we repair beds, sofas and chairs – step by step",
+    issuesHeading: "Common furniture and bed problems we fix in Hyderabad",
+    faqHeading: "Furniture repair FAQs – Hyderabad",
     overviewSummary: "Heavy timber repair for squeaky beds, wobbly dining tables, broken chair legs, loose mortise joints, and hydraulic storage beds across Hyderabad.",
     workflow: [
       {
@@ -547,6 +574,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "general-woodwork-and-drilling": {
     slug: "general-woodwork-and-drilling",
+    processHeading: "How we drill and mount on your walls – step by step",
+    issuesHeading: "Common drilling and wall mounting problems we fix in Hyderabad",
+    faqHeading: "Wall drilling & TV mounting FAQs – Hyderabad",
     overviewSummary: "Heavy-duty dustless concrete drilling, wall plug anchoring, custom wood cutting, curtain pelmet resizing, and minor household carpentry across Hyderabad.",
     workflow: [
       {
@@ -620,6 +650,9 @@ export const SERVICE_TECHNICAL_PROFILES: Record<string, ServiceTechnicalProfile>
 
   "wood-polishing-and-refurbishing": {
     slug: "wood-polishing-and-refurbishing",
+    processHeading: "How we polish and refinish wood – step by step",
+    issuesHeading: "Common wood finish problems we fix in Hyderabad homes",
+    faqHeading: "Wood polishing FAQs – Hyderabad",
     overviewSummary: "Professional PU (Polyurethane), Melamine, French spirit polish, and scratch touch-up for main entrance doors, dining tables, and teak furniture across Hyderabad.",
     workflow: [
       {

@@ -4,7 +4,7 @@
  */
 
 import { HYDERABAD_AREAS } from "./areas";
-import { getEnterpriseReviewsByArea, MasterReview, REAL_AVATARS, getAreaReviewCount } from "./reviewsMaster";
+import { getEnterpriseReviewsByArea, getAreaReviewCount } from "./reviewsMaster";
 
 export { getAreaReviewCount };
 

@@ -49,8 +49,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "door-repair-and-installation",
     title: "Wooden Door Repair, Fitting & Lock Installation",
     shortTitle: "Wooden Door",
-    metaTitle: "Door Carpenter Near Me in Hyderabad | Wooden, Sliding, Flush Door Repair",
-    metaDescription: "Top door carpenter near you in Hyderabad. Combo door packages, lock fitting, swollen door planing, soft-close hinges, sliding tracks & mesh install from ₹100. 30-min visit.",
+    metaTitle: "Door Repair in Hyderabad | Door Carpenter Near Me",
+    metaDescription: "Door repair in Hyderabad from ₹100: swollen door planing, hinge & lock fixing, sliding door rollers, new door fitting. 30-day guarantee. Book a carpenter now.",
     iconName: "DoorOpen",
     startingPrice: "₹100",
     heroImage: "/images/services/wooden-door-combo.webp",
@@ -286,16 +286,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "How much does door repair cost in Hyderabad?",
+        answer: "Door repair in Hyderabad starts at ₹100 for hinge, latch or minor shutter fixes, ₹150 for swollen door planing and ₹250 for sliding door wheel and track servicing. A complete wooden door combo or new door installation starts at ₹1,000. The ₹149 inspection fee is adjusted in your final bill."
+      },
+      {
+        question: "What is the door lock replacement cost in Hyderabad?",
+        answer: "Door lock replacement and installation in Hyderabad starts at ₹300, while repairing an existing lock or latch starts at ₹100. Most lock jobs take 15 to 45 minutes. The lock itself is charged separately, or you can supply your own lock and pay only the fixed labour rate."
+      },
+      {
+        question: "How long does a door repair take?",
+        answer: "Most door repairs take 15 to 45 minutes. Hinge, latch and mesh fixes take about 15 minutes, swollen door planing about 20 minutes, sliding door roller servicing about 35 minutes and lock replacement about 45 minutes. A full wooden door combo or new door installation takes around 2 hours 30 minutes."
+      },
+      {
         question: "Why does my wooden door stick and scrape the floor in Hyderabad?",
-        answer: "In Hyderabad's monsoon and humid weather, natural timber and commercial ply absorb moisture and swell by 2-4mm. Our carpenters plane down the sticking edge with precision electric planers and reseal the edge with protective clear varnish."
+        answer: "Your door sticks because timber and ply absorb moisture in Hyderabad's monsoon and humid weather and swell by 2-4mm. Our carpenters plane down the sticking edge with precision planers and reseal the edge with protective clear varnish so it does not swell again."
       },
       {
         question: "Can you fit biometric digital smart locks on Godrej wooden doors?",
-        answer: "Yes, our carpenters carry precision mortising jigs and router cutters to chisel exact lock pockets for all leading smart lock brands (Yale, Godrej, Philips, Ozone, Lavna) without damaging surface veneers."
+        answer: "Yes. Our carpenters carry precision mortising jigs and router cutters to chisel exact lock pockets for all leading smart lock brands (Yale, Godrej, Philips, Ozone, Lavna) without damaging surface veneers."
       },
       {
         question: "Do you supply the replacement sliding rollers or should I buy them?",
-        answer: "Our technicians carry standard heavy-duty nylon and steel ball-bearing rollers (compatible with Hafele, Ozone, and local channels). You can also provide your own hardware; we charge only the fixed labor rate."
+        answer: "We supply them. Our technicians carry standard heavy-duty nylon and steel ball-bearing rollers compatible with Hafele, Ozone and local channels. You can also provide your own hardware; we then charge only the fixed labour rate."
       },
       {
         question: "Will drilling door hinges crack the wall plaster or tiles?",
@@ -303,7 +315,7 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
       },
       {
         question: "What is your warranty on door repairs in Hyderabad?",
-        answer: "All door repairs are backed by our 30-Day Doorstep Guarantee. If your door sticks or lock alignment drifts within 30 days, we revisit and recalibrate at zero additional labor cost."
+        answer: "All door repairs carry our 30-day service guarantee. If your door sticks or the lock alignment drifts within 30 days, we revisit and recalibrate at no additional labour cost."
       }
     ]
   },
@@ -313,8 +325,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "wardrobe-and-cupboard-repair",
     title: "Cupboard, Wardrobe & Drawer Repair Services",
     shortTitle: "Cupboard & Drawer",
-    metaTitle: "Wardrobe Carpenter Near Me Hyderabad | Cupboard & Drawer Repair",
-    metaDescription: "Professional wardrobe and cupboard carpenter in Hyderabad. Soft-close hinges, drawer channel fixing, sliding wardrobe alignment & locker repair from ₹100.",
+    metaTitle: "Wardrobe Repair in Hyderabad | Cupboard Carpenter Near Me",
+    metaDescription: "Wardrobe & cupboard repair in Hyderabad from ₹100. Sliding door tracks, soft-close hinges, drawer channels & locks fixed at home. 30-day guarantee. Book now.",
     iconName: "Archive",
     startingPrice: "₹100",
     heroImage: "/images/services/cupboard-combo.webp",
@@ -505,20 +517,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "What is the wardrobe sliding door repair cost in Hyderabad?",
+        answer: "Sliding wardrobe door and track repair in Hyderabad starts at ₹450, covering roller replacement, track levelling and guide adjustment in about 45 minutes. Smaller cupboard repairs start at ₹100. Replacement rollers are quoted before work begins, and the ₹149 inspection fee is adjusted in your final bill."
+      },
+      {
+        question: "How much does cupboard hinge or drawer repair cost in Hyderabad?",
+        answer: "Cupboard and drawer repairs in Hyderabad start at ₹100 for basic hinge, shutter or drawer fixes. A soft-close hydraulic hinge replacement starts at ₹250, a wardrobe multi-lever lock at ₹200 and a telescopic ball-bearing drawer channel at ₹300. A combo visit for cupboards and drawers starts at ₹150."
+      },
+      {
+        question: "How long does wardrobe repair take?",
+        answer: "Most wardrobe repairs take 10 to 45 minutes. A basic cupboard or drawer fix takes about 10 minutes, a soft-close hinge about 20 minutes, a lock about 25 minutes, a telescopic channel about 30 minutes and a full sliding wardrobe door and track overhaul about 45 minutes."
+      },
+      {
         question: "Why do my sliding wardrobe doors derail or stick?",
-        answer: "Sliding wardrobe doors derail when bottom nylon wheels wear down, dust clogs the aluminum track, or height adjustment screws loosen. Our carpenters replace damaged wheels with heavy-duty ball-bearing rollers and recalibrate track alignment."
+        answer: "Sliding wardrobe doors derail when bottom nylon wheels wear down, dust clogs the aluminium track or height adjustment screws loosen. Our carpenters replace damaged wheels with heavy-duty ball-bearing rollers and recalibrate the track alignment."
       },
       {
         question: "Can you fix hinges that have ripped out of particle board / MDF wardrobes?",
-        answer: "Yes. Instead of filling holes with putty that fails in days, we install heavy CNC-perforated stainless steel hinge repair plates that clamp across 60mm of undamaged board, restoring factory-strength grip."
+        answer: "Yes. Instead of filling holes with putty that fails in days, we install stainless steel hinge repair plates that clamp across undamaged board, restoring a strong grip."
       },
       {
         question: "Can I replace normal cupboard hinges with soft-close hydraulic hinges?",
-        answer: "Yes, standard 35mm cup hinges can be swapped with auto soft-close concealed hinges (Hettich, Hafele, Ebco) directly into existing screw pockets."
-      },
-      {
-        question: "How long does it take to replace drawer channels in Hyderabad?",
-        answer: "A standard telescopic channel replacement takes approximately 25-35 minutes per drawer. Our technicians carry standard 12, 14, 16, 18, and 20-inch channels."
+        answer: "Yes, standard 35mm cup hinges can be swapped with auto soft-close concealed hinges (Hettich, Hafele, Ebco) directly into the existing screw pockets."
       }
     ]
   },
@@ -528,8 +548,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "decor-mirror-installation",
     title: "Décor, Wall Hangings & Mirror Fitting Services",
     shortTitle: "Décor & Mirror",
-    metaTitle: "Mirror & Decor Installation Near Me Hyderabad | Wall Art, Clock & Swings",
-    metaDescription: "Professional decor & mirror installation carpenter in Hyderabad. Laser-leveled hanging for wall art, vanity mirrors, ceiling hooks & photo frames from ₹100.",
+    metaTitle: "Mirror Installation in Hyderabad | Wall Decor Fitting",
+    metaDescription: "Mirror installation in Hyderabad from ₹150; wall art, clocks & photo frames from ₹100. Laser-levelled, tile-safe drilling. 30-day guarantee. Book a carpenter.",
     iconName: "Maximize2",
     startingPrice: "₹100",
     heroImage: "/images/services/decor-combo.webp",
@@ -660,16 +680,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "What is the mirror installation cost in Hyderabad?",
+        answer: "Mirror installation in Hyderabad starts at ₹150, including marking, tile-safe drilling, anchors and levelling. Small decor items such as photo frames start at ₹100. Most mirrors are fixed in about 15 minutes, and the ₹149 inspection fee is adjusted in your final bill if you go ahead."
+      },
+      {
+        question: "How much does it cost to hang wall art, clocks or photo frames in Hyderabad?",
+        answer: "Hanging small decor such as photo frames, clocks and key holders starts at ₹100, and large decor items start at ₹150. A ceiling hook or fastener installation for plants or swings starts at ₹100. A combo decor installation visit also starts at ₹100."
+      },
+      {
+        question: "How long does decor or mirror installation take?",
+        answer: "Most decor jobs take 10 to 20 minutes per item. Small frames and combo decor take about 10 minutes, large decor and mirrors about 15 minutes, and a ceiling hook or fastener about 20 minutes, including drilling, anchoring and levelling."
+      },
+      {
         question: "Will drilling crack my expensive bathroom porcelain or Italian tiles?",
-        answer: "No. Our carpenters use non-percussive rotary drills with water-cooled diamond spear bits. This pierces the tile glaze smoothly without causing hairline fractures."
+        answer: "No. Our carpenters use non-percussive rotary drills with water-cooled diamond bits, which pierce the tile glaze smoothly without causing hairline fractures."
       },
       {
         question: "Can you install an indoor wooden swing (jhula) on the ceiling?",
-        answer: "Yes, we install heavy-duty 10mm-12mm stainless steel anchor through-bolts into solid concrete slabs, tested to support over 200 kg load capacity safely."
+        answer: "Yes, we install heavy-duty 10mm-12mm stainless steel anchor through-bolts into solid concrete slabs, tested to support over 200 kg safely."
       },
       {
         question: "Do your carpenters clean up concrete dust after drilling?",
-        answer: "Yes, our rotary hammer drills have rubber vacuum extractor collars that trap 98% of dust right at the drill point, keeping your floor, sofa, and bed completely clean."
+        answer: "Yes. Our drills have vacuum extractor collars that trap most of the dust right at the drill point, and the carpenter cleans the area before leaving."
       }
     ]
   },
@@ -679,8 +711,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "shelf-and-cabinet-installation",
     title: "Shelf, TV Console & Wall Cabinet Installation",
     shortTitle: "Shelf & Cabinet",
-    metaTitle: "Shelf & Wall Cabinet Carpenter Near Me Hyderabad | TV Units & Consoles",
-    metaDescription: "Professional shelf and cabinet carpenter in Hyderabad. Floating wooden shelves, TV backdrop consoles, overhead kitchen units & medicine cabinets from ₹100.",
+    metaTitle: "Shelf Installation in Hyderabad | TV Unit & Wall Cabinets",
+    metaDescription: "Shelf installation in Hyderabad from ₹100. Floating shelves, wall cabinets, TV unit & microwave bracket mounting by carpenters. Book a doorstep visit now.",
     iconName: "LayoutGrid",
     startingPrice: "₹100",
     heroImage: "/images/services/shelf-installation.webp",
@@ -827,16 +859,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "How much does shelf installation cost in Hyderabad?",
+        answer: "Shelf installation in Hyderabad starts at ₹100 for a wall or corner shelf and ₹200 for a concealed floating wall shelf. Wall cabinet assembly and mounting starts at ₹350. The ₹149 inspection fee is adjusted in your final bill, and all mounting hardware suited to your wall type is used."
+      },
+      {
+        question: "What are the charges for TV unit wall mounting in Hyderabad?",
+        answer: "TV unit and console wall mounting in Hyderabad starts at ₹450 and takes about 1 hour, including levelling, anchoring and cable planning. A microwave oven wall bracket starts at ₹249. Both are fixed with anchors chosen for concrete, brick or AAC block walls."
+      },
+      {
+        question: "How long does shelf or cabinet installation take?",
+        answer: "A simple wall or corner shelf takes about 10 minutes, a floating shelf about 25 minutes, a microwave bracket about 30 minutes, a wall cabinet about 45 minutes and a TV unit or console about 1 hour, including drilling, levelling and clean-up."
+      },
+      {
         question: "How much weight can a floating wall shelf hold?",
-        answer: "When mounted into solid concrete or red brick using our 12mm concealed steel rods, a standard 3-foot floating shelf safely supports 25 to 35 kg of evenly distributed books and decor."
+        answer: "A standard 3-foot floating shelf mounted into solid concrete or red brick with our concealed steel rods safely holds 25 to 35 kg of evenly distributed books and decor."
       },
       {
         question: "Can you conceal TV cables behind a wooden wall panel?",
-        answer: "Yes, our carpenters cut clean wire pass-through grommets and build hidden cable chases so zero wires remain visible."
+        answer: "Yes. Our carpenters cut clean wire pass-through grommets and build hidden cable chases so no wires remain visible."
       },
       {
         question: "Can you mount shelves onto hollow AAC fly ash block walls?",
-        answer: "Yes, standard rawl plugs pull out of AAC blocks. We use specialized Fischer DuoTec cavity anchors and metal toggle bolts that expand inside the block voids."
+        answer: "Yes. Standard rawl plugs pull out of AAC blocks, so we use cavity anchors and metal toggle bolts that expand inside the block voids."
       }
     ]
   },
@@ -846,8 +890,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "modular-kitchen-cabinets",
     title: "Modular Kitchen Repair & Cabinetry Services",
     shortTitle: "Modular Kitchen",
-    metaTitle: "Modular Kitchen Carpenter Near Me in Hyderabad | Kitchen Cabinet Repairs",
-    metaDescription: "Expert modular kitchen carpenter in Hyderabad. Tandem box drawer repair, under-sink water damage ply restoration, hydraulic flap stays & wire baskets from ₹200.",
+    metaTitle: "Modular Kitchen Repair in Hyderabad | Kitchen Carpenter",
+    metaDescription: "Modular kitchen repair in Hyderabad from ₹200. Tandem drawers, lift-up flaps, wire baskets & water-damaged sink cabinets fixed. 30-day guarantee. Book now.",
     iconName: "Utensils",
     startingPrice: "₹200",
     heroImage: "/images/services/tandem-box-repair.webp",
@@ -994,16 +1038,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "How much does modular kitchen repair cost in Hyderabad?",
+        answer: "Modular kitchen repair in Hyderabad starts at ₹200 for shutter and handle realignment. Wire basket alignment starts at ₹300, a hydraulic lift-up flap at ₹350, chimney duct boxing at ₹499, tandem box runner replacement at ₹500 and under-sink water damage restoration at ₹800. The ₹149 inspection fee is adjusted in your bill."
+      },
+      {
+        question: "What is the tandem box or kitchen drawer channel repair cost in Hyderabad?",
+        answer: "Tandem box drawer runner replacement in Hyderabad starts at ₹500 and takes about 60 minutes. If the drawer only needs shutter or handle realignment, it starts at ₹200. Genuine Blum, Hettich or Ebco runners are quoted before work begins."
+      },
+      {
+        question: "How long does kitchen cabinet repair take?",
+        answer: "Shutter realignment takes about 30 minutes, a hydraulic flap about 35 minutes, a wire basket about 40 minutes, a tandem box runner about 60 minutes and chimney duct boxing about 1 hour 15 minutes. Under-sink water damage restoration takes 2 to 3 hours."
+      },
+      {
         question: "Why do my modular kitchen drawers slam shut or fail to close?",
-        answer: "Overloaded cutlery or cookware tandem slides often dislodge their hydraulic dampers or bend the ball-cage. We reset the soft-close cartridge or replace the runner pairs with high-load capacity slides."
+        answer: "Drawers slam or fail to close when overloaded tandem slides dislodge their soft-close dampers or bend the ball-cage. We reset the soft-close cartridge or replace the runner pair with high-load slides."
       },
       {
         question: "How do you repair wood rot under the kitchen sink without replacing the entire kitchen?",
-        answer: "We precision-cut out the rotten section without dismantling adjacent granite countertops, treat the base with anti-fungal solution, and install 100% boiling-waterproof HDMR/PVC board."
+        answer: "We cut out only the rotten section without removing the countertop, treat the base with anti-fungal solution and install boiling-waterproof HDMR or PVC board."
       },
       {
         question: "Do you supply Blum and Hettich original kitchen hinges?",
-        answer: "Yes, our carpenters carry genuine factory-sealed Blum, Hettich, and Ebco soft-close hinges and tandem box components."
+        answer: "Yes. Our carpenters carry genuine factory-sealed Blum, Hettich and Ebco soft-close hinges and tandem box components."
       }
     ]
   },
@@ -1011,25 +1067,26 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
   // 6. FURNITURE REPAIR & BED FIXING
   {
     slug: "furniture-assembly-and-repair",
-    title: "Furniture Repair, Assembly & Restoration",
+    title: "Furniture Repair – Bed, Sofa, Chair & Hydraulic Bed Repair",
     shortTitle: "Furniture & Bed",
-    metaTitle: "Furniture Carpenter Near Me Hyderabad | Bed, Sofa & Dining Table Repair",
-    metaDescription: "Reliable furniture carpenter near you in Hyderabad. Bed hydraulic pump replacement, IKEA assembly, sofa frame repair & dining table fixing from ₹300.",
+    metaTitle: "Furniture Repair in Hyderabad | Bed, Sofa & Chair Repair",
+    metaDescription: "Furniture repair in Hyderabad from ₹300. Hydraulic bed gas springs, sofa frames, sagging beds & loose dining chairs fixed at home. 30-day guarantee. Book now.",
     iconName: "Armchair",
     startingPrice: "₹300",
     heroImage: "/images/services/hydraulic-bed-gas-spring.webp",
-    description: "From heavy hydraulic storage beds that won't lift to creaking dining chairs, loose mortise joints, and wooden bed frame reinforcement, our master craftsmen deliver perfection across Hyderabad.",
+    description: "From hydraulic storage beds that won't lift to creaking dining chairs, loose mortise joints, sagging bed bases and broken sofa frames, our craftsmen repair your existing furniture at home across Hyderabad.",
     highIntentKeywords: [
+      "furniture repair near me",
       "furniture carpenter near me",
-      "bed carpenter near me",
-      "sofa carpenter near me",
-      "furniture repair carpenters near me",
-      "ikea assembly service hyderabad",
-      "hydraulic bed repair near me"
+      "bed repair carpenter near me",
+      "sofa repair carpenter near me",
+      "hydraulic bed repair near me",
+      "chair repair near me hyderabad",
+      "furniture repair carpenters near me"
     ],
     features: [
       "Hydraulic bed lift gas spring replacement (up to 400N high-capacity pistons)",
-      "Flat-pack furniture assembly following exact manufacturer engineering diagrams",
+      "Wooden cot and bed frame repair: loose bolts, cracked rails and squeaky joints",
       "Sofa wooden frame reinforcement and high-tension elastic webbing overhaul",
       "Bed base 18mm hardwood plywood slat reinforcement to prevent sagging",
       "Dining table and chair joint regluing, doweling, and structural leveling"
@@ -1141,16 +1198,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
-        question: "My bed's hydraulic lift won't stay open when lifted. Can you fix it?",
-        answer: "Yes, the nitrogen gas inside the hydraulic struts has leaked over time. We replace both gas pistons with matching Newton-rated struts (250N to 400N) suited to your heavy mattress weight."
+        question: "What is the hydraulic bed repair cost in Hyderabad?",
+        answer: "Hydraulic bed repair in Hyderabad starts at ₹500 for gas spring lift replacement and takes about 45 minutes. The final cost depends on the strut rating your bed and mattress need, which we confirm before starting. The ₹149 inspection fee is adjusted in your final bill."
       },
       {
-        question: "Do you assemble IKEA flat-pack furniture delivered in Hyderabad?",
-        answer: "Yes, our carpenters assemble IKEA Pax wardrobes, Hemnes beds, Kallax shelving units, and study desks with full wall-anchoring safety brackets."
+        question: "How much does sofa, bed or chair repair cost in Hyderabad?",
+        answer: "Dining table and chair joint regluing in Hyderabad starts at ₹300, bed bottom plywood and slat reinforcement at ₹350, and sofa wooden frame and base webbing repair at ₹600. Material such as plywood or webbing is quoted before work begins, so you know the full price upfront."
+      },
+      {
+        question: "How long does furniture repair take?",
+        answer: "Most furniture repairs are finished in one visit. Dining table and chair joints take about 40 minutes, bed base reinforcement and hydraulic gas spring replacement about 45 minutes each, and sofa frame and webbing repair about 1.5 hours."
+      },
+      {
+        question: "My bed's hydraulic lift won't stay open when lifted. Can you fix it?",
+        answer: "Yes. The gas inside the hydraulic struts has leaked over time. We replace both struts with matching Newton-rated ones (250N to 400N) suited to your mattress weight, so the lid lifts easily and stays open."
       },
       {
         question: "Why does my wooden bed squeak loudly every time I move?",
-        answer: "Bed squeaks happen when center support beams deflect or wooden slats rub against side rails without felt dampeners. We tighten corner bolts, reinforce center legs, and install rubber anti-squeak strips."
+        answer: "Beds squeak when centre support beams deflect or wooden slats rub against the side rails. We tighten the corner bolts, reinforce the centre legs and add rubber anti-squeak strips."
+      },
+      {
+        question: "Can you repair a sagging bed base or broken sofa frame instead of replacing it?",
+        answer: "Yes. Most sagging beds and broken sofa frames can be repaired. We replace thin bed bottoms with thick plywood and battens, and rebuild cracked sofa frame members and webbing, which usually costs far less than buying new furniture."
       }
     ]
   },
@@ -1160,8 +1229,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "general-woodwork-and-drilling",
     title: "General Woodwork, Drilling & Wall Mounting",
     shortTitle: "General Drilling",
-    metaTitle: "Carpenter for Drilling Near Me Hyderabad | Wall Mounting & Balcony Fittings",
-    metaDescription: "Professional carpenter for drilling & mounting in Hyderabad. Precision wall drilling, curtain rods, blinds, pooja mandirs & balcony hangers from ₹150.",
+    metaTitle: "TV Wall Mounting & Drilling in Hyderabad | Carpenter",
+    metaDescription: "Wall drilling in Hyderabad from ₹150, TV wall mount from ₹349. Curtain rods, cloth hangers & pooja mandir fitting, dust-free. Call or book a carpenter now.",
     iconName: "Hammer",
     startingPrice: "₹150",
     heroImage: "/images/services/precision-wall-drilling.webp",
@@ -1288,16 +1357,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "What are the charges for TV wall mounting in Hyderabad?",
+        answer: "TV wall mount bracket installation in Hyderabad starts at ₹349 for TVs up to 75 inches and takes about 35 minutes. That includes marking, drilling, anchoring and levelling the bracket. The ₹149 inspection fee is adjusted in your final bill if you go ahead."
+      },
+      {
+        question: "How much does curtain rod or wall drilling work cost in Hyderabad?",
+        answer: "Precision wall drilling in Hyderabad starts at ₹150 and curtain rod or blinds installation at ₹200. A balcony ceiling cloth hanger starts at ₹350 and pooja mandir wall mounting at ₹400. Wall plugs and screws suited to your wall are included in the visit."
+      },
+      {
+        question: "How long does drilling and mounting work take?",
+        answer: "Wall drilling takes about 20 minutes, curtain rods or blinds about 30 minutes, a TV wall mount about 35 minutes, pooja mandir mounting about 40 minutes and a balcony cloth hanger about 45 minutes, including dust clean-up."
+      },
+      {
         question: "Do you bring your own hammer drills and wall fasteners?",
-        answer: "Yes, our carpenters arrive with professional rotary power drills, variety wall plugs (nylon, metal butterfly toggles for drywall), and screws."
+        answer: "Yes. Our carpenters arrive with professional rotary power drills, a range of wall plugs (nylon, and metal butterfly toggles for drywall) and screws."
       },
       {
         question: "Can you drill into concrete ceiling beams safely for balcony cloth dryers?",
-        answer: "Yes, we use professional masonry SDS drill bits with precise depth stops to anchor ceiling hooks without contacting internal structural rebars."
+        answer: "Yes. We use masonry SDS drill bits with precise depth stops to anchor ceiling hooks without hitting the internal steel bars."
       },
       {
         question: "Will concrete dust get on my bed, carpet, or sofa?",
-        answer: "No. Our carpenters use drills equipped with vacuum dust extraction shrouds that capture 98% of dust right at the drill point."
+        answer: "No. Our drills use vacuum dust extraction shrouds that capture most of the dust right at the drill point, and we clean up before leaving."
       }
     ]
   },
@@ -1307,8 +1388,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "wood-polishing-and-refurbishing",
     title: "Wood Polishing, PU Coating & Refurbishing",
     shortTitle: "Wood Polishing",
-    metaTitle: "Polish Carpenter Near Me Hyderabad | Teak Door PU & Dining Polish",
-    metaDescription: "Expert wood polish carpenter near me in Hyderabad. Main door PU polish, dining table refurbishment, French polish & scratch touch-ups from ₹500.",
+    metaTitle: "Wood Polishing in Hyderabad | Door & Furniture PU Polish",
+    metaDescription: "Wood polishing in Hyderabad from ₹500. Teak main door PU polish, dining table refinishing, French polish & scratch repair at home. Book a carpenter now.",
     iconName: "Sparkles",
     startingPrice: "₹500",
     heroImage: "/images/services/teak-main-door-pu-polish.webp",
@@ -1435,16 +1516,28 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "How much does wood polish cost in Hyderabad?",
+        answer: "Wood polishing in Hyderabad is priced per item: scratch and dent touch-up starts at ₹500, a teak pooja mandir polish at ₹799, French spirit polish for antique teak at ₹900, a 6-seater dining table top at ₹1,300 and a teak main door PU polish at ₹1,500. The ₹149 inspection fee is adjusted in your bill."
+      },
+      {
+        question: "What is the cost of main door PU polish in Hyderabad?",
+        answer: "Teak main door PU polish with weather coating in Hyderabad starts at ₹1,500 and takes about 3 to 4 hours. The price covers sanding, sealing and PU coats on one standard door; larger or carved doors are quoted after inspection."
+      },
+      {
+        question: "How long does wood polishing take?",
+        answer: "A scratch and dent touch-up takes about 45 minutes, a pooja mandir polish about 1 hour 30 minutes, French polish about 2 hours, a dining table top 2 to 3 hours and a main door PU polish 3 to 4 hours, plus drying time before normal use."
+      },
+      {
         question: "What is the difference between PU polish and Melamine polish?",
-        answer: "Melamine is an indoor hard coat resistant to everyday scratches and warm plates. PU (Polyurethane) is a high-grade flexible polymer that withstands direct sunlight, rainwater, and thermal expansion, making it the gold standard for exterior main doors."
+        answer: "Melamine is an indoor hard coat that resists everyday scratches and warm plates. PU (polyurethane) is a flexible polymer that withstands sunlight, rain and thermal expansion, which makes it the best choice for exterior main doors."
       },
       {
         question: "Can deep hot-vessel burn marks and water rings on dining tables be removed?",
-        answer: "Yes, our polishing craftsmen chemically clean the blanched varnish, sand down to the unburned timber fibers, re-stain to match the original grain, and seal with a heat-resistant lacquer."
+        answer: "Yes. Our polishing craftsmen clean the blanched varnish, sand down to unburned wood, re-stain to match the original grain and seal with a heat-resistant lacquer."
       },
       {
         question: "How long does wood polish take to dry inside an apartment?",
-        answer: "Melamine dries to the touch within 2 to 3 hours. Full chemical cure takes 48 hours. PU finishes require 6 to 8 hours drying time in well-ventilated rooms."
+        answer: "Melamine dries to the touch in 2 to 3 hours and fully cures in about 48 hours. PU finishes need 6 to 8 hours of drying in a well-ventilated room."
       }
     ]
   },
@@ -1454,8 +1547,8 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     slug: "furniture-assembly",
     title: "Furniture Assembly, Bed & Wardrobe Installation",
     shortTitle: "Furniture Assembly",
-    metaTitle: "Furniture Assembly Near Me Hyderabad | Bed, Wardrobe, Dining Table Setup",
-    metaDescription: "Expert furniture assembly in Hyderabad. Beds (single, double, hydraulic, bunk), wardrobes (1 to 4 door, sliding), dining tables, study tables, chairs & bar furniture. Doorstep service from ₹199. IKEA, Pepperfry, HomeTown brands handled.",
+    metaTitle: "Furniture Assembly in Hyderabad | Bed & Wardrobe Assembly",
+    metaDescription: "Furniture assembly in Hyderabad from ₹199. Beds, wardrobes, dining & study tables from IKEA, Pepperfry & HomeTown assembled at home. Book a carpenter now.",
     iconName: "Package",
     startingPrice: "₹199",
     heroImage: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=1200&q=80",
@@ -1815,24 +1908,36 @@ export const CARPENTER_SERVICES_MASTER: ServiceCategory[] = [
     },
     faqs: [
       {
+        question: "How much does furniture assembly cost in Hyderabad?",
+        answer: "Furniture assembly in Hyderabad starts at ₹199 for a dining chair and goes up to ₹1,299 for a hydraulic bed. Bed assembly starts at ₹449, wardrobe assembly at ₹599 and study table assembly at ₹449. The ₹149 inspection fee is adjusted in your final bill."
+      },
+      {
+        question: "What is the bed assembly cost in Hyderabad?",
+        answer: "Bed assembly in Hyderabad starts at ₹449 for a single bed, ₹549 for a day or diwan bed, ₹599 for a double bed, ₹929 for a loft or bunk bed and ₹1,299 for a hydraulic storage bed. Prices cover full assembly, levelling and hydraulic calibration where needed."
+      },
+      {
+        question: "What is the wardrobe assembly cost in Hyderabad?",
+        answer: "Wardrobe assembly in Hyderabad costs ₹599 for a single-door wardrobe, ₹799 for a sliding-door wardrobe, ₹849 for a double-door, ₹949 for a three-door and ₹1,049 for a four-door wardrobe. Assembly takes 2 to 3 hours 30 minutes depending on size and door type."
+      },
+      {
         question: "Do you bring your own tools for furniture assembly?",
-        answer: "Yes, our carpenters arrive with a full professional toolkit — power drill, torque wrench, hex key set, rubber mallet, and spirit level. You do not need to arrange any tools or hardware."
+        answer: "Yes. Our carpenters arrive with a full professional toolkit, including a power drill, torque wrench, hex key set, rubber mallet and spirit level, so you do not need to arrange any tools."
       },
       {
         question: "How long does a hydraulic bed assembly take?",
-        answer: "A standard hydraulic lift-up bed takes around 2 hours. Our carpenter reads the manual beforehand, sorts all hardware, and calibrates the hydraulic piston pressure so the bed stays up securely when opened."
+        answer: "A standard hydraulic lift-up bed takes around 2 hours. Our carpenter reads the manual, sorts all hardware and calibrates the hydraulic piston pressure so the bed stays up securely when opened."
       },
       {
         question: "Can you assemble IKEA, HomeTown, or Pepperfry furniture?",
-        answer: "Absolutely. We assemble flat-pack and knock-down furniture from all major brands including IKEA, HomeTown, Pepperfry, Urban Ladder, Durian, and Godrej Interio."
+        answer: "Yes. We assemble flat-pack and knock-down furniture from all major brands, including IKEA, HomeTown, Pepperfry, Urban Ladder, Durian and Godrej Interio."
       },
       {
         question: "What if parts are missing in my furniture box?",
-        answer: "Our carpenter will document all missing parts with photos and advise you to contact the brand for replacements. We charge only for the portion of work completed."
+        answer: "Our carpenter documents missing parts with photos and advises you to contact the brand for replacements. We charge only for the work completed."
       },
       {
         question: "Do you disassemble old furniture before assembling new?",
-        answer: "Yes, we offer disassembly as an add-on service. Mention this while booking and our carpenter will quote the disassembly time separately."
+        answer: "Yes, disassembly is available as an add-on. Mention it while booking and the carpenter will quote the disassembly time separately."
       }
     ]
   }

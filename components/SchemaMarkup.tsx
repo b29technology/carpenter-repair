@@ -1,284 +1,334 @@
 import React from "react";
 import { siteConfig } from "@/config/site";
-import { CARPENTER_SERVICES } from "@/data/services";
-import { HYDERABAD_AREAS } from "@/data/areas";
+import { CARPENTER_SERVICES_MASTER, getServiceBySlug } from "@/data/servicesMaster";
+import { HYDERABAD_AREAS, getAreaBySlug } from "@/data/areas";
+import { PRICE_RANGE, MIN_PRICE, MAX_PRICE, getServicePriceRange } from "@/app/_lib/catalog";
 
 /**
- * SchemaMarkup Props
- * Configurable metadata passed to generate enterprise structured data graphs.
+ * SchemaMarkup — one JSON-LD @graph per page.
+ *
+ * Sitewide entities (identical on every page, stable @ids):
+ *   - HomeAndConstructionBusiness  {url}/#business
+ *   - Organization                 {url}/#organization
+ *   - WebSite                      {url}/#website
+ * Page entities (@ids based on the page URL):
+ *   - WebPage (or CollectionPage / AboutPage / ContactPage)  {pageUrl}#webpage
+ *   - Service (service + area pages)                          {pageUrl}#service
+ *   - OfferCatalog (pricing page)                             {pageUrl}#catalog
+ *   - ItemList (hub pages)                                    {pageUrl}#list
+ *   - FAQPage                                                 {pageUrl}#faq
+ *   - BreadcrumbList                                          {pageUrl}#breadcrumbs
+ *
+ * FAQ text passed in must be the exact text rendered on the page.
  */
+
+type PageSchemaType = "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
+
 interface SchemaMarkupProps {
-  type?: "home" | "area" | "service";
-  areaName?: string;
+  type?: "home" | "area" | "service" | "pricing" | "page";
+  /** Site-relative path of the page, e.g. "/services/door-repair-and-installation". Defaults from slugs. */
+  path?: string;
+  /** Page title / name for the WebPage node. */
+  pageName?: string;
+  pageDescription?: string;
+  pageType?: PageSchemaType;
   areaSlug?: string;
-  pincode?: string;
-  serviceName?: string;
   serviceSlug?: string;
   faqs?: { question: string; answer: string }[];
   breadcrumbs?: { name: string; url: string }[];
-  ratingValue?: number;
-  reviewCount?: number;
+  /** Optional ItemList for hub pages. */
+  itemList?: { name: string; url: string }[];
 }
 
-/**
- * Enterprise Multi-Graph JSON-LD Schema Generator
- *
- * Implements Google Search Central guidelines for LocalBusiness,
- * HomeAndConstructionBusiness, Service, OfferCatalog, FAQPage, HowTo, and BreadcrumbList.
- * Structured as a unified JSON-LD @graph for Deep SEO, AEO, and GEO Authority.
- */
+const BASE = siteConfig.url;
+const BUSINESS_ID = `${BASE}/#business`;
+const ORG_ID = `${BASE}/#organization`;
+const WEBSITE_ID = `${BASE}/#website`;
+
+const hyderabadPlace = {
+  "@type": "Place",
+  name: "Hyderabad, Telangana",
+};
+
+const sameAs = siteConfig.socialProfiles.length > 0 ? { sameAs: siteConfig.socialProfiles } : {};
+
+const logo = {
+  "@type": "ImageObject",
+  "@id": `${BASE}/#logo`,
+  url: siteConfig.logo,
+  contentUrl: siteConfig.logo,
+  width: 512,
+  height: 512,
+  caption: siteConfig.name,
+};
+
+const organizationEntity = {
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: siteConfig.name,
+  url: BASE,
+  logo,
+  email: siteConfig.email,
+  telephone: siteConfig.phoneRaw,
+  ...sameAs,
+};
+
+const websiteEntity = {
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: BASE,
+  name: siteConfig.name,
+  inLanguage: "en-IN",
+  publisher: { "@id": ORG_ID },
+};
+
+const businessEntity = {
+  "@type": "HomeAndConstructionBusiness",
+  "@id": BUSINESS_ID,
+  name: siteConfig.name,
+  url: BASE,
+  description: siteConfig.description,
+  telephone: siteConfig.phoneRaw,
+  email: siteConfig.email,
+  image: siteConfig.ogImage,
+  logo: { "@id": `${BASE}/#logo` },
+  parentOrganization: { "@id": ORG_ID },
+  priceRange: PRICE_RANGE,
+  currenciesAccepted: "INR",
+  paymentAccepted: "Cash, UPI, Credit Card, Debit Card, Net Banking",
+  address: {
+    "@type": "PostalAddress",
+    ...siteConfig.address,
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: siteConfig.geo.latitude,
+    longitude: siteConfig.geo.longitude,
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: siteConfig.openingHours.days,
+      opens: siteConfig.openingHours.opens,
+      closes: siteConfig.openingHours.closes,
+    },
+  ],
+  areaServed: [
+    hyderabadPlace,
+    { "@type": "Place", name: "Secunderabad, Telangana" },
+    ...HYDERABAD_AREAS.map((a) => ({ "@type": "Place", name: `${a.name}, Hyderabad` })),
+  ],
+  knowsAbout: CARPENTER_SERVICES_MASTER.map((s) => s.title),
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Doorstep Carpentry Services in Hyderabad",
+    url: `${BASE}/services`,
+    itemListElement: CARPENTER_SERVICES_MASTER.map((s) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: s.title,
+        url: `${BASE}/services/${s.slug}`,
+      },
+    })),
+  },
+  // Rating values kept exactly as provided by the business owner.
+  aggregateRating: {
+    "@type": "AggregateRating",
+    ratingValue: siteConfig.rating.score.toString(),
+    bestRating: "5",
+    worstRating: "1",
+    ratingCount: siteConfig.rating.reviewCount.toString(),
+  },
+  ...sameAs,
+};
+
 export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   type = "home",
-  areaName,
+  path,
+  pageName,
+  pageDescription,
+  pageType,
   areaSlug,
-  pincode = "500001",
-  serviceName,
   serviceSlug,
   faqs = [],
   breadcrumbs = [],
-  ratingValue = 4.9,
-  reviewCount = 4280,
+  itemList = [],
 }) => {
-  // Determine canonical URL for the active page
-  const currentUrl =
-    type === "area" && areaSlug
-      ? `${siteConfig.url}/hyderabad/${areaSlug}`
-      : type === "service" && serviceSlug
-      ? `${siteConfig.url}/services/${serviceSlug}`
-      : siteConfig.url;
+  const service = type === "service" && serviceSlug ? getServiceBySlug(serviceSlug) : undefined;
+  const area = type === "area" && areaSlug ? getAreaBySlug(areaSlug) : undefined;
 
-  // Localized business display name for entity grounding
-  const businessName = areaName
-    ? `${siteConfig.name} - ${areaName}`
-    : siteConfig.name;
+  const resolvedPath =
+    path ??
+    (service
+      ? `/services/${service.slug}`
+      : area
+      ? `/hyderabad/${area.slug}`
+      : type === "pricing"
+      ? "/pricing"
+      : "/");
+  const pageUrl = resolvedPath === "/" ? BASE : `${BASE}${resolvedPath}`;
+  // Home page node ids hang off "{BASE}/#..." to match the canonical "https://carpenterrepair.com"
+  const idBase = resolvedPath === "/" ? `${BASE}/` : pageUrl;
 
-  // Build OfferCatalog encompassing all high-volume carpentry services
-  const offerCatalogItems = CARPENTER_SERVICES.map((service) => ({
-    "@type": "Offer",
-    name: service.title,
-    description: service.description,
-    priceCurrency: "INR",
-    price: service.startingPrice.replace(/[^\d]/g, "") || "100",
-    availability: "https://schema.org/InStock",
-    url: `${siteConfig.url}/services/${service.slug}`,
-  }));
+  const graph: Record<string, unknown>[] = [businessEntity, organizationEntity, websiteEntity];
 
-  // Hyperlocal Geographic Coverage Area Entities (GEO Grounding)
-  const areaEntities = HYDERABAD_AREAS.slice(0, 25).map((a) => ({
-    "@type": "City",
-    name: `${a.name}, Hyderabad`,
-    postalCode: a.pincode,
-    containedInPlace: {
-      "@type": "State",
-      name: "Telangana",
-    },
-  }));
+  const hasBreadcrumbs = breadcrumbs.length > 1;
+  const hasFaqs = faqs.length > 0;
 
-  // Construct Primary LocalBusiness / HomeAndConstructionBusiness Entity
-  const localBusinessEntity = {
-    "@type": "HomeAndConstructionBusiness",
-    "@id": `${siteConfig.url}/#business`,
-    name: businessName,
-    alternateName: [
-      "Carpenter Repair Hyderabad",
-      "Doorstep Carpenter Hyderabad",
-      areaName ? `Carpenter Repair in ${areaName}` : "Best Carpenter Near Me Hyderabad",
-      "Hyderabad Certified Master Craftsmen Network",
-    ],
-    url: currentUrl,
-    telephone: siteConfig.phoneRaw,
-    email: siteConfig.email,
-    priceRange: "₹99 - ₹1499",
-    currenciesAccepted: "INR",
-    paymentAccepted: "Cash, UPI, Google Pay, PhonePe, Paytm, Net Banking, Credit Card, Debit Card",
-    hasMap: "https://maps.google.com/?q=Hyderabad,Telangana",
-    image: siteConfig.ogImage,
-    logo: `${siteConfig.url}/favicon.svg`,
-    description: areaName
-      ? `Top-rated door, sliding wardrobe, modular kitchen & furniture carpenter repair service in ${areaName}, Hyderabad. 25-35 minute doorstep arrival with 30-day service guarantee.`
-      : siteConfig.description,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: areaName ? `${areaName} Local Dispatch Center` : "Begumpet & Miyapur Dispatch Hubs",
-      addressLocality: areaName || "Hyderabad",
-      addressRegion: "Telangana",
-      postalCode: pincode,
-      addressCountry: "IN",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: siteConfig.geo.latitude,
-      longitude: siteConfig.geo.longitude,
-    },
-    serviceArea: {
-      "@type": "GeoCircle",
-      geoMidpoint: {
-        "@type": "GeoCoordinates",
-        latitude: siteConfig.geo.latitude,
-        longitude: siteConfig.geo.longitude,
+  // WebPage
+  graph.push({
+    "@type": pageType ?? "WebPage",
+    "@id": `${idBase}#webpage`,
+    url: pageUrl,
+    name: pageName ?? service?.title ?? (area ? `Carpenter in ${area.name}, Hyderabad` : siteConfig.name),
+    ...(pageDescription ? { description: pageDescription } : {}),
+    inLanguage: "en-IN",
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": BUSINESS_ID },
+    primaryImageOfPage: { "@type": "ImageObject", url: siteConfig.ogImage },
+    ...(hasBreadcrumbs ? { breadcrumb: { "@id": `${idBase}#breadcrumbs` } } : {}),
+  });
+
+  // Service page
+  if (service) {
+    const { low, high } = getServicePriceRange(service);
+    graph.push({
+      "@type": "Service",
+      "@id": `${idBase}#service`,
+      name: service.title,
+      serviceType: service.shortTitle,
+      description: service.description,
+      url: pageUrl,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: hyderabadPlace,
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "INR",
+        lowPrice: low,
+        highPrice: high,
+        offerCount: service.skus.length,
+        availability: "https://schema.org/InStock",
+        url: pageUrl,
       },
-      geoRadius: "45000",
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "08:00",
-        closes: "21:30",
-      },
-    ],
-    areaServed: areaName
-      ? {
-          "@type": "City",
-          name: `${areaName}, Hyderabad`,
-          postalCode: pincode,
-        }
-      : areaEntities,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Residential & Commercial Doorstep Carpentry Services",
-      itemListElement: offerCatalogItems,
-    },
-    knowsAbout: [
-      "Wooden Door Alignment & Swelling Planing",
-      "Mortise Lock Fitting & Godrej Hardware",
-      "Sliding Wardrobe Heavy Roller Realignment",
-      "Soft-Close Hydraulic Hinge Replacement",
-      "Modular Kitchen Tandem Boxes & Lift-Up Shutters",
-      "Hydraulic Bed Lift Mechanism Repair",
-      "IKEA and Urban Ladder Flat-Pack Furniture Assembly",
-      "PU and Melamine Wood Polishing",
-      "Acoustic Wall Panels & Fluted Louvers",
-      "SDS Hammer Concrete Wall Drilling & TV Mounting",
-    ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: ratingValue.toString(),
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: reviewCount.toString(),
-    },
-  };
-
-  // Construct Service Entity (if on a service route)
-  const serviceEntity = serviceName
-    ? {
-        "@type": "Service",
-        "@id": `${currentUrl}#service`,
-        serviceType: serviceName,
-        provider: {
-          "@id": `${siteConfig.url}/#business`,
-        },
-        areaServed: {
-          "@type": "AdministrativeArea",
-          name: areaName ? `${areaName}, Hyderabad` : "Hyderabad & Secunderabad, Telangana",
-        },
-        offers: {
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: `${service.shortTitle} rate card – Hyderabad`,
+        itemListElement: service.skus.map((sku) => ({
           "@type": "Offer",
+          name: sku.name,
+          price: sku.numericPrice,
           priceCurrency: "INR",
-          price: "100",
-          availability: "https://schema.org/InStock",
-          url: currentUrl,
-        },
-      }
-    : null;
-
-  // Construct FAQPage Entity (for Answer Engine Optimization)
-  const faqEntity =
-    faqs.length > 0
-      ? {
-          "@type": "FAQPage",
-          "@id": `${currentUrl}#faq`,
-          mainEntity: faqs.map((f) => ({
-            "@type": "Question",
-            name: f.question,
-            acceptedAnswer: {
-              "@type": "Answer",
-              text: f.answer,
-            },
-          })),
-        }
-      : null;
-
-  // Construct HowTo Entity (for Google Rich Snippets & AI Answer Extraction)
-  const howToEntity =
-    type === "home"
-      ? {
-          "@type": "HowTo",
-          "@id": `${siteConfig.url}/#howto`,
-          name: "How to Book a Doorstep Carpenter in Hyderabad in 30 Minutes",
-          description: "Step-by-step process to get verified master carpenters at your home or office anywhere in Hyderabad.",
-          totalTime: "PT30M",
-          estimatedCost: {
-            "@type": "MonetaryAmount",
-            currency: "INR",
-            value: "149",
+          itemOffered: {
+            "@type": "Service",
+            name: sku.name,
+            description: sku.description,
           },
-          step: [
-            {
-              "@type": "HowToStep",
-              position: 1,
-              name: "Select Your Carpentry Service or Locality",
-              text: "Choose from Door repair, Sliding wardrobe tracks, Modular kitchen fittings, or Furniture assembly.",
-              url: `${siteConfig.url}/pricing`,
-            },
-            {
-              "@type": "HowToStep",
-              position: 2,
-              name: "Pick Rapid 30-Minute or Flexible Time Slot",
-              text: "Enter your phone number and locality (Gachibowli, Miyapur, Kondapur, Kukatpally, etc.).",
-              url: `${siteConfig.url}/#booking`,
-            },
-            {
-              "@type": "HowToStep",
-              position: 3,
-              name: "Master Craftsman Arrives Equipped at Your Doorstep",
-              text: "Equipped technician arrives within 25-35 minutes with heavy-duty power tools, genuine hardware, and a 30-day service warranty.",
-              url: `${siteConfig.url}`,
-            },
-          ],
-        }
-      : null;
+        })),
+      },
+    });
+  }
 
-  // Construct BreadcrumbList Entity
-  const breadcrumbEntity =
-    breadcrumbs.length > 0
-      ? {
-          "@type": "BreadcrumbList",
-          "@id": `${currentUrl}#breadcrumbs`,
-          itemListElement: breadcrumbs.map((b, idx) => ({
-            "@type": "ListItem",
-            position: idx + 1,
-            name: b.name,
-            item: b.url,
-          })),
-        }
-      : null;
+  // Area page — a Service scoped to the locality, provided by the single sitewide business
+  if (area) {
+    graph.push({
+      "@type": "Service",
+      "@id": `${idBase}#service`,
+      name: `Carpenter service in ${area.name}, Hyderabad`,
+      serviceType: "Carpenter",
+      description: area.uniqueDescription,
+      url: pageUrl,
+      provider: { "@id": BUSINESS_ID },
+      areaServed: {
+        "@type": "Place",
+        name: `${area.name}, Hyderabad`,
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: area.name,
+          addressRegion: "Telangana",
+          postalCode: area.pincode,
+          addressCountry: "IN",
+        },
+      },
+      offers: {
+        "@type": "AggregateOffer",
+        priceCurrency: "INR",
+        lowPrice: MIN_PRICE,
+        highPrice: MAX_PRICE,
+        availability: "https://schema.org/InStock",
+        url: pageUrl,
+      },
+    });
+  }
 
-  // Combine all active entities into a cohesive @graph
-  const graph: object[] = [localBusinessEntity];
-  if (serviceEntity) graph.push(serviceEntity);
-  if (faqEntity) graph.push(faqEntity);
-  if (howToEntity) graph.push(howToEntity);
-  if (breadcrumbEntity) graph.push(breadcrumbEntity);
+  // Pricing page — full rate card
+  if (type === "pricing") {
+    graph.push({
+      "@type": "OfferCatalog",
+      "@id": `${idBase}#catalog`,
+      name: "Carpenter Rate Card – Hyderabad",
+      url: pageUrl,
+      provider: { "@id": BUSINESS_ID },
+      itemListElement: CARPENTER_SERVICES_MASTER.map((s) => ({
+        "@type": "OfferCatalog",
+        name: s.title,
+        url: `${BASE}/services/${s.slug}`,
+        itemListElement: s.skus.map((sku) => ({
+          "@type": "Offer",
+          name: sku.name,
+          price: sku.numericPrice,
+          priceCurrency: "INR",
+          itemOffered: { "@type": "Service", name: sku.name },
+        })),
+      })),
+    });
+  }
 
-  const structuredDataGraph = {
-    "@context": "https://schema.org",
-    "@graph": graph,
-  };
+  // Hub page list
+  if (itemList.length > 0) {
+    graph.push({
+      "@type": "ItemList",
+      "@id": `${idBase}#list`,
+      numberOfItems: itemList.length,
+      itemListElement: itemList.map((it, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: it.name,
+        url: it.url,
+      })),
+    });
+  }
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredDataGraph) }}
-    />
-  );
+  if (hasFaqs) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": `${idBase}#faq`,
+      url: pageUrl,
+      mainEntity: faqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: f.answer,
+        },
+      })),
+    });
+  }
+
+  if (hasBreadcrumbs) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      "@id": `${idBase}#breadcrumbs`,
+      itemListElement: breadcrumbs.map((b, idx) => ({
+        "@type": "ListItem",
+        position: idx + 1,
+        name: b.name,
+        item: b.url,
+      })),
+    });
+  }
+
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: json }} />;
 };

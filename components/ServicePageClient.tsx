@@ -3,8 +3,8 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ServiceCategory } from "@/data/servicesMaster";
-import { getServiceTechnicalProfile } from "@/data/serviceDetails";
+import { CARPENTER_SERVICES_MASTER, ServiceCategory, ServiceSku } from "@/data/servicesMaster";
+import { getServiceTechnicalProfile, ServiceTechnicalProfile } from "@/data/serviceDetails";
 import { getTestimonialsByServiceCategory } from "@/data/testimonials";
 import { siteConfig } from "@/config/site";
 
@@ -35,10 +35,8 @@ import {
   FileText,
   AlertTriangle,
   Zap,
-  Layers,
   Award,
   Sliders,
-  CheckCheck,
   X,
   MapPin
 } from "lucide-react";
@@ -46,6 +44,15 @@ import {
 interface ServicePageClientProps {
   service: ServiceCategory;
 }
+
+/** Optional SEO heading overrides that may be supplied by data/serviceDetails.ts */
+type ServiceHeadingOverrides = {
+  processHeading?: string;
+  issuesHeading?: string;
+  faqHeading?: string;
+};
+
+const formatInr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service }) => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -56,14 +63,39 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
   const [selectedPrice, setSelectedPrice] = useState<string>(defaultSku?.price || service.startingPrice);
   const [itemQuantities, setItemQuantities] = useState<Record<string, number>>({});
 
-  const techProfile = getServiceTechnicalProfile(service.slug);
+  const techProfile = getServiceTechnicalProfile(service.slug) as
+    | (ServiceTechnicalProfile & ServiceHeadingOverrides)
+    | undefined;
+
+  // Real starting price = lowest SKU price of this service
+  const minPrice = service.skus.length > 0
+    ? Math.min(...service.skus.map((s) => s.numericPrice))
+    : null;
+  const startingPriceLabel = minPrice !== null ? formatInr(minPrice) : service.startingPrice;
+
+  const serviceNameLower = service.shortTitle.toLowerCase();
+  const processHeading =
+    techProfile?.processHeading || `How our carpenters handle ${serviceNameLower} work – step by step`;
+  const issuesHeading =
+    techProfile?.issuesHeading || `Common ${serviceNameLower} problems we fix in Hyderabad`;
+  const faqHeading = techProfile?.faqHeading || `${service.shortTitle} FAQs – Hyderabad`;
+
+  // 3 related services for in-body internal links (next in list, wrapping around)
+  const relatedServices = React.useMemo(() => {
+    const others = CARPENTER_SERVICES_MASTER.filter((s) => s.slug !== service.slug);
+    const idx = CARPENTER_SERVICES_MASTER.findIndex((s) => s.slug === service.slug);
+    const start = idx < 0 ? 0 : idx % Math.max(others.length, 1);
+    return [0, 1, 2]
+      .map((i) => others[(start + i) % others.length])
+      .filter((s): s is ServiceCategory => Boolean(s));
+  }, [service.slug]);
 
   const serviceReviews = React.useMemo(() => {
     return getTestimonialsByServiceCategory(service.shortTitle || service.title);
   }, [service]);
 
   // Handle quantity addition / reduction
-  const handleAdd = (sku: any) => {
+  const handleAdd = (sku: ServiceSku) => {
     setItemQuantities((prev) => {
       const current = prev[sku.id] || 0;
       return { ...prev, [sku.id]: current + 1 };
@@ -99,7 +131,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
             <nav className="flex items-center gap-2 text-xs text-[#8A7D71]" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-[#C59B63] transition-colors">Home</Link>
               <ChevronRight className="w-3 h-3 text-[#C59B63]" />
-              <Link href="/#services" className="hover:text-[#C59B63] transition-colors">Services</Link>
+              <Link href="/services" className="hover:text-[#C59B63] transition-colors">Services</Link>
               <ChevronRight className="w-3 h-3 text-[#C59B63]" />
               <span className="font-bold text-[#1F1B18]">{service.shortTitle}</span>
             </nav>
@@ -115,7 +147,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
               <div className="lg:col-span-7">
                 <div className="inline-flex items-center gap-2 text-xs font-bold text-[#C59B63] tracking-widest uppercase mb-3">
                   <Hammer className="w-3.5 h-3.5" />
-                  <span>Specialized Hyderabad Carpentry Service • Starts from {service.startingPrice}</span>
+                  <span>Specialized Hyderabad Carpentry Service • Starts from {startingPriceLabel}</span>
                 </div>
 
                 <h1 className="text-3xl sm:text-5xl font-black text-[#1F1B18] tracking-tight leading-tight">
@@ -187,7 +219,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                     src={service.heroImage}
                     alt={`${service.title} in Hyderabad`}
                     fill
-                    priority
+                    preload
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 500px"
                   />
@@ -197,7 +229,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                   <div className="absolute bottom-5 left-5 right-5 p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-[#EFE8DD] shadow-md flex items-center justify-between">
                     <div>
                       <div className="text-[10px] font-bold text-[#8A7D71] uppercase tracking-wider">Fixed Upfront Labor</div>
-                      <div className="text-base font-black text-[#1F1B18]">Starts from {service.startingPrice}</div>
+                      <div className="text-base font-black text-[#1F1B18]">Starts from {startingPriceLabel}</div>
                     </div>
                     <button
                       onClick={() => setIsBookingOpen(true)}
@@ -377,7 +409,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
               <span>Master Rate Card</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-[#1F1B18] tracking-tight mb-5">
-              Carpentry Services & <span className="text-[#C59B63]">Pricing Sheet</span> — {service.shortTitle}
+              {service.shortTitle} <span className="text-[#C59B63]">charges in Hyderabad</span>
             </h2>
 
             <div className="bg-white rounded-2xl border border-[#EFE8DD] overflow-hidden shadow-xs">
@@ -385,19 +417,21 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="bg-[#F3ECE1]/60 border-b border-[#EFE8DD] text-[#1F1B18] font-bold text-[11px] uppercase tracking-wider">
-                      <th className="py-3 px-4">Repair Item</th>
-                      <th className="py-3 px-4 hidden sm:table-cell">Duration</th>
-                      <th className="py-3 px-4">Warranty</th>
-                      <th className="py-3 px-4 text-right">Fixed Labor</th>
-                      <th className="py-3 px-4 text-center">Action</th>
+                      <th scope="col" className="py-3 px-4">Service</th>
+                      <th scope="col" className="py-3 px-4 text-right">Starting price</th>
+                      <th scope="col" className="py-3 px-4 hidden sm:table-cell">Time</th>
+                      <th scope="col" className="py-3 px-4">Warranty</th>
+                      <th scope="col" className="py-3 px-4 text-center"><span className="sr-only">Book</span></th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#EFE8DD]">
                     {service.skus.map((sku) => (
                       <tr key={sku.id} className="hover:bg-[#F9F6F0]/60 transition-colors">
-                        <td className="py-3 px-4">
-                          <div className="font-bold text-[#1F1B18]">{sku.name}</div>
-                          <div className="text-[11px] text-[#8A7D71] line-clamp-1">{sku.description}</div>
+                        <th scope="row" className="py-3 px-4 font-bold text-[#1F1B18]">
+                          {sku.name}
+                        </th>
+                        <td className="py-3 px-4 text-right">
+                          <span className="font-black text-sm text-[#1F1B18]">{formatInr(sku.numericPrice)}</span>
                         </td>
                         <td className="py-3 px-4 hidden sm:table-cell text-[#5A5046]">
                           <span className="flex items-center gap-1">
@@ -406,11 +440,8 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                         </td>
                         <td className="py-3 px-4">
                           <span className="text-[#C59B63] font-semibold text-[11px] flex items-center gap-1">
-                            <ShieldCheck className="w-3.5 h-3.5" /> 30 Days
+                            <ShieldCheck className="w-3.5 h-3.5" /> {sku.warranty}
                           </span>
-                        </td>
-                        <td className="py-3 px-4 text-right">
-                          <span className="font-black text-sm text-[#1F1B18]">{sku.fixedRate}</span>
                         </td>
                         <td className="py-3 px-4 text-center">
                           <button
@@ -431,6 +462,27 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
               </div>
             </div>
 
+            <p className="mt-4 text-xs sm:text-sm text-[#5A5046] leading-relaxed">
+              Prices are labour charges; genuine hardware is billed at MRP. Compare every carpentry rate on our{" "}
+              <Link href="/pricing" className="font-bold text-[#C59B63] hover:underline">
+                full carpenter price list for Hyderabad
+              </Link>
+              {relatedServices.length > 0 && (
+                <>
+                  , or see related services:{" "}
+                  {relatedServices.map((rs, i) => (
+                    <React.Fragment key={rs.slug}>
+                      {i > 0 && (i === relatedServices.length - 1 ? " and " : ", ")}
+                      <Link href={`/services/${rs.slug}`} className="font-bold text-[#C59B63] hover:underline">
+                        {rs.shortTitle.toLowerCase()} services
+                      </Link>
+                    </React.Fragment>
+                  ))}
+                </>
+              )}
+              .
+            </p>
+
           </div>
         </section>
 
@@ -445,16 +497,16 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                   <span>Standard Operating Procedure (SOP)</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#1F1B18] tracking-tight">
-                  How Our Craftsmen Execute <span className="text-[#C59B63]">{service.shortTitle}</span>
+                  {processHeading}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-[#5A5046]">
                   Every visit follows a strict 4-step engineering protocol designed for maximum structural safety, clean aesthetics, and zero repeat issues.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 list-none p-0 m-0">
                 {techProfile.workflow.map((w) => (
-                  <div 
+                  <li 
                     key={w.stepNumber} 
                     className="p-5 rounded-2xl bg-[#FCFBF9] border border-[#EFE8DD] flex flex-col justify-between hover:border-[#C59B63] transition-all hover:shadow-sm group"
                   >
@@ -479,9 +531,9 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                       <span className="font-bold">💡 Master Tip: </span>
                       <span>{w.proTip}</span>
                     </div>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ol>
 
             </div>
           </section>
@@ -498,7 +550,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                   <span>Symptom-to-Solution Guide</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-[#1F1B18] tracking-tight">
-                  Common Issues We Permanently Fix in <span className="text-[#C59B63]">{service.shortTitle}</span>
+                  {issuesHeading}
                 </h2>
                 <p className="mt-1 text-xs sm:text-sm text-[#5A5046]">
                   Don&apos;t settle for temporary quick-fixes that loosen after two weeks. We treat the structural root cause using engineering-grade techniques.
@@ -651,7 +703,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                       </td>
                       <td className="py-3.5 px-5 text-[#1F1B18] bg-emerald-50/30">
                         <span className="flex items-center gap-1.5 text-[#07794C] font-bold">
-                          <Check className="w-4 h-4 shrink-0" /> 100% upfront published price card (from ₹99); ₹149 inspection fee adjusted
+                          <Check className="w-4 h-4 shrink-0" /> 100% upfront published price card (from {startingPriceLabel}); ₹149 inspection fee adjusted
                         </span>
                       </td>
                     </tr>
@@ -693,7 +745,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                       </td>
                       <td className="py-3.5 px-5 text-[#1F1B18] bg-emerald-50/30">
                         <span className="flex items-center gap-1.5 text-[#07794C] font-bold">
-                          <Check className="w-4 h-4 shrink-0" /> Guaranteed 25–35 minute rapid arrival from 25+ local Hyderabad hubs
+                          <Check className="w-4 h-4 shrink-0" /> Guaranteed 25–35 minute rapid arrival from 35+ local Hyderabad hubs
                         </span>
                       </td>
                     </tr>
@@ -776,7 +828,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
         <AreaDirectoryGrid title={`Book ${service.shortTitle} Services Across Hyderabad Localities`} />
 
         {/* SECTION 12: FAQS */}
-        <FaqSection faqs={service.faqs} areaName="Hyderabad" />
+        <FaqSection faqs={service.faqs} areaName="Hyderabad" heading={faqHeading} />
 
       </main>
 

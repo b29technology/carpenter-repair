@@ -1,12 +1,21 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES } from "@/data/services";
 import { CustomDropdown, DropdownOption } from "@/components/CustomDropdown";
 import { trackUserAction } from "@/lib/analytics";
+import {
+  NAME_MAX,
+  NOTES_MAX,
+  normalizeIndianMobile,
+  toPhoneDigits,
+  validateName,
+  validateNotes,
+  validatePhone,
+} from "@/lib/booking-validation";
 import { 
   Phone, 
   MapPin, 
@@ -15,9 +24,7 @@ import {
   Clock,
   ShieldCheck,
   Send,
-  Wrench,
-  Building,
-  CalendarClock
+  Wrench
 } from "lucide-react";
 
 interface HeroSectionProps {
@@ -61,18 +68,28 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   responseTime = "30 Mins",
 }) => {
   // Comprehensive Booking Form State
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState(() => ({
     name: "",
     phone: "",
-    area: areaName ? areaName.toLowerCase() : "",
+    area: areaName
+      ? HYDERABAD_AREAS.find((a) => a.name.toLowerCase() === areaName.toLowerCase())?.slug ?? ""
+      : "",
     serviceSlug: "door-repair-and-installation",
     subService: "",
     propertyType: "gated-apartment",
     timeSlot: "immediate-30m",
-    notes: ""
-  });
+    notes: "",
+    company: "" // honeypot — must stay empty
+  }));
 
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; phone?: string; notes?: string }>({});
+  const submittingRef = useRef(false);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const phoneInputRef = useRef<HTMLInputElement>(null);
+  const notesInputRef = useRef<HTMLInputElement>(null);
 
   // 1. Prepare Area Options for Custom Searchable Dropdown
   const areaDropdownOptions: DropdownOption[] = useMemo(() => {
@@ -108,63 +125,98 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     }));
   }, [formData.serviceSlug]);
 
+  const selectedAreaObj = HYDERABAD_AREAS.find((a) => a.slug === formData.area);
+  const selectedAreaName = selectedAreaObj ? selectedAreaObj.name : "Hyderabad";
+  const selectedServiceObj = CARPENTER_SERVICES.find((s) => s.slug === formData.serviceSlug);
+  const selectedServiceName = selectedServiceObj ? selectedServiceObj.shortTitle : "Carpentry";
+  const selectedSubObj = selectedServiceObj?.subServices.find((sub) => sub.id === formData.subService);
+  const subServiceName = selectedSubObj ? selectedSubObj.name : "Doorstep Inspection";
+  const propertyLabel =
+    PROPERTY_TYPE_OPTIONS.find((o) => o.value === formData.propertyType)?.label ?? PROPERTY_TYPE_OPTIONS[0].label;
+  const timeSlotLabel =
+    TIME_SLOT_OPTIONS.find((o) => o.value === formData.timeSlot)?.label ?? TIME_SLOT_OPTIONS[0].label;
+
   // Form submission handler with WhatsApp formatting & email dispatch
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (submittingRef.current) return;
 
-    if (!formData.phone || formData.phone.length < 10) {
-      alert("Please enter a valid 10-digit mobile number");
-      return;
+    const errors: { name?: string; phone?: string; notes?: string } = {};
+    const nameErr = validateName(formData.name);
+    if (nameErr) errors.name = nameErr;
+    const phoneErr = validatePhone(formData.phone);
+    if (phoneErr) errors.phone = phoneErr;
+    const notesErr = validateNotes(formData.notes);
+    if (notesErr) errors.notes = notesErr;
+    setFieldErrors(errors);
+    setSubmitError("");
+    if (errors.name) return nameInputRef.current?.focus();
+    if (errors.phone) return phoneInputRef.current?.focus();
+    if (errors.notes) return notesInputRef.current?.focus();
+
+    const cleanPhone = normalizeIndianMobile(formData.phone) as string;
+    const trimmedName = formData.name.trim();
+
+    // Open WhatsApp synchronously inside the user gesture so popup blockers allow it.
+    const payload = [
+      "*NEW VERIFIED CARPENTER ORDER (HYDERABAD)*",
+      `• *Customer:* ${trimmedName}`,
+      `• *Mobile:* +91 ${cleanPhone}`,
+      `• *Locality:* ${selectedAreaName} (Hyderabad)`,
+      `• *Category:* ${selectedServiceName}`,
+      `• *Specific Issue:* ${subServiceName}`,
+      `• *Property:* ${propertyLabel}`,
+      `• *Preferred Slot:* ${timeSlotLabel}`,
+      `• *Notes:* ${formData.notes.trim() || "Standard doorstep visit requested"}`,
+      "",
+      "_Please dispatch nearest master carpenter with standard toolset & hardware._",
+    ].join("\n");
+    window.open(
+      `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(payload)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/send-booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone: cleanPhone,
+          area: selectedAreaName,
+          service: selectedServiceName,
+          subService: subServiceName,
+          price: selectedSubObj?.price || "",
+          preferredDate: "Today (Express)",
+          preferredSlot: timeSlotLabel,
+          propertyType: propertyLabel,
+          notes: formData.notes,
+          company: formData.company,
+          source: "Homepage / Area Hero Quick Form",
+          pageUrl: window.location.href,
+          pagePath: window.location.pathname,
+          referrer: document.referrer,
+          device: window.innerWidth < 768 ? "Mobile" : "Desktop",
+        }),
+      });
+      const data: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setSubmitError(
+          data.error ||
+            "We couldn't submit your booking online. Please send the WhatsApp message or call us directly."
+        );
+        return;
+      }
+      setIsSubmitted(true);
+    } catch {
+      setSubmitError("Network error — please send the WhatsApp message or call us directly.");
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
     }
-
-    const selectedAreaObj = HYDERABAD_AREAS.find((a) => a.slug === formData.area);
-    const selectedAreaName = selectedAreaObj ? selectedAreaObj.name : "Hyderabad";
-    const selectedServiceObj = CARPENTER_SERVICES.find((s) => s.slug === formData.serviceSlug);
-    const selectedServiceName = selectedServiceObj ? selectedServiceObj.shortTitle : "Carpentry";
-    const selectedSubObj = selectedServiceObj?.subServices.find((sub) => sub.id === formData.subService);
-    const subServiceName = selectedSubObj ? selectedSubObj.name : "Doorstep Inspection";
-
-    // Asynchronously dispatch email & telegram notification
-    fetch("/api/send-booking", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: formData.name || "Customer",
-        phone: formData.phone,
-        area: selectedAreaName,
-        service: selectedServiceName,
-        subService: subServiceName,
-        price: selectedSubObj?.price || "",
-        preferredDate: "Today (Express)",
-        preferredSlot: formData.timeSlot,
-        propertyType: formData.propertyType,
-        notes: formData.notes,
-        source: "Homepage / Area Hero Quick Form",
-        pageUrl: typeof window !== "undefined" ? window.location.href : "",
-        pagePath: typeof window !== "undefined" ? window.location.pathname : "",
-        referrer: typeof document !== "undefined" ? document.referrer : "",
-        device: typeof window !== "undefined" ? (window.innerWidth < 768 ? "Mobile" : "Desktop") : "",
-      }),
-    }).catch((err) => {
-      console.error("Failed to dispatch booking notification:", err);
-    });
-
-    const payload = `*NEW VERIFIED CARPENTER ORDER (HYDERABAD)*%0A` +
-      `• *Customer:* ${formData.name || "Customer"}%0A` +
-      `• *Mobile:* +91 ${formData.phone}%0A` +
-      `• *Locality:* ${selectedAreaName} (Hyderabad)%0A` +
-      `• *Category:* ${selectedServiceName}%0A` +
-      `• *Specific Issue:* ${subServiceName}%0A` +
-      `• *Property:* ${formData.propertyType}%0A` +
-      `• *Preferred Slot:* ${formData.timeSlot}%0A` +
-      `• *Notes:* ${formData.notes || "Standard doorstep visit requested"}%0A%0A` +
-      `_Please dispatch nearest master carpenter with standard toolset & hardware._`;
-
-    setIsSubmitted(true);
-
-    setTimeout(() => {
-      window.open(`https://wa.me/${siteConfig.whatsappNumber}?text=${payload}`, "_blank");
-    }, 600);
   };
 
   return (
@@ -183,16 +235,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <div className="w-6 h-6 rounded-full border border-white overflow-hidden relative">
                   <Image 
                     src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=120&auto=format&fit=crop" 
-                    alt="Satisfied Client" 
+                    alt="" 
                     fill 
+                    sizes="24px"
                     className="object-cover"
                   />
                 </div>
                 <div className="w-6 h-6 rounded-full border border-white overflow-hidden relative">
                   <Image 
                     src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop" 
-                    alt="Satisfied Client" 
+                    alt="" 
                     fill 
+                    sizes="24px"
                     className="object-cover"
                   />
                 </div>
@@ -233,7 +287,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1 text-xs">
               <div className="flex items-center gap-1.5 p-2 rounded-xl bg-white border border-[#EFE8DD] text-[#1F1B18] font-semibold">
                 <Clock className="w-3.5 h-3.5 text-[#C59B63] shrink-0" />
-                <span className="truncate">{responseTime} Doorstep Visit</span>
+                <span className="leading-tight">{responseTime} Doorstep Visit</span>
               </div>
               <div className="flex items-center gap-1.5 p-2 rounded-xl bg-white border border-[#EFE8DD] text-[#1F1B18] font-semibold">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C59B63] shrink-0" />
@@ -248,15 +302,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* Workshop Photo Mini Feature */}
             <div className="relative rounded-2xl overflow-hidden shadow-xs border border-[#EFE8DD] aspect-[16/7] hidden sm:block">
               <Image
-                src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=800&auto=format&fit=crop"
-                alt="Carpenter workshop in Hyderabad"
+                src="/images/hero/carpenter-at-work.webp"
+                alt="Carpenter repairing furniture at a home in Hyderabad"
                 fill
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 1280px) 592px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 48px)"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#1F1B18]/70 via-transparent to-transparent flex items-end p-3">
                 <div className="text-white text-xs">
                   <div className="font-bold flex items-center gap-1.5">
-                    <Wrench className="w-3 h-3 text-[#C59B63]" /> Local Dispatch Centers Across 25+ Hyderabad Areas
+                    <Wrench className="w-3 h-3 text-[#C59B63]" /> Serving 35+ Hyderabad Localities
                   </div>
                   <div className="text-[10px] text-white/80">
                     Equipped with Makita & Bosch power drills, German soft-close hinges & Godrej locks
@@ -307,42 +364,78 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               {!isSubmitted ? (
-                <form onSubmit={handleFormSubmit} className="space-y-3">
+                <form onSubmit={handleFormSubmit} noValidate className="space-y-3">
+                  {/* Honeypot — hidden from people, bots fill it */}
+                  <div aria-hidden="true" className="sr-only">
+                    <label htmlFor="hero-booking-company">Company</label>
+                    <input
+                      id="hero-booking-company"
+                      type="text"
+                      name="company"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.company}
+                      onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+                    />
+                  </div>
                   
                   {/* Row 1: Name & Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div>
-                      <label className="block text-[11px] font-bold text-[#1F1B18] mb-1">
-                        Full Name <span className="text-[#C59B63]">*</span>
+                      <label htmlFor="hero-booking-name" className="block text-[11px] font-bold text-[#1F1B18] mb-1">
+                        Full Name <span className="text-[#C59B63]" aria-hidden="true">*</span>
                       </label>
                       <input
+                        ref={nameInputRef}
+                        id="hero-booking-name"
+                        name="name"
                         type="text"
+                        autoComplete="name"
+                        maxLength={NAME_MAX}
                         placeholder="e.g. Ramesh Varma"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-3 py-2 rounded-xl border border-[#EFE8DD] text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]"
+                        aria-invalid={fieldErrors.name ? true : undefined}
+                        aria-describedby={fieldErrors.name ? "hero-booking-name-error" : undefined}
+                        className={`w-full px-3 py-2 rounded-xl border ${fieldErrors.name ? "border-red-400" : "border-[#EFE8DD]"} text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]`}
                         required
                       />
+                      {fieldErrors.name && (
+                        <p id="hero-booking-name-error" className="mt-1 text-[11px] font-semibold text-red-600">
+                          {fieldErrors.name}
+                        </p>
+                      )}
                     </div>
 
                     <div>
-                      <label className="block text-[11px] font-bold text-[#1F1B18] mb-1">
-                        Mobile Number <span className="text-[#C59B63]">*</span>
+                      <label htmlFor="hero-booking-phone" className="block text-[11px] font-bold text-[#1F1B18] mb-1">
+                        Mobile Number <span className="text-[#C59B63]" aria-hidden="true">*</span>
                       </label>
                       <div className="relative">
-                        <span className="absolute left-3 top-2 text-xs text-[#8A7D71] font-semibold">
+                        <span className="absolute left-3 top-2 text-xs text-[#8A7D71] font-semibold" aria-hidden="true">
                           +91
                         </span>
                         <input
+                          ref={phoneInputRef}
+                          id="hero-booking-phone"
+                          name="phone"
                           type="tel"
+                          inputMode="numeric"
+                          autoComplete="tel-national"
                           placeholder="98765 43210"
-                          maxLength={10}
                           value={formData.phone}
-                          onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/\D/g, "") })}
-                          className="w-full pl-11 pr-3 py-2 rounded-xl border border-[#EFE8DD] text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]"
+                          onChange={(e) => setFormData({ ...formData, phone: toPhoneDigits(e.target.value) })}
+                          aria-invalid={fieldErrors.phone ? true : undefined}
+                          aria-describedby={fieldErrors.phone ? "hero-booking-phone-error" : undefined}
+                          className={`w-full pl-11 pr-3 py-2 rounded-xl border ${fieldErrors.phone ? "border-red-400" : "border-[#EFE8DD]"} text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]`}
                           required
                         />
                       </div>
+                      {fieldErrors.phone && (
+                        <p id="hero-booking-phone-error" className="mt-1 text-[11px] font-semibold text-red-600">
+                          {fieldErrors.phone}
+                        </p>
+                      )}
                     </div>
                   </div>
 
@@ -395,24 +488,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                   {/* Notes / Society Name */}
                   <div>
-                    <label className="block text-[11px] font-bold text-[#1F1B18] mb-1">
+                    <label htmlFor="hero-booking-notes" className="block text-[11px] font-bold text-[#1F1B18] mb-1">
                       Apartment / Society Name & Notes (Optional)
                     </label>
                     <input
+                      ref={notesInputRef}
+                      id="hero-booking-notes"
+                      name="notes"
                       type="text"
+                      maxLength={NOTES_MAX}
                       placeholder="e.g. My Home Bhooja Flat 502, swollen door scraping floor"
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full px-3 py-1.5 rounded-xl border border-[#EFE8DD] text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]"
+                      aria-invalid={fieldErrors.notes ? true : undefined}
+                      aria-describedby={fieldErrors.notes ? "hero-booking-notes-error" : undefined}
+                      className={`w-full px-3 py-1.5 rounded-xl border ${fieldErrors.notes ? "border-red-400" : "border-[#EFE8DD]"} text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]`}
                     />
+                    {fieldErrors.notes && (
+                      <p id="hero-booking-notes-error" className="mt-1 text-[11px] font-semibold text-red-600">
+                        {fieldErrors.notes}
+                      </p>
+                    )}
                   </div>
+
+                  {submitError && (
+                    <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-700">
+                      {submitError}
+                    </p>
+                  )}
 
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="w-full py-3 rounded-full bg-[#C59B63] hover:bg-[#B58A52] text-white text-xs font-bold shadow-xs active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1"
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
+                    className="w-full py-3 rounded-full bg-[#C59B63] hover:bg-[#B58A52] text-white text-xs font-bold shadow-xs active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mt-1 disabled:opacity-70 disabled:cursor-wait"
                   >
-                    <span>Confirm Booking & Dispatch Technician</span>
+                    <span>{isSubmitting ? "Sending Booking…" : "Confirm Booking & Dispatch Technician"}</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
 
@@ -424,7 +536,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </form>
               ) : (
                 /* Success Confirmation Screen */
-                <div className="py-6 text-center space-y-3">
+                <div role="status" className="py-6 text-center space-y-3">
                   <div className="w-12 h-12 rounded-full bg-[#F3ECE1] text-[#C59B63] flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
@@ -438,13 +550,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </p>
 
                   <div className="p-3 bg-[#F9F6F0] rounded-xl text-xs text-[#1F1B18] border border-[#EFE8DD] text-left space-y-1">
-                    <div><strong>Customer:</strong> {formData.name || "Verified Customer"}</div>
-                    <div><strong>Locality:</strong> {formData.area || "Hyderabad"}</div>
-                    <div><strong>Category:</strong> {formData.serviceSlug}</div>
-                    <div><strong>Time Slot:</strong> {formData.timeSlot}</div>
+                    <div><strong>Customer:</strong> {formData.name.trim() || "Verified Customer"}</div>
+                    <div><strong>Locality:</strong> {selectedAreaName}</div>
+                    <div><strong>Category:</strong> {selectedServiceName}</div>
+                    <div><strong>Time Slot:</strong> {timeSlotLabel}</div>
                   </div>
 
                   <button
+                    type="button"
                     onClick={() => setIsSubmitted(false)}
                     className="text-xs text-[#C59B63] font-bold underline cursor-pointer pt-1"
                   >

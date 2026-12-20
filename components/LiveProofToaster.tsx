@@ -31,27 +31,38 @@ export const LiveProofToaster: React.FC<LiveProofToasterProps> = ({ currentArea 
       setIsVisible(true);
     }, 2500);
 
+    // Track the nested "swap" timeouts so none fire after unmount / dismiss.
+    const swapTimers = new Set<ReturnType<typeof setTimeout>>();
+
     const interval = setInterval(() => {
       setIsVisible(false);
 
-      setTimeout(() => {
+      const swap = setTimeout(() => {
+        swapTimers.delete(swap);
         setCurrentIndex((prev) => (prev + 1) % activeStream.length);
         setIsVisible(true);
       }, 500);
+      swapTimers.add(swap);
     }, 7000);
 
     return () => {
       clearTimeout(initialTimer);
       clearInterval(interval);
+      swapTimers.forEach(clearTimeout);
+      swapTimers.clear();
     };
   }, [activeStream.length, isDismissed]);
 
   if (isDismissed) return null;
 
-  const currentItem: LiveBookingNotification = activeStream[currentIndex] || activeStream[0];
+  const currentItem: LiveBookingNotification | undefined = activeStream[currentIndex] || activeStream[0];
+  if (!currentItem) return null;
 
   return (
     <div
+      aria-hidden={!isVisible}
+      aria-live="polite"
+      aria-atomic="true"
       className={`fixed bottom-20 sm:bottom-6 left-4 z-40 max-w-sm w-[calc(100%-2rem)] sm:w-auto transition-all duration-500 transform ${
         isVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-95 pointer-events-none"
       }`}
@@ -87,6 +98,8 @@ export const LiveProofToaster: React.FC<LiveProofToasterProps> = ({ currentArea 
 
         {/* Dismiss Button */}
         <button
+          type="button"
+          tabIndex={isVisible ? undefined : -1}
           onClick={() => setIsDismissed(true)}
           className="text-[#8A7D71] hover:text-[#1F1B18] p-1 -mr-1 -mt-1 cursor-pointer transition-colors"
           aria-label="Close notification"

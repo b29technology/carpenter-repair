@@ -1,15 +1,14 @@
-"use client";
-
-import React, { useEffect } from "react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-import { trackUserAction } from "@/lib/analytics";
+import { getServiceBySlug } from "@/data/servicesMaster";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { TrackedAnchor } from "@/app/_components/TrackedAnchor";
+import { formatINR, getServicePriceRange } from "@/app/_lib/catalog";
 import { 
   Hammer, 
   Home, 
   Phone, 
-  ArrowLeft, 
   Wrench, 
   DoorOpen, 
   Archive, 
@@ -18,39 +17,41 @@ import {
   Sparkles
 } from "lucide-react";
 
-export default function NotFound() {
-  useEffect(() => {
-    // Log 404 visit in Telegram & analytics
-    trackUserAction({
-      eventType: "FORM_INTERACTION",
-      buttonLabel: "404 Page Encountered",
-      additionalInfo: typeof window !== "undefined" ? window.location.pathname : "404",
-    });
-  }, []);
+export const metadata: Metadata = {
+  title: { absolute: "Page Not Found (404) | Carpenter Repair Hyderabad" },
+  robots: { index: false, follow: true },
+};
 
+/** "From ₹X" using the lowest SKU price in data (never hardcoded). */
+const fromPrice = (slug: string) => {
+  const service = getServiceBySlug(slug);
+  return service ? `From ${formatINR(getServicePriceRange(service).low)}` : "";
+};
+
+export default function NotFound() {
   const popularServices = [
     {
       slug: "door-repair-and-installation",
       title: "Wooden Door Repair & Lock Fitting",
-      price: "From ₹100",
+      price: fromPrice("door-repair-and-installation"),
       icon: DoorOpen,
     },
     {
       slug: "wardrobe-and-cupboard-repair",
       title: "Sliding Wardrobe & Channel Repair",
-      price: "From ₹149",
+      price: fromPrice("wardrobe-and-cupboard-repair"),
       icon: Archive,
     },
     {
       slug: "modular-kitchen-cabinets",
       title: "Modular Kitchen Tandem Boxes",
-      price: "From ₹249",
+      price: fromPrice("modular-kitchen-cabinets"),
       icon: Utensils,
     },
     {
       slug: "furniture-assembly-and-repair",
       title: "Bed Repair & IKEA Assembly",
-      price: "From ₹199",
+      price: fromPrice("furniture-assembly-and-repair"),
       icon: Wrench,
     },
   ];
@@ -82,19 +83,15 @@ export default function NotFound() {
           </Link>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <a
+            <TrackedAnchor
               href={`tel:${siteConfig.phoneRaw}`}
-              onClick={() => {
-                trackUserAction({
-                  eventType: "CALL_CLICK",
-                  buttonLabel: "404 Header Phone CTA",
-                });
-              }}
+              eventType="CALL_CLICK"
+              label="404 Header Phone CTA"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-white bg-[#C59B63] hover:bg-[#B58A52] transition-colors"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>{siteConfig.phone}</span>
-            </a>
+            </TrackedAnchor>
           </div>
         </div>
       </header>
@@ -139,35 +136,27 @@ export default function NotFound() {
             <span>Return to Homepage</span>
           </Link>
 
-          <a
+          <TrackedAnchor
             href={`tel:${siteConfig.phoneRaw}`}
-            onClick={() => {
-              trackUserAction({
-                eventType: "CALL_CLICK",
-                buttonLabel: "404 Main Call Button",
-              });
-            }}
+            eventType="CALL_CLICK"
+            label="404 Main Call Button"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-[#1F1B18] bg-[#FAF6F0] hover:bg-[#F3ECE1] border border-[#EFE8DD] transition-all shadow-xs active:scale-95"
           >
             <Phone className="w-4 h-4 text-[#C59B63]" />
             <span>Call Master Carpenter</span>
-          </a>
+          </TrackedAnchor>
 
-          <a
+          <TrackedAnchor
             href={`https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent("Hello, I was on your website and need carpenter service in Hyderabad.")}`}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => {
-              trackUserAction({
-                eventType: "WHATSAPP_CLICK",
-                buttonLabel: "404 WhatsApp Button",
-              });
-            }}
+            eventType="WHATSAPP_CLICK"
+            label="404 WhatsApp Button"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-xs sm:text-sm font-bold text-white bg-[#25D366] hover:bg-[#1EBE5D] transition-all shadow-md active:scale-95"
           >
             <WhatsAppIcon className="w-4 h-4 text-white" />
             <span>WhatsApp Quick Help</span>
-          </a>
+          </TrackedAnchor>
         </div>
 
         {/* Quick Recovery Section: Popular Services */}

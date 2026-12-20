@@ -1,6 +1,4 @@
-"use client";
-
-import React, { useState } from "react";
+import React from "react";
 import { ChevronDown, Hammer } from "lucide-react";
 
 export interface FaqItem {
@@ -11,22 +9,24 @@ export interface FaqItem {
 interface FaqSectionProps {
   faqs: FaqItem[];
   areaName?: string;
+  /** Optional H2 text, e.g. "Door repair FAQs – Hyderabad". Defaults to "Frequently Asked Questions". */
+  heading?: string;
 }
 
+/**
+ * FAQ accordion built on native <details>/<summary>.
+ * Every answer is present in the server-rendered HTML (crawlable for SEO/AEO);
+ * the shared `name` attribute gives single-open (exclusive) behaviour in modern browsers.
+ */
 export const FaqSection: React.FC<FaqSectionProps> = ({
   faqs,
-  areaName = "Hyderabad"
+  areaName = "Hyderabad",
+  heading
 }) => {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFaq = (idx: number) => {
-    setOpenIndex(openIndex === idx ? null : idx);
-  };
-
   return (
     <section id="faqs" className="py-10 sm:py-12 bg-[#F9F6F0] border-b border-[#EFE8DD]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-2 text-xs font-bold text-[#C59B63] tracking-widest uppercase mb-1">
@@ -34,7 +34,13 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
             <span>FAQs</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1F1B18] tracking-tight">
-            Frequently Asked <span className="text-[#C59B63]">Questions</span>.
+            {heading ? (
+              heading
+            ) : (
+              <>
+                Frequently Asked <span className="text-[#C59B63]">Questions</span>
+              </>
+            )}
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-[#5A5046]">
             Clear answers about doorstep visits, genuine hardware replacement, warranty, and rates across {areaName}.
@@ -43,40 +49,27 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
 
         {/* Accordion */}
         <div className="space-y-3">
-          {faqs.map((faq, idx) => {
-            const isOpen = openIndex === idx;
-            return (
-              <div
-                key={idx}
-                className="border border-[#EFE8DD] rounded-2xl overflow-hidden transition-all bg-white shadow-xs"
-              >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer"
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-sm sm:text-base font-bold text-[#1F1B18]">
-                    {faq.question}
-                  </span>
-                  <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${
-                    isOpen ? "bg-[#C59B63] text-white" : "bg-[#F9F6F0] text-[#8A7D71]"
-                  }`}>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${
-                        isOpen ? "transform rotate-180" : ""
-                      }`}
-                    />
-                  </span>
-                </button>
+          {faqs.map((faq, idx) => (
+            <details
+              key={idx}
+              name="faq-accordion"
+              open={idx === 0}
+              className="group border border-[#EFE8DD] rounded-2xl overflow-hidden transition-all bg-white shadow-xs"
+            >
+              <summary className="w-full px-6 py-5 text-left flex items-center justify-between gap-4 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+                <h3 className="text-sm sm:text-base font-bold text-[#1F1B18]">
+                  {faq.question}
+                </h3>
+                <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors bg-[#F9F6F0] text-[#8A7D71] group-open:bg-[#C59B63] group-open:text-white">
+                  <ChevronDown className="w-4 h-4 transition-transform duration-200 group-open:rotate-180" />
+                </span>
+              </summary>
 
-                {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#5A5046] leading-relaxed border-t border-[#EFE8DD] animate-in fade-in duration-150">
-                    {faq.answer}
-                  </div>
-                )}
+              <div className="px-6 pb-5 pt-1 text-xs sm:text-sm text-[#5A5046] leading-relaxed border-t border-[#EFE8DD]">
+                {faq.answer}
               </div>
-            );
-          })}
+            </details>
+          ))}
         </div>
 
       </div>

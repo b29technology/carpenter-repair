@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
+import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 
 // Components
 import { Navbar } from "@/components/Navbar";
@@ -20,28 +21,34 @@ import {
   CheckCircle2, 
   Phone, 
   ArrowUpRight, 
-  Hammer, 
   Wrench, 
   Check, 
   FileText,
   ChevronRight,
   Receipt,
   BadgePercent,
-  Sparkles,
-  X,
-  CreditCard,
-  MapPin
+  X
 } from "lucide-react";
 
 interface PricingPageClientProps {
   faqs: { question: string; answer: string }[];
 }
 
+/** Update this whenever the rate card in data/servicesMaster.ts changes. */
+const PRICES_LAST_UPDATED = "December 2026";
+
+const formatInr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
+
+const ALL_SKUS = CARPENTER_SERVICES_MASTER.flatMap((cat) =>
+  cat.skus.map((sku) => ({ sku, category: cat }))
+);
+const MIN_PRICE_LABEL = formatInr(Math.min(...ALL_SKUS.map(({ sku }) => sku.numericPrice)));
+
 const PRICING_PILLARS = [
   {
     icon: Receipt,
     title: "100% Upfront Labor Rates",
-    desc: "Fixed published prices starting from ₹99. You know the exact labor charge before any work begins — zero surprise bills.",
+    desc: `Fixed published prices starting from ${MIN_PRICE_LABEL}. You know the exact labor charge before any work begins — zero surprise bills.`,
     badge: "TRANSPARENT"
   },
   {
@@ -105,7 +112,7 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
               
               <div className="inline-flex items-center gap-2 text-xs font-bold text-[#C59B63] tracking-widest uppercase mb-3 px-3 py-1 rounded-full bg-white border border-[#EFE8DD] shadow-2xs">
                 <FileText className="w-3.5 h-3.5" />
-                <span>Hyderabad Carpentry Rate Card • 2026 Edition</span>
+                <span>Hyderabad Carpentry Rate Card</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl font-black text-[#1F1B18] tracking-tight leading-tight">
@@ -113,7 +120,11 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
               </h1>
 
               <p className="mt-4 text-base sm:text-lg text-[#5A5046] leading-relaxed">
-                No bargaining. No fluctuating quotes. Explore published labor rates across 70 specialized carpentry services with genuine branded hardware and our 30-day doorstep guarantee.
+                No bargaining. No fluctuating quotes. Explore published labor rates across {ALL_SKUS.length} specialized carpentry services with genuine branded hardware and our 30-day doorstep guarantee.
+              </p>
+
+              <p className="mt-3 text-xs font-semibold text-[#8A7D71]">
+                Prices last updated: <time>{PRICES_LAST_UPDATED}</time>
               </p>
 
               {/* Quick Trust Badges */}
@@ -160,6 +171,9 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
         {/* 4 Pricing Pillars Grid */}
         <section className="py-12 bg-white border-b border-[#EFE8DD]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl sm:text-3xl font-black text-[#1F1B18] tracking-tight mb-6 text-center">
+              How Our <span className="text-[#C59B63]">Carpenter Charges</span> Work
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {PRICING_PILLARS.map((p) => {
                 const Icon = p.icon;
@@ -191,8 +205,71 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
           </div>
         </section>
 
-        {/* Master Services & Pricing Sheet (Filterable across all 70 SKUs) */}
-        <ServicesPricingSheet onOpenBooking={handleOpenBooking} />
+        {/* Server-rendered master rate table (all SKUs, visible without any click) */}
+        <section id="rate-card" className="py-12 bg-[#F9F6F0] border-b border-[#EFE8DD]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-3xl mb-6">
+              <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#C59B63] tracking-widest uppercase mb-1">
+                <FileText className="w-3.5 h-3.5" />
+                <span>Complete Price List</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-black text-[#1F1B18] tracking-tight">
+                Carpenter Charges in <span className="text-[#C59B63]">Hyderabad</span> – Full Rate Card
+              </h2>
+              <p className="mt-1 text-xs sm:text-sm text-[#5A5046]">
+                Starting labour prices for every carpentry job. Hardware is billed separately at MRP. Prices last updated: {PRICES_LAST_UPDATED}.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-2xl border border-[#EFE8DD] overflow-hidden shadow-xs">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs">
+                  <caption className="sr-only">
+                    Carpenter service charges in Hyderabad ({PRICES_LAST_UPDATED})
+                  </caption>
+                  <thead>
+                    <tr className="bg-[#F3ECE1]/60 border-b border-[#EFE8DD] text-[#1F1B18] font-bold text-[11px] uppercase tracking-wider">
+                      <th scope="col" className="py-3 px-4">Category</th>
+                      <th scope="col" className="py-3 px-4">Service</th>
+                      <th scope="col" className="py-3 px-4 text-right">Starting price</th>
+                      <th scope="col" className="py-3 px-4 hidden sm:table-cell">Time</th>
+                      <th scope="col" className="py-3 px-4 hidden sm:table-cell">Warranty</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#EFE8DD]">
+                    {ALL_SKUS.map(({ sku, category }) => (
+                      <tr key={`${category.slug}-${sku.id}`} className="hover:bg-[#F9F6F0]/60 transition-colors">
+                        <td className="py-2.5 px-4">
+                          <Link
+                            href={`/services/${category.slug}`}
+                            className="text-[11px] font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
+                          >
+                            {category.shortTitle}
+                          </Link>
+                        </td>
+                        <th scope="row" className="py-2.5 px-4 font-bold text-[#1F1B18]">
+                          {sku.name}
+                        </th>
+                        <td className="py-2.5 px-4 text-right font-black text-[#1F1B18] whitespace-nowrap">
+                          {formatInr(sku.numericPrice)}
+                        </td>
+                        <td className="py-2.5 px-4 hidden sm:table-cell text-[#5A5046] whitespace-nowrap">
+                          {sku.timeEstimate}
+                        </td>
+                        <td className="py-2.5 px-4 hidden sm:table-cell text-[#C59B63] font-semibold whitespace-nowrap">
+                          {sku.warranty}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Interactive service catalogue (book by item) – table view omitted, the full table is above */}
+        <ServicesPricingSheet onOpenBooking={handleOpenBooking} hideTableView />
 
         {/* Interactive Cost Estimator */}
         <PriceEstimator onOpenBooking={() => handleOpenBooking()} />
@@ -237,7 +314,7 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
                         <span className="flex items-center gap-1.5"><X className="w-3.5 h-3.5 shrink-0" /> Verbal quotes that double mid-way through work</span>
                       </td>
                       <td className="py-3.5 px-4 text-[#07794C] font-bold bg-emerald-50/30">
-                        <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 shrink-0" /> Fixed published labor rates from ₹99</span>
+                        <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 shrink-0" /> Fixed published labor rates from {MIN_PRICE_LABEL}</span>
                       </td>
                     </tr>
                     <tr>
@@ -284,11 +361,11 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
           </div>
         </section>
 
-        {/* 25+ Hyderabad Area Directory Grid */}
-        <AreaDirectoryGrid title="Transparent Doorstep Pricing Valid Across 25+ Hyderabad Localities" />
+        {/* Hyderabad Area Directory Grid */}
+        <AreaDirectoryGrid title="Same Prices Across 35+ Hyderabad Localities" />
 
         {/* Frequently Asked Questions */}
-        <FaqSection faqs={faqs} areaName="Hyderabad" />
+        <FaqSection faqs={faqs} areaName="Hyderabad" heading="Carpenter Charges in Hyderabad – FAQs" />
 
       </main>
 

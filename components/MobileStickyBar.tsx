@@ -60,6 +60,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
 
         {/* Instant Booking Modal */}
         <button
+          type="button"
           onClick={() => {
             trackUserAction({
               eventType: "MODAL_OPEN",

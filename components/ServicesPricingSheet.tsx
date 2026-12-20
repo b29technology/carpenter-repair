@@ -5,7 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { CARPENTER_SERVICES_MASTER, ServiceSku } from "@/data/servicesMaster";
 import { 
-  CheckCircle2, 
   Clock, 
   ShieldCheck, 
   ArrowUpRight, 
@@ -18,7 +17,6 @@ import {
   LayoutList, 
   LayoutGrid,
   Info,
-  ChevronRight,
   MapPin
 } from "lucide-react";
 
@@ -27,13 +25,21 @@ interface ServicesPricingSheetProps {
   areaName?: string;
   initialCategory?: string;
   hideHeader?: boolean;
+  /** Compact mode: only the first 3 SKUs per category + a "View full rate card" link to /pricing. */
+  compact?: boolean;
+  /** Hide the "Rate Card Table" view + toggle (use where a full rate table is already rendered on the page). */
+  hideTableView?: boolean;
 }
+
+const COMPACT_SKUS_PER_CATEGORY = 3;
 
 export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
   onOpenBooking,
   areaName = "Hyderabad",
   initialCategory = "All",
-  hideHeader = false
+  hideHeader = false,
+  compact = false,
+  hideTableView = false
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -42,8 +48,10 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
 
   // Flatten all SKUs across all categories
   const allSkus = React.useMemo(() => {
-    return CARPENTER_SERVICES_MASTER.flatMap((cat) => cat.skus);
-  }, []);
+    return CARPENTER_SERVICES_MASTER.flatMap((cat) =>
+      compact ? cat.skus.slice(0, COMPACT_SKUS_PER_CATEGORY) : cat.skus
+    );
+  }, [compact]);
 
   // Filtered SKUs based on search and category tab
   const filteredSkus = React.useMemo(() => {
@@ -114,7 +122,7 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                 <span>Verified Transparent Rates</span>
               </div>
               <h2 className="text-2xl sm:text-4xl font-black text-[#1F1B18] tracking-tight">
-                Master Rate Card & <span className="text-[#C59B63]">Pricing Sheet</span>.
+                Master Rate Card & <span className="text-[#C59B63]">Pricing Sheet</span>
               </h2>
               <p className="text-xs sm:text-sm text-[#5A5046] mt-1 max-w-2xl">
                 Transparent upfront labor rates for all home & office carpentry work in {areaName}. No hidden diagnostic fees or post-work surprises.
@@ -127,7 +135,8 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
               <div className="relative w-full sm:w-72">
                 <Search className="w-4 h-4 text-[#8A7D71] absolute left-3 top-2.5 pointer-events-none" />
                 <input
-                  type="text"
+                  type="search"
+                  aria-label="Search carpentry services"
                   placeholder="Search repair (e.g. hinge, sliding, lock)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -136,8 +145,11 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
               </div>
 
               {/* View Toggle (Catalogue vs Tabular Rate Card) */}
+              {!hideTableView && (
               <div className="inline-flex items-center p-1 bg-[#F9F6F0] border border-[#EFE8DD] rounded-xl text-xs font-semibold">
                 <button
+                  type="button"
+                  aria-pressed={viewMode === "cards"}
                   onClick={() => setViewMode("cards")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                     viewMode === "cards"
@@ -150,6 +162,8 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                   <span>Catalogue</span>
                 </button>
                 <button
+                  type="button"
+                  aria-pressed={viewMode === "table"}
                   onClick={() => setViewMode("table")}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                     viewMode === "table"
@@ -162,6 +176,7 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                   <span>Rate Card Table</span>
                 </button>
               </div>
+              )}
             </div>
           </div>
         )}
@@ -201,9 +216,9 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
           </div>
         )}
 
-        {/* VIEW 1: INTERACTIVE SERVICE CATALOGUE CARDS */}
-        {viewMode === "cards" && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        {/* VIEW 1: INTERACTIVE SERVICE CATALOGUE CARDS
+            Both views are always rendered (SEO: full rate table is in the HTML); inactive view is hidden via CSS. */}
+        <div className={viewMode === "cards" || hideTableView ? "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6" : "hidden"}>
             {filteredSkus.map((sku) => {
               const qty = itemQuantities[sku.id] || 0;
               return (
@@ -224,9 +239,9 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                       )}
 
                       {/* SKU Title */}
-                      <h3 className="text-sm sm:text-base font-bold text-[#1F1B18] group-hover:text-[#C59B63] transition-colors leading-snug">
+                      <p className="text-sm sm:text-base font-bold text-[#1F1B18] group-hover:text-[#C59B63] transition-colors leading-snug">
                         {sku.name}
-                      </h3>
+                      </p>
 
                       {/* Rating & Review Count */}
                       <div className="flex items-center gap-1.5 mt-1 text-xs">
@@ -334,12 +349,11 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                 </div>
               );
             })}
-          </div>
-        )}
+        </div>
 
-        {/* VIEW 2: MASTER RATE CARD TABLE */}
-        {viewMode === "table" && (
-          <div className="bg-white rounded-2xl border border-[#EFE8DD] overflow-hidden shadow-xs">
+        {/* VIEW 2: MASTER RATE CARD TABLE (always in HTML, hidden via CSS when catalogue view is active) */}
+        {!hideTableView && (
+        <div className={viewMode === "table" ? "bg-white rounded-2xl border border-[#EFE8DD] overflow-hidden shadow-xs" : "hidden"}>
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
@@ -400,6 +414,18 @@ export const ServicesPricingSheet: React.FC<ServicesPricingSheetProps> = ({
                 </tbody>
               </table>
             </div>
+        </div>
+        )}
+
+        {compact && (
+          <div className="mt-6 text-center">
+            <Link
+              href="/pricing"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-white border border-[#C59B63] text-[#7A4B1A] hover:bg-[#F9F6F0] text-xs sm:text-sm font-bold shadow-2xs transition-all"
+            >
+              <span>View full rate card</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#C59B63]" />
+            </Link>
           </div>
         )}
 

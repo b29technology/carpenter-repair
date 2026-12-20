@@ -1,7 +1,14 @@
 /**
  * Telegram Bot Notification Service
- * Sends real-time lead and user action notifications directly to your Telegram chat.
+ * Sends real-time lead and user action notifications to the configured Telegram chat.
+ * Messages use parse_mode "HTML": every interpolated value is HTML-escaped and
+ * truncated, and the whole message is capped below Telegram's 4096-char limit.
  */
+
+import { escapeHtml } from "./escape-html";
+import type { TrackEventType } from "./analytics";
+
+export const TELEGRAM_MAX_CHARS = 3500;
 
 export interface BookingEventData {
   name?: string;
@@ -22,7 +29,7 @@ export interface BookingEventData {
 }
 
 export interface UserClickEventData {
-  eventType: "CALL_CLICK" | "WHATSAPP_CLICK" | "MODAL_OPEN" | "FORM_INTERACTION" | "RATE_CARD_CLICK";
+  eventType: TrackEventType;
   buttonLabel?: string;
   pageUrl?: string;
   pagePath?: string;
@@ -35,38 +42,70 @@ export interface UserClickEventData {
   additionalInfo?: string;
 }
 
+/** Coerce to string, truncate (before escaping, so entities are never cut), then escape. */
+function field(value: unknown, max = 200, fallback = ""): string {
+  let s = value === undefined || value === null ? "" : String(value);
+  s = s.trim() || fallback;
+  if (s.length > max) s = `${s.slice(0, max - 1)}…`;
+  return escapeHtml(s);
+}
+
+function istTimestamp(): string {
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    dateStyle: "medium",
+    timeStyle: "medium",
+  }).format(new Date());
+}
+
+/** Converts our HTML message to plain text (used only if it ever exceeds the cap). */
+function htmlToPlainText(html: string): string {
+  return html
+    .replace(/<[^>]*>/g, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&amp;/g, "&");
+}
+
 /**
  * Low-level function to dispatch a message to the configured Telegram chat.
+ * Returns true only when Telegram accepted the message.
  */
 export async function sendTelegramNotification(htmlMessage: string): Promise<boolean> {
   const token = (process.env.TELEGRAM_BOT_TOKEN || "").trim();
   const chatId = (process.env.TELEGRAM_CHAT_ID || "").trim();
 
   if (!token || !chatId) {
-    // Graceful skip if credentials are not yet entered in .env.local
-    console.warn(
-      "[Telegram Service] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured in .env.local. Skipping message dispatch."
-    );
+    console.warn("[Telegram Service] TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not configured. Skipping message dispatch.");
     return false;
+  }
+
+  let text = String(htmlMessage ?? "");
+  let parseMode: "HTML" | undefined = "HTML";
+  if (text.length > TELEGRAM_MAX_CHARS) {
+    // Cutting HTML could leave a broken tag/entity, so fall back to plain text.
+    text = htmlToPlainText(text).slice(0, TELEGRAM_MAX_CHARS - 1) + "…";
+    parseMode = undefined;
   }
 
   try {
     const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: htmlMessage,
-        parse_mode: "HTML",
+        text,
+        ...(parseMode ? { parse_mode: parseMode } : {}),
         disable_web_page_preview: true,
       }),
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!response.ok) {
-      const errBody = await response.text();
-      console.error("[Telegram Service Error]:", response.status, errBody);
+      const errBody = await response.text().catch(() => "");
+      console.error("[Telegram Service Error]:", response.status, errBody.slice(0, 500));
       return false;
     }
 
@@ -78,93 +117,72 @@ export async function sendTelegramNotification(htmlMessage: string): Promise<boo
 }
 
 /**
- * Formats a comprehensive booking lead alert for Telegram
+ * Formats a booking lead alert for Telegram.
+ * Expects already-validated data (phone = 10 digits); links are built only from digits.
  */
 export function buildBookingTelegramMessage(data: BookingEventData): string {
-  const cleanPhone = (data.phone || "").replace(/\D/g, "");
-  const callLink = cleanPhone ? `tel:+91${cleanPhone.slice(-10)}` : "";
-  const waLink = cleanPhone ? `https://wa.me/91${cleanPhone.slice(-10)}` : "";
+  const digits = String(data.phone ?? "").replace(/\D/g, "").slice(-10);
+  const validPhone = /^[6-9]\d{9}$/.test(digits);
+  const callLink = validPhone ? `tel:+91${digits}` : "";
+  const waLink = validPhone ? `https://wa.me/91${digits}` : "";
 
-  const timestampIST = new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    dateStyle: "medium",
-    timeStyle: "medium",
-  }).format(new Date());
+  const lines = [
+    `🚨 <b>NEW CARPENTER BOOKING!</b>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `👤 <b>Customer:</b> <code>${field(data.name, 60, "Customer")}</code>`,
+    `📱 <b>Phone:</b> <code>${validPhone ? `+91 ${digits}` : "Not provided"}</code>`,
+    `📍 <b>Area:</b> ${field(data.area, 100, "Hyderabad")}`,
+    `🔨 <b>Service:</b> ${field(data.service, 100, "General Carpentry")}`,
+    `📦 <b>Task / SKU:</b> <b>${field(data.subService, 100, "Doorstep Inspection")}</b>`,
+    data.price ? `💰 <b>Estimated Rate:</b> ${field(data.price, 40)}` : null,
+    `📅 <b>Date:</b> ${field(data.preferredDate, 60, "Today")}`,
+    `⏰ <b>Time Slot:</b> ${field(data.preferredSlot, 60, "Immediate")}`,
+    `🏠 <b>Property:</b> ${field(data.propertyType, 60, "Not specified")}`,
+    `📝 <b>Notes:</b> <i>"${field(data.notes, 500, "None")}"</i>`,
+    ``,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🌐 <b>Page URL:</b> <code>${field(data.pageUrl || data.pagePath, 300, "/")}</code>`,
+    `🧭 <b>Referrer:</b> <code>${field(data.referrer, 300, "Direct / Internal")}</code>`,
+    `📱 <b>Device:</b> ${field(data.device, 60, "Browser")}`,
+    `📋 <b>Source:</b> <i>${field(data.source, 100, "Website Form")}</i>`,
+    `⏱ <b>Time:</b> ${escapeHtml(istTimestamp())}`,
+    ``,
+    [callLink ? `📞 <a href="${callLink}">Call Customer</a>` : "", waLink ? `💬 <a href="${waLink}">WhatsApp Chat</a>` : ""]
+      .filter(Boolean)
+      .join(" | "),
+  ];
 
-  return `
-🚨 <b>NEW CARPENTER BOOKING!</b>
-━━━━━━━━━━━━━━━━━━━━
-👤 <b>Customer:</b> <code>${escapeHtml(data.name || "Customer")}</code>
-📱 <b>Phone:</b> <code>+91 ${escapeHtml(data.phone || "Not provided")}</code>
-📍 <b>Area:</b> ${escapeHtml(data.area || "Hyderabad")}
-🔨 <b>Service:</b> ${escapeHtml(data.service || "General Carpentry")}
-📦 <b>Task / SKU:</b> <b>${escapeHtml(data.subService || "Doorstep Inspection")}</b>
-${data.price ? `💰 <b>Estimated Rate:</b> ${escapeHtml(data.price)}\n` : ""}📅 <b>Date:</b> ${escapeHtml(data.preferredDate || "Today")}
-⏰ <b>Time Slot:</b> ${escapeHtml(data.preferredSlot || "Immediate")}
-🏠 <b>Property:</b> ${escapeHtml(data.propertyType || "Apartment/Villa")}
-📝 <b>Notes:</b> <i>"${escapeHtml(data.notes || "None")}"</i>
-
-━━━━━━━━━━━━━━━━━━━━
-🌐 <b>Page URL:</b> <code>${escapeHtml(data.pageUrl || data.pagePath || "/")}</code>
-🧭 <b>Referrer:</b> <code>${escapeHtml(data.referrer || "Direct / Internal")}</code>
-📱 <b>Device:</b> ${escapeHtml(data.device || "Browser")}
-📋 <b>Source:</b> <i>${escapeHtml(data.source || "Website Form")}</i>
-⏱ <b>Time:</b> ${timestampIST}
-
-${callLink ? `📞 <a href="${callLink}">Call Customer</a>` : ""}${waLink ? ` | 💬 <a href="${waLink}">WhatsApp Chat</a>` : ""}
-`.trim();
+  return lines.filter((l) => l !== null).join("\n").trim();
 }
+
+const EVENT_TITLES: Record<TrackEventType, { icon: string; title: string }> = {
+  CALL_CLICK: { icon: "📞", title: "CALL BUTTON CLICKED" },
+  WHATSAPP_CLICK: { icon: "💬", title: "WHATSAPP BUTTON CLICKED" },
+  MODAL_OPEN: { icon: "📝", title: "BOOKING FORM OPENED" },
+  FORM_INTERACTION: { icon: "🔍", title: "ACTION TRACKED" },
+  RATE_CARD_CLICK: { icon: "🏷️", title: "RATE CARD BOOK NOW CLICKED" },
+};
 
 /**
- * Formats a live user interaction click alert for Telegram
+ * Formats a live user interaction click alert for Telegram.
  */
 export function buildClickEventTelegramMessage(data: UserClickEventData): string {
-  const timestampIST = new Intl.DateTimeFormat("en-IN", {
-    timeZone: "Asia/Kolkata",
-    dateStyle: "medium",
-    timeStyle: "medium",
-  }).format(new Date());
+  const meta = EVENT_TITLES[data.eventType] ?? { icon: "🔍", title: "ACTION TRACKED" };
 
-  let icon = "⚡";
-  let actionTitle = "User Interaction";
+  const lines = [
+    `${meta.icon} <b>LIVE TRACKING: ${meta.title}</b>`,
+    `━━━━━━━━━━━━━━━━━━━━`,
+    `🔘 <b>Clicked Button:</b> <b>${field(data.buttonLabel, 120, "Action Button")}</b>`,
+    `🌐 <b>Page:</b> <code>${field(data.pageUrl || data.pagePath, 300, "/")}</code>`,
+    `🧭 <b>Referrer:</b> <code>${field(data.referrer, 300, "Direct")}</code>`,
+    `📱 <b>Device:</b> ${field(data.device, 60, "Unknown")}`,
+    data.service ? `🔨 <b>Category:</b> ${field(data.service, 100)}` : null,
+    data.subService ? `📦 <b>Target SKU:</b> ${field(data.subService, 100)}` : null,
+    data.price ? `💰 <b>Price:</b> ${field(data.price, 40)}` : null,
+    data.area ? `📍 <b>Area:</b> ${field(data.area, 100)}` : null,
+    data.additionalInfo ? `ℹ️ <b>Info:</b> ${field(data.additionalInfo, 300)}` : null,
+    `⏱ <b>Time:</b> ${escapeHtml(istTimestamp())}`,
+  ];
 
-  switch (data.eventType) {
-    case "CALL_CLICK":
-      icon = "📞";
-      actionTitle = "CALL BUTTON CLICKED";
-      break;
-    case "WHATSAPP_CLICK":
-      icon = "💬";
-      actionTitle = "WHATSAPP BUTTON CLICKED";
-      break;
-    case "MODAL_OPEN":
-      icon = "📝";
-      actionTitle = "BOOKING FORM OPENED";
-      break;
-    case "RATE_CARD_CLICK":
-      icon = "🏷️";
-      actionTitle = "RATE CARD BOOK NOW CLICKED";
-      break;
-    default:
-      icon = "🔍";
-      actionTitle = "ACTION TRACKED";
-      break;
-  }
-
-  return `
-${icon} <b>LIVE TRACKING: ${actionTitle}</b>
-━━━━━━━━━━━━━━━━━━━━
-🔘 <b>Clicked Button:</b> <b>${escapeHtml(data.buttonLabel || "Action Button")}</b>
-🌐 <b>Page:</b> <code>${escapeHtml(data.pageUrl || data.pagePath || "/")}</code>
-🧭 <b>Referrer:</b> <code>${escapeHtml(data.referrer || "Direct")}</code>
-📱 <b>Device:</b> ${escapeHtml(data.device || "Unknown")}
-${data.service ? `🔨 <b>Category:</b> ${escapeHtml(data.service)}\n` : ""}${data.subService ? `📦 <b>Target SKU:</b> ${escapeHtml(data.subService)}\n` : ""}${data.price ? `💰 <b>Price:</b> ${escapeHtml(data.price)}\n` : ""}${data.area ? `📍 <b>Area:</b> ${escapeHtml(data.area)}\n` : ""}${data.additionalInfo ? `ℹ️ <b>Info:</b> ${escapeHtml(data.additionalInfo)}\n` : ""}⏱ <b>Time:</b> ${timestampIST}
-`.trim();
-}
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+  return lines.filter((l) => l !== null).join("\n").trim();
 }

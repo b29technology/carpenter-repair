@@ -5,6 +5,15 @@ import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER, getAllSkus, ServiceSku } from "@/data/servicesMaster";
 import { trackUserAction } from "@/lib/analytics";
+import {
+  NAME_MAX,
+  NOTES_MAX,
+  normalizeIndianMobile,
+  toPhoneDigits,
+  validateName,
+  validateNotes,
+  validatePhone,
+} from "@/lib/booking-validation";
 import { 
   X, 
   Clock, 
@@ -31,6 +40,70 @@ interface BookingModalProps {
   preselectedPrice?: string;
 }
 
+type FieldErrors = { name?: string; phone?: string; notes?: string; customDate?: string };
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Today's date in the visitor's local timezone as YYYY-MM-DD (for the date picker min). */
+function todayLocalIso(): string {
+  const d = new Date();
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+/** Resolves the preselected props into form values (pure — no state access). */
+function resolvePreselection(
+  preselectedArea: string,
+  preselectedService: string,
+  preselectedSubService: string,
+  preselectedPrice: string
+): { area?: string; service?: string; subService?: string; price?: string } {
+  const out: { area?: string; service?: string; subService?: string; price?: string } = {};
+  if (preselectedArea) out.area = preselectedArea;
+
+  let resolvedCategory = preselectedService;
+  if (preselectedService) {
+    const cat = CARPENTER_SERVICES_MASTER.find(
+      (c) =>
+        c.shortTitle.toLowerCase() === preselectedService.toLowerCase() ||
+        c.slug.toLowerCase() === preselectedService.toLowerCase() ||
+        c.title.toLowerCase() === preselectedService.toLowerCase()
+    );
+    if (cat) resolvedCategory = cat.shortTitle;
+    out.service = resolvedCategory;
+  }
+
+  if (preselectedSubService) {
+    const skuObj = getAllSkus().find(
+      (s) =>
+        s.name.toLowerCase() === preselectedSubService.toLowerCase() ||
+        s.id.toLowerCase() === preselectedSubService.toLowerCase()
+    );
+    if (skuObj) {
+      out.subService = skuObj.name;
+      out.price = preselectedPrice || skuObj.price;
+      if (!resolvedCategory) out.service = skuObj.categoryTitle;
+    } else {
+      out.subService = preselectedSubService;
+      if (preselectedPrice) out.price = preselectedPrice;
+    }
+  } else if (resolvedCategory) {
+    // If only category was provided, select starting repair SKU
+    const cat = CARPENTER_SERVICES_MASTER.find(
+      (c) => c.shortTitle.toLowerCase() === resolvedCategory.toLowerCase()
+    );
+    if (cat && cat.skus.length > 0) {
+      const defaultSku = cat.skus.find((s) => s.numericPrice <= 200) || cat.skus[0];
+      out.subService = defaultSku.name;
+      out.price = defaultSku.price;
+    }
+  } else if (preselectedPrice) {
+    out.price = preselectedPrice;
+  }
+  return out;
+}
+
 export const BookingModal: React.FC<BookingModalProps> = ({
   isOpen,
   onClose,
@@ -47,6 +120,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [subService, setSubService] = useState(preselectedSubService);
   const [price, setPrice] = useState(preselectedPrice);
   const [notes, setNotes] = useState("");
+  const [company, setCompany] = useState(""); // honeypot — must stay empty
   
   // Date & Time states
   const [visitDate, setVisitDate] = useState("Today");
@@ -54,6 +128,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [preferredSlot, setPreferredSlot] = useState("Immediate (Within 30-45 Mins)");
   
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
+  const submittingRef = useRef(false);
 
   // Active custom dropdown controller ("area" | "service" | "subService" | null)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
@@ -62,13 +140,39 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   const [areaSearch, setAreaSearch] = useState("");
   const [skuSearch, setSkuSearch] = useState("");
 
-  const dropdownRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const phoneInputRef = useRef<HTMLInputElement>(null);
+  const notesInputRef = useRef<HTMLTextAreaElement>(null);
+  const customDateInputRef = useRef<HTMLInputElement>(null);
 
-  // Synchronize state whenever props change or modal opens
+  // Apply preselected values whenever the modal opens or its preselection changes.
+  // Adjusting state during render (instead of in an effect) avoids a cascading re-render.
+  const openKey = isOpen
+    ? [preselectedArea, preselectedService, preselectedSubService, preselectedPrice].join("\u0001")
+    : null;
+  const [appliedKey, setAppliedKey] = useState<string | null>(null);
+  if (openKey !== appliedKey) {
+    const justOpened = appliedKey === null;
+    setAppliedKey(openKey);
+    if (openKey !== null) {
+      const pre = resolvePreselection(preselectedArea, preselectedService, preselectedSubService, preselectedPrice);
+      if (pre.area !== undefined) setArea(pre.area);
+      if (pre.service !== undefined) setService(pre.service);
+      if (pre.subService !== undefined) setSubService(pre.subService);
+      if (pre.price !== undefined) setPrice(pre.price);
+      if (justOpened) {
+        setIsSubmitted(false);
+        setSubmitError("");
+        setFieldErrors({});
+        setOpenDropdown(null);
+      }
+    }
+  }
+
+  // Track modal open event (external system only — no state updates here)
   useEffect(() => {
     if (!isOpen) return;
-
-    // Track modal open event
     trackUserAction({
       eventType: "MODAL_OPEN",
       buttonLabel: preselectedSubService ? `Modal Opened for ${preselectedSubService}` : "Booking Modal Triggered",
@@ -77,59 +181,22 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       price: preselectedPrice,
       area: preselectedArea,
     });
-
-    if (preselectedArea) {
-      setArea(preselectedArea);
-    }
-
-    let resolvedCategory = preselectedService;
-    if (preselectedService) {
-      const cat = CARPENTER_SERVICES_MASTER.find(
-        (c) =>
-          c.shortTitle.toLowerCase() === preselectedService.toLowerCase() ||
-          c.slug.toLowerCase() === preselectedService.toLowerCase() ||
-          c.title.toLowerCase() === preselectedService.toLowerCase()
-      );
-      if (cat) resolvedCategory = cat.shortTitle;
-      setService(resolvedCategory);
-    }
-
-    if (preselectedSubService) {
-      const allSkus = getAllSkus();
-      const skuObj = allSkus.find(
-        (s) =>
-          s.name.toLowerCase() === preselectedSubService.toLowerCase() ||
-          s.id.toLowerCase() === preselectedSubService.toLowerCase()
-      );
-      if (skuObj) {
-        setSubService(skuObj.name);
-        setPrice(preselectedPrice || skuObj.price);
-        if (!resolvedCategory) {
-          setService(skuObj.categoryTitle);
-        }
-      } else {
-        setSubService(preselectedSubService);
-        if (preselectedPrice) setPrice(preselectedPrice);
-      }
-    } else if (resolvedCategory) {
-      // If only category was provided, select starting repair SKU
-      const cat = CARPENTER_SERVICES_MASTER.find(
-        (c) => c.shortTitle.toLowerCase() === resolvedCategory.toLowerCase()
-      );
-      if (cat && cat.skus.length > 0) {
-        const defaultSku = cat.skus.find((s) => s.numericPrice <= 200) || cat.skus[0];
-        setSubService(defaultSku.name);
-        setPrice(defaultSku.price);
-      }
-    } else if (preselectedPrice) {
-      setPrice(preselectedPrice);
-    }
   }, [isOpen, preselectedArea, preselectedService, preselectedSubService, preselectedPrice]);
+
+  // Move focus into the dialog on open and return it to the opener on close
+  useEffect(() => {
+    if (!isOpen) return;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    dialogRef.current?.focus();
+    return () => {
+      if (opener && document.contains(opener)) opener.focus();
+    };
+  }, [isOpen]);
 
   // Outside click handler to close open custom dropdown
   useEffect(() => {
     const handleOutsideClick = (e: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+      if (dialogRef.current && !dialogRef.current.contains(e.target as Node)) {
         setOpenDropdown(null);
       }
     };
@@ -268,59 +335,97 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   // Safe early return strictly AFTER all hooks
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!phone || phone.replace(/\D/g, "").length < 10) {
-      alert("Please enter a valid 10-digit mobile number");
-      return;
+    if (submittingRef.current) return;
+
+    const finalDate = visitDate === "Custom Date" ? customDate : visitDate;
+
+    // Inline validation (the server re-validates everything)
+    const errors: FieldErrors = {};
+    const nameErr = validateName(name);
+    if (nameErr) errors.name = nameErr;
+    const phoneErr = validatePhone(phone);
+    if (phoneErr) errors.phone = phoneErr;
+    const notesErr = validateNotes(notes);
+    if (notesErr) errors.notes = notesErr;
+    if (visitDate === "Custom Date" && !/^\d{4}-\d{2}-\d{2}$/.test(customDate)) {
+      errors.customDate = "Please pick a visit date.";
     }
+    setFieldErrors(errors);
+    setSubmitError("");
+    if (errors.name) return nameInputRef.current?.focus();
+    if (errors.phone) return phoneInputRef.current?.focus();
+    if (errors.customDate) return customDateInputRef.current?.focus();
+    if (errors.notes) return notesInputRef.current?.focus();
 
-    const finalDate = visitDate === "Custom Date" && customDate ? customDate : visitDate;
+    const cleanPhone = normalizeIndianMobile(phone) as string;
+    const trimmedName = name.trim();
+    const finalArea = area || "Hyderabad Central Hub";
+    const finalService = service || "General Carpentry";
+    const finalSubService = subService || "Doorstep Inspection & Diagnosis";
 
-    // Asynchronously dispatch email & telegram notification
-    fetch("/api/send-booking", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: name || "Customer",
-        phone,
-        area: area || "Hyderabad Central Hub",
-        service: service || "General Carpentry",
-        subService: subService || "Doorstep Inspection & Diagnosis",
-        price: price || "",
-        preferredDate: finalDate,
-        preferredSlot,
-        notes,
-        source: "Booking Modal (Global CTA / Rate Card)",
-        pageUrl: typeof window !== "undefined" ? window.location.href : "",
-        pagePath: typeof window !== "undefined" ? window.location.pathname : "",
-        referrer: typeof document !== "undefined" ? document.referrer : "",
-        device: typeof window !== "undefined" ? (window.innerWidth < 768 ? "Mobile" : "Desktop") : "",
-      }),
-    }).catch((err) => {
-      console.error("Failed to dispatch booking notification:", err);
-    });
+    // Open WhatsApp synchronously inside the user gesture so popup blockers allow it.
+    const message = [
+      "*NEW VERIFIED CARPENTER BOOKING (HYDERABAD)*",
+      `• *Customer Name:* ${trimmedName}`,
+      `• *Mobile Number:* +91 ${cleanPhone}`,
+      `• *Locality / Area:* ${finalArea}`,
+      `• *Category:* ${finalService}`,
+      `• *Selected Repair / Product:* ${finalSubService}`,
+      ...(price ? [`• *Estimated Labor Rate:* ${price}`] : []),
+      `• *Preferred Visit Date:* ${finalDate}`,
+      `• *Arrival Time Slot:* ${preferredSlot}`,
+      `• *Society / Landmark / Notes:* ${notes.trim() || "Doorstep visit requested"}`,
+      "• *Visiting Policy:* Rs 149 Inspection Fee (100% adjusted into final repair bill)",
+      "",
+      "_Please confirm carpenter dispatch & arrival time._",
+    ].join("\n");
+    window.open(
+      `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-    const message = `*NEW VERIFIED CARPENTER BOOKING (HYDERABAD)*%0A` +
-      `• *Customer Name:* ${name || "Customer"}%0A` +
-      `• *Mobile Number:* +91 ${phone}%0A` +
-      `• *Locality / Area:* ${area || "Hyderabad Central Hub"}%0A` +
-      `• *Category:* ${service || "General Carpentry"}%0A` +
-      `• *Selected Repair / Product:* ${subService || "Doorstep Inspection & Diagnosis"}%0A` +
-      (price ? `• *Estimated Labor Rate:* ${price}%0A` : "") +
-      `• *Preferred Visit Date:* ${finalDate}%0A` +
-      `• *Arrival Time Slot:* ${preferredSlot}%0A` +
-      `• *Society / Landmark / Notes:* ${notes || "Doorstep visit requested"}%0A` +
-      `• *Visiting Policy:* Rs 149 Inspection Fee (100% adjusted into final repair bill)%0A%0A` +
-      `_Please confirm carpenter dispatch & arrival time._`;
-
-    const waUrl = `https://wa.me/${siteConfig.whatsappNumber}?text=${message}`;
-
-    setIsSubmitted(true);
-
-    setTimeout(() => {
-      window.open(waUrl, "_blank");
-    }, 600);
+    submittingRef.current = true;
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/send-booking", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: trimmedName,
+          phone: cleanPhone,
+          area: finalArea,
+          service: finalService,
+          subService: finalSubService,
+          price: price || "",
+          preferredDate: finalDate,
+          preferredSlot,
+          notes,
+          company,
+          source: "Booking Modal (Global CTA / Rate Card)",
+          pageUrl: window.location.href,
+          pagePath: window.location.pathname,
+          referrer: document.referrer,
+          device: window.innerWidth < 768 ? "Mobile" : "Desktop",
+        }),
+      });
+      const data: { ok?: boolean; error?: string } = await res.json().catch(() => ({}));
+      if (!res.ok || !data.ok) {
+        setSubmitError(
+          data.error ||
+            "We couldn't submit your booking online. Please send the WhatsApp message or call us directly."
+        );
+        return;
+      }
+      setIsSubmitted(true);
+    } catch {
+      setSubmitError("Network error — please send the WhatsApp message or call us directly.");
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -328,12 +433,41 @@ export const BookingModal: React.FC<BookingModalProps> = ({
     onClose();
   };
 
+  // Basic focus trap: keep Tab / Shift+Tab inside the dialog
+  const handleDialogKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab" || !dialogRef.current) return;
+    const focusables = Array.from(
+      dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)
+    ).filter((el) => el.offsetParent !== null);
+    if (focusables.length === 0) {
+      e.preventDefault();
+      return;
+    }
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    const active = document.activeElement;
+    if (e.shiftKey && (active === first || active === dialogRef.current)) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && active === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+
+  const inputErrorClass = (hasError: boolean) => (hasError ? "border-red-400" : "border-[#EFE8DD]");
+
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1F1B18]/75 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-[#1F1B18]/75 backdrop-blur-xs transition-opacity duration-200 starting:opacity-0">
       {/* Modal Container */}
       <div 
-        ref={dropdownRef}
-        className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-[#EFE8DD] relative overflow-hidden max-h-[92vh] flex flex-col"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="booking-modal-title"
+        tabIndex={-1}
+        onKeyDown={handleDialogKeyDown}
+        className="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-[#EFE8DD] relative overflow-hidden max-h-[92vh] flex flex-col outline-hidden"
       >
         
         {/* ================= FIXED MODAL HEADER ================= */}
@@ -343,7 +477,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               <Hammer className="w-3.5 h-3.5" />
               <span>30-Minute Doorstep Visit Across Hyderabad</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-[#1F1B18] tracking-tight">
+            <h2 id="booking-modal-title" className="text-xl sm:text-2xl font-black text-[#1F1B18] tracking-tight">
               Book a Verified Master Carpenter
             </h2>
             <p className="text-xs text-[#5A5046] mt-0.5">
@@ -353,6 +487,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
           {/* Clean Close Button outside scroll container */}
           <button
+            type="button"
             onClick={onClose}
             className="p-2 rounded-full text-[#8A7D71] hover:text-[#1F1B18] hover:bg-white transition-all cursor-pointer shrink-0 border border-[#EFE8DD] shadow-2xs hover:scale-105 active:scale-95"
             aria-label="Close modal"
@@ -365,7 +500,20 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         <div className="overflow-y-auto px-5 sm:px-7 py-5 space-y-4 text-xs">
           
           {!isSubmitted ? (
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} noValidate className="space-y-4">
+              {/* Honeypot — hidden from people, bots fill it */}
+              <div aria-hidden="true" className="sr-only">
+                <label htmlFor="booking-modal-company">Company</label>
+                <input
+                  id="booking-modal-company"
+                  type="text"
+                  name="company"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                />
+              </div>
               
               {/* Selected Product / Service Auto-Selected Banner */}
               {(subService || service) && (
@@ -396,35 +544,58 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               {/* Row 1: Name & Mobile Number */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-[#1F1B18] mb-1.5">
-                    Your Name:
+                  <label htmlFor="booking-modal-name" className="block text-xs font-bold text-[#1F1B18] mb-1.5">
+                    Your Name: <span className="text-red-500" aria-hidden="true">*</span>
                   </label>
                   <input
+                    ref={nameInputRef}
+                    id="booking-modal-name"
+                    name="name"
                     type="text"
+                    autoComplete="name"
                     required
+                    maxLength={NAME_MAX}
+                    aria-invalid={fieldErrors.name ? true : undefined}
+                    aria-describedby={fieldErrors.name ? "booking-modal-name-error" : undefined}
                     placeholder="e.g. Suresh Varma"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#EFE8DD] text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63] transition-all"
+                    className={`w-full px-3.5 py-2.5 rounded-xl border ${inputErrorClass(!!fieldErrors.name)} text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63] transition-all`}
                   />
+                  {fieldErrors.name && (
+                    <p id="booking-modal-name-error" className="mt-1 text-[11px] font-semibold text-red-600">
+                      {fieldErrors.name}
+                    </p>
+                  )}
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#1F1B18] mb-1.5">
-                    Mobile Number: <span className="text-red-500">*</span>
+                  <label htmlFor="booking-modal-phone" className="block text-xs font-bold text-[#1F1B18] mb-1.5">
+                    Mobile Number: <span className="text-red-500" aria-hidden="true">*</span>
                   </label>
                   <div className="relative">
-                    <span className="absolute left-3.5 top-2.5 text-xs font-bold text-[#8A7D71]">+91</span>
+                    <span className="absolute left-3.5 top-2.5 text-xs font-bold text-[#8A7D71]" aria-hidden="true">+91</span>
                     <input
+                      ref={phoneInputRef}
+                      id="booking-modal-phone"
+                      name="phone"
                       type="tel"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
                       required
-                      maxLength={10}
+                      aria-invalid={fieldErrors.phone ? true : undefined}
+                      aria-describedby={fieldErrors.phone ? "booking-modal-phone-error" : undefined}
                       placeholder="91008 24567"
                       value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      className="w-full pl-12 pr-3.5 py-2.5 rounded-xl border border-[#EFE8DD] text-xs font-semibold text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63] transition-all"
+                      onChange={(e) => setPhone(toPhoneDigits(e.target.value))}
+                      className={`w-full pl-12 pr-3.5 py-2.5 rounded-xl border ${inputErrorClass(!!fieldErrors.phone)} text-xs font-semibold text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63] transition-all`}
                     />
                   </div>
+                  {fieldErrors.phone && (
+                    <p id="booking-modal-phone-error" className="mt-1 text-[11px] font-semibold text-red-600">
+                      {fieldErrors.phone}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -433,13 +604,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 
                 {/* 1. CUSTOM LOCALITY DROPDOWN */}
                 <div className="relative">
-                  <label className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
+                  <label htmlFor="booking-modal-area" className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
                     <MapPin className="w-3.5 h-3.5 text-[#C59B63]" />
                     <span>Locality in Hyderabad:</span>
                   </label>
                   
                   <button
+                    id="booking-modal-area"
                     type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={openDropdown === "area"}
                     onClick={() => {
                       setOpenDropdown(openDropdown === "area" ? null : "area");
                       setAreaSearch("");
@@ -463,13 +637,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                   {/* Dropdown Menu */}
                   {openDropdown === "area" && (
-                    <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl z-50 overflow-hidden animate-in fade-in duration-150">
+                    <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl z-50 overflow-hidden transition-opacity duration-150 starting:opacity-0">
                       <div className="p-2 border-b border-[#EFE8DD] bg-[#FCFBF8]">
                         <div className="relative">
                           <Search className="w-3.5 h-3.5 text-[#8A7D71] absolute left-2.5 top-2.5" />
                           <input
                             type="text"
                             placeholder="Search area (e.g. Miyapur, Tellapur, Narsingi)..."
+                            aria-label="Search localities"
                             value={areaSearch}
                             onChange={(e) => setAreaSearch(e.target.value)}
                             className="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-[#EFE8DD] text-xs bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]"
@@ -517,13 +692,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {/* 2. CUSTOM SERVICE CATEGORY DROPDOWN */}
                 <div className="relative">
-                  <label className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
+                  <label htmlFor="booking-modal-service" className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
                     <Wrench className="w-3.5 h-3.5 text-[#C59B63]" />
                     <span>Service Category:</span>
                   </label>
                   
                   <button
+                    id="booking-modal-service"
                     type="button"
+                    aria-haspopup="listbox"
+                    aria-expanded={openDropdown === "service"}
                     onClick={() => setOpenDropdown(openDropdown === "service" ? null : "service")}
                     className={`w-full px-3.5 py-2.5 rounded-xl border text-xs text-left bg-[#F9F6F0] hover:bg-white focus:bg-white transition-all flex items-center justify-between cursor-pointer ${
                       openDropdown === "service" ? "border-[#C59B63] ring-1 ring-[#C59B63] bg-white shadow-xs" : "border-[#EFE8DD]"
@@ -544,7 +722,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                   {/* Dropdown Menu */}
                   {openDropdown === "service" && (
-                    <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl z-50 overflow-hidden animate-in fade-in duration-150">
+                    <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl z-50 overflow-hidden transition-opacity duration-150 starting:opacity-0">
                       <div className="max-h-56 overflow-y-auto divide-y divide-[#F4EFE6]">
                         {CARPENTER_SERVICES_MASTER.map((cat) => (
                           <button
@@ -578,7 +756,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               {/* Row 3: CUSTOM SPECIFIC REPAIR / PRODUCT SKU DROPDOWN (Searchable Across All 46+ Services) */}
               <div className="relative">
-                <label className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center justify-between">
+                <label htmlFor="booking-modal-subservice" className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center justify-between">
                   <span className="flex items-center gap-1.5">
                     <Tag className="w-3.5 h-3.5 text-[#C59B63]" />
                     <span>Specific Repair / Product (Upfront Labor Rate):</span>
@@ -589,7 +767,10 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </label>
 
                 <button
+                  id="booking-modal-subservice"
                   type="button"
+                  aria-haspopup="listbox"
+                  aria-expanded={openDropdown === "subService"}
                   onClick={() => {
                     setOpenDropdown(openDropdown === "subService" ? null : "subService");
                     setSkuSearch("");
@@ -614,13 +795,14 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
                 {/* Dropdown Menu */}
                 {openDropdown === "subService" && (
-                  <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl z-50 overflow-hidden animate-in fade-in duration-150">
+                  <div className="absolute top-full left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#EFE8DD] shadow-xl z-50 overflow-hidden transition-opacity duration-150 starting:opacity-0">
                     <div className="p-2 border-b border-[#EFE8DD] bg-[#FCFBF8]">
                       <div className="relative">
                         <Search className="w-3.5 h-3.5 text-[#8A7D71] absolute left-2.5 top-2.5" />
                         <input
                           type="text"
                           placeholder="Search all 46+ repairs (e.g. combo, hinge, lock, sliding, bed, shelf)..."
+                          aria-label="Search repairs and services"
                           value={skuSearch}
                           onChange={(e) => setSkuSearch(e.target.value)}
                           className="w-full pl-8 pr-2.5 py-1.5 rounded-lg border border-[#EFE8DD] text-xs bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]"
@@ -675,17 +857,18 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               </div>
 
               {/* ================= ROW 4: INTERACTIVE VISIT DATE SELECTION ================= */}
-              <div>
-                <label className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
+              <div role="group" aria-labelledby="booking-modal-date-label">
+                <div id="booking-modal-date-label" className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5 text-[#C59B63]" />
                   <span>Preferred Visit Date:</span>
-                </label>
+                </div>
                 
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {DATE_OPTIONS.map((opt) => (
                     <button
                       key={opt.id}
                       type="button"
+                      aria-pressed={visitDate === opt.id}
                       onClick={() => setVisitDate(opt.id)}
                       className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer flex flex-col items-center justify-center gap-0.5 ${
                         visitDate === opt.id
@@ -710,29 +893,39 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 {visitDate === "Custom Date" && (
                   <div className="mt-2">
                     <input
+                      ref={customDateInputRef}
                       type="date"
                       required
-                      min={new Date().toISOString().split("T")[0]}
+                      aria-label="Pick a visit date"
+                      aria-invalid={fieldErrors.customDate ? true : undefined}
+                      aria-describedby={fieldErrors.customDate ? "booking-modal-date-error" : undefined}
+                      min={todayLocalIso()}
                       value={customDate}
                       onChange={(e) => setCustomDate(e.target.value)}
-                      className="w-full px-3.5 py-2 rounded-xl border border-[#EFE8DD] text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]"
+                      className={`w-full px-3.5 py-2 rounded-xl border ${inputErrorClass(!!fieldErrors.customDate)} text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63]`}
                     />
+                    {fieldErrors.customDate && (
+                      <p id="booking-modal-date-error" className="mt-1 text-[11px] font-semibold text-red-600">
+                        {fieldErrors.customDate}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
 
               {/* ================= ROW 5: INTERACTIVE TIME SLOT SELECTION ================= */}
-              <div>
-                <label className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
+              <div role="group" aria-labelledby="booking-modal-slot-label">
+                <div id="booking-modal-slot-label" className="block text-xs font-bold text-[#1F1B18] mb-1.5 flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5 text-[#C59B63]" />
                   <span>Preferred Arrival Time Slot:</span>
-                </label>
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {TIME_SLOT_OPTIONS.map((slot) => (
                     <button
                       key={slot.label}
                       type="button"
+                      aria-pressed={preferredSlot === slot.label}
                       onClick={() => setPreferredSlot(slot.label)}
                       className={`px-3 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer flex items-center justify-between ${
                         preferredSlot === slot.label
@@ -762,16 +955,27 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
               {/* Row 6: Notes & Society Landmark */}
               <div>
-                <label className="block text-xs font-bold text-[#1F1B18] mb-1.5">
+                <label htmlFor="booking-modal-notes" className="block text-xs font-bold text-[#1F1B18] mb-1.5">
                   Apartment / Society Name & Issue Details:
                 </label>
                 <textarea
+                  ref={notesInputRef}
+                  id="booking-modal-notes"
+                  name="notes"
                   rows={2}
+                  maxLength={NOTES_MAX}
+                  aria-invalid={fieldErrors.notes ? true : undefined}
+                  aria-describedby={fieldErrors.notes ? "booking-modal-notes-error" : undefined}
                   placeholder="e.g. Janapriya Nile Valley flat 402, 2 sliding wardrobe doors stuck"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#EFE8DD] text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63] transition-all"
+                  className={`w-full px-3.5 py-2 rounded-xl border ${inputErrorClass(!!fieldErrors.notes)} text-xs text-[#1F1B18] bg-[#F9F6F0] focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-[#C59B63] transition-all`}
                 />
+                {fieldErrors.notes && (
+                  <p id="booking-modal-notes-error" className="mt-1 text-[11px] font-semibold text-red-600">
+                    {fieldErrors.notes}
+                  </p>
+                )}
               </div>
 
               {/* ================= VISITING CHARGE POLICY CLARIFICATION ================= */}
@@ -802,19 +1006,27 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </span>
               </div>
 
+              {submitError && (
+                <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-[11px] font-semibold text-red-700">
+                  {submitError}
+                </p>
+              )}
+
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full py-3.5 rounded-full bg-[#C59B63] hover:bg-[#B58A52] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                disabled={isSubmitting}
+                aria-busy={isSubmitting}
+                className="w-full py-3.5 rounded-full bg-[#C59B63] hover:bg-[#B58A52] text-white font-bold text-xs sm:text-sm tracking-wide shadow-md active:scale-98 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70 disabled:cursor-wait"
               >
-                <span>Confirm & Book Carpenter Visit</span>
+                <span>{isSubmitting ? "Sending Booking…" : "Confirm & Book Carpenter Visit"}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </button>
 
             </form>
           ) : (
             /* Submission Success State */
-            <div className="text-center py-8 space-y-4">
+            <div role="status" className="text-center py-8 space-y-4">
               <div className="w-16 h-16 rounded-full bg-[#E8F5E9] text-[#07794C] flex items-center justify-center mx-auto shadow-inner">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
@@ -831,6 +1043,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
               
               <div className="pt-3">
                 <button
+                  type="button"
                   onClick={handleReset}
                   className="px-8 py-2.5 rounded-full bg-[#1F1B18] text-white text-xs font-bold hover:bg-[#3A332C] transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95"
                 >

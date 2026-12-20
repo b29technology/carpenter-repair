@@ -3,8 +3,19 @@
  * Dispatches click, call, WhatsApp, and form interactions to Telegram.
  */
 
+/** Allow-listed event types (the /api/track-event route rejects anything else). */
+export const TRACK_EVENT_TYPES = [
+  "CALL_CLICK",
+  "WHATSAPP_CLICK",
+  "MODAL_OPEN",
+  "FORM_INTERACTION",
+  "RATE_CARD_CLICK",
+] as const;
+
+export type TrackEventType = (typeof TRACK_EVENT_TYPES)[number];
+
 export interface TrackClickOptions {
-  eventType: "CALL_CLICK" | "WHATSAPP_CLICK" | "MODAL_OPEN" | "FORM_INTERACTION" | "RATE_CARD_CLICK";
+  eventType: TrackEventType;
   buttonLabel: string;
   service?: string;
   subService?: string;
@@ -41,9 +52,10 @@ export function trackUserAction(options: TrackClickOptions): void {
 
     const bodyString = JSON.stringify(payload);
 
-    // Use sendBeacon if available for guaranteed delivery when navigating to external links
+    // Use sendBeacon if available for guaranteed delivery when navigating to external links.
+    // text/plain keeps the beacon CORS-safelisted in every browser; the route parses the JSON text.
     if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
-      const blob = new Blob([bodyString], { type: "application/json" });
+      const blob = new Blob([bodyString], { type: "text/plain;charset=UTF-8" });
       const sent = navigator.sendBeacon("/api/track-event", blob);
       if (sent) return;
     }

@@ -9,13 +9,72 @@ import { trackUserAction } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import { 
   Phone, 
+  Mail,
   MapPin, 
   Clock, 
   ShieldCheck, 
   Hammer
 } from "lucide-react";
+import type { IconType } from "react-icons";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaYoutube,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaGoogle,
+  FaPinterestP,
+  FaGlobe
+} from "react-icons/fa6";
+
+type SocialProfile = { name: string; url: string };
+
+const SOCIAL_ICONS: { match: string; label: string; icon: IconType }[] = [
+  { match: "facebook", label: "Facebook", icon: FaFacebookF },
+  { match: "instagram", label: "Instagram", icon: FaInstagram },
+  { match: "youtube", label: "YouTube", icon: FaYoutube },
+  { match: "linkedin", label: "LinkedIn", icon: FaLinkedinIn },
+  { match: "twitter", label: "X (Twitter)", icon: FaXTwitter },
+  { match: "x.com", label: "X (Twitter)", icon: FaXTwitter },
+  { match: "pinterest", label: "Pinterest", icon: FaPinterestP },
+  { match: "google", label: "Google Business Profile", icon: FaGoogle },
+  { match: "g.page", label: "Google Business Profile", icon: FaGoogle },
+  { match: "maps.app.goo.gl", label: "Google Maps", icon: FaGoogle }
+];
+
+/** Reads siteConfig.socialProfiles whether it holds URL strings or {name,url} objects (or is absent). */
+function getSocialProfiles(): SocialProfile[] {
+  const raw: unknown = "socialProfiles" in siteConfig ? siteConfig.socialProfiles : [];
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((entry: unknown): SocialProfile[] => {
+    if (typeof entry === "string" && entry.startsWith("http")) {
+      const hit = SOCIAL_ICONS.find((s) => entry.toLowerCase().includes(s.match));
+      return [{ name: hit?.label ?? "Website", url: entry }];
+    }
+    if (entry && typeof entry === "object" && "url" in entry && typeof entry.url === "string") {
+      const name = "name" in entry && typeof entry.name === "string" ? entry.name : "Profile";
+      return [{ name, url: entry.url }];
+    }
+    return [];
+  });
+}
+
+function getSocialIcon(profile: SocialProfile): IconType {
+  const haystack = `${profile.name} ${profile.url}`.toLowerCase();
+  return SOCIAL_ICONS.find((s) => haystack.includes(s.match))?.icon ?? FaGlobe;
+}
+
+const FOOTER_NAV_LINKS = [
+  { href: "/services", label: "All Services" },
+  { href: "/hyderabad", label: "Areas We Serve" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About Us" },
+  { href: "/contact", label: "Contact" }
+];
 
 export const Footer: React.FC = () => {
+  const socialProfiles = getSocialProfiles();
+
   return (
     <footer className="bg-[#1F1B18] text-[#D8CEBF] pt-12 pb-16 sm:pb-10 border-t border-[#3A332C]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -51,14 +110,42 @@ export const Footer: React.FC = () => {
               >
                 <Phone className="w-4 h-4" /> {siteConfig.phone}
               </a>
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="flex items-center gap-2 text-[#A89C8F] hover:text-[#C59B63] transition-colors"
+              >
+                <Mail className="w-4 h-4 text-[#8A7D71]" /> {siteConfig.email}
+              </a>
               <div className="flex items-center gap-2 text-[#A89C8F]">
-                <Clock className="w-4 h-4 text-[#8A7D71]" /> Mon - Sun : 8:00 AM - 9:30 PM
+                <Clock className="w-4 h-4 text-[#8A7D71]" /> {siteConfig.workingHours}
               </div>
-              <div className="flex items-start gap-2 text-[#A89C8F]">
+              <address className="not-italic flex items-start gap-2 text-[#A89C8F]">
                 <MapPin className="w-4 h-4 text-[#8A7D71] shrink-0 mt-0.5" />
-                <span>Central Hubs: Begumpet & Miyapur, Hyderabad, Telangana 500016</span>
-              </div>
+                <span>{siteConfig.geo.centralHub}</span>
+              </address>
             </div>
+
+            {socialProfiles.length > 0 && (
+              <ul className="flex items-center gap-2 pt-1" aria-label="Social profiles">
+                {socialProfiles.map((profile) => {
+                  const Icon = getSocialIcon(profile);
+                  return (
+                    <li key={profile.url}>
+                      <a
+                        href={profile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${siteConfig.shortName} on ${profile.name}`}
+                        title={profile.name}
+                        className="w-8 h-8 rounded-full bg-[#2A2420] border border-[#3A332C] text-[#D8CEBF] hover:bg-[#C59B63] hover:text-white flex items-center justify-center transition-colors"
+                      >
+                        <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
 
             <div className="pt-2">
               <a
@@ -80,9 +167,9 @@ export const Footer: React.FC = () => {
 
           {/* Col 2: Services Links */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+            <h2 className="text-xs font-bold text-white uppercase tracking-wider">
               Carpentry Services
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs">
               {CARPENTER_SERVICES.map((service) => (
                 <li key={service.slug}>
@@ -99,9 +186,9 @@ export const Footer: React.FC = () => {
 
           {/* Col 3: Popular Localities */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+            <h2 className="text-xs font-bold text-white uppercase tracking-wider">
               Top Hyderabad Localities
-            </h4>
+            </h2>
             <ul className="space-y-2 text-xs">
               {HYDERABAD_AREAS.slice(0, 8).map((area) => (
                 <li key={area.slug}>
@@ -119,9 +206,9 @@ export const Footer: React.FC = () => {
 
           {/* Col 4: Trust & Guarantees */}
           <div className="lg:col-span-2 space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+            <h2 className="text-xs font-bold text-white uppercase tracking-wider">
               Service Guarantees
-            </h4>
+            </h2>
             <div className="space-y-3 text-xs text-[#A89C8F]">
               <div className="flex items-start gap-2">
                 <ShieldCheck className="w-4 h-4 text-[#C59B63] shrink-0 mt-0.5" />
@@ -166,15 +253,26 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Site navigation links */}
+        <nav aria-label="Footer" className="pt-6">
+          <ul className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2 text-xs">
+            {FOOTER_NAV_LINKS.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} className="text-[#A89C8F] hover:text-[#C59B63] font-semibold transition-colors">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         {/* Bottom Legal & Copyright */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A7D71]">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8A7D71]">
           <div>
-            &copy; {new Date().getFullYear()} Carpenter Repair — {siteConfig.name}. All Rights Reserved.
+            &copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> {siteConfig.name}. All Rights Reserved.
           </div>
           <div className="flex items-center gap-4">
-            <span>Verified LocalBusiness Schema Active</span>
-            <span>•</span>
-            <span className="text-[#C59B63] font-medium">Rating: 4.9/5 ★ (Verified Local Customer Reviews)</span>
+            <span className="text-[#C59B63] font-medium">Rating: {siteConfig.rating.score}/5 ★ (Verified Local Customer Reviews)</span>
           </div>
         </div>
 
