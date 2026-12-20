@@ -1221,6 +1221,14 @@ export const INTERIORS_HUB = {
       desc: "Every quote lists each unit with its size, material, finish and hardware, so you see exactly what you pay for and can add or drop units freely.",
     },
     {
+      title: "No job too small",
+      desc: "A single TV unit panel, one wardrobe or a pooja shelf is as welcome as a full 3BHK. Every job, small or large, gets the same free site visit and itemised quote.",
+    },
+    {
+      title: "Workmanship warranty",
+      desc: "Interior work comes with a written workmanship warranty. The exact terms for your units are stated in your quote, and we come back to fix anything covered by it.",
+    },
+    {
       title: "Support after handover",
       desc: "We're also a doorstep repair service, open Mon–Sun 8 AM–9:30 PM. If a hinge or channel needs adjusting later, we're a call away.",
     },
@@ -1256,17 +1264,27 @@ export const INTERIORS_HUB = {
       answer:
         "Yes. You can order a single modular kitchen, wardrobe, TV unit, pooja unit or piece of furniture. There's no minimum package; every unit is quoted on its own after the free site visit, and you can add more rooms later with matching finishes.",
     },
+    {
+      question: "Do you take small interior jobs?",
+      answer:
+        "Yes. We take small jobs as well as full homes — a single wardrobe, a TV unit, a pooja shelf, a few wall panels or one piece of custom furniture. There is no minimum order. Book a free site visit and we quote only for the units you need.",
+    },
+    {
+      question: "Do you give a warranty on interior work?",
+      answer:
+        "Yes. Interior work comes with a written workmanship warranty, and the exact terms for your units are stated in your quote. If something covered by it, such as a hinge, channel or shutter alignment, needs attention, we come back and fix it. Hardware also carries the brand's own warranty.",
+    },
   ] satisfies InteriorFaq[],
 };
 
 /** Hub "Design ideas (illustrative)" gallery — AI-generated images. */
 export const INTERIOR_IDEAS = [
-  { src: idea(1), alt: "Living room with fluted wooden TV wall – illustrative design idea" },
-  { src: idea(2), alt: "Bedroom with wardrobe and panelled headboard – illustrative design idea" },
-  { src: idea(3), alt: "Open kitchen and dining with wooden storage – illustrative design idea" },
-  { src: idea(4), alt: "Pooja corner with jali panel – illustrative design idea" },
-  { src: idea(5), alt: "Modular kitchen with warm wood shutters – illustrative design idea" },
-  { src: idea(6), alt: "Walk-in wardrobe with open shelves – illustrative design idea" },
+  { src: idea(1), alt: "Wooden crockery unit with lit glass shutters – illustrative design idea" },
+  { src: idea(2), alt: "Foyer shoe cabinet with seating bench and mirror – illustrative design idea" },
+  { src: idea(3), alt: "Balcony wooden deck seating with planters – illustrative design idea" },
+  { src: idea(4), alt: "Study nook with wooden desk and floating shelves – illustrative design idea" },
+  { src: idea(5), alt: "Wall-hung bathroom vanity with mirror cabinet – illustrative design idea" },
+  { src: idea(6), alt: "Dressing unit with lit mirror and drawers – illustrative design idea" },
 ];
 
 /* -------------------------------------------------------------------------- */

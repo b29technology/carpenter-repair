@@ -288,7 +288,7 @@ export const QUOTE_PROPERTY_TYPES = ["1 BHK", "2 BHK", "3 BHK", "4 BHK+", "Villa
 export const QUOTE_POSSESSION_STATUSES = ["Ready", "Under construction", "Renovating existing home"] as const;
 export const QUOTE_TIMELINES = ["ASAP", "1–3 months", "3–6 months", "Just exploring"] as const;
 /** The customer's own approximate budget (optional) — not a price we quote. */
-export const QUOTE_BUDGETS = ["Under 2L", "2–5L", "5–10L", "10L+", "Not sure"] as const;
+export const QUOTE_BUDGETS = ["Under 50K", "50K–2L", "2–5L", "5–10L", "10L+", "Not sure"] as const;
 export const QUOTE_AREA_MIN = 2;
 
 export interface InteriorQuoteData {

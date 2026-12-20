@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES } from "@/data/services";
@@ -176,6 +177,12 @@ const MEGA_MENU_COLS: Record<number, string> = {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname() || "/";
+  const isOn = (prefix: string) => (prefix === "/" ? pathname === "/" : pathname === prefix || pathname.startsWith(prefix + "/"));
+  const deskCls = (on: boolean) =>
+    `relative text-sm font-semibold transition-colors hover:text-[#C59B63] ${on ? "text-[#C59B63] after:absolute after:-bottom-1.5 after:left-0 after:right-0 after:h-0.5 after:rounded-full after:bg-[#C59B63]" : "text-[#5A5046]"}`;
+  const mobCls = (on: boolean) =>
+    `block px-3 py-2 rounded-lg text-sm font-semibold ${on ? "bg-[#F9F6F0] text-[#C59B63] border-l-4 border-[#C59B63]" : "text-[#1F1B18] hover:bg-[#F9F6F0]"}`;
   const [isAreaDropdownOpen, setIsAreaDropdownOpen] = useState(false);
   const [isServicesDropdownOpen, setIsServicesDropdownOpen] = useState(false);
 
@@ -233,14 +240,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             <nav className="hidden lg:flex items-center gap-7">
               <Link 
                 href="/" 
-                className="text-sm font-semibold text-[#1F1B18] hover:text-[#C59B63] transition-colors"
+                aria-current={isOn("/") ? "page" : undefined}
+                className={deskCls(isOn("/"))}
               >
                 Home
               </Link>
 
               <Link 
                 href="/about" 
-                className="text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
+                aria-current={isOn("/about") ? "page" : undefined}
+                className={deskCls(isOn("/about"))}
               >
                 About Us
               </Link>
@@ -255,7 +264,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 onMouseLeave={() => setIsServicesDropdownOpen(false)}
               >
                 <div className="flex items-center gap-1.5 text-sm font-semibold text-[#5A5046] py-2">
-                  <Link href="/services" className="hover:text-[#C59B63] transition-colors">
+                  <Link href="/services" aria-current={pathname === "/services" ? "page" : undefined} className={deskCls(isOn("/services"))}>
                     Services
                   </Link>
                   <button
@@ -321,13 +330,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                               {group.services.map((item) => {
                                 const ItemIcon = item.icon;
                                 const isFurnitureAssembly = item.slug === "furniture-assembly";
+                                const itemOn = isOn(`/services/${item.slug}`);
                                 return (
                                   <Link
                                     key={item.slug}
                                     href={`/services/${item.slug}`}
+                                    aria-current={pathname === `/services/${item.slug}` ? "page" : undefined}
                                     onClick={() => setIsServicesDropdownOpen(false)}
                                     className={`group flex items-start gap-2.5 p-2.5 rounded-2xl transition-all duration-200 border ${
-                                      isFurnitureAssembly
+                                      itemOn
+                                        ? "bg-[#FAF6F0] border-[#C59B63] ring-1 ring-[#C59B63] shadow-xs"
+                                        : isFurnitureAssembly
                                         ? "bg-amber-50/50 hover:bg-white border-amber-200/80 hover:border-[#C59B63] shadow-xs"
                                         : "bg-white hover:bg-white border-[#EFE8DD] hover:border-[#C59B63] hover:shadow-xs"
                                     }`}
@@ -417,7 +430,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                 onMouseLeave={() => setIsAreaDropdownOpen(false)}
               >
                 <div className="flex items-center gap-1 text-sm font-semibold text-[#5A5046] py-2">
-                  <Link href="/hyderabad" className="flex items-center gap-1 hover:text-[#C59B63] transition-colors">
+                  <Link href="/hyderabad" aria-current={pathname === "/hyderabad" ? "page" : undefined} className={`flex items-center gap-1 ${deskCls(isOn("/hyderabad"))}`}>
                     <MapPin className="w-3.5 h-3.5 text-[#C59B63]" />
                     Hyderabad Areas
                   </Link>
@@ -445,7 +458,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                       <Link
                         key={area.slug}
                         href={`/hyderabad/${area.slug}`}
-                        className="px-2.5 py-1.5 rounded-lg text-xs font-medium text-[#5A5046] hover:bg-[#F9F6F0] hover:text-[#C59B63] transition-colors flex items-center justify-between"
+                        aria-current={pathname === `/hyderabad/${area.slug}` ? "page" : undefined}
+                        className={`px-2.5 py-1.5 rounded-lg text-xs font-medium hover:bg-[#F9F6F0] hover:text-[#C59B63] transition-colors flex items-center justify-between ${pathname === `/hyderabad/${area.slug}` ? "bg-[#F9F6F0] text-[#C59B63] font-bold" : "text-[#5A5046]"}`}
                         onClick={() => setIsAreaDropdownOpen(false)}
                       >
                         <span>{area.name}</span>
@@ -467,21 +481,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
               <Link 
                 href="/interiors" 
-                className="text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
+                aria-current={isOn("/interiors") ? "page" : undefined}
+                className={deskCls(isOn("/interiors"))}
               >
                 Interiors
               </Link>
 
               <Link 
                 href="/pricing" 
-                className="text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
+                aria-current={isOn("/pricing") ? "page" : undefined}
+                className={deskCls(isOn("/pricing"))}
               >
                 Pricing
               </Link>
 
               <Link 
                 href="/#reviews" 
-                className="text-sm font-semibold text-[#5A5046] hover:text-[#C59B63] transition-colors"
+                className={deskCls(false)}
               >
                 Reviews
               </Link>
@@ -542,21 +558,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
             <div className="space-y-2">
               <Link
                 href="/"
-                className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
+                aria-current={pathname === "/" ? "page" : undefined}
+                className={mobCls(isOn("/"))}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Home
               </Link>
               <Link
                 href="/about"
-                className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
+                aria-current={pathname === "/about" ? "page" : undefined}
+                className={mobCls(isOn("/about"))}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 About Us
               </Link>
               <Link
                 href="/services"
-                className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
+                aria-current={pathname === "/services" ? "page" : undefined}
+                className={mobCls(pathname === "/services")}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 All Services
@@ -576,7 +595,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                     <Link
                       key={s.slug}
                       href={`/services/${s.slug}`}
-                      className="flex items-center justify-between p-2.5 rounded-xl bg-[#FAF6F0]/70 hover:bg-[#FAF6F0] border border-[#EFE8DD] group transition-all"
+                      aria-current={pathname === `/services/${s.slug}` ? "page" : undefined}
+                      className={`flex items-center justify-between p-2.5 rounded-xl hover:bg-[#FAF6F0] border group transition-all ${isOn(`/services/${s.slug}`) ? "bg-[#FAF6F0] border-[#C59B63] ring-1 ring-[#C59B63]" : "bg-[#FAF6F0]/70 border-[#EFE8DD]"}`}
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
@@ -616,7 +636,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                   <Link
                     key={a.slug}
                     href={`/hyderabad/${a.slug}`}
-                    className="px-2 py-1.5 rounded-lg text-xs text-[#5A5046] hover:bg-[#F9F6F0] hover:text-[#C59B63] font-medium truncate border border-[#EFE8DD]/50"
+                    aria-current={pathname === `/hyderabad/${a.slug}` ? "page" : undefined}
+                    className={`px-2 py-1.5 rounded-lg text-xs hover:bg-[#F9F6F0] hover:text-[#C59B63] font-medium truncate border ${pathname === `/hyderabad/${a.slug}` ? "bg-[#F9F6F0] text-[#C59B63] border-[#C59B63]" : "text-[#5A5046] border-[#EFE8DD]/50"}`}
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     {a.name}
@@ -633,7 +654,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
 
               <Link
                 href="/interiors"
-                className="flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
+                aria-current={pathname === "/interiors" ? "page" : undefined}
+                className={`flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold ${isOn("/interiors") ? "bg-[#F9F6F0] text-[#C59B63] border-l-4 border-[#C59B63]" : "text-[#1F1B18] hover:bg-[#F9F6F0]"}`}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 <span>Interiors &amp; Wooden Work</span>
@@ -641,7 +663,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               </Link>
               <Link
                 href="/pricing"
-                className="block px-3 py-2 rounded-lg text-sm font-semibold text-[#1F1B18] hover:bg-[#F9F6F0]"
+                aria-current={pathname === "/pricing" ? "page" : undefined}
+                className={mobCls(isOn("/pricing"))}
                 onClick={() => setIsMobileMenuOpen(false)}
               >
                 Pricing
