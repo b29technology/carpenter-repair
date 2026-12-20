@@ -9,6 +9,14 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    const door = "/services/door-repair-and-installation";
+    return [
+      { source: `${door}/door-lock-repair`, destination: `${door}/door-locks-latches-repair`, permanent: true },
+      { source: `${door}/door-lock-replacement`, destination: `${door}/door-lock-replace-install`, permanent: true },
+      { source: `${door}/door-hinge-repair`, destination: `${door}/door-hinges-repair-replacement`, permanent: true },
+    ];
+  },
   async headers() {
     return [
       {
