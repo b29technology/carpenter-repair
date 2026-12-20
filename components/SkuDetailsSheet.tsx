@@ -209,7 +209,7 @@ export const SkuDetailsSheet: React.FC<SkuDetailsSheetProps> = ({ sku, isOpen, o
 
         {/* ================= SCROLLABLE BODY ================= */}
         <div className="overflow-y-auto overscroll-contain flex-1">
-          <div className="relative w-full aspect-16/9 bg-[#F9F6F0]">
+          <div className="relative w-full aspect-16/9 max-h-[26vh] sm:max-h-[30vh] bg-[#F9F6F0]">
             <Image
               src={sku.imageUrl}
               alt={sku.name}
