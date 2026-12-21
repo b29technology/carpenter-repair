@@ -9,6 +9,13 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Fewer widths + long cache = far fewer Vercel image transformations.
+  // Source images in /public are static WebP, so a 31-day cache is safe.
+  images: {
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [48, 96, 256],
+    minimumCacheTTL: 2678400,
+  },
   async redirects() {
     const door = "/services/door-repair-and-installation";
     return [
