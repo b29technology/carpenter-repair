@@ -4,7 +4,7 @@ import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { ADMIN_COOKIE, newSessionValue, passwordMatches, requireAdmin } from "@/lib/admin-auth";
-import { execute } from "@/lib/db";
+import { execute, query } from "@/lib/db";
 import { createRateLimiter, getClientIp } from "@/lib/request-guard";
 import {
   createLead,
@@ -14,6 +14,8 @@ import {
   LEAD_SOURCES,
   LEAD_STATUSES,
   PAYMENT_MODES,
+  deleteDemoData,
+  loadDemoData,
 } from "@/lib/leads";
 import { CUSTOMER_REVIEWS_TAG } from "@/lib/customer-reviews";
 
@@ -196,8 +198,33 @@ export async function setReviewStatusAction(formData: FormData) {
   await requireAdmin();
   const status = str(formData, "status", 20);
   if (!["approved", "rejected", "pending"].includes(status)) throw new Error("Invalid status");
-  await execute("UPDATE reviews SET status = ? WHERE id = ?", [status, id(formData)]);
+  const reviewId = id(formData);
+  if (status === "approved") {
+    // Demo reviews must never reach the public website.
+    const [row] = await query<{ source: string }>(
+      "SELECT l.source FROM reviews r JOIN leads l ON l.id = r.lead_id WHERE r.id = ?",
+      [reviewId]
+    );
+    if (row?.source === "demo") redirect("/admin/reviews?e=demo");
+  }
+  await execute("UPDATE reviews SET status = ? WHERE id = ?", [status, reviewId]);
   revalidateTag(CUSTOMER_REVIEWS_TAG, "max");
   revalidatePath("/admin/reviews");
   redirect("/admin/reviews");
+}
+
+/* ---------- demo data ---------- */
+
+export async function loadDemoAction() {
+  await requireAdmin();
+  await loadDemoData();
+  revalidatePath("/admin", "layout");
+  redirect("/admin?demo=loaded");
+}
+
+export async function deleteDemoAction() {
+  await requireAdmin();
+  await deleteDemoData();
+  revalidatePath("/admin", "layout");
+  redirect("/admin?demo=deleted");
 }

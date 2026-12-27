@@ -2,8 +2,9 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { dbConfigured, query } from "@/lib/db";
 import { inr, istToday, listCarpenters, monthStart } from "@/lib/leads";
-import { addCarpenterAction, toggleCarpenterAction } from "../actions";
-import { AdminNav, btnGold, Card, DbMissing, inputCls, Page } from "../_components/ui";
+import { addCarpenterAction, toggleCarpenterAction } from "@/app/admin/actions";
+import { btnGold, Card, DbMissing, inputCls, Page } from "@/app/admin/_components/ui";
+import { SubmitButton } from "@/app/admin/_components/SubmitButton";
 
 interface Stat {
   carpenter_id: number;
@@ -34,14 +35,12 @@ export default async function CarpentersPage({ searchParams }: { searchParams: P
 
   return (
     <>
-      <AdminNav active="/admin/carpenters" />
       <Page>
-        <h1 className="mb-3 text-xl font-black">Carpenters</h1>
         <Card className="mb-4">
           <form action={addCarpenterAction} className="grid grid-cols-1 gap-2 sm:grid-cols-[2fr_1fr_auto]">
             <input name="name" required maxLength={80} placeholder="Carpenter name" className={inputCls} aria-label="Carpenter name" />
             <input name="phone" inputMode="tel" maxLength={20} placeholder="Mobile (optional)" className={inputCls} aria-label="Mobile" />
-            <button className={btnGold}>Add carpenter</button>
+            <SubmitButton className={btnGold} pendingText="Adding…">Add carpenter</SubmitButton>
           </form>
           {e === "1" && <p className="mt-2 text-sm text-red-600">Write a name.</p>}
         </Card>
@@ -94,7 +93,7 @@ export default async function CarpentersPage({ searchParams }: { searchParams: P
                     </Link>
                     <form action={toggleCarpenterAction}>
                       <input type="hidden" name="id" value={c.id} />
-                      <button className="text-xs font-semibold text-[#8A7D71]">{c.active ? "Deactivate" : "Activate"}</button>
+                      <SubmitButton className="text-xs font-semibold text-[#8A7D71]">{c.active ? "Deactivate" : "Activate"}</SubmitButton>
                     </form>
                   </div>
                 </div>

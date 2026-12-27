@@ -16,7 +16,7 @@ import {
   statusCounts,
   type ReportJob,
 } from "@/lib/leads";
-import { AdminNav, btnDark, Card, DbMissing, fmtDate, inputCls, labelCls, Page } from "../_components/ui";
+import { btnDark, Card, DbMissing, fmtDate, inputCls, labelCls, Page } from "@/app/admin/_components/ui";
 
 function MoneyRow({ jobs }: { jobs: ReportJob[] }) {
   const m = money(jobs);
@@ -74,9 +74,7 @@ export default async function ReportPage({
 
   return (
     <>
-      <AdminNav active="/admin/report" />
       <Page>
-        <h1 className="mb-3 text-xl font-black">Report</h1>
 
         <div className="mb-3 flex flex-wrap gap-2">
           {quick.map((q) => (

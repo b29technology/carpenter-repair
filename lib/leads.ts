@@ -10,6 +10,7 @@ export const LEAD_SOURCES = {
   whatsapp: "WhatsApp",
   repeat: "Repeat customer",
   other: "Other",
+  demo: "Demo data",
 } as const;
 
 export const LEAD_STATUSES = {
@@ -359,3 +360,159 @@ export async function statusCounts(from: string, to: string): Promise<Record<str
 }
 
 export const inr = (n: number) => `₹${Math.round(Number(n)).toLocaleString("en-IN")}`;
+
+/* ---------- Dashboard ---------- */
+
+export interface DayPoint {
+  day: string;
+  bookings: number;
+  revenue: number;
+}
+
+export interface DashboardData {
+  todayVisits: number;
+  newLeads: number;
+  upcoming: number;
+  month: Money;
+  monthBookings: number;
+  paymentDue: number;
+  rating: { avg: number; count: number; pending: number };
+  days: DayPoint[];
+  sources: { source: string; n: number }[];
+  carpenters: { name: string; jobs: number; charged: number; expenses: number }[];
+}
+
+export async function dashboardData(): Promise<DashboardData> {
+  const today = istToday();
+  const from14 = addDays(today, -13);
+  const mStart = monthStart(today);
+
+  const [counts, monthRows, dueRow, ratingRow, bookingDays, revenueDays, sources, carpenters] = await Promise.all([
+    countsForDashboard(),
+    query<{ amount_charged: number; amount_received: number; expense_total: number }>(
+      `SELECT l.amount_charged, l.amount_received,
+         COALESCE((SELECT SUM(e.amount) FROM lead_expenses e WHERE e.lead_id = l.id), 0) AS expense_total
+       FROM leads l WHERE l.status = 'done' AND COALESCE(l.visit_date, DATE(l.created_at)) BETWEEN ? AND ?`,
+      [mStart, today]
+    ),
+    query<{ due: number }>(
+      "SELECT COALESCE(SUM(amount_charged - amount_received), 0) AS due FROM leads WHERE status = 'done' AND amount_charged > amount_received"
+    ),
+    query<{ avg: number | null; count: number; pending: number }>(
+      `SELECT AVG(CASE WHEN status = 'approved' THEN rating END) AS avg,
+              SUM(status = 'approved') AS count, SUM(status = 'pending') AS pending FROM reviews`
+    ),
+    query<{ day: string; n: number }>(
+      "SELECT DATE(created_at) AS day, COUNT(*) AS n FROM leads WHERE DATE(created_at) BETWEEN ? AND ? GROUP BY DATE(created_at)",
+      [from14, today]
+    ),
+    query<{ day: string; total: number }>(
+      `SELECT COALESCE(visit_date, DATE(created_at)) AS day, SUM(amount_charged) AS total FROM leads
+       WHERE status = 'done' AND COALESCE(visit_date, DATE(created_at)) BETWEEN ? AND ? GROUP BY day`,
+      [from14, today]
+    ),
+    query<{ source: string; n: number }>(
+      "SELECT source, COUNT(*) AS n FROM leads WHERE DATE(created_at) BETWEEN ? AND ? GROUP BY source ORDER BY n DESC",
+      [mStart, today]
+    ),
+    query<{ name: string; jobs: number; charged: number; expenses: number }>(
+      `SELECT c.name, COUNT(l.id) AS jobs, COALESCE(SUM(l.amount_charged), 0) AS charged,
+         COALESCE(SUM((SELECT SUM(x.amount) FROM lead_expenses x WHERE x.lead_id = l.id)), 0) AS expenses
+       FROM carpenters c JOIN leads l ON l.carpenter_id = c.id
+       WHERE l.status = 'done' AND COALESCE(l.visit_date, DATE(l.created_at)) BETWEEN ? AND ?
+       GROUP BY c.id, c.name ORDER BY charged DESC LIMIT 6`,
+      [mStart, today]
+    ),
+  ]);
+
+  const bMap = new Map(bookingDays.map((r) => [String(r.day).slice(0, 10), Number(r.n)]));
+  const rMap = new Map(revenueDays.map((r) => [String(r.day).slice(0, 10), Number(r.total)]));
+  const days: DayPoint[] = [];
+  for (let i = 0; i < 14; i++) {
+    const d = addDays(from14, i);
+    days.push({ day: d, bookings: bMap.get(d) ?? 0, revenue: rMap.get(d) ?? 0 });
+  }
+  const monthBookings = sources.reduce((s, r) => s + Number(r.n), 0);
+
+  return {
+    todayVisits: counts.today,
+    newLeads: counts.fresh,
+    upcoming: counts.upcoming,
+    month: money(monthRows),
+    monthBookings,
+    paymentDue: Number(dueRow[0]?.due ?? 0),
+    rating: {
+      avg: Number(ratingRow[0]?.avg ?? 0),
+      count: Number(ratingRow[0]?.count ?? 0),
+      pending: Number(ratingRow[0]?.pending ?? 0),
+    },
+    days,
+    sources: sources.map((s) => ({ source: s.source, n: Number(s.n) })),
+    carpenters: carpenters.map((c) => ({
+      name: c.name,
+      jobs: Number(c.jobs),
+      charged: Number(c.charged),
+      expenses: Number(c.expenses),
+    })),
+  };
+}
+
+/* ---------- Demo data (owner can load and remove it) ---------- */
+
+export const DEMO_PREFIX = "Demo ";
+
+export async function hasDemoData(): Promise<boolean> {
+  const [row] = await query<{ n: number }>("SELECT COUNT(*) AS n FROM leads WHERE source = 'demo'");
+  return Number(row?.n ?? 0) > 0;
+}
+
+export async function loadDemoData(): Promise<void> {
+  if (await hasDemoData()) return;
+  const today = istToday();
+  const c1 = (await execute("INSERT INTO carpenters (name, phone) VALUES (?, ?)", [`${DEMO_PREFIX}Ramesh`, "9000000001"])).insertId;
+  const c2 = (await execute("INSERT INTO carpenters (name, phone) VALUES (?, ?)", [`${DEMO_PREFIX}Suresh`, "9000000002"])).insertId;
+
+  // 1. Finished job with expenses, payment partly due and a customer review.
+  const done = await createLead({
+    source: "demo", lead_type: "repair", name: `${DEMO_PREFIX}Anjali Sharma`, phone: "9000000011",
+    area: "Gachibowli", address: "Flat 1203, Demo Towers", service: "Modular Kitchen Cabinets",
+    sub_service: "Tandem box repair + 2 soft-close hinges", est_price: "₹179", visit_date: addDays(today, -1),
+    visit_slot: "12 PM - 3 PM", carpenter_id: c1, status: "done",
+  });
+  await execute(
+    "UPDATE leads SET amount_charged = 1850, amount_received = 1500, payment_mode = 'upi', work_done = ? WHERE id = ?",
+    ["Replaced tandem box channel, fitted 2 Hettich soft-close hinges", done]
+  );
+  for (const [kind, item, qty, amount] of [
+    ["material", "Hettich soft-close hinge", 2, 520],
+    ["material", "Tandem box channel", 1, 380],
+    ["labour", `${DEMO_PREFIX}Ramesh payment`, 1, 400],
+    ["travel", "Auto", 1, 60],
+  ] as const) {
+    await execute("INSERT INTO lead_expenses (lead_id, kind, item, qty, amount) VALUES (?,?,?,?,?)", [done, kind, item, qty, amount]);
+  }
+  await execute(
+    "INSERT INTO reviews (lead_id, name, area, service, rating, tags, comment, status) VALUES (?,?,?,?,?,?,?, 'pending')",
+    [done, "Anjali (demo)", "Gachibowli", "Tandem box repair", 5, "on-time,neat",
+      "The carpenter came on time. The work was neat and he cleaned up after."]
+  );
+
+  // 2. Today's visit, carpenter assigned.
+  await createLead({
+    source: "demo", lead_type: "repair", name: `${DEMO_PREFIX}Rahul Verma`, phone: "9000000012",
+    area: "Kondapur", service: "Door Repair", sub_service: "Main door lock change", est_price: "₹450",
+    visit_date: today, visit_slot: "3 PM - 6 PM", carpenter_id: c2, status: "scheduled",
+  });
+
+  // 3. New website-style booking for tomorrow, nobody assigned yet.
+  await createLead({
+    source: "demo", lead_type: "repair", name: `${DEMO_PREFIX}Priya Reddy`, phone: "9000000013",
+    area: "HITEC City", service: "Wardrobe Repair", sub_service: "Sliding wardrobe door overhaul", est_price: "₹649",
+    visit_date: addDays(today, 1), visit_slot: "9 AM - 12 PM", customer_notes: "Door jumps off the track",
+  });
+}
+
+export async function deleteDemoData(): Promise<void> {
+  await execute("DELETE FROM leads WHERE source = 'demo'"); // expenses + reviews cascade
+  await execute("DELETE FROM carpenters WHERE name LIKE ?", [`${DEMO_PREFIX}%`]);
+}

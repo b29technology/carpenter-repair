@@ -15,10 +15,11 @@ import {
   PAYMENT_MODES,
 } from "@/lib/leads";
 import { REVIEW_TAGS_BY_ID } from "@/lib/customer-reviews";
-import { addExpenseAction, deleteExpenseAction, updateLeadAction } from "../../actions";
-import { LeadFields } from "../../_components/LeadFields";
-import { CopyButton } from "../../_components/CopyButton";
-import { AdminNav, btnDark, btnGold, Card, DbMissing, fmtDate, inputCls, labelCls, Page, Stars, StatusBadge, iconCls } from "../../_components/ui";
+import { addExpenseAction, deleteExpenseAction, updateLeadAction } from "@/app/admin/actions";
+import { LeadFields } from "@/app/admin/_components/LeadFields";
+import { CopyButton } from "@/app/admin/_components/CopyButton";
+import { btnDark, btnGold, Card, DbMissing, fmtDate, inputCls, labelCls, Page, Stars, StatusBadge, iconCls } from "@/app/admin/_components/ui";
+import { SubmitButton } from "@/app/admin/_components/SubmitButton";
 
 interface ReviewRow {
   rating: number;
@@ -69,9 +70,8 @@ export default async function LeadPage({
 
   return (
     <>
-      <AdminNav active="" />
       <Page>
-        <Link href="/admin" className="text-sm font-semibold text-[#8A7D71]">
+        <Link href="/admin/bookings" className="text-sm font-semibold text-[#8A7D71]">
           ← Bookings
         </Link>
         {sp.saved === "1" && <p className="mt-2 rounded-lg bg-green-50 p-2 text-sm text-green-700">Saved.</p>}
@@ -82,7 +82,7 @@ export default async function LeadPage({
         {/* Header */}
         <Card className="mt-2">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-xl font-black">{lead.name}</h1>
+            <h2 className="text-xl font-black">{lead.name}</h2>
             <StatusBadge status={lead.status} />
             <span className="text-xs text-[#8A7D71]">
               #{lead.id} · {LEAD_SOURCES[lead.source] ?? lead.source} · added {lead.created_at.slice(0, 16)}
@@ -190,7 +190,7 @@ export default async function LeadPage({
                 <input id="admin_notes" name="admin_notes" maxLength={2000} defaultValue={lead.admin_notes ?? ""} className={inputCls} />
               </div>
             </div>
-            <button className={`${btnGold} w-full sm:w-auto`}>Save</button>
+            <SubmitButton className={`${btnGold} w-full sm:w-auto`} pendingText="Saving…">Save</SubmitButton>
           </form>
         </Card>
 
@@ -214,9 +214,9 @@ export default async function LeadPage({
                     <form action={deleteExpenseAction}>
                       <input type="hidden" name="id" value={e.id} />
                       <input type="hidden" name="lead_id" value={lead.id} />
-                      <button className="text-xs font-semibold text-red-600" aria-label={`Remove ${e.item}`}>
+                      <SubmitButton className="text-xs font-semibold text-red-600" ariaLabel={`Remove ${e.item}`}>
                         Remove
-                      </button>
+                      </SubmitButton>
                     </form>
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export default async function LeadPage({
             <input name="item" required maxLength={120} placeholder="Item, e.g. Hettich hinge" className={inputCls} aria-label="Item" />
             <input name="qty" inputMode="numeric" defaultValue={1} className={inputCls} aria-label="Quantity" />
             <input name="amount" required inputMode="numeric" placeholder="Total ₹" className={inputCls} aria-label="Total amount" />
-            <button className={`${btnDark} col-span-2 sm:col-span-1`}>Add</button>
+            <SubmitButton className={`${btnDark} col-span-2 sm:col-span-1`} pendingText="Adding…">Add</SubmitButton>
           </form>
           <p className="mt-2 text-xs text-[#8A7D71]">Amount is the total for that line (qty × rate). Profit = bill − all expenses.</p>
         </Card>

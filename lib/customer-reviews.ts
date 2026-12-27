@@ -82,8 +82,10 @@ const loadApproved = unstable_cache(
     if (!dbConfigured()) return [];
     try {
       return await query<ApprovedRow>(
-        `SELECT id, lead_id, name, area, service, rating, tags, comment, created_at
-         FROM reviews WHERE status = 'approved' ORDER BY created_at DESC LIMIT 60`
+        `SELECT r.id, r.lead_id, r.name, r.area, r.service, r.rating, r.tags, r.comment, r.created_at
+         FROM reviews r JOIN leads l ON l.id = r.lead_id
+         WHERE r.status = 'approved' AND l.source <> 'demo'
+         ORDER BY r.created_at DESC LIMIT 60`
       );
     } catch (err) {
       // Never break a public page because the database is unreachable.

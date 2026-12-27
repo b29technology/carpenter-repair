@@ -9,7 +9,7 @@ import {
   listLeads,
   type LeadView,
 } from "@/lib/leads";
-import { AdminNav, Card, DbMissing, fmtDate, inputCls, Page, Stars, StatusBadge, iconCls } from "./_components/ui";
+import { Card, DbMissing, fmtDate, inputCls, Page, Stars, StatusBadge, iconCls } from "@/app/admin/_components/ui";
 
 const VIEWS: { id: LeadView; label: string }[] = [
   { id: "today", label: "Today's visits" },
@@ -34,7 +34,6 @@ export default async function AdminHome({
 
   return (
     <>
-      <AdminNav active="/admin" />
       <Page>
         <form className="mb-3">
           <input name="q" defaultValue={q} placeholder="Search name, phone, area, service…" className={inputCls} />
@@ -44,7 +43,7 @@ export default async function AdminHome({
           {VIEWS.map((v) => (
             <Link
               key={v.id}
-              href={`/admin?view=${v.id}`}
+              href={`/admin/bookings?view=${v.id}`}
               className={`whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-bold ${
                 view === v.id && !q ? "border-[#C59B63] bg-[#C59B63] text-white" : "border-[#E6DCCD] bg-white text-[#5A5046]"
               }`}

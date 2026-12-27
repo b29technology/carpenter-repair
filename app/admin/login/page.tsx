@@ -3,6 +3,7 @@ import BrandMark from "@/components/BrandMark";
 import { adminEnabled, isAdmin } from "@/lib/admin-auth";
 import { loginAction } from "../actions";
 import { btnDark, inputCls } from "../_components/ui";
+import { SubmitButton } from "@/app/admin/_components/SubmitButton";
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
   if (await isAdmin()) redirect("/admin");
@@ -32,7 +33,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             />
             {e === "1" && <p className="text-sm text-red-600">Wrong password.</p>}
             {e === "wait" && <p className="text-sm text-red-600">Too many tries. Wait 15 minutes.</p>}
-            <button className={`${btnDark} w-full`}>Log in</button>
+            <SubmitButton className={`${btnDark} w-full`} pendingText="Logging in…">Log in</SubmitButton>
           </form>
         )}
       </div>
