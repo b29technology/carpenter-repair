@@ -5,6 +5,7 @@ import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
+import { featuredAreas } from "@/data/premiumAreas";
 import { CARPENTER_SERVICES } from "@/data/services";
 import { INTERIOR_SCOPE_LABELS, INTERIOR_SLUGS } from "@/lib/booking-validation";
 import { trackUserAction } from "@/lib/analytics";
@@ -215,7 +216,7 @@ export const Footer: React.FC = () => {
               Top Hyderabad Localities
             </h2>
             <ul className="space-y-2 text-xs">
-              {HYDERABAD_AREAS.slice(0, 8).map((area) => (
+              {featuredAreas(8).map((area) => (
                 <li key={area.slug}>
                   <Link 
                     href={`/hyderabad/${area.slug}`}

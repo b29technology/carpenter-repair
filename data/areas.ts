@@ -15,9 +15,10 @@ export interface AreaData {
   housingProfile: string;
   commonIssues: string[];
   responseTime: string;
-  localHubAddress: string;
-  leadCarpenter: string;
-  experienceYears: number;
+  /** Only set where there is a real local base and named lead carpenter. */
+  localHubAddress?: string;
+  leadCarpenter?: string;
+  experienceYears?: number;
   uniqueDescription: string;
   localFaqs: { question: string; answer: string }[];
 }
@@ -1509,6 +1510,47 @@ export const HYDERABAD_AREAS: AreaData[] = [
       {
         question: "Which Narsingi communities do you serve?",
         answer: "We serve My Home Avatar, Rajapushpa Provincia, Lansum El Dorado, Hallmark Skyrena, ASBL Spectra and NCC Urban One, plus the villa enclaves, the older Narsingi village area and homes around Neknampur Lake and the Khajaguda hills road. Kokapet and Gandipet homes nearby are covered at the same rates."
+      }
+    ]
+  },
+  {
+    slug: "kokapet",
+    name: "Kokapet",
+    pincode: "500075",
+    zone: "West Hyderabad",
+    landmarks: ["Kokapet ORR Exit", "Neopolis Layout", "Golden Mile Road", "Gandipet Road", "Narsingi Junction"],
+    popularSocieties: ["Neopolis high-rise towers", "Golden Mile road communities", "Gandipet road villa projects"],
+    housingProfile: "Kokapet is made up of new luxury high-rise towers around the Neopolis layout and the Golden Mile road, and gated villa projects towards Gandipet. Many homes were handed over in the last few years or are still being handed over, so most interiors are brand new.",
+    commonIssues: [
+      "Handover snags: doors that rub, shutters out of line, loose handles",
+      "Curtain rods, blinds and tracks on new concrete walls and ceilings",
+      "TV wall mounting and wall-hung shelves in new flats",
+      "Digital lock fitting on heavy main doors",
+      "Soft-close drawer and hinge adjustment in new modular kitchens",
+      "Glass sliding balcony doors that stick or rattle in high-rise wind"
+    ],
+    responseTime: "30 - 40 mins",
+    uniqueDescription: "Kokapet sits just off the Outer Ring Road between Narsingi, the Financial District and Gandipet. Over the last few years it has filled up with luxury towers around the Neopolis layout and the Golden Mile road, and with villa projects on the way to Gandipet.\n\nMost Kokapet homes are new, so families moving in mostly need curtain rods and blinds fitted on concrete, TVs mounted, mirrors and shelves hung, and digital locks fitted on the main door. A carpenter can usually finish a full list like this in one visit if you share it when booking.\n\nThe other common call is handover snags. New doors rub against the floor, wardrobe shutters sit out of line, soft-close drawers do not close fully and kitchen lift-up flaps drop. These are adjustment jobs, and we fix them with the right hinge or runner rather than forcing a generic part in.\n\nHigh-rise towers here also have large glass sliding doors to the balcony. Wind and construction dust wear out the rollers and brush seals quickly, so we clean the track, change the rollers and realign the panel.\n\nThe same team covers Narsingi, Neknampur, Puppalaguda, Gandipet and the Financial District.",
+    localFaqs: [
+      {
+        question: "What are carpenter charges in Kokapet?",
+        answer: "Carpenter work in Kokapet starts from ₹89 for small jobs like a hinge or latch fix, on the same rate card we use across Hyderabad. A ₹149 inspection fee applies and is adjusted in your final bill if you go ahead with the repair."
+      },
+      {
+        question: "How fast can a carpenter reach Kokapet?",
+        answer: "Usually in 30 to 40 minutes, depending on traffic on the ORR service road and the Gandipet road. Weekend slots fill up first, so book early if you want a fixed time on Saturday or Sunday."
+      },
+      {
+        question: "Do you work on Sundays in Kokapet?",
+        answer: "Yes. We work every day from 8:00 AM to 9:30 PM, including Sundays and public holidays."
+      },
+      {
+        question: "Can you fix handover snags before we move in?",
+        answer: "Yes. Make a list of every door, shutter, drawer and handle that needs attention and share it when booking. One carpenter visit usually covers the whole list, and you see the price for each item before work starts."
+      },
+      {
+        question: "Do you fit curtain rods and blinds on concrete walls in Kokapet?",
+        answer: "Yes. We drill with the right bits and anchors for concrete, level each rod or track, and clean up the dust before leaving."
       }
     ]
   },

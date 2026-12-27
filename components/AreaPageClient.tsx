@@ -30,6 +30,10 @@ import {
   Wrench
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import Image from "next/image";
+import { getPremiumArea, PREMIUM_SKU_LINKS, fillTime } from "@/data/premiumAreas";
+import { getServiceBySlug } from "@/data/servicesMaster";
+import { INTERIOR_SERVICES } from "@/data/interiors";
 
 /** Short, natural anchor-text labels for each service page (fallback: shortTitle). */
 const SERVICE_LINK_LABELS: Record<string, string> = {
@@ -68,6 +72,21 @@ function areaHeroImage(slug: string, name: string) {
 }
 
 export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews }) => {
+  const premium = getPremiumArea(area.slug);
+  const premiumSkus = premium
+    ? PREMIUM_SKU_LINKS.map(([cat, id, label]) => {
+        const sku = getServiceBySlug(cat)?.skus.find((k) => k.id === id);
+        return sku ? { href: `/services/${cat}/${id}`, label, price: sku.numericPrice, img: sku.imageUrl } : null;
+      }).filter((x): x is NonNullable<typeof x> => x !== null)
+    : [];
+  const premiumInteriors = premium
+    ? premium.interiors
+        .map((slug) => INTERIOR_SERVICES.find((i) => i.slug === slug))
+        .filter((x): x is NonNullable<typeof x> => Boolean(x))
+    : [];
+  const faqs = premium
+    ? [...area.localFaqs, ...premium.faqs.map((f) => ({ ...f, answer: fillTime(f.answer, area.responseTime) }))]
+    : area.localFaqs;
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>("");
   const [selectedSubService, setSelectedSubService] = useState<string>("");
@@ -133,6 +152,75 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
         />
 
         {/* Master Services & Pricing Sheet */}
+        {premium && (
+          <section className="py-8 sm:py-10 bg-white border-b border-[#EFE8DD]" aria-labelledby="premium-heading">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5">
+              <div className="max-w-3xl">
+                <h2 id="premium-heading" className="text-xl sm:text-2xl font-black text-[#1F1B18] tracking-tight">
+                  Carpenter in <span className="text-[#C59B63]">{area.name}</span>: what to expect
+                </h2>
+                <p className="mt-2 text-sm sm:text-base text-[#5A5046] leading-relaxed">{fillTime(premium.answer, area.responseTime)}</p>
+                <p className="mt-2 text-sm text-[#5A5046] leading-relaxed">{premium.homes}</p>
+              </div>
+
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A7D71] mb-2">
+                  Most booked in {area.name} homes
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                  {premiumSkus.map((s) => (
+                    <li key={s.href}>
+                      <Link
+                        href={s.href}
+                        className="flex items-center gap-3 p-2.5 rounded-xl bg-[#F9F6F0] border border-[#EFE8DD] hover:border-[#C59B63] transition-colors group"
+                      >
+                        <Image src={s.img} alt="" width={56} height={56} className="w-14 h-14 rounded-lg object-cover shrink-0" />
+                        <span className="flex-1 min-w-0">
+                          <span className="block text-sm font-bold text-[#1F1B18] group-hover:text-[#C59B63] leading-snug">{s.label}</span>
+                          <span className="block text-xs text-[#8A7D71] mt-0.5">from ₹{s.price.toLocaleString("en-IN")}</span>
+                        </span>
+                        <ChevronRight className="w-4 h-4 text-[#C59B63] shrink-0" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {premiumInteriors.length > 0 && (
+                <p className="text-sm text-[#5A5046]">
+                  Planning new woodwork in {area.name}? Get a free quote for{" "}
+                  {premiumInteriors.map((i, idx) => (
+                    <React.Fragment key={i.slug}>
+                      {idx > 0 && (idx === premiumInteriors.length - 1 ? " or " : ", ")}
+                      <Link href={`/interiors/${i.slug}`} className="font-bold text-[#C59B63] hover:underline">
+                        {i.shortTitle}
+                      </Link>
+                    </React.Fragment>
+                  ))}
+                  .
+                </p>
+              )}
+
+              <div className="flex flex-col sm:flex-row gap-2.5">
+                <a
+                  href={`tel:${siteConfig.phoneRaw}`}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#1F1B18] text-white font-bold text-sm hover:bg-[#2D2621] transition-colors"
+                >
+                  <Phone className="w-4 h-4 text-[#C59B63]" />
+                  Call {siteConfig.phone}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => handleOpenBooking()}
+                  className="inline-flex items-center justify-center px-5 py-3 rounded-full bg-[#C59B63] text-white font-bold text-sm hover:bg-[#B58A52] transition-colors cursor-pointer"
+                >
+                  Book a carpenter in {area.name}
+                </button>
+              </div>
+            </div>
+          </section>
+        )}
+
         <ServicesPricingSheet onOpenBooking={handleOpenBooking} areaName={area.name} compact />
 
         {/* Anti-Doorway Unique Localized Information Module */}
@@ -231,10 +319,13 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
                     </h3>
 
                     <div className="space-y-2.5 text-xs text-[#D8CEBF] border-y border-[#3A332C] py-3">
+                      {area.localHubAddress && (
                       <div>
                         <span className="text-[#8A7D71] block text-[10px]">Hub Address:</span>
                         <span className="font-medium text-white">{area.localHubAddress}</span>
                       </div>
+                      )}
+                      {area.leadCarpenter && (
                       <div className="flex justify-between">
                         <div>
                           <span className="text-[#8A7D71] block text-[10px]">Master Craftsman:</span>
@@ -245,6 +336,7 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
                           <span className="font-semibold text-[#C59B63]">{area.experienceYears}+ Years</span>
                         </div>
                       </div>
+                      )}
                       <div>
                         <span className="text-[#8A7D71] block text-[10px]">Average Arrival Time:</span>
                         <span className="font-bold text-[#C59B63] flex items-center gap-1">
@@ -282,7 +374,7 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
         <PriceEstimator onOpenBooking={() => handleOpenBooking()} defaultArea={area.name} />
 
         {/* 20-30 Real Customer Reviews Specific to this Area */}
-        <RotatingReviews reviews={reviews} areaName={area.name} />
+        {reviews.length > 0 && <RotatingReviews reviews={reviews} areaName={area.name} />}
 
         {/* Area Directory for Cross-Navigation */}
         <AreaDirectoryGrid 
@@ -292,7 +384,7 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
         />
 
         {/* Area Specific Localized FAQs */}
-        <FaqSection faqs={area.localFaqs} areaName={area.name} heading={`Carpenter in ${area.name} – FAQs`} />
+        <FaqSection faqs={faqs} areaName={area.name} heading={`Carpenter in ${area.name} – FAQs`} />
 
       </main>
 

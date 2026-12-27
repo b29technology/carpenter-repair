@@ -74,3 +74,13 @@ export function trackUserAction(options: TrackClickOptions): void {
     console.warn("[trackUserAction error]:", e);
   }
 }
+
+/** Google Analytics 4 event. Does nothing until NEXT_PUBLIC_GA_ID is set and gtag has loaded. */
+type Gtag = (command: "event", name: string, params?: Record<string, unknown>) => void;
+
+export function track(name: string, params: Record<string, unknown> = {}): void {
+  if (typeof window === "undefined") return;
+  const gtag = (window as unknown as { gtag?: Gtag }).gtag;
+  if (!gtag) return;
+  gtag("event", name, { page_path: window.location.pathname, ...params });
+}

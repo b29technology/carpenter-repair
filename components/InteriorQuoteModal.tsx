@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { CheckCircle2, ClipboardList, Hammer, X, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
-import { trackUserAction } from "@/lib/analytics";
+import { trackUserAction, track } from "@/lib/analytics";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
 import {
   INTERIOR_SCOPE_LABELS,
@@ -262,6 +262,7 @@ export const InteriorQuoteModal: React.FC<InteriorQuoteModalProps> = ({
         setSubmitError(data.error || "We couldn't send your request online. Please send it on WhatsApp or call us.");
         return;
       }
+      track("interior_quote_submit");
       setIsSubmitted(true);
       formTopRef.current?.scrollIntoView({ block: "start" });
     } catch {

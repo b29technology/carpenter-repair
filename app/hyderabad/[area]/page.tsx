@@ -6,6 +6,7 @@ import { siteConfig } from "@/config/site";
 import { AreaPageClient } from "@/components/AreaPageClient";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { pageMetadata } from "@/app/_lib/seo";
+import { getPremiumArea, fillTime } from "@/data/premiumAreas";
 
 interface AreaPageProps {
   params: Promise<{ area: string }>;
@@ -22,20 +23,17 @@ function areaTitle(area: AreaData) {
   return full.length <= 60 ? full : `Carpenter in ${area.name}, Hyderabad`;
 }
 
-/** Unique per-area description (landmarks + PIN) kept within 140–158 chars where possible. */
+/** Unique per-area description with the phone number, so searchers can call straight from Google. */
 function areaDescription(area: AreaData) {
   const time = area.responseTime.replace(/\s*-\s*/, "–");
   const [l1, l2] = area.landmarks;
-  const near = (marks: (string | undefined)[]) => marks.filter(Boolean).join(" & ");
+  const phone = siteConfig.phone;
   const variants = [
-    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${near([l1, l2])}. Door, wardrobe & kitchen repair in ${time}, 30-day guarantee. Book now.`,
-    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${near([l1])}. Door, wardrobe & kitchen repair in ${time}, 30-day guarantee. Book now.`,
-    `Carpenter in ${area.name} (${area.pincode}) near ${near([l1])}. Door, wardrobe & kitchen repair, 30-day guarantee. Call to book.`,
-    `Carpenter in ${area.name}, Hyderabad ${area.pincode}. Door, wardrobe & kitchen repair, 30-day guarantee. Call to book.`,
+    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${l1}${l2 ? ` & ${l2}` : ""}. Repairs from ₹89 in ${time}, 30-day guarantee. Call ${phone}.`,
+    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${l1}. Repairs from ₹89 in ${time}, 30-day guarantee. Call ${phone}.`,
+    `Carpenter in ${area.name} (${area.pincode}). Door, wardrobe & kitchen repairs from ₹89, 30-day guarantee. Call ${phone}.`,
   ];
-  const d = variants.find((v) => v.length <= 158) ?? variants[variants.length - 1];
-  // Pad short descriptions towards the 140–158 char sweet spot
-  return d.length < 140 && d.endsWith("Book now.") ? d.replace(/Book now\.$/, "Book a visit now.") : d;
+  return variants.find((v) => v.length <= 160) ?? variants[variants.length - 1];
 }
 
 export async function generateMetadata({ params }: AreaPageProps): Promise<Metadata> {
@@ -67,7 +65,12 @@ export default async function AreaPage({ params }: AreaPageProps) {
   }
 
   // Generate 20-35 authentic localized reviews for this area (count is seeded per area slug)
-  const reviews = getTestimonialsByArea(area.slug);
+  // New areas without a local team record show no generated reviews.
+  const reviews = area.leadCarpenter ? getTestimonialsByArea(area.slug) : [];
+  const premium = getPremiumArea(area.slug);
+  const faqs = premium
+    ? [...area.localFaqs, ...premium.faqs.map((f) => ({ ...f, answer: fillTime(f.answer, area.responseTime) }))]
+    : area.localFaqs;
 
   return (
     <>
@@ -77,7 +80,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
         areaSlug={area.slug}
         pageName={areaTitle(area)}
         pageDescription={areaDescription(area)}
-        faqs={area.localFaqs}
+        faqs={faqs}
         breadcrumbs={[
           { name: "Home", url: siteConfig.url },
           { name: "Hyderabad", url: `${siteConfig.url}/hyderabad` },

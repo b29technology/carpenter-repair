@@ -5,7 +5,7 @@ import Link from "next/link";
 import BrandMark from "@/components/BrandMark";
 import { usePathname } from "next/navigation";
 import { siteConfig } from "@/config/site";
-import { HYDERABAD_AREAS } from "@/data/areas";
+import { featuredAreas } from "@/data/premiumAreas";
 import { CARPENTER_SERVICES } from "@/data/services";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { trackUserAction } from "@/lib/analytics";
@@ -453,7 +453,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
                       <span className="font-bold text-[#1F1B18]">Select Locality</span>
                       <span className="text-[#C59B63] font-medium">30-min doorstep arrival</span>
                     </div>
-                    {HYDERABAD_AREAS.slice(0, 15).map((area) => (
+                    {featuredAreas(15).map((area) => (
                       <Link
                         key={area.slug}
                         href={`/hyderabad/${area.slug}`}
@@ -631,7 +631,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBooking }) => {
               </div>
 
               <div className="grid grid-cols-2 gap-1.5 px-0.5">
-                {HYDERABAD_AREAS.slice(0, 10).map((a) => (
+                {featuredAreas(10).map((a) => (
                   <Link
                     key={a.slug}
                     href={`/hyderabad/${a.slug}`}

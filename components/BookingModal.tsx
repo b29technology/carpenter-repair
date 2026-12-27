@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER, getAllSkus, ServiceSku } from "@/data/servicesMaster";
-import { trackUserAction } from "@/lib/analytics";
+import { trackUserAction, track } from "@/lib/analytics";
 import { selectedOptionsTotal, summarizeSelectedOptions, type SelectedOption } from "@/lib/booking-options";
 import {
   NAME_MAX,
@@ -476,6 +476,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         );
         return;
       }
+      track("booking_submit");
       setIsSubmitted(true);
     } catch {
       setSubmitError("Network error — please send the WhatsApp message or call us directly.");

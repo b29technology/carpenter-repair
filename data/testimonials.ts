@@ -47,7 +47,7 @@ export function getTestimonialsByArea(areaSlug: string, count?: number): ReviewI
   const areaName = area ? area.name : "Hyderabad";
   const landmarks = area ? area.landmarks : ["Central Metro Hub", "Clock Tower"];
   const societies = area ? area.popularSocieties : ["Apartment Enclave", "Residential Towers"];
-  const leadCarpenter = area ? area.leadCarpenter : "Master Craftsman Team";
+  const leadCarpenter = area?.leadCarpenter ?? "Master Craftsman Team";
 
   const masterList = getEnterpriseReviewsByArea(
     areaSlug,
