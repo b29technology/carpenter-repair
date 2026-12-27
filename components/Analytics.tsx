@@ -4,11 +4,12 @@ import Script from "next/script";
 import { useEffect } from "react";
 import { track } from "@/lib/analytics";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+// GA4 property "carpenterrepair.com" (B29 Technology account). Env var overrides it.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-JFZDXY9SKK";
 
 /**
  * Google Analytics 4 + call/WhatsApp click tracking.
- * Renders nothing until NEXT_PUBLIC_GA_ID (e.g. G-XXXXXXX) is set in Vercel.
+ * Measurement ID can be overridden with NEXT_PUBLIC_GA_ID.
  */
 export function Analytics() {
   useEffect(() => {
