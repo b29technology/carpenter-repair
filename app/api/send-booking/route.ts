@@ -16,6 +16,9 @@ import {
 } from "@/lib/booking-validation";
 import { escapeHtml } from "@/lib/escape-html";
 import { createRateLimiter, getClientIp, isAllowedOrigin } from "@/lib/request-guard";
+import { dbConfigured } from "@/lib/db";
+import { saveWebsiteLead } from "@/lib/leads";
+import { siteConfig } from "@/config/site";
 
 export const runtime = "nodejs";
 
@@ -237,11 +240,25 @@ async function sendEmail(lead: Lead): Promise<boolean> {
   }
 }
 
-async function sendTelegram(lead: Lead): Promise<boolean> {
+/** Saves the lead in MySQL for the admin panel. Returns its id, or null when not saved. */
+async function saveLead(lead: Lead): Promise<number | null> {
+  if (!dbConfigured()) return null;
   try {
-    return await sendTelegramNotification(
-      lead.kind === "interior-quote" ? buildInteriorQuoteTelegramMessage(lead.data) : buildBookingTelegramMessage(lead.data)
-    );
+    return await saveWebsiteLead(lead);
+  } catch (err) {
+    console.error("[send-booking] Saving lead to database failed:", err);
+    return null;
+  }
+}
+
+async function sendTelegram(lead: Lead, leadId: number | null): Promise<boolean> {
+  try {
+    const base =
+      lead.kind === "interior-quote" ? buildInteriorQuoteTelegramMessage(lead.data) : buildBookingTelegramMessage(lead.data);
+    const adminLink = leadId
+      ? `\n\n<a href="${siteConfig.url.replace(/\/+$/, "")}/admin/leads/${leadId}">Open in admin panel (#${leadId})</a>`
+      : "";
+    return await sendTelegramNotification(base + adminLink);
   } catch (err) {
     console.error("[send-booking] Telegram delivery failed:", err);
     return false;
@@ -307,9 +324,10 @@ export async function POST(request: Request) {
       lead = { kind: "booking", data: result.data };
     }
 
-    const [emailSent, telegramSent] = await Promise.all([sendEmail(lead), sendTelegram(lead)]);
+    const leadId = await saveLead(lead);
+    const [emailSent, telegramSent] = await Promise.all([sendEmail(lead), sendTelegram(lead, leadId)]);
 
-    if (!emailSent && !telegramSent) {
+    if (!emailSent && !telegramSent && !leadId) {
       console.error("[send-booking] No notification channel succeeded for booking from", ip);
       return fail(502, "We couldn't submit your booking right now. Please call or WhatsApp us directly.");
     }

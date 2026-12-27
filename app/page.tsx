@@ -4,6 +4,7 @@ import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { HOME_FAQS } from "@/data/faqs";
 import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/app/_lib/seo";
+import { getCustomerReviews } from "@/lib/customer-reviews";
 
 const TITLE = "Carpenter Near Me in Hyderabad | 30-Min Visit, From ₹39";
 const DESCRIPTION =
@@ -15,7 +16,8 @@ export const metadata: Metadata = pageMetadata({
   path: "/",
 });
 
-export default function HomePage() {
+export default async function HomePage() {
+  const customerReviews = await getCustomerReviews();
   return (
     <>
       <SchemaMarkup
@@ -25,7 +27,7 @@ export default function HomePage() {
         pageDescription={siteConfig.description}
         faqs={HOME_FAQS}
       />
-      <HomePageClient />
+      <HomePageClient customerReviews={customerReviews} />
     </>
   );
 }

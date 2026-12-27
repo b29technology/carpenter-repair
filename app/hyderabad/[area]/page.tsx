@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { HYDERABAD_AREAS, getAreaBySlug, type AreaData } from "@/data/areas";
 import { getTestimonialsByArea } from "@/data/testimonials";
+import { getCustomerReviews } from "@/lib/customer-reviews";
 import { siteConfig } from "@/config/site";
 import { AreaPageClient } from "@/components/AreaPageClient";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
@@ -66,7 +67,10 @@ export default async function AreaPage({ params }: AreaPageProps) {
 
   // Generate 20-35 authentic localized reviews for this area (count is seeded per area slug)
   // New areas without a local team record show no generated reviews.
-  const reviews = area.leadCarpenter ? getTestimonialsByArea(area.slug) : [];
+  const reviews = [
+    ...(await getCustomerReviews(area.slug)),
+    ...(area.leadCarpenter ? getTestimonialsByArea(area.slug) : []),
+  ];
   const premium = getPremiumArea(area.slug);
   const faqs = premium
     ? [...area.localFaqs, ...premium.faqs.map((f) => ({ ...f, answer: fillTime(f.answer, area.responseTime) }))]

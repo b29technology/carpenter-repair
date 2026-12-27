@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { getTestimonialsByArea } from "@/data/testimonials";
+import { getTestimonialsByArea, type ReviewItem } from "@/data/testimonials";
 
 // Components
 import { Navbar } from "@/components/Navbar";
@@ -21,7 +21,9 @@ import { BookingModal } from "@/components/BookingModal";
 import { HOME_FAQS } from "@/data/faqs";
 import type { SelectedOption } from "@/lib/booking-options";
 
-export function HomePageClient() {
+const NO_REVIEWS: ReviewItem[] = [];
+
+export function HomePageClient({ customerReviews = NO_REVIEWS }: { customerReviews?: ReviewItem[] }) {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>("");
   const [selectedSubService, setSelectedSubService] = useState<string>("");
@@ -31,13 +33,14 @@ export function HomePageClient() {
 
   const homepageReviews = React.useMemo(() => {
     return [
+      ...customerReviews,
       ...getTestimonialsByArea("miyapur", 6),
       ...getTestimonialsByArea("kukatpally", 6),
       ...getTestimonialsByArea("gachibowli", 6),
       ...getTestimonialsByArea("kondapur", 6),
       ...getTestimonialsByArea("secunderabad", 6)
     ];
-  }, []);
+  }, [customerReviews]);
 
   const handleOpenBooking = (
     serviceName?: string,

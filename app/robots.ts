@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/admin", "/review/"],
       },
       // Search engines and AI answer-engine / LLM crawlers are explicitly welcome (AEO / GEO).
       {
@@ -29,7 +29,7 @@ export default function robots(): MetadataRoute.Robots {
           "Applebot-Extended",
         ],
         allow: "/",
-        disallow: ["/api/"],
+        disallow: ["/api/", "/admin", "/review/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
