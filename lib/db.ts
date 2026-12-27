@@ -75,6 +75,24 @@ const SCHEMA = [
     KEY idx_review_status (status),
     CONSTRAINT fk_review_lead FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE CASCADE
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
+  `CREATE TABLE IF NOT EXISTS audit_log (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    actor VARCHAR(20) NOT NULL,
+    action VARCHAR(40) NOT NULL,
+    entity VARCHAR(20) NULL,
+    entity_id INT NULL,
+    summary VARCHAR(300) NOT NULL,
+    details MEDIUMTEXT NULL,
+    session_id VARCHAR(16) NULL,
+    ip VARCHAR(64) NULL,
+    location VARCHAR(120) NULL,
+    device VARCHAR(120) NULL,
+    user_agent VARCHAR(400) NULL,
+    KEY idx_audit_created (created_at),
+    KEY idx_audit_entity (entity, entity_id),
+    KEY idx_audit_action (action)
+  ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4`,
 ];
 
 type DbState = { pool?: Pool; ready?: Promise<void> };
@@ -89,7 +107,7 @@ function getPool(): Pool {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
   state.pool ??= mysql.createPool({
     uri: process.env.DATABASE_URL,
-    connectionLimit: 3,
+    connectionLimit: 6,
     connectTimeout: 8000,
     // Store and read times in IST; DATE/DATETIME come back as plain strings.
     timezone: "+05:30",

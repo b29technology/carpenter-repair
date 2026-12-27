@@ -18,6 +18,7 @@ import { escapeHtml } from "@/lib/escape-html";
 import { createRateLimiter, getClientIp, isAllowedOrigin } from "@/lib/request-guard";
 import { dbConfigured } from "@/lib/db";
 import { saveWebsiteLead } from "@/lib/leads";
+import { audit } from "@/lib/audit";
 import { siteConfig } from "@/config/site";
 
 export const runtime = "nodejs";
@@ -244,7 +245,15 @@ async function sendEmail(lead: Lead): Promise<boolean> {
 async function saveLead(lead: Lead): Promise<number | null> {
   if (!dbConfigured()) return null;
   try {
-    return await saveWebsiteLead(lead);
+    const leadId = await saveWebsiteLead(lead);
+    await audit({
+      actor: "website",
+      action: "lead.website",
+      entity: "lead",
+      entityId: leadId,
+      summary: `Website ${lead.kind === "interior-quote" ? "interior quote" : "booking"} #${leadId}: ${lead.data.name} (${lead.data.phone})`,
+    });
+    return leadId;
   } catch (err) {
     console.error("[send-booking] Saving lead to database failed:", err);
     return null;

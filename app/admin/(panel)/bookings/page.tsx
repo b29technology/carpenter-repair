@@ -22,7 +22,7 @@ const VIEWS: { id: LeadView; label: string }[] = [
 export default async function AdminHome({
   searchParams,
 }: {
-  searchParams: Promise<{ view?: string; q?: string }>;
+  searchParams: Promise<{ view?: string; q?: string; deleted?: string }>;
 }) {
   await requireAdmin();
   if (!dbConfigured()) return <DbMissing />;
@@ -35,6 +35,9 @@ export default async function AdminHome({
   return (
     <>
       <Page>
+        {sp.deleted === "1" && (
+          <p className="mb-3 rounded-lg border border-green-200 bg-green-50 p-2 text-sm text-green-800">Booking deleted.</p>
+        )}
         <form className="mb-3">
           <input name="q" defaultValue={q} placeholder="Search name, phone, area, service…" className={inputCls} />
         </form>

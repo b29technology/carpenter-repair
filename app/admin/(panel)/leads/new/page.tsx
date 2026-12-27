@@ -5,6 +5,7 @@ import { createLeadAction } from "@/app/admin/actions";
 import { LeadFields } from "@/app/admin/_components/LeadFields";
 import { btnGold, Card, DbMissing, inputCls, labelCls, Page } from "@/app/admin/_components/ui";
 import { SubmitButton } from "@/app/admin/_components/SubmitButton";
+import { Combobox } from "@/app/admin/_components/Combobox";
 
 export default async function NewLeadPage({ searchParams }: { searchParams: Promise<{ e?: string }> }) {
   await requireAdmin();
@@ -24,20 +25,11 @@ export default async function NewLeadPage({ searchParams }: { searchParams: Prom
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className={labelCls} htmlFor="source">Came from</label>
-                <select id="source" name="source" defaultValue="call" className={inputCls}>
-                  {Object.entries(LEAD_SOURCES).filter(([k]) => k !== "demo").map(([k, label]) => (
-                    <option key={k} value={k}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
+                <Combobox id="source" name="source" defaultValue="call" options={Object.entries(LEAD_SOURCES).filter(([k]) => k !== "demo").map(([value, label]) => ({ value, label }))} />
               </div>
               <div>
                 <label className={labelCls} htmlFor="lead_type">Type</label>
-                <select id="lead_type" name="lead_type" defaultValue="repair" className={inputCls}>
-                  <option value="repair">Repair / service</option>
-                  <option value="interior">Interior work</option>
-                </select>
+                <Combobox id="lead_type" name="lead_type" defaultValue="repair" options={[{ value: "repair", label: "Repair / service" }, { value: "interior", label: "Interior work" }]} />
               </div>
             </div>
             <LeadFields carpenters={carpenters} v={{ visit_date: istToday() }} />

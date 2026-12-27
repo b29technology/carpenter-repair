@@ -1,11 +1,12 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 /**
  * One-password admin login. ADMIN_PASSWORD lives in the Vercel env.
- * The cookie holds "<expiry>.<hmac>", signed with a key derived from the
- * password, so changing the password logs every device out.
+ * The cookie holds "<expiry>.<sessionId>.<hmac>", signed with a key derived
+ * from the password, so changing the password logs every device out. The
+ * session id lets the audit log tell devices/logins apart.
  */
 
 export const ADMIN_COOKIE = "cr_admin";
@@ -37,23 +38,29 @@ export function passwordMatches(input: string): boolean {
   return safeEqual(input, pw);
 }
 
-export function newSessionValue(): { value: string; maxAge: number } {
+export function newSessionValue(): { value: string; maxAge: number; sessionId: string } {
   const k = key();
   if (!k) throw new Error("ADMIN_PASSWORD is not set");
   const maxAge = SESSION_DAYS * 24 * 60 * 60;
   const exp = String(Math.floor(Date.now() / 1000) + maxAge);
-  return { value: `${exp}.${sign(exp, k)}`, maxAge };
+  const sessionId = randomBytes(6).toString("hex"); // 12 chars
+  return { value: `${exp}.${sessionId}.${sign(`${exp}.${sessionId}`, k)}`, maxAge, sessionId };
+}
+
+/** The signed-in session id, or null when not signed in. */
+export async function adminSessionId(): Promise<string | null> {
+  const k = key();
+  if (!k) return null;
+  const raw = (await cookies()).get(ADMIN_COOKIE)?.value;
+  if (!raw) return null;
+  const [exp, sid, mac] = raw.split(".");
+  if (!exp || !sid || !mac || !/^\d+$/.test(exp) || !/^[a-f0-9]{12}$/.test(sid)) return null;
+  if (Number(exp) < Date.now() / 1000) return null;
+  return safeEqual(mac, sign(`${exp}.${sid}`, k)) ? sid : null;
 }
 
 export async function isAdmin(): Promise<boolean> {
-  const k = key();
-  if (!k) return false;
-  const raw = (await cookies()).get(ADMIN_COOKIE)?.value;
-  if (!raw) return false;
-  const [exp, mac] = raw.split(".");
-  if (!exp || !mac || !/^\d+$/.test(exp)) return false;
-  if (Number(exp) < Date.now() / 1000) return false;
-  return safeEqual(mac, sign(exp, k));
+  return (await adminSessionId()) !== null;
 }
 
 /** Call at the top of every admin page and admin server action. */

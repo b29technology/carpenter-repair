@@ -20,6 +20,9 @@ import { LeadFields } from "@/app/admin/_components/LeadFields";
 import { CopyButton } from "@/app/admin/_components/CopyButton";
 import { btnDark, btnGold, Card, DbMissing, fmtDate, inputCls, labelCls, Page, Stars, StatusBadge, iconCls } from "@/app/admin/_components/ui";
 import { SubmitButton } from "@/app/admin/_components/SubmitButton";
+import { Combobox } from "@/app/admin/_components/Combobox";
+import { DeleteLead } from "@/app/admin/_components/DeleteLead";
+import { AuditList, type AuditRow } from "@/app/admin/_components/AuditList";
 
 interface ReviewRow {
   rating: number;
@@ -43,11 +46,16 @@ export default async function LeadPage({
   const leadId = Number(id);
   if (!Number.isInteger(leadId) || leadId <= 0) notFound();
 
-  const [lead, expenses, carpenters, reviews] = await Promise.all([
+  const [lead, expenses, carpenters, reviews, history] = await Promise.all([
     getLead(leadId),
     listExpenses(leadId),
     listCarpenters(),
     query<ReviewRow>("SELECT rating, name, tags, comment, status FROM reviews WHERE lead_id = ?", [leadId]),
+    query<AuditRow>(
+      `SELECT id, created_at, actor, action, entity, entity_id, summary, details, session_id, ip, location, device
+       FROM audit_log WHERE entity = 'lead' AND entity_id = ? ORDER BY id DESC LIMIT 50`,
+      [leadId]
+    ),
   ]);
   if (!lead) notFound();
   const review = reviews[0];
@@ -142,13 +150,7 @@ export default async function LeadPage({
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
                 <label className={labelCls} htmlFor="status">Status</label>
-                <select id="status" name="status" defaultValue={lead.status} className={inputCls}>
-                  {Object.entries(LEAD_STATUSES).map(([k, label]) => (
-                    <option key={k} value={k}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
+                <Combobox id="status" name="status" defaultValue={lead.status} options={Object.entries(LEAD_STATUSES).map(([value, label]) => ({ value, label }))} />
               </div>
               <div>
                 <label className={labelCls} htmlFor="status_reason">Reason (if not done / cancelled)</label>
@@ -176,14 +178,7 @@ export default async function LeadPage({
               </div>
               <div>
                 <label className={labelCls} htmlFor="payment_mode">Payment mode</label>
-                <select id="payment_mode" name="payment_mode" defaultValue={lead.payment_mode ?? ""} className={inputCls}>
-                  <option value="">—</option>
-                  {Object.entries(PAYMENT_MODES).map(([k, label]) => (
-                    <option key={k} value={k}>
-                      {label}
-                    </option>
-                  ))}
-                </select>
+                <Combobox id="payment_mode" name="payment_mode" defaultValue={lead.payment_mode ?? ""} placeholder="Choose" options={[{ value: "", label: "Not set" }, ...Object.entries(PAYMENT_MODES).map(([value, label]) => ({ value, label }))]} />
               </div>
               <div>
                 <label className={labelCls} htmlFor="admin_notes">Private notes</label>
@@ -229,13 +224,7 @@ export default async function LeadPage({
           )}
           <form action={addExpenseAction} className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_2fr_80px_120px_auto]">
             <input type="hidden" name="lead_id" value={lead.id} />
-            <select name="kind" defaultValue="material" className={inputCls} aria-label="Type">
-              {Object.entries(EXPENSE_KINDS).map(([k, label]) => (
-                <option key={k} value={k}>
-                  {label}
-                </option>
-              ))}
-            </select>
+            <Combobox name="kind" ariaLabel="Type" defaultValue="material" options={Object.entries(EXPENSE_KINDS).map(([value, label]) => ({ value, label }))} />
             <input name="item" required maxLength={120} placeholder="Item, e.g. Hettich hinge" className={inputCls} aria-label="Item" />
             <input name="qty" inputMode="numeric" defaultValue={1} className={inputCls} aria-label="Quantity" />
             <input name="amount" required inputMode="numeric" placeholder="Total ₹" className={inputCls} aria-label="Total amount" />
@@ -281,6 +270,15 @@ export default async function LeadPage({
             </>
           )}
         </Card>
+        <Card className="mt-3">
+          <h2 className="mb-1 font-black">History</h2>
+          <p className="mb-1 text-xs text-[#8A7D71]">Who changed this booking, when, and from which device.</p>
+          <AuditList rows={history} showLinks={false} />
+        </Card>
+
+        <div className="mt-6 flex justify-end">
+          <DeleteLead id={lead.id} name={lead.name} />
+        </div>
       </Page>
     </>
   );

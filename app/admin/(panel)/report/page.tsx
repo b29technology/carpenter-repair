@@ -16,7 +16,9 @@ import {
   statusCounts,
   type ReportJob,
 } from "@/lib/leads";
-import { btnDark, Card, DbMissing, fmtDate, inputCls, labelCls, Page } from "@/app/admin/_components/ui";
+import { btnDark, Card, DbMissing, fmtDate, labelCls, Page } from "@/app/admin/_components/ui";
+import { Combobox } from "@/app/admin/_components/Combobox";
+import { DatePicker } from "@/app/admin/_components/DatePicker";
 
 function MoneyRow({ jobs }: { jobs: ReportJob[] }) {
   const m = money(jobs);
@@ -94,22 +96,15 @@ export default async function ReportPage({
           <form className="grid grid-cols-2 gap-2 sm:grid-cols-[1fr_1fr_1.5fr_auto] sm:items-end">
             <div>
               <label className={labelCls} htmlFor="from">From</label>
-              <input id="from" type="date" name="from" defaultValue={from} className={inputCls} />
+              <DatePicker id="from" name="from" defaultValue={from} clearable={false} />
             </div>
             <div>
               <label className={labelCls} htmlFor="to">To</label>
-              <input id="to" type="date" name="to" defaultValue={to} className={inputCls} />
+              <DatePicker id="to" name="to" defaultValue={to} clearable={false} />
             </div>
             <div className="col-span-2 sm:col-span-1">
               <label className={labelCls} htmlFor="carpenter">Carpenter</label>
-              <select id="carpenter" name="carpenter" defaultValue={carpenterId ?? ""} className={inputCls}>
-                <option value="">All carpenters</option>
-                {carpenters.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+              <Combobox id="carpenter" name="carpenter" defaultValue={carpenterId ? String(carpenterId) : ""} searchable options={[{ value: "", label: "All carpenters" }, ...carpenters.map((c) => ({ value: String(c.id), label: c.name }))]} />
             </div>
             <button className={`${btnDark} col-span-2 sm:col-span-1`}>Show</button>
           </form>

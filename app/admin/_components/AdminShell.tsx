@@ -7,6 +7,7 @@ import {
   BarChart3,
   ClipboardList,
   ExternalLink,
+  History,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -26,6 +27,7 @@ const NAV = [
   { href: "/admin/report", label: "Reports", Icon: BarChart3 },
   { href: "/admin/carpenters", label: "Carpenters", Icon: Users },
   { href: "/admin/reviews", label: "Reviews", Icon: Star },
+  { href: "/admin/activity", label: "Activity log", Icon: History },
 ];
 
 function titleFor(path: string): string {
@@ -36,6 +38,7 @@ function titleFor(path: string): string {
   if (path.startsWith("/admin/report")) return "Reports";
   if (path.startsWith("/admin/carpenters")) return "Carpenters";
   if (path.startsWith("/admin/reviews")) return "Reviews";
+  if (path.startsWith("/admin/activity")) return "Activity log";
   return "Admin";
 }
 

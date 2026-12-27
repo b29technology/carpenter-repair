@@ -9,6 +9,7 @@ import { createRateLimiter, getClientIp } from "@/lib/request-guard";
 import { sendTelegramNotification } from "@/lib/telegram";
 import { escapeHtml } from "@/lib/escape-html";
 import { siteConfig } from "@/config/site";
+import { audit } from "@/lib/audit";
 
 const reviewLimiter = createRateLimiter(10, 60 * 60 * 1000);
 
@@ -38,6 +39,14 @@ export async function submitReviewAction(formData: FormData) {
     [lead.id, name, lead.area, lead.sub_service || lead.service, rating, tags || null, comment || null]
   );
   if (res.affectedRows > 0) {
+    await audit({
+      actor: "customer",
+      action: "review.submit",
+      entity: "review",
+      entityId: res.insertId,
+      summary: `Customer ${name} left a ${rating}★ review for booking #${lead.id}`,
+      details: { rating, tags, comment },
+    });
     const site = siteConfig.url.replace(/\/+$/, "");
     await sendTelegramNotification(
       `⭐ <b>New review (${rating}/5)</b> from ${escapeHtml(name)} for booking #${lead.id}\n` +

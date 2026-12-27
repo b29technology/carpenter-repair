@@ -1,17 +1,20 @@
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES } from "@/data/services";
 import type { Carpenter } from "@/lib/leads";
+import { Combobox } from "./Combobox";
+import { DatePicker } from "./DatePicker";
 import { inputCls, labelCls } from "./ui";
 
-export const SLOT_SUGGESTIONS = [
-  "Immediate",
-  "9 AM - 12 PM",
-  "12 PM - 3 PM",
-  "3 PM - 6 PM",
-  "6 PM - 9 PM",
-];
+export const SLOT_SUGGESTIONS = ["Immediate", "9 AM - 12 PM", "12 PM - 3 PM", "3 PM - 6 PM", "6 PM - 9 PM"];
 
-/** Customer + visit fields shared by "Add booking" and the booking edit form. */
+const AREA_OPTIONS = HYDERABAD_AREAS.map((a) => ({ value: a.name, label: a.name, hint: a.pincode ? `${a.pincode}` : undefined }));
+const SERVICE_OPTIONS = [
+  ...CARPENTER_SERVICES.map((s) => ({ value: s.title, label: s.title, hint: `From ${s.startingPrice}` })),
+  { value: "Interior quote", label: "Interior quote" },
+];
+const SLOT_OPTIONS = SLOT_SUGGESTIONS.map((s) => ({ value: s, label: s }));
+
+/** Customer + visit fields shared by "New booking" and the booking edit form. */
 export function LeadFields({
   carpenters,
   v = {},
@@ -29,6 +32,15 @@ export function LeadFields({
     carpenter_id: number | null;
   }>;
 }) {
+  const carpenterOptions = [
+    { value: "", label: "Not assigned" },
+    ...carpenters.map((c) => ({
+      value: String(c.id),
+      label: c.active ? c.name : `${c.name} (inactive)`,
+      hint: c.phone ?? undefined,
+    })),
+  ];
+
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       <div>
@@ -41,12 +53,7 @@ export function LeadFields({
       </div>
       <div>
         <label className={labelCls} htmlFor="area">Area</label>
-        <input id="area" name="area" list="area-list" maxLength={100} defaultValue={v.area ?? ""} className={inputCls} />
-        <datalist id="area-list">
-          {HYDERABAD_AREAS.map((a) => (
-            <option key={a.slug} value={a.name} />
-          ))}
-        </datalist>
+        <Combobox id="area" name="area" options={AREA_OPTIONS} defaultValue={v.area ?? ""} placeholder="Choose area" allowCustom clearable />
       </div>
       <div>
         <label className={labelCls} htmlFor="address">Address / society</label>
@@ -54,13 +61,7 @@ export function LeadFields({
       </div>
       <div>
         <label className={labelCls} htmlFor="service">Service</label>
-        <input id="service" name="service" list="service-list" maxLength={150} defaultValue={v.service ?? ""} className={inputCls} />
-        <datalist id="service-list">
-          {CARPENTER_SERVICES.map((s) => (
-            <option key={s.slug} value={s.title} />
-          ))}
-          <option value="Interior quote" />
-        </datalist>
+        <Combobox id="service" name="service" options={SERVICE_OPTIONS} defaultValue={v.service ?? ""} placeholder="Choose service" allowCustom clearable />
       </div>
       <div>
         <label className={labelCls} htmlFor="sub_service">What work exactly</label>
@@ -75,28 +76,22 @@ export function LeadFields({
       </div>
       <div>
         <label className={labelCls} htmlFor="visit_date">Visit date</label>
-        <input id="visit_date" name="visit_date" type="date" defaultValue={v.visit_date?.slice(0, 10) ?? ""} className={inputCls} />
+        <DatePicker id="visit_date" name="visit_date" defaultValue={v.visit_date?.slice(0, 10) ?? ""} />
       </div>
       <div>
         <label className={labelCls} htmlFor="visit_slot">Visit time</label>
-        <input id="visit_slot" name="visit_slot" list="slot-list" maxLength={60} defaultValue={v.visit_slot ?? ""} className={inputCls} />
-        <datalist id="slot-list">
-          {SLOT_SUGGESTIONS.map((s) => (
-            <option key={s} value={s} />
-          ))}
-        </datalist>
+        <Combobox id="visit_slot" name="visit_slot" options={SLOT_OPTIONS} defaultValue={v.visit_slot ?? ""} placeholder="Choose time" allowCustom clearable />
       </div>
       <div className="sm:col-span-2">
         <label className={labelCls} htmlFor="carpenter_id">Carpenter assigned</label>
-        <select id="carpenter_id" name="carpenter_id" defaultValue={v.carpenter_id ?? ""} className={inputCls}>
-          <option value="">Not assigned</option>
-          {carpenters.map((c) => (
-            <option key={c.id} value={c.id}>
-              {c.name}
-              {c.active ? "" : " (inactive)"}
-            </option>
-          ))}
-        </select>
+        <Combobox
+          id="carpenter_id"
+          name="carpenter_id"
+          options={carpenterOptions}
+          defaultValue={v.carpenter_id ? String(v.carpenter_id) : ""}
+          placeholder="Not assigned"
+          searchable
+        />
       </div>
     </div>
   );
