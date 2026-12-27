@@ -211,7 +211,7 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
                     href={`tel:${siteConfig.phoneRaw}`}
                     eventType="CALL_CLICK"
                     label={`SKU ${sku.id} Call Button`}
-                    className="order-first sm:order-none w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-3 rounded-full bg-[#1F1B18] sm:bg-white text-white sm:text-[#1F1B18] hover:bg-[#2D2621] sm:hover:bg-[#F3ECE1] border border-[#1F1B18] sm:border-[#EFE8DD] text-sm font-bold transition-all shadow-md sm:shadow-xs"
+                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-[#1F1B18] hover:bg-[#F3ECE1] border border-[#EFE8DD] text-xs sm:text-sm font-bold transition-all shadow-xs"
                   >
                     <Phone className="w-4 h-4 text-[#C59B63]" />
                     <span>Call {siteConfig.phone}</span>
