@@ -27,9 +27,25 @@ export const LiveProofToaster: React.FC<LiveProofToasterProps> = ({ currentArea 
   useEffect(() => {
     if (isDismissed) return;
 
+    // On phones the card sits over the page's call buttons, so it appears later,
+    // shows briefly and then stays out of the way for a while.
+    const isPhone = typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches;
+    const firstDelay = isPhone ? 20000 : 2500;
+    const cycle = isPhone ? 30000 : 7000;
+    const hideTimers = new Set<ReturnType<typeof setTimeout>>();
+    const autoHide = () => {
+      if (!isPhone) return;
+      const t = setTimeout(() => {
+        hideTimers.delete(t);
+        setIsVisible(false);
+      }, 6000);
+      hideTimers.add(t);
+    };
+
     const initialTimer = setTimeout(() => {
       setIsVisible(true);
-    }, 2500);
+      autoHide();
+    }, firstDelay);
 
     // Track the nested "swap" timeouts so none fire after unmount / dismiss.
     const swapTimers = new Set<ReturnType<typeof setTimeout>>();
@@ -41,15 +57,18 @@ export const LiveProofToaster: React.FC<LiveProofToasterProps> = ({ currentArea 
         swapTimers.delete(swap);
         setCurrentIndex((prev) => (prev + 1) % activeStream.length);
         setIsVisible(true);
+        autoHide();
       }, 500);
       swapTimers.add(swap);
-    }, 7000);
+    }, cycle);
 
     return () => {
       clearTimeout(initialTimer);
       clearInterval(interval);
       swapTimers.forEach(clearTimeout);
       swapTimers.clear();
+      hideTimers.forEach(clearTimeout);
+      hideTimers.clear();
     };
   }, [activeStream.length, isDismissed]);
 
@@ -68,10 +87,10 @@ export const LiveProofToaster: React.FC<LiveProofToasterProps> = ({ currentArea 
       }`}
     >
       {/* Clean White Card with Warm Tan Border & Badge (No AI neon gradients) */}
-      <div className="bg-white text-[#1F1B18] p-4 rounded-2xl shadow-xl border border-[#EFE8DD] flex items-start gap-3 relative">
+      <div className="bg-white text-[#1F1B18] p-3 sm:p-4 rounded-2xl shadow-xl border border-[#EFE8DD] flex items-start gap-3 relative">
         
         {/* Tan Icon Badge */}
-        <div className="w-10 h-10 rounded-full bg-[#C59B63] text-white flex items-center justify-center shrink-0 shadow-xs">
+        <div className="hidden sm:flex w-10 h-10 rounded-full bg-[#C59B63] text-white items-center justify-center shrink-0 shadow-xs">
           <CheckCircle2 className="w-5 h-5" />
         </div>
 

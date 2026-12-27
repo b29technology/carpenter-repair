@@ -32,6 +32,7 @@ export function pageMetadata({
   /** Optional page-specific share image (site path or absolute URL); defaults to the site OG image. */
   image?: { url: string; alt: string; width?: number; height?: number };
 }): Metadata {
+  description = withPhone(description);
   const url = absoluteUrl(path);
   const ogImage = image
     ? { ...image, url: image.url.startsWith("http") ? image.url : absoluteUrl(image.url) }
@@ -56,6 +57,27 @@ export function pageMetadata({
       images: [ogImage.url],
     },
   };
+}
+
+/**
+ * Most bookings are phone calls, often straight from the search result, so every meta
+ * description ends with the number when it fits in 160 chars (it replaces a generic
+ * "Book now." style ending when there is one).
+ */
+export function withPhone(description: string, max = 160): string {
+  if (description.includes(siteConfig.phone) || description.includes(siteConfig.phoneRaw)) return description;
+  const call = `Call ${siteConfig.phone}.`;
+  const base = description
+    .replace(/\s*(Call or WhatsApp to book|Book (?:a carpenter|a visit|a carpenter visit)?\s*(?:now|today)?|Call to book)\.?\s*$/i, "")
+    .replace(/\s+$/, "");
+  let body = /[.!?]$/.test(base) ? base : `${base}.`;
+  // Too long? Drop trailing short sentences ("Dust-free work.", "30-day guarantee.") until it fits.
+  while (`${body} ${call}`.length > max) {
+    const cut = body.replace(/\s*[^.!?]+[.!?]$/, "");
+    if (cut === body || cut.length < 90) return description;
+    body = cut;
+  }
+  return `${body} ${call}`;
 }
 
 /** Trim text to max length on a word boundary (no ellipsis — used for meta tags). */

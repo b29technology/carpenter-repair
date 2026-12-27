@@ -336,12 +336,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     area: areaName,
                   });
                 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-bold text-[#1F1B18] bg-white hover:bg-[#F3ECE1] border border-[#EFE8DD] shadow-2xs transition-colors"
+                className="flex sm:inline-flex w-full sm:w-auto items-center justify-center gap-2 px-5 py-3.5 sm:px-4 sm:py-2 rounded-full text-sm sm:text-xs font-bold text-white sm:text-[#1F1B18] bg-[#1F1B18] sm:bg-white hover:bg-[#2D2621] sm:hover:bg-[#F3ECE1] border border-[#1F1B18] sm:border-[#EFE8DD] shadow-md sm:shadow-2xs transition-colors"
               >
-                <div className="w-5 h-5 rounded-full bg-[#C59B63] text-white flex items-center justify-center">
-                  <Phone className="w-3 h-3" />
+                <div className="w-6 h-6 sm:w-5 sm:h-5 rounded-full bg-[#C59B63] text-white flex items-center justify-center">
+                  <Phone className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
                 </div>
-                <span>Need Urgent Help? Call: {siteConfig.phone}</span>
+                <span className="sm:hidden">Call {siteConfig.phone}</span>
+                <span className="hidden sm:inline">Need Urgent Help? Call: {siteConfig.phone}</span>
               </a>
             </div>
 

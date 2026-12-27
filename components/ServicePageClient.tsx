@@ -333,10 +333,10 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap items-center gap-4 pt-6">
+                <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4 pt-6">
                   <button
                     onClick={() => openBooking(null)}
-                    className="inline-flex items-center gap-3 pl-6 pr-2 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#C59B63] hover:bg-[#B58A52] shadow-sm active:scale-95 transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center sm:justify-start gap-3 pl-6 pr-2 py-2.5 rounded-full text-xs sm:text-sm font-bold text-white bg-[#C59B63] hover:bg-[#B58A52] shadow-sm active:scale-95 transition-all cursor-pointer"
                   >
                     <span>Book {service.shortTitle} Visit</span>
                     <span className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-white">
@@ -346,7 +346,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
 
                   <a
                     href={`tel:${siteConfig.phoneRaw}`}
-                    className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-[#1F1B18] hover:bg-[#F3ECE1] border border-[#EFE8DD] text-xs sm:text-sm font-bold transition-all shadow-xs"
+                    className="order-first sm:order-none inline-flex items-center justify-center gap-2.5 px-6 py-3.5 sm:py-3 rounded-full bg-[#1F1B18] sm:bg-white text-white sm:text-[#1F1B18] hover:bg-[#2D2621] sm:hover:bg-[#F3ECE1] border border-[#1F1B18] sm:border-[#EFE8DD] text-sm font-bold transition-all shadow-md sm:shadow-xs"
                   >
                     <Phone className="w-4 h-4 text-[#C59B63]" />
                     <span>Call {siteConfig.phone}</span>

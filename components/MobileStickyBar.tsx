@@ -31,7 +31,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 sm:hidden bg-white/95 backdrop-blur-md border-t border-[#EFE8DD] p-2.5 shadow-lg">
-      <div className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-[1.35fr_1fr_1fr] gap-2">
         {/* Direct Call Button */}
         <a
           href={`tel:${siteConfig.phoneRaw}`}
@@ -42,10 +42,10 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
               area: areaName,
             });
           }}
-          className="flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-[#1F1B18] text-white active:scale-95 transition-all text-center"
+          className="flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-[#C59B63] text-white active:scale-95 transition-all text-center shadow-md"
         >
-          <Phone className="w-4 h-4 text-[#C59B63] mb-0.5" />
-          <span className="text-[11px] font-bold">Call Now</span>
+          <Phone className="w-4 h-4 text-white mb-0.5" />
+          <span className="text-xs font-black">Call Now</span>
         </a>
 
         {/* WhatsApp Direct Chat */}
@@ -77,7 +77,7 @@ export const MobileStickyBar: React.FC<MobileStickyBarProps> = ({
             });
             onOpenBooking?.();
           }}
-          className="flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-[#C59B63] text-white active:scale-95 transition-all text-center cursor-pointer"
+          className="flex flex-col items-center justify-center py-2 px-1 rounded-2xl bg-[#1F1B18] text-white active:scale-95 transition-all text-center cursor-pointer"
         >
           <Calendar className="w-4 h-4 mb-0.5" />
           <span className="text-[11px] font-bold">{bookLabel}</span>
