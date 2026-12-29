@@ -20,7 +20,7 @@ export const siteConfig = {
    * Date the site content (prices, services, areas) was last meaningfully updated.
    * Used as sitemap lastModified — bump this when content changes. Do NOT use new Date().
    */
-  contentLastModified: "2026-12-20",
+  contentLastModified: "2026-12-30",
 
   // Contact details (Easily editable)
   phone: "+91 63047 39440",

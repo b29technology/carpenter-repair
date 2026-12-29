@@ -34,6 +34,7 @@ import Image from "next/image";
 import { getPremiumArea, PREMIUM_SKU_LINKS, fillTime } from "@/data/premiumAreas";
 import { getServiceBySlug } from "@/data/servicesMaster";
 import { INTERIOR_SERVICES } from "@/data/interiors";
+import { localityPath, type Locality } from "@/data/localities";
 
 /** Short, natural anchor-text labels for each service page (fallback: shortTitle). */
 const SERVICE_LINK_LABELS: Record<string, string> = {
@@ -54,6 +55,8 @@ const SERVICE_LINK_LABELS: Record<string, string> = {
 interface AreaPageClientProps {
   area: AreaData;
   reviews: ReviewItem[];
+  /** Colonies and gated communities inside this area that have their own page. */
+  localities?: Locality[];
 }
 
 const AREA_HERO_PHOTOS = [
@@ -71,7 +74,7 @@ function areaHeroImage(slug: string, name: string) {
   return { src: `/images/hero/${photo.file}.webp`, alt: `Carpenter ${photo.what} at a home in ${name}, Hyderabad` };
 }
 
-export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews }) => {
+export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews, localities = [] }) => {
   const premium = getPremiumArea(area.slug);
   const premiumSkus = premium
     ? PREMIUM_SKU_LINKS.map(([cat, id, label]) => {
@@ -369,6 +372,43 @@ export const AreaPageClient: React.FC<AreaPageClientProps> = ({ area, reviews })
             </div>
           </div>
         </section>
+
+        {localities.length > 0 && (
+          <section className="py-8 sm:py-10 bg-[#F9F6F0] border-b border-[#EFE8DD]" aria-labelledby="localities-heading">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+              <div className="max-w-3xl">
+                <h2 id="localities-heading" className="text-xl sm:text-2xl font-black text-[#1F1B18] tracking-tight">
+                  Colonies &amp; apartments we cover in <span className="text-[#C59B63]">{area.name}</span>
+                </h2>
+                <p className="mt-1.5 text-sm text-[#5A5046]">Pick your colony or society to see the jobs homes there book most.</p>
+              </div>
+              {(["colony", "society"] as const).map((kind) => {
+                const items = localities.filter((l) => l.kind === kind);
+                if (items.length === 0) return null;
+                return (
+                  <div key={kind}>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A7D71] mb-2">
+                      {kind === "colony" ? "Colonies & neighbourhoods" : "Apartments & gated communities"}
+                    </h3>
+                    <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+                      {items.map((l) => (
+                        <li key={l.slug}>
+                          <Link
+                            href={localityPath(l)}
+                            className="flex items-center justify-between gap-2 p-2.5 rounded-lg bg-white border border-[#EFE8DD] text-xs font-semibold text-[#1F1B18] hover:border-[#C59B63] hover:text-[#C59B63] transition-colors"
+                          >
+                            <span>Carpenter in {l.name}</span>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#C59B63] shrink-0" />
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {/* Cost Estimator */}
         <PriceEstimator onOpenBooking={() => handleOpenBooking()} defaultArea={area.name} />

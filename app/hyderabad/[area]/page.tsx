@@ -8,6 +8,7 @@ import { AreaPageClient } from "@/components/AreaPageClient";
 import { SchemaMarkup } from "@/components/SchemaMarkup";
 import { pageMetadata } from "@/app/_lib/seo";
 import { getPremiumArea, fillTime } from "@/data/premiumAreas";
+import { getLocalitiesByArea } from "@/data/localities";
 
 interface AreaPageProps {
   params: Promise<{ area: string }>;
@@ -92,7 +93,7 @@ export default async function AreaPage({ params }: AreaPageProps) {
         ]}
       />
 
-      <AreaPageClient area={area} reviews={reviews} />
+      <AreaPageClient area={area} reviews={reviews} localities={getLocalitiesByArea(area.slug)} />
     </>
   );
 }

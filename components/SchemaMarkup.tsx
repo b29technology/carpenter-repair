@@ -47,6 +47,8 @@ interface SchemaMarkupProps {
   pageDescription?: string;
   pageType?: PageSchemaType;
   areaSlug?: string;
+  /** Colony or society inside the area (type "area"): narrows the Service to that place. */
+  locality?: { name: string; pincode: string; description: string };
   serviceSlug?: string;
   /** SKU id (type "sku"; serviceSlug must be the SKU's category slug). */
   skuId?: string;
@@ -182,6 +184,7 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
   pageDescription,
   pageType,
   areaSlug,
+  locality,
   serviceSlug,
   skuId,
   interiorSlug,
@@ -340,19 +343,21 @@ export const SchemaMarkup: React.FC<SchemaMarkupProps> = ({
     graph.push({
       "@type": "Service",
       "@id": `${idBase}#service`,
-      name: `Carpenter service in ${area.name}, Hyderabad`,
+      name: `Carpenter service in ${locality ? `${locality.name}, ` : ""}${area.name}, Hyderabad`,
       serviceType: "Carpenter",
-      description: area.uniqueDescription,
+      description: locality ? locality.description : area.uniqueDescription,
       url: pageUrl,
       provider: { "@id": BUSINESS_ID },
       areaServed: {
         "@type": "Place",
-        name: `${area.name}, Hyderabad`,
+        name: `${locality ? `${locality.name}, ` : ""}${area.name}, Hyderabad`,
+        ...(locality ? { containedInPlace: { "@type": "Place", name: `${area.name}, Hyderabad` } } : {}),
         address: {
           "@type": "PostalAddress",
+          ...(locality ? { streetAddress: locality.name } : {}),
           addressLocality: area.name,
           addressRegion: "Telangana",
-          postalCode: area.pincode,
+          postalCode: locality ? locality.pincode : area.pincode,
           addressCountry: "IN",
         },
       },
