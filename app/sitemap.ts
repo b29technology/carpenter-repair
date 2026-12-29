@@ -4,7 +4,7 @@ import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { getAllSkuRoutes } from "@/app/_lib/catalog";
 import { INTERIOR_SERVICES, interiorPath } from "@/data/interiors";
-import { LOCALITIES, localityPath } from "@/data/localities";
+import { LOCALITIES, localityPath, isIndexable } from "@/data/localities";
 
 /**
  * lastModified is a fixed content date (siteConfig.contentLastModified), not the request
@@ -37,7 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${baseUrl}/hyderabad/${area.slug}`,
       lastModified,
     })),
-    ...LOCALITIES.map((l) => ({
+    ...LOCALITIES.filter(isIndexable).map((l) => ({
       url: `${baseUrl}${localityPath(l)}`,
       lastModified,
     })),

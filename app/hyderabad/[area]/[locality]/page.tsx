@@ -9,6 +9,9 @@ import {
   homeGroup,
   homesParagraph,
   localityFaqs,
+  bookingSteps,
+  relatedPlaces,
+  isIndexable,
   localityPath,
   type Locality,
 } from "@/data/localities";
@@ -59,6 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: title(found.locality, found.area),
     description: description(found.locality, found.area),
     path: localityPath(found.locality),
+    noindex: !isIndexable(found.locality),
   });
 }
 
@@ -71,7 +75,8 @@ export default async function LocalityPage({ params }: Props) {
 
   const time = fillTime("{time}", area.responseTime);
   const where = locality.kind === "society" ? `homes in ${locality.name}` : `homes across ${locality.name}`;
-  const answer = `Need a carpenter in ${locality.name}, ${area.name}? We send a verified carpenter to ${where} in about ${time}, from 8 AM to 9:30 PM every day. Repairs start at ₹${MIN_PRICE}; the ₹${siteConfig.inspectionFee} visiting charge applies to jobs under ₹${siteConfig.visitFeeWaiverMin} and is adjusted in the bill for bigger jobs. Every repair has a 30-day guarantee.`;
+  const near = locality.landmarks.length ? ` near ${locality.landmarks.slice(0, 2).join(" and ")}` : "";
+  const answer = `Need a carpenter in ${locality.name}, ${area.name}${near}? We send a verified carpenter to ${where} in about ${time}, from 8 AM to 9:30 PM every day. Repairs start at ₹${MIN_PRICE}; the ₹${siteConfig.inspectionFee} visiting charge applies to jobs under ₹${siteConfig.visitFeeWaiverMin} and is adjusted in the bill for bigger jobs. Every repair has a 30-day guarantee.`;
 
   const jobs: LocalityJob[] = JOBS_BY_HOME[homeGroup(locality.homeType)]
     .map(([cat, id, label]) => {
@@ -106,6 +111,8 @@ export default async function LocalityPage({ params }: Props) {
         locality={locality}
         answer={answer}
         homes={homesParagraph(locality, area)}
+        steps={bookingSteps(locality, time)}
+        related={relatedPlaces(locality)}
         jobs={jobs}
         faqs={faqs}
         colonies={siblings.filter((l) => l.kind === "colony")}

@@ -24,6 +24,7 @@ export function pageMetadata({
   path,
   type = "website",
   image,
+  noindex = false,
 }: {
   title: string;
   description: string;
@@ -31,6 +32,8 @@ export function pageMetadata({
   type?: "website" | "article";
   /** Optional page-specific share image (site path or absolute URL); defaults to the site OG image. */
   image?: { url: string; alt: string; width?: number; height?: number };
+  /** Keep the page out of search results but let crawlers follow its links. */
+  noindex?: boolean;
 }): Metadata {
   description = withPhone(description);
   const url = absoluteUrl(path);
@@ -41,6 +44,7 @@ export function pageMetadata({
     title: { absolute: title },
     description,
     alternates: { canonical: url },
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
       title,
       description,

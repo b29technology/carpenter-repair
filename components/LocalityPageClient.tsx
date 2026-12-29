@@ -9,7 +9,6 @@ import type { Locality } from "@/data/localities";
 import { localityPath } from "@/data/localities";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
-import { ServicesPricingSheet } from "@/components/ServicesPricingSheet";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
 import { MobileStickyBar } from "@/components/MobileStickyBar";
@@ -29,6 +28,8 @@ interface Props {
   locality: Locality;
   answer: string;
   homes: string;
+  steps: string[];
+  related: { inside: Locality[]; partOf: Locality[]; nextTo: Locality[]; sameBuilder: Locality[] };
   jobs: LocalityJob[];
   faqs: { question: string; answer: string }[];
   colonies: Locality[];
@@ -64,7 +65,7 @@ function PlaceLinks({ title, items }: { title: string; items: Locality[] }) {
   );
 }
 
-export const LocalityPageClient: React.FC<Props> = ({ area, locality, answer, homes, jobs, faqs, colonies, societies }) => {
+export const LocalityPageClient: React.FC<Props> = ({ area, locality, answer, homes, steps, related, jobs, faqs, colonies, societies }) => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState("");
   const [selectedSubService, setSelectedSubService] = useState("");
@@ -133,6 +134,7 @@ export const LocalityPageClient: React.FC<Props> = ({ area, locality, answer, ho
                   About {locality.name}
                 </div>
                 <p className="text-sm text-[#5A5046] leading-relaxed">{locality.fact}</p>
+                {locality.details && <p className="text-sm text-[#5A5046] leading-relaxed">{locality.details}</p>}
                 <p className="text-sm text-[#5A5046] leading-relaxed">{homes}</p>
                 <dl className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                   {isSociety && locality.builder && (
@@ -186,6 +188,22 @@ export const LocalityPageClient: React.FC<Props> = ({ area, locality, answer, ho
               </div>
             </div>
 
+            <div className="max-w-3xl">
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#8A7D71] mb-2">
+                How to book a carpenter in {locality.name}
+              </h3>
+              <ol className="space-y-2">
+                {steps.map((step, i) => (
+                  <li key={i} className="flex items-start gap-3 text-sm text-[#5A5046] leading-relaxed">
+                    <span className="w-6 h-6 rounded-full bg-[#1F1B18] text-[#C59B63] text-xs font-bold flex items-center justify-center shrink-0">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
             <div className="flex flex-col sm:flex-row gap-2.5">
               <a
                 href={`tel:${siteConfig.phoneRaw}`}
@@ -205,17 +223,21 @@ export const LocalityPageClient: React.FC<Props> = ({ area, locality, answer, ho
           </div>
         </section>
 
-        <ServicesPricingSheet onOpenBooking={openBooking} areaName={area.name} compact />
-
         <section className="py-8 sm:py-10 bg-white border-y border-[#EFE8DD]" aria-labelledby="nearby-heading">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
             <h2 id="nearby-heading" className="text-lg sm:text-xl font-black text-[#1F1B18] tracking-tight">
               Also covered near {locality.name}
             </h2>
+            <PlaceLinks title={`Apartments & societies in or next to ${locality.name}`} items={related.inside} />
+            <PlaceLinks title={`${locality.name} is in`} items={related.partOf} />
+            <PlaceLinks title={`Colonies next to ${locality.name}`} items={related.nextTo} />
+            {locality.builder && (
+              <PlaceLinks title={`Other ${locality.builder} communities we cover`} items={related.sameBuilder} />
+            )}
             <PlaceLinks title={`Colonies in ${area.name}`} items={colonies} />
             <PlaceLinks title={`Apartments & gated communities in ${area.name}`} items={societies} />
             <p className="text-sm text-[#5A5046]">
-              See all rates and reviews for the area on the{" "}
+              Full rate card: <Link href="/pricing" className="font-bold text-[#C59B63] hover:underline">carpenter price list</Link>. Reviews and area details on the{" "}
               <Link href={`/hyderabad/${area.slug}`} className="font-bold text-[#C59B63] hover:underline">
                 carpenter in {area.name}
               </Link>{" "}

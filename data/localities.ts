@@ -22,9 +22,22 @@ export interface Locality {
   landmarks: string[];
   /** One or two plain factual sentences from the source. */
   fact: string;
+  /** 3–5 more checked local facts (transport, schools, hospitals, building age, towers). */
+  details?: string;
 }
 
 export const LOCALITIES: Locality[] = LOCALITY_DATA.filter((l) => Boolean(getAreaBySlug(l.area)));
+
+/**
+ * Only pages with enough real local text go to Google. Thinner pages stay reachable
+ * for visitors (links from the area page) but are noindex and left out of the sitemap,
+ * so they never look like doorway pages.
+ */
+export const MIN_INDEX_WORDS = 60;
+export function isIndexable(l: Locality): boolean {
+  const words = `${l.fact} ${l.details ?? ""}`.split(/\s+/).filter(Boolean).length;
+  return words >= MIN_INDEX_WORDS;
+}
 
 export function getLocality(area: string, slug: string): Locality | undefined {
   return LOCALITIES.find((l) => l.area === area && l.slug === slug);
@@ -36,6 +49,31 @@ export function getLocalitiesByArea(area: string): Locality[] {
 
 export function localityPath(l: Pick<Locality, "area" | "slug">): string {
   return `/hyderabad/${l.area}/${l.slug}`;
+}
+
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function mentions(text: string, name: string): boolean {
+  const n = norm(name);
+  return n.length > 3 && ` ${norm(text)} `.includes(` ${n} `);
+}
+const textOf = (l: Locality) => [l.fact, ...l.landmarks].join(" ");
+
+/**
+ * Real links between places, read from the researched facts and landmarks:
+ * societies inside or next to a colony, the colony a society sits in,
+ * and other projects by the same builder anywhere in Hyderabad.
+ */
+export function relatedPlaces(l: Locality): { inside: Locality[]; partOf: Locality[]; nextTo: Locality[]; sameBuilder: Locality[] } {
+  const others = LOCALITIES.filter((o) => o !== l);
+  const inArea = others.filter((o) => o.area === l.area);
+  const inside = l.kind === "colony" ? inArea.filter((o) => o.kind === "society" && (mentions(textOf(o), l.name) || mentions(textOf(l), o.name))) : [];
+  const partOf = l.kind === "society" ? inArea.filter((o) => o.kind === "colony" && (mentions(textOf(l), o.name) || mentions(textOf(o), l.name))) : [];
+  const nextTo =
+    l.kind === "colony"
+      ? others.filter((o) => o.kind === "colony" && (mentions(textOf(l), o.name) || mentions(textOf(o), l.name)))
+      : [];
+  const sameBuilder = l.builder ? others.filter((o) => o.builder && norm(o.builder) === norm(l.builder!)).slice(0, 12) : [];
+  return { inside, partOf, nextTo: nextTo.slice(0, 10), sameBuilder };
 }
 
 /** Most-booked jobs by home type: [categorySlug, skuId, label]. Prices come from the catalog. */
@@ -88,9 +126,30 @@ export function homesParagraph(l: Locality, area: AreaData): string {
   }
 }
 
+const COMMON_JOBS: Record<keyof typeof JOBS_BY_HOME, string> = {
+  flats: "soft-close kitchen drawers and hinges, sliding wardrobe tracks, digital lock fitting, TV wall mounting and curtain rods",
+  villas: "main door polish and locks, door closers, multi-room wardrobe repairs, kitchen drawer hardware and pooja unit fitting",
+  houses: "swollen or sticking doors, latches and tower bolts, wooden window hinges, old cupboards and furniture joints",
+};
+
+/** Numbered booking steps shown on every colony / society page. */
+export function bookingSteps(l: Locality, time: string): string[] {
+  return [
+    `Call or book online with your address in ${l.name}${l.kind === "society" ? ", including tower and flat number" : ""}, and a line or photo of the problem.`,
+    `A carpenter calls you back, then reaches ${l.name} in about ${time}.`,
+    "The carpenter checks the job and tells you the fixed price from our rate card before starting. Parts are quoted separately.",
+    "Pay after the work is done, by UPI, card or cash. Every repair has a 30-day guarantee.",
+  ];
+}
+
 export function localityFaqs(l: Locality, area: AreaData, time: string): { question: string; answer: string }[] {
   const where = l.kind === "society" ? `${l.name} in ${area.name}` : `${l.name}, ${area.name}`;
+  const near = l.landmarks.length ? ` It is near ${l.landmarks.join(", ")}.` : "";
   const faqs = [
+    {
+      question: `Where is ${l.name}?`,
+      answer: `${l.fact}${near} PIN code ${l.pincode || area.pincode}, in the ${area.name} area of Hyderabad.`,
+    },
     {
       question: `Do you send carpenters to ${l.name}?`,
       answer: `Yes. ${where} is covered by our ${area.name} team, and a carpenter usually reaches in about ${time}, between 8 AM and 9:30 PM, every day including Sundays. Call or book online with your address${l.kind === "society" ? ", tower and flat number" : ""}.`,
@@ -111,6 +170,18 @@ export function localityFaqs(l: Locality, area: AreaData, time: string): { quest
       answer: `Yes. Swollen or sticking doors are planed and re-hung, loose hinges and latches are replaced, and wooden window shutters are realigned. If a door needs polish or a new frame, the carpenter checks it first and gives a fixed price.`,
     });
   }
+  faqs.push({
+    question: `Which carpentry jobs are most common in ${l.name}?`,
+    answer: `In ${l.name} we are mostly called for ${COMMON_JOBS[homeGroup(l.homeType)]}. Bigger jobs such as new wardrobes or a full modular kitchen are quoted after a visit.`,
+  });
+  faqs.push({
+    question: "Does the carpenter bring the parts?",
+    answer: "Yes. The carpenter carries common hardware such as branded soft-close hinges, drawer channels, sliding wardrobe wheels and locks. You pay the actual hardware price, quoted before fitting, on top of the labour charge.",
+  });
+  faqs.push({
+    question: "How do I pay?",
+    answer: "You pay after the job is done, by UPI (Google Pay, PhonePe, Paytm), card or cash, and get a digital invoice on WhatsApp.",
+  });
   faqs.push({
     question: `Is there a guarantee on work done in ${l.name}?`,
     answer: `Yes. Every repair has a 30-day service guarantee. If the same problem comes back within 30 days, call us and we fix it again at no labour charge.`,
