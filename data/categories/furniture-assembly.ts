@@ -1,18 +1,18 @@
 import type { ServiceCategory } from "../catalogTypes";
 
 // 9. FURNITURE ASSEMBLY — options and prices mirror the Urban Company Hyderabad
-// furniture-assembly rate card, ~8% lower (see priceBelowUc in ../catalogTypes).
+// furniture-assembly rate card at the same prices (see note in ../catalogTypes).
 // Generated literal numbers; keep numericPrice/price/fixedRate equal to the cheapest option.
 export const furnitureAssembly: ServiceCategory = {
   slug: "furniture-assembly",
   title: "Furniture Assembly, Bed & Wardrobe Installation",
   shortTitle: "Furniture Assembly",
-  metaTitle: "Furniture Assembly in Hyderabad | Beds, Wardrobes from ₹159",
-  metaDescription: "Furniture assembly in Hyderabad from ₹159. Beds, wardrobes, sofas, dining sets & study tables from IKEA, Pepperfry or Amazon assembled at home. Book now.",
+  metaTitle: "Furniture Assembly in Hyderabad | Beds, Wardrobes from ₹179",
+  metaDescription: "Furniture assembly in Hyderabad from ₹179. Beds, wardrobes, sofas, dining sets & study tables from IKEA, Pepperfry or Amazon assembled at home. Book now.",
   iconName: "Package",
-  startingPrice: "₹159",
+  startingPrice: "₹179",
   heroImage: "/images/hero/cat-assembly.webp",
-  description: "Doorstep assembly for flat-pack and knock-down furniture across Hyderabad, from ₹159. Pick the exact job and size — a 6-shelf bookcase, a hydraulic double bed, a 3-seater recliner or a 6-seater dining set — and see its own price and time before you book. Our carpenters bring every tool, sort the hardware against the manual, assemble, level and gather the packaging when they finish.",
+  description: "Doorstep assembly for flat-pack and knock-down furniture across Hyderabad, from ₹179. Pick the exact job and size — a 6-shelf bookcase, a hydraulic double bed, a 3-seater recliner or a 6-seater dining set — and see its own price and time before you book. Our carpenters bring every tool, sort the hardware against the manual, assemble, level and gather the packaging when they finish.",
   highIntentKeywords: [
     "furniture assembly near me",
     "furniture assembly service hyderabad",
@@ -26,12 +26,12 @@ export const furnitureAssembly: ServiceCategory = {
     "carpenter for furniture assembly hyderabad"
   ],
   features: [
-    "59 assembly services with option-level prices, from ₹159 for a foot stool",
+    "59 assembly services with option-level prices, from ₹179 for a foot stool",
     "All tools brought — Allen keys, power drill, torque driver, spirit level",
     "Hardware sorted against the manual before the first bolt goes in",
     "Hydraulic bed piston fitting and sliding wardrobe track alignment",
     "Levelling, wobble check and packaging debris gathered after every job",
-    "30-day guarantee on workmanship; ₹149 inspection fee adjusted in the bill"
+    "30-day guarantee on workmanship; ₹149 visiting charge on jobs under ₹500 (adjusted in the bill for ₹500+)"
   ],
   sections: [
     "Beds",
@@ -49,9 +49,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "single-bed-assembly",
       name: "Single bed assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr 10 mins",
       warranty: "30 Days",
       rating: 4.84,
@@ -75,23 +75,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "without-storage",
               name: "Without storage",
-              price: 409,
+              price: 449,
               duration: "1 hr 10 mins"
             },
             {
               id: "with-storage",
               name: "With storage",
-              price: 499,
+              price: 549,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Single Bed Assembly in Hyderabad | From ₹409",
-        metaDescription: "Single bed assembly in Hyderabad from ₹409. IKEA, Wakefit & Pepperfry beds with or without storage fitted at home. 30-day guarantee. Book a carpenter today.",
+        metaTitle: "Single Bed Assembly in Hyderabad | From ₹449",
+        metaDescription: "Single bed assembly in Hyderabad from ₹449. IKEA, Wakefit & Pepperfry beds with or without storage fitted at home. 30-day guarantee. Book a carpenter today.",
         h1: "Single Bed Assembly in Hyderabad",
-        intro: "Single bed assembly in Hyderabad starts at ₹409 for a frame without storage and takes about 1 hr 10 mins. A single bed with a storage box base costs ₹499 and needs around 2 hrs, because the box panels, lids and supports are fitted before the slats. Our carpenter unpacks the flat-pack carton, sorts the bolts and cam locks against the manual, joins the headboard, side rails and footboard, sets the centre support and lays the slats so the mattress sits flat. Legs are levelled on vitrified tile or marble, which is common in Kondapur, Gachibowli and Madhapur flats. We regularly assemble single beds bought from IKEA Hyderabad, Wakefit, Pepperfry, Urban Ladder and Amazon or Flipkart sellers, including beds for kids' rooms and PG rooms. The price covers labour only; missing or broken parts must be replaced by the seller. A ₹149 inspection fee is adjusted in your final bill, and the work carries a 30-day guarantee. Slots run Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Single bed assembly in Hyderabad starts at ₹449 for a frame without storage and takes about 1 hr 10 mins. A single bed with a storage box base costs ₹549 and needs around 2 hrs, because the box panels, lids and supports are fitted before the slats. Our carpenter unpacks the flat-pack carton, sorts the bolts and cam locks against the manual, joins the headboard, side rails and footboard, sets the centre support and lays the slats so the mattress sits flat. Legs are levelled on vitrified tile or marble, which is common in Kondapur, Gachibowli and Madhapur flats. We regularly assemble single beds bought from IKEA Hyderabad, Wakefit, Pepperfry, Urban Ladder and Amazon or Flipkart sellers, including beds for kids' rooms and PG rooms. The price covers labour only; missing or broken parts must be replaced by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work carries a 30-day guarantee. Slots run Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking the carton and sorting hardware against the manual",
           "Frame, headboard, side rail and slat assembly",
@@ -107,7 +107,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does single bed assembly cost in Hyderabad?",
-            answer: "Single bed assembly costs ₹409 for a bed without storage and ₹499 for a bed with a storage box. These are labour charges; any replacement hardware is extra. The ₹149 inspection fee is adjusted in the final bill, so you do not pay it on top of the assembly charge."
+            answer: "Single bed assembly costs ₹449 for a bed without storage and ₹549 for a bed with a storage box. These are labour charges; any replacement hardware is extra. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble a single bed?",
@@ -135,9 +135,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "double-bed-assembly",
       name: "Double bed assembly",
-      price: "Starts at ₹549",
-      fixedRate: "₹549",
-      numericPrice: 549,
+      price: "Starts at ₹599",
+      fixedRate: "₹599",
+      numericPrice: 599,
       timeEstimate: "2 hrs",
       warranty: "30 Days",
       rating: 4.87,
@@ -161,23 +161,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "without-storage",
               name: "Without storage",
-              price: 549,
+              price: 599,
               duration: "2 hrs"
             },
             {
               id: "with-storage",
               name: "With storage",
-              price: 819,
+              price: 899,
               duration: "3 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Double Bed Assembly in Hyderabad | From ₹549",
-        metaDescription: "Double bed assembly in Hyderabad from ₹549. Queen & king beds with or without storage assembled at home by expert carpenters. Book your slot online today.",
+        metaTitle: "Double Bed Assembly in Hyderabad | From ₹599",
+        metaDescription: "Double bed assembly in Hyderabad from ₹599. Queen & king beds with or without storage assembled at home by expert carpenters. Book your slot online today.",
         h1: "Double Bed Assembly in Hyderabad",
-        intro: "Double bed assembly in Hyderabad costs ₹549 for a queen or king bed without storage, which takes roughly 2 hrs. A double bed with a box storage base is ₹819 and takes about 3 hrs, since the storage compartments, partitions and lid panels are built before the slat platform. Double beds are the most common delivery we handle after a move into a new 2BHK or 3BHK in Kukatpally, Banjara Hills, Tellapur or Narsingi, often from Wakefit, Pepperfry, Urban Ladder, HomeTown or IKEA Hyderabad. Heavy cartons are usually brought up by lift in gated communities; where the bed has to go up a narrow staircase, our carpenter can assemble it inside the bedroom so nothing scrapes the walls. Every bolt is tightened, the headboard is set plumb, centre legs are adjusted to the floor and the slat spacing is checked against your mattress. Charges are for labour only. The ₹149 inspection fee is adjusted in the bill, work is covered by a 30-day guarantee, and we visit 8 AM to 9:30 PM, all seven days.",
+        intro: "Double bed assembly in Hyderabad costs ₹599 for a queen or king bed without storage, which takes roughly 2 hrs. A double bed with a box storage base is ₹899 and takes about 3 hrs, since the storage compartments, partitions and lid panels are built before the slat platform. Double beds are the most common delivery we handle after a move into a new 2BHK or 3BHK in Kukatpally, Banjara Hills, Tellapur or Narsingi, often from Wakefit, Pepperfry, Urban Ladder, HomeTown or IKEA Hyderabad. Heavy cartons are usually brought up by lift in gated communities; where the bed has to go up a narrow staircase, our carpenter can assemble it inside the bedroom so nothing scrapes the walls. Every bolt is tightened, the headboard is set plumb, centre legs are adjusted to the floor and the slat spacing is checked against your mattress. Charges are for labour only. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, work is covered by a 30-day guarantee, and we visit 8 AM to 9:30 PM, all seven days.",
         inclusions: [
           "Unpacking and sorting all bolts, dowels and fittings",
           "Headboard, rails, footboard and centre support assembly",
@@ -193,7 +193,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the double bed assembly charge in Hyderabad?",
-            answer: "We charge ₹549 to assemble a double bed without storage and ₹819 for a double bed with a storage box. Both prices are labour only. The ₹149 inspection fee is adjusted in the final bill, and the work is covered by our 30-day service guarantee."
+            answer: "We charge ₹599 to assemble a double bed without storage and ₹899 for a double bed with a storage box. Both prices are labour only. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work is covered by our 30-day service guarantee."
           },
           {
             question: "How long does a king or queen size bed take to assemble?",
@@ -221,9 +221,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "hydraulic-bed-assembly",
       name: "Hydraulic bed assembly",
-      price: "Starts at ₹1,189",
-      fixedRate: "₹1,189",
-      numericPrice: 1189,
+      price: "Starts at ₹1,299",
+      fixedRate: "₹1,299",
+      numericPrice: 1299,
       timeEstimate: "2 hrs",
       warranty: "30 Days",
       rating: 4.85,
@@ -247,23 +247,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "single-hydraulic",
               name: "Single hydraulic bed",
-              price: 1189,
+              price: 1299,
               duration: "2 hrs"
             },
             {
               id: "double-hydraulic",
               name: "Double hydraulic bed (queen/king)",
-              price: 1369,
+              price: 1499,
               duration: "2 hrs 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Hydraulic Bed Assembly in Hyderabad | From ₹1,189",
-        metaDescription: "Hydraulic bed assembly in Hyderabad from ₹1,189. Piston fitting, storage box & slat platform set up by trained carpenters. 30-day guarantee. Book today.",
+        metaTitle: "Hydraulic Bed Assembly in Hyderabad | From ₹1,299",
+        metaDescription: "Hydraulic bed assembly in Hyderabad from ₹1,299. Piston fitting, storage box & slat platform set up by trained carpenters. 30-day guarantee. Book today.",
         h1: "Hydraulic Storage Bed Assembly in Hyderabad",
-        intro: "Hydraulic bed assembly in Hyderabad starts at ₹1,189 for a single hydraulic storage bed and takes about 2 hrs. A double hydraulic bed in queen or king size costs ₹1,369 and takes around 2 hrs 30 mins. These beds need more care than a regular frame: the storage box has to be perfectly square, and the gas pistons must be mounted on the correct side and angle so the platform lifts smoothly, stays open on its own and closes without slamming. Our carpenter assembles the base box, fixes the lifting brackets, installs the piston pair, builds the slat platform and headboard, then tests the lift with the mattress in place. We regularly set up hydraulic beds from Wakefit, Pepperfry, Urban Ladder, HomeTown, Durian and Amazon or Flipkart sellers in apartments across Gachibowli, Manikonda, Kompally and Miyapur. Prices are for labour; replacement pistons or missing brackets are extra. A ₹149 inspection fee is adjusted in the bill, the job carries a 30-day guarantee, and bookings are open every day from 8 AM to 9:30 PM.",
+        intro: "Hydraulic bed assembly in Hyderabad starts at ₹1,299 for a single hydraulic storage bed and takes about 2 hrs. A double hydraulic bed in queen or king size costs ₹1,499 and takes around 2 hrs 30 mins. These beds need more care than a regular frame: the storage box has to be perfectly square, and the gas pistons must be mounted on the correct side and angle so the platform lifts smoothly, stays open on its own and closes without slamming. Our carpenter assembles the base box, fixes the lifting brackets, installs the piston pair, builds the slat platform and headboard, then tests the lift with the mattress in place. We regularly set up hydraulic beds from Wakefit, Pepperfry, Urban Ladder, HomeTown, Durian and Amazon or Flipkart sellers in apartments across Gachibowli, Manikonda, Kompally and Miyapur. Prices are for labour; replacement pistons or missing brackets are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job carries a 30-day guarantee, and bookings are open every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking, part check and hardware sorting",
           "Storage base box assembly and squaring",
@@ -279,7 +279,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does hydraulic bed assembly cost?",
-            answer: "Hydraulic bed assembly costs ₹1,189 for a single bed and ₹1,369 for a double bed in queen or king size. The price covers labour for the base box, pistons, platform and headboard. The ₹149 inspection fee is adjusted in your bill, and hardware replacements are charged separately."
+            answer: "Hydraulic bed assembly costs ₹1,299 for a single bed and ₹1,499 for a double bed in queen or king size. The price covers labour for the base box, pistons, platform and headboard. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and hardware replacements are charged separately."
           },
           {
             question: "Why does my hydraulic bed lid not stay open?",
@@ -307,9 +307,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "day-bed-assembly",
       name: "Day / Diwan bed assembly",
-      price: "Starts at ₹499",
-      fixedRate: "₹499",
-      numericPrice: 499,
+      price: "Starts at ₹549",
+      fixedRate: "₹549",
+      numericPrice: 549,
       timeEstimate: "1 hr 10 mins",
       warranty: "30 Days",
       rating: 4.79,
@@ -333,29 +333,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "day-bed",
               name: "Day bed / diwan",
-              price: 499,
+              price: 549,
               duration: "1 hr 10 mins"
             },
             {
               id: "with-2-drawers",
               name: "Day bed with 2 drawers",
-              price: 839,
+              price: 919,
               duration: "1 hr 25 mins"
             },
             {
               id: "with-3-plus-drawers",
               name: "Day bed with 3+ drawers",
-              price: 959,
+              price: 1049,
               duration: "3 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Day Bed & Diwan Assembly in Hyderabad | From ₹499",
-        metaDescription: "Day bed and diwan assembly in Hyderabad from ₹499. Plain diwans and models with 2 or 3+ drawers fitted at home. 30-day guarantee. Book a carpenter now.",
+        metaTitle: "Day Bed & Diwan Assembly in Hyderabad | From ₹549",
+        metaDescription: "Day bed and diwan assembly in Hyderabad from ₹549. Plain diwans and models with 2 or 3+ drawers fitted at home. 30-day guarantee. Book a carpenter now.",
         h1: "Day Bed & Diwan Assembly in Hyderabad",
-        intro: "Day bed or diwan assembly in Hyderabad starts at ₹499 for a plain model and takes about 1 hr 10 mins. A day bed with 2 drawers costs ₹839 and takes around 1 hr 25 mins, while a day bed with 3 or more drawers is ₹959 and can take up to 3 hrs, because each drawer box is built and its runners are aligned. Diwans are popular in Hyderabad living rooms, study rooms and balcony corners as extra seating that turns into a guest bed. Our carpenter unpacks the carton, sorts the fittings, assembles the platform, back rail and arm panels, then fits drawers so they open fully and close flush. Pull-out trundle-style drawers get extra attention on the castors. We assemble day beds from Pepperfry, Urban Ladder, Wooden Street, IKEA Hyderabad and Amazon or Flipkart sellers in homes from Begumpet to Kokapet. Prices cover labour only. The ₹149 inspection fee is adjusted in the final bill, every job has a 30-day guarantee, and slots are available 8 AM to 9:30 PM, Monday to Sunday.",
+        intro: "Day bed or diwan assembly in Hyderabad starts at ₹549 for a plain model and takes about 1 hr 10 mins. A day bed with 2 drawers costs ₹919 and takes around 1 hr 25 mins, while a day bed with 3 or more drawers is ₹1,049 and can take up to 3 hrs, because each drawer box is built and its runners are aligned. Diwans are popular in Hyderabad living rooms, study rooms and balcony corners as extra seating that turns into a guest bed. Our carpenter unpacks the carton, sorts the fittings, assembles the platform, back rail and arm panels, then fits drawers so they open fully and close flush. Pull-out trundle-style drawers get extra attention on the castors. We assemble day beds from Pepperfry, Urban Ladder, Wooden Street, IKEA Hyderabad and Amazon or Flipkart sellers in homes from Begumpet to Kokapet. Prices cover labour only. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, every job has a 30-day guarantee, and slots are available 8 AM to 9:30 PM, Monday to Sunday.",
         inclusions: [
           "Unpacking and sorting of fittings and panels",
           "Platform, back rail and side panel assembly",
@@ -371,7 +371,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does day bed assembly cost in Hyderabad?",
-            answer: "A plain day bed or diwan costs ₹499 to assemble. A day bed with 2 drawers is ₹839 and one with 3 or more drawers is ₹959. These are labour charges, and the ₹149 inspection fee is adjusted in your final bill rather than added on top."
+            answer: "A plain day bed or diwan costs ₹549 to assemble. A day bed with 2 drawers is ₹919 and one with 3 or more drawers is ₹1,049. These are labour charges, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why does a diwan with drawers take longer?",
@@ -395,9 +395,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bunk-bed-assembly",
       name: "Loft / Bunk bed assembly",
-      price: "Starts at ₹849",
-      fixedRate: "₹849",
-      numericPrice: 849,
+      price: "Starts at ₹929",
+      fixedRate: "₹929",
+      numericPrice: 929,
       timeEstimate: "2 hrs 30 mins",
       warranty: "30 Days",
       rating: 4.83,
@@ -421,17 +421,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "loft-or-bunk",
               name: "Loft bed or bunk bed",
-              price: 849,
+              price: 929,
               duration: "2 hrs 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bunk Bed & Loft Bed Assembly in Hyderabad | From ₹849",
-        metaDescription: "Bunk and loft bed assembly in Hyderabad from ₹849. Frames, ladder and guardrails assembled and safety-checked for kids' rooms. Book a carpenter today.",
+        metaTitle: "Bunk Bed & Loft Bed Assembly in Hyderabad | From ₹929",
+        metaDescription: "Bunk and loft bed assembly in Hyderabad from ₹929. Frames, ladder and guardrails assembled and safety-checked for kids' rooms. Book a carpenter today.",
         h1: "Loft & Bunk Bed Assembly in Hyderabad",
-        intro: "Loft or bunk bed assembly in Hyderabad costs ₹849 and usually takes about 2 hrs 30 mins. The price covers a standard two-tier bunk bed or a single loft bed with space underneath for a desk or storage. Because children climb and sleep on the upper tier, our carpenter treats this as a safety job: every bolt in the frame is tightened in sequence, the upper bed is squared on the lower one, guardrails are fixed and pushed for firmness, and the ladder is mounted and tested rung by rung. Tall loft beds can be anchored to the wall on request, which is useful in high-rise flats in Bachupally, Miyapur, Chandanagar and Kollur. We assemble metal and wooden bunk beds from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit and Amazon or Flipkart sellers. Hardware is supplied by the brand, so missing bolts or damaged panels are not included in the labour charge. A ₹149 inspection fee is adjusted in the bill, the work carries a 30-day guarantee, and we visit 8 AM to 9:30 PM on all days.",
+        intro: "Loft or bunk bed assembly in Hyderabad costs ₹929 and usually takes about 2 hrs 30 mins. The price covers a standard two-tier bunk bed or a single loft bed with space underneath for a desk or storage. Because children climb and sleep on the upper tier, our carpenter treats this as a safety job: every bolt in the frame is tightened in sequence, the upper bed is squared on the lower one, guardrails are fixed and pushed for firmness, and the ladder is mounted and tested rung by rung. Tall loft beds can be anchored to the wall on request, which is useful in high-rise flats in Bachupally, Miyapur, Chandanagar and Kollur. We assemble metal and wooden bunk beds from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit and Amazon or Flipkart sellers. Hardware is supplied by the brand, so missing bolts or damaged panels are not included in the labour charge. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee, and we visit 8 AM to 9:30 PM on all days.",
         inclusions: [
           "Unpacking and sorting of frame parts and bolts",
           "Lower and upper frame assembly with slats",
@@ -446,7 +446,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does bunk bed assembly cost in Hyderabad?",
-            answer: "Loft or bunk bed assembly costs ₹849 for labour and takes about 2 hrs 30 mins. The charge covers both tiers, the ladder and the guardrails. The ₹149 inspection fee is adjusted in your final bill, and the work comes with a 30-day service guarantee."
+            answer: "Loft or bunk bed assembly costs ₹929 for labour and takes about 2 hrs 30 mins. The charge covers both tiers, the ladder and the guardrails. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work comes with a 30-day service guarantee."
           },
           {
             question: "Is a bunk bed safe once you assemble it?",
@@ -470,9 +470,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "single-door-wardrobe-assembly",
       name: "Single door wardrobe assembly",
-      price: "Starts at ₹549",
-      fixedRate: "₹549",
-      numericPrice: 549,
+      price: "Starts at ₹599",
+      fixedRate: "₹599",
+      numericPrice: 599,
       timeEstimate: "2 hrs",
       warranty: "30 Days",
       rating: 4.84,
@@ -496,17 +496,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "single-door",
               name: "Single door wardrobe",
-              price: 549,
+              price: 599,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Single Door Wardrobe Assembly Hyderabad | From ₹549",
-        metaDescription: "Single door wardrobe assembly in Hyderabad from ₹549. Panels, shelves, hanging rod and hinges fitted and aligned at home. 30-day guarantee. Book now.",
+        metaTitle: "Single Door Wardrobe Assembly Hyderabad | From ₹599",
+        metaDescription: "Single door wardrobe assembly in Hyderabad from ₹599. Panels, shelves, hanging rod and hinges fitted and aligned at home. 30-day guarantee. Book now.",
         h1: "Single Door Wardrobe Assembly in Hyderabad",
-        intro: "Single door wardrobe assembly in Hyderabad costs ₹549 and takes about 2 hrs. It suits the compact one-door almirahs and engineered-wood wardrobes bought for 1BHK flats, PG rooms and children's bedrooms in Ameerpet, SR Nagar, Mehdipatnam and Hitech City. Our carpenter unpacks the panels, sorts the cam locks, dowels and screws, builds the carcass on the floor, slides in the back panel and checks the diagonals so the cabinet is perfectly square before it is stood up. Shelves, the hanging rod, hinges, handle and any internal drawer are then fitted, and the door is adjusted until the gap is even and it closes softly. Wardrobes from Godrej Interio, Nilkamal, Spacewood, IKEA Hyderabad, Pepperfry and Amazon or Flipkart sellers are all handled. Wall anchoring to stop the unit tipping can be added if you request it. The price is labour only. A ₹149 inspection fee is adjusted in your final bill, the work is covered by a 30-day guarantee, and we take bookings Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Single door wardrobe assembly in Hyderabad costs ₹599 and takes about 2 hrs. It suits the compact one-door almirahs and engineered-wood wardrobes bought for 1BHK flats, PG rooms and children's bedrooms in Ameerpet, SR Nagar, Mehdipatnam and Hitech City. Our carpenter unpacks the panels, sorts the cam locks, dowels and screws, builds the carcass on the floor, slides in the back panel and checks the diagonals so the cabinet is perfectly square before it is stood up. Shelves, the hanging rod, hinges, handle and any internal drawer are then fitted, and the door is adjusted until the gap is even and it closes softly. Wardrobes from Godrej Interio, Nilkamal, Spacewood, IKEA Hyderabad, Pepperfry and Amazon or Flipkart sellers are all handled. Wall anchoring to stop the unit tipping can be added if you request it. The price is labour only. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work is covered by a 30-day guarantee, and we take bookings Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting before assembly",
           "Carcass and back panel assembly checked for square",
@@ -521,7 +521,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the single door wardrobe assembly cost?",
-            answer: "Single door wardrobe assembly costs ₹549 for labour and takes about 2 hrs. This covers the carcass, back panel, shelves, hanging rod, hinges and handle. The ₹149 inspection fee is adjusted in the final bill, so it is not an extra charge once work is done."
+            answer: "Single door wardrobe assembly costs ₹599 for labour and takes about 2 hrs. This covers the carcass, back panel, shelves, hanging rod, hinges and handle. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, so it is not an extra charge once work is done."
           },
           {
             question: "Will my wardrobe door close properly after assembly?",
@@ -545,9 +545,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "double-door-wardrobe-assembly",
       name: "Double door wardrobe assembly",
-      price: "Starts at ₹779",
-      fixedRate: "₹779",
-      numericPrice: 779,
+      price: "Starts at ₹849",
+      fixedRate: "₹849",
+      numericPrice: 849,
       timeEstimate: "2 hrs",
       warranty: "30 Days",
       rating: 4.83,
@@ -571,17 +571,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "double-door",
               name: "Double door wardrobe",
-              price: 779,
+              price: 849,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Double Door Wardrobe Assembly Hyderabad | From ₹779",
-        metaDescription: "Double door wardrobe assembly in Hyderabad from ₹779. Doors aligned, shelves, drawers and hanging rod fitted by expert carpenters. Book your slot now.",
+        metaTitle: "Double Door Wardrobe Assembly Hyderabad | From ₹849",
+        metaDescription: "Double door wardrobe assembly in Hyderabad from ₹849. Doors aligned, shelves, drawers and hanging rod fitted by expert carpenters. Book your slot now.",
         h1: "Double Door Wardrobe Assembly in Hyderabad",
-        intro: "Double door wardrobe assembly in Hyderabad costs ₹779 and takes about 2 hrs. Two-door wardrobes are the standard choice for master and guest bedrooms in 2BHK and 3BHK flats, and most arrive flat-packed from Godrej Interio, Spacewood, Nilkamal, Pepperfry, Urban Ladder, IKEA Hyderabad or Amazon and Flipkart sellers. Our carpenter lays out every panel, sorts the fittings, assembles the carcass and back panel, and measures the diagonals so the frame is true. Internal shelves, drawers, the hanging rod and any mirror panel are fitted next. The two doors are then hung and the hinges adjusted until both doors meet with an even centre gap and close without rubbing. In gated communities across Kondapur, Nallagandla and Kukatpally, cartons usually come up by lift; where only stairs are available, assembling the wardrobe inside the room avoids scraping walls. Charges are for labour only, and missing parts are claimed from the seller. The ₹149 inspection fee is adjusted in the bill, each job has a 30-day guarantee, and slots run 8 AM to 9:30 PM daily.",
+        intro: "Double door wardrobe assembly in Hyderabad costs ₹849 and takes about 2 hrs. Two-door wardrobes are the standard choice for master and guest bedrooms in 2BHK and 3BHK flats, and most arrive flat-packed from Godrej Interio, Spacewood, Nilkamal, Pepperfry, Urban Ladder, IKEA Hyderabad or Amazon and Flipkart sellers. Our carpenter lays out every panel, sorts the fittings, assembles the carcass and back panel, and measures the diagonals so the frame is true. Internal shelves, drawers, the hanging rod and any mirror panel are fitted next. The two doors are then hung and the hinges adjusted until both doors meet with an even centre gap and close without rubbing. In gated communities across Kondapur, Nallagandla and Kukatpally, cartons usually come up by lift; where only stairs are available, assembling the wardrobe inside the room avoids scraping walls. Charges are for labour only, and missing parts are claimed from the seller. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, each job has a 30-day guarantee, and slots run 8 AM to 9:30 PM daily.",
         inclusions: [
           "Unpacking, panel layout and hardware sorting",
           "Carcass and back panel assembly checked for square",
@@ -597,7 +597,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does double door wardrobe assembly cost?",
-            answer: "Double door wardrobe assembly costs ₹779 for labour and takes around 2 hrs. The price includes carcass assembly, internal shelves and drawers, hanging rod, mirror panel if supplied, and door alignment. The ₹149 inspection fee is adjusted in your final bill after the work is complete."
+            answer: "Double door wardrobe assembly costs ₹849 for labour and takes around 2 hrs. The price includes carcass assembly, internal shelves and drawers, hanging rod, mirror panel if supplied, and door alignment. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why are my wardrobe doors uneven at the top?",
@@ -621,9 +621,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "three-door-wardrobe-assembly",
       name: "Three door wardrobe assembly",
-      price: "Starts at ₹869",
-      fixedRate: "₹869",
-      numericPrice: 869,
+      price: "Starts at ₹949",
+      fixedRate: "₹949",
+      numericPrice: 949,
       timeEstimate: "2 hrs 30 mins",
       warranty: "30 Days",
       rating: 4.81,
@@ -647,17 +647,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "three-door",
               name: "Three door wardrobe",
-              price: 869,
+              price: 949,
               duration: "2 hrs 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Three Door Wardrobe Assembly Hyderabad | From ₹869",
-        metaDescription: "Three door wardrobe assembly in Hyderabad from ₹869. Large carcass, drawers, shelves and three doors aligned at your home. 30-day guarantee. Book today.",
+        metaTitle: "Three Door Wardrobe Assembly Hyderabad | From ₹949",
+        metaDescription: "Three door wardrobe assembly in Hyderabad from ₹949. Large carcass, drawers, shelves and three doors aligned at your home. 30-day guarantee. Book today.",
         h1: "Three Door Wardrobe Assembly in Hyderabad",
-        intro: "Three door wardrobe assembly in Hyderabad costs ₹869 and takes about 2 hrs 30 mins. A three-door unit is wide and heavy, often with a full-length hanging section on one side and shelves and drawers on the other, so it must be built square to keep the doors aligned. Our carpenter unpacks and sorts the panels and fittings, assembles the carcass and partitions, fixes the back panel and checks that the diagonals match before the wardrobe is lifted upright. Drawers are built and their runners set, shelves and hanging rods are placed as per the layout, and all three doors are hung and adjusted until the gaps match. We handle three-door wardrobes from Godrej Interio, Spacewood, Zuari, Nilkamal, Pepperfry, Urban Ladder and Amazon or Flipkart sellers in flats across Jubilee Hills, Kokapet, Bachupally and Uppal. Wall anchoring is available on request. The charge is labour only; missing panels or fittings are replaced by the brand. A ₹149 inspection fee is adjusted in the bill, the job has a 30-day guarantee, and we work 8 AM to 9:30 PM, seven days a week.",
+        intro: "Three door wardrobe assembly in Hyderabad costs ₹949 and takes about 2 hrs 30 mins. A three-door unit is wide and heavy, often with a full-length hanging section on one side and shelves and drawers on the other, so it must be built square to keep the doors aligned. Our carpenter unpacks and sorts the panels and fittings, assembles the carcass and partitions, fixes the back panel and checks that the diagonals match before the wardrobe is lifted upright. Drawers are built and their runners set, shelves and hanging rods are placed as per the layout, and all three doors are hung and adjusted until the gaps match. We handle three-door wardrobes from Godrej Interio, Spacewood, Zuari, Nilkamal, Pepperfry, Urban Ladder and Amazon or Flipkart sellers in flats across Jubilee Hills, Kokapet, Bachupally and Uppal. Wall anchoring is available on request. The charge is labour only; missing panels or fittings are replaced by the brand. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job has a 30-day guarantee, and we work 8 AM to 9:30 PM, seven days a week.",
         inclusions: [
           "Unpacking and sorting of panels and fittings",
           "Carcass, partition and back panel assembly",
@@ -673,7 +673,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of three door wardrobe assembly?",
-            answer: "Three door wardrobe assembly costs ₹869 for labour and takes about 2 hrs 30 mins. It covers the carcass, partitions, drawers, shelves, hanging rods and door alignment. The ₹149 inspection fee is adjusted in your final bill, and the job is covered by a 30-day guarantee."
+            answer: "Three door wardrobe assembly costs ₹949 for labour and takes about 2 hrs 30 mins. It covers the carcass, partitions, drawers, shelves, hanging rods and door alignment. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the job is covered by a 30-day guarantee."
           },
           {
             question: "Can one carpenter lift a three door wardrobe upright?",
@@ -697,9 +697,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "four-door-wardrobe-assembly",
       name: "Four door wardrobe assembly",
-      price: "Starts at ₹959",
-      fixedRate: "₹959",
-      numericPrice: 959,
+      price: "Starts at ₹1,049",
+      fixedRate: "₹1,049",
+      numericPrice: 1049,
       timeEstimate: "3 hrs",
       warranty: "30 Days",
       rating: 4.79,
@@ -723,17 +723,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "four-door",
               name: "Four door wardrobe",
-              price: 959,
+              price: 1049,
               duration: "3 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Four Door Wardrobe Assembly Hyderabad | From ₹959",
-        metaDescription: "Four door wardrobe assembly in Hyderabad from ₹959. Large wardrobes with drawers & four doors built and aligned at home. 30-day guarantee. Book now.",
+        metaTitle: "Four Door Wardrobe Assembly Hyderabad | From ₹1,049",
+        metaDescription: "Four door wardrobe assembly in Hyderabad from ₹1,049. Large wardrobes with drawers & four doors built and aligned at home. 30-day guarantee. Book now.",
         h1: "Four Door Wardrobe Assembly in Hyderabad",
-        intro: "Four door wardrobe assembly in Hyderabad costs ₹959 and takes about 3 hrs. These are the largest freestanding wardrobes we assemble, usually two connected carcasses or one long unit with multiple partitions, drawers and hanging sections. Our carpenter starts by unpacking and sorting every panel and fitting, then builds and squares the carcass, fixes partitions and back panels, assembles drawers on their runners, and places shelves and rods to the brand's layout. The four doors, hinged or bi-fold, are hung and adjusted one by one until the gaps are even and every door closes without touching its neighbour. Because a four-door wardrobe is tall and heavy, we recommend anchoring it to the wall, which is done on request. We regularly assemble large wardrobes from Godrej Interio, Spacewood, Pepperfry, Urban Ladder, HomeTown and IKEA Hyderabad in villas and apartments across Gachibowli, Tellapur, Jubilee Hills and Kompally. Labour only; missing parts go back to the seller. The ₹149 inspection fee is adjusted in the bill, a 30-day guarantee applies, and visits run 8 AM to 9:30 PM daily.",
+        intro: "Four door wardrobe assembly in Hyderabad costs ₹1,049 and takes about 3 hrs. These are the largest freestanding wardrobes we assemble, usually two connected carcasses or one long unit with multiple partitions, drawers and hanging sections. Our carpenter starts by unpacking and sorting every panel and fitting, then builds and squares the carcass, fixes partitions and back panels, assembles drawers on their runners, and places shelves and rods to the brand's layout. The four doors, hinged or bi-fold, are hung and adjusted one by one until the gaps are even and every door closes without touching its neighbour. Because a four-door wardrobe is tall and heavy, we recommend anchoring it to the wall, which is done on request. We regularly assemble large wardrobes from Godrej Interio, Spacewood, Pepperfry, Urban Ladder, HomeTown and IKEA Hyderabad in villas and apartments across Gachibowli, Tellapur, Jubilee Hills and Kompally. Labour only; missing parts go back to the seller. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, a 30-day guarantee applies, and visits run 8 AM to 9:30 PM daily.",
         inclusions: [
           "Unpacking, part check and hardware sorting",
           "Carcass, partition and back panel assembly",
@@ -749,7 +749,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does four door wardrobe assembly cost in Hyderabad?",
-            answer: "Four door wardrobe assembly costs ₹959 for labour and takes about 3 hrs. The price covers carcass assembly, internal drawers and shelves, hanging rods and alignment of all four doors. The ₹149 inspection fee is adjusted in the final bill, with a 30-day guarantee on the work."
+            answer: "Four door wardrobe assembly costs ₹1,049 for labour and takes about 3 hrs. The price covers carcass assembly, internal drawers and shelves, hanging rods and alignment of all four doors. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, with a 30-day guarantee on the work."
           },
           {
             question: "Is wall anchoring needed for a four door wardrobe?",
@@ -773,9 +773,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "sliding-door-wardrobe-assembly",
       name: "Sliding door wardrobe assembly",
-      price: "Starts at ₹729",
-      fixedRate: "₹729",
-      numericPrice: 729,
+      price: "Starts at ₹799",
+      fixedRate: "₹799",
+      numericPrice: 799,
       timeEstimate: "3 hrs 30 mins",
       warranty: "30 Days",
       rating: 4.81,
@@ -799,17 +799,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "sliding-door",
               name: "Sliding door wardrobe",
-              price: 729,
+              price: 799,
               duration: "3 hrs 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Sliding Wardrobe Assembly in Hyderabad | From ₹729",
-        metaDescription: "Sliding door wardrobe assembly in Hyderabad from ₹729. Tracks levelled, rollers adjusted, shelves and rods fitted at home. Book an expert carpenter now.",
+        metaTitle: "Sliding Wardrobe Assembly in Hyderabad | From ₹799",
+        metaDescription: "Sliding door wardrobe assembly in Hyderabad from ₹799. Tracks levelled, rollers adjusted, shelves and rods fitted at home. Book an expert carpenter now.",
         h1: "Sliding Door Wardrobe Assembly in Hyderabad",
-        intro: "Sliding door wardrobe assembly in Hyderabad costs ₹729 and takes about 3 hrs 30 mins. Sliding wardrobes save floor space in compact bedrooms, but they are less forgiving than hinged ones: if the carcass is even slightly out of square or the tracks are not level, the doors drift open, jump off the rail or leave an uneven gap. Our carpenter assembles and squares the carcass first, fixes the back panel and internal shelves, drawers and hanging rods, then installs the top and bottom tracks, hangs the doors on their rollers, adjusts the roller height until both doors run parallel, and fits stoppers so they close softly. We assemble two-door and three-door sliding wardrobes from Pepperfry, HomeTown, Durian, Godrej Interio, Urban Ladder and Amazon or Flipkart sellers in flats across Financial District, Madhapur, Kondapur and Attapur. Wall anchoring is added if you ask. Charges cover labour; missing rollers or damaged tracks are claimed from the seller. A ₹149 inspection fee is adjusted in the bill, the work carries a 30-day guarantee, and we visit 8 AM to 9:30 PM all week.",
+        intro: "Sliding door wardrobe assembly in Hyderabad costs ₹799 and takes about 3 hrs 30 mins. Sliding wardrobes save floor space in compact bedrooms, but they are less forgiving than hinged ones: if the carcass is even slightly out of square or the tracks are not level, the doors drift open, jump off the rail or leave an uneven gap. Our carpenter assembles and squares the carcass first, fixes the back panel and internal shelves, drawers and hanging rods, then installs the top and bottom tracks, hangs the doors on their rollers, adjusts the roller height until both doors run parallel, and fits stoppers so they close softly. We assemble two-door and three-door sliding wardrobes from Pepperfry, HomeTown, Durian, Godrej Interio, Urban Ladder and Amazon or Flipkart sellers in flats across Financial District, Madhapur, Kondapur and Attapur. Wall anchoring is added if you ask. Charges cover labour; missing rollers or damaged tracks are claimed from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee, and we visit 8 AM to 9:30 PM all week.",
         inclusions: [
           "Unpacking and sorting of panels, tracks and rollers",
           "Carcass, back panel and internal fitting assembly",
@@ -825,7 +825,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the sliding wardrobe assembly charge in Hyderabad?",
-            answer: "Sliding door wardrobe assembly costs ₹729 for labour and takes about 3 hrs 30 mins. It includes carcass assembly, internal shelves and rods, track installation, door hanging and roller adjustment. The ₹149 inspection fee is adjusted in your final bill, and the work has a 30-day guarantee."
+            answer: "Sliding door wardrobe assembly costs ₹799 for labour and takes about 3 hrs 30 mins. It includes carcass assembly, internal shelves and rods, track installation, door hanging and roller adjustment. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work has a 30-day guarantee."
           },
           {
             question: "Why do sliding wardrobe doors jump off the track?",
@@ -849,9 +849,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "wooden-dining-table-assembly",
       name: "Wooden dining table assembly",
-      price: "Starts at ₹319",
-      fixedRate: "₹319",
-      numericPrice: 319,
+      price: "Starts at ₹349",
+      fixedRate: "₹349",
+      numericPrice: 349,
       timeEstimate: "45 mins",
       warranty: "30 Days",
       rating: 4.85,
@@ -875,29 +875,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "2-seater",
               name: "2 seater table",
-              price: 319,
+              price: 349,
               duration: "45 mins"
             },
             {
               id: "4-seater",
               name: "4 seater table",
-              price: 409,
+              price: 449,
               duration: "1 hr"
             },
             {
               id: "6-plus-seater",
               name: "6+ seater table",
-              price: 499,
+              price: 549,
               duration: "1 hr 15 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Dining Table Assembly in Hyderabad | From ₹319",
-        metaDescription: "Wooden dining table assembly in Hyderabad from ₹319. 2, 4 & 6+ seater IKEA, Pepperfry & Urban Ladder tables fitted and levelled. Book a carpenter today.",
+        metaTitle: "Dining Table Assembly in Hyderabad | From ₹349",
+        metaDescription: "Wooden dining table assembly in Hyderabad from ₹349. 2, 4 & 6+ seater IKEA, Pepperfry & Urban Ladder tables fitted and levelled. Book a carpenter today.",
         h1: "Wooden Dining Table Assembly in Hyderabad",
-        intro: "Our carpenters assemble flat-pack and knock-down wooden dining tables at your home in Hyderabad, starting at ₹319 for a 2 seater table, which usually takes about 45 minutes. A 4 seater table costs ₹409 and takes around an hour, while a 6+ seater table costs ₹499 and needs roughly 1 hour 15 minutes. Most of the tables we build arrive as boxed kits from IKEA Hyderabad, Pepperfry, Urban Ladder, HomeTown or Amazon and Flipkart sellers, often delivered to the ground floor of a gated community and carried up by lift or stairs. The carpenter unpacks the cartons, sorts every bolt and dowel against the manual, joins the apron and legs to the top, then levels the table so it sits flat on vitrified tiles or marble. Prices cover labour only; missing fittings or replacement hardware are billed separately. A ₹149 inspection fee is adjusted in your final bill, the work carries a 30-day guarantee, and slots run Monday to Sunday from 8 AM to 9:30 PM across Gachibowli, Kondapur, Miyapur and the rest of the city.",
+        intro: "Our carpenters assemble flat-pack and knock-down wooden dining tables at your home in Hyderabad, starting at ₹349 for a 2 seater table, which usually takes about 45 minutes. A 4 seater table costs ₹449 and takes around an hour, while a 6+ seater table costs ₹549 and needs roughly 1 hour 15 minutes. Most of the tables we build arrive as boxed kits from IKEA Hyderabad, Pepperfry, Urban Ladder, HomeTown or Amazon and Flipkart sellers, often delivered to the ground floor of a gated community and carried up by lift or stairs. The carpenter unpacks the cartons, sorts every bolt and dowel against the manual, joins the apron and legs to the top, then levels the table so it sits flat on vitrified tiles or marble. Prices cover labour only; missing fittings or replacement hardware are billed separately. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee, and slots run Monday to Sunday from 8 AM to 9:30 PM across Gachibowli, Kondapur, Miyapur and the rest of the city.",
         inclusions: [
           "Unpacking cartons and sorting bolts, dowels and cam locks",
           "Joining legs, apron and tabletop as per the manufacturer manual",
@@ -912,7 +912,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does dining table assembly cost in Hyderabad?",
-            answer: "Dining table assembly costs ₹319 for a 2 seater table, ₹409 for a 4 seater table and ₹499 for a 6+ seater table. These are labour charges only. Any missing bolts or replacement parts are extra, and the ₹149 inspection fee is adjusted in your final bill once work is done."
+            answer: "Dining table assembly costs ₹349 for a 2 seater table, ₹449 for a 4 seater table and ₹549 for a 6+ seater table. These are labour charges only. Any missing bolts or replacement parts are extra, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more once work is done."
           },
           {
             question: "How long does it take to assemble a wooden dining table?",
@@ -940,9 +940,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "extendable-dining-table-assembly",
       name: "Extendable dining table assembly",
-      price: "Starts at ₹449",
-      fixedRate: "₹449",
-      numericPrice: 449,
+      price: "Starts at ₹499",
+      fixedRate: "₹499",
+      numericPrice: 499,
       timeEstimate: "1 hr 15 mins",
       warranty: "30 Days",
       rating: 4.78,
@@ -966,23 +966,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "2-seater",
               name: "2 seater table",
-              price: 449,
+              price: 499,
               duration: "1 hr 15 mins"
             },
             {
               id: "4-plus-seater",
               name: "4+ seater table",
-              price: 589,
+              price: 649,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Extendable Dining Table Assembly Hyderabad | From ₹449",
-        metaDescription: "Extendable dining table assembly in Hyderabad from ₹449. Slide rails, leaves and legs fitted and levelled for IKEA and Pepperfry tables. Book your slot now.",
+        metaTitle: "Extendable Dining Table Assembly Hyderabad | From ₹499",
+        metaDescription: "Extendable dining table assembly in Hyderabad from ₹499. Slide rails, leaves and legs fitted and levelled for IKEA and Pepperfry tables. Book your slot now.",
         h1: "Extendable Dining Table Assembly in Hyderabad",
-        intro: "Extendable dining table assembly in Hyderabad starts at ₹449 for a 2 seater table and takes about 1 hour 15 minutes. A larger 4+ seater extendable table costs ₹589 and usually needs around 2 hours, because the sliding mechanism and extra leaves must be fitted and tested in both positions. These tables are popular in compact 2BHK flats in Kukatpally, Manikonda and Nallagandla, where a small table has to open up for weekend guests. Our carpenter unpacks the kit, sorts the hardware, fits the runners or butterfly hinge, mounts the top and legs, and then opens and closes the table several times to check that the leaf lines up flush and the rails glide without sticking. We assemble models from IKEA Hyderabad, Pepperfry, Urban Ladder and online flat-pack brands. The price is for labour; spare runners or missing screws are charged at cost. The ₹149 inspection fee is adjusted in your bill, and every job has a 30-day guarantee. Book any day between 8 AM and 9:30 PM.",
+        intro: "Extendable dining table assembly in Hyderabad starts at ₹499 for a 2 seater table and takes about 1 hour 15 minutes. A larger 4+ seater extendable table costs ₹649 and usually needs around 2 hours, because the sliding mechanism and extra leaves must be fitted and tested in both positions. These tables are popular in compact 2BHK flats in Kukatpally, Manikonda and Nallagandla, where a small table has to open up for weekend guests. Our carpenter unpacks the kit, sorts the hardware, fits the runners or butterfly hinge, mounts the top and legs, and then opens and closes the table several times to check that the leaf lines up flush and the rails glide without sticking. We assemble models from IKEA Hyderabad, Pepperfry, Urban Ladder and online flat-pack brands. The price is for labour; spare runners or missing screws are charged at cost. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and every job has a 30-day guarantee. Book any day between 8 AM and 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting against the manual",
           "Fitting slide runners, butterfly or drop-in leaf mechanism",
@@ -998,7 +998,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of extendable dining table assembly?",
-            answer: "Assembly costs ₹449 for a 2 seater extendable table and ₹589 for a 4+ seater table. The price covers the full build and a mechanism test. Spare runners or missing fittings are extra, and the ₹149 inspection fee is adjusted in your final bill."
+            answer: "Assembly costs ₹499 for a 2 seater extendable table and ₹649 for a 4+ seater table. The price covers the full build and a mechanism test. Spare runners or missing fittings are extra, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why does an extendable table take longer than a regular one?",
@@ -1021,9 +1021,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "dining-chair-assembly",
       name: "Dining chair assembly",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       rating: 4.85,
@@ -1047,23 +1047,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "1-chair",
               name: "1 chair",
-              price: 179,
+              price: 199,
               duration: "30 mins"
             },
             {
               id: "2-chairs",
               name: "2 chairs",
-              price: 339,
+              price: 379,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Dining Chair Assembly in Hyderabad | From ₹179",
-        metaDescription: "Dining chair assembly in Hyderabad from ₹179 per chair. Wooden, metal and upholstered chairs fitted tight with no wobble. Book a carpenter at home today.",
+        metaTitle: "Dining Chair Assembly in Hyderabad | From ₹199",
+        metaDescription: "Dining chair assembly in Hyderabad from ₹199 per chair. Wooden, metal and upholstered chairs fitted tight with no wobble. Book a carpenter at home today.",
         h1: "Dining Chair Assembly in Hyderabad",
-        intro: "Dining chair assembly in Hyderabad costs ₹179 for one chair, which takes about 30 minutes, or ₹339 for two chairs, which takes about an hour. Flat-pack dining chairs from IKEA Hyderabad, Pepperfry, Urban Ladder and Amazon sellers usually arrive with the backrest, seat and legs separate, and a loosely fitted chair starts creaking within weeks. Our carpenter unpacks each chair, sorts the bolts and Allen screws, joins the backrest to the seat frame, fits the legs and tightens every joint evenly so the chair stands square. Wooden, metal-legged and fully upholstered chairs are all covered. If you are buying a table along with four or more chairs, the dining table with chair option is usually better value. The price is for labour only; missing bolts or felt pads are extra. A ₹149 inspection fee is adjusted in the final bill, work is covered by a 30-day guarantee, and our carpenters visit homes from Kompally to Kokapet every day between 8 AM and 9:30 PM.",
+        intro: "Dining chair assembly in Hyderabad costs ₹199 for one chair, which takes about 30 minutes, or ₹379 for two chairs, which takes about an hour. Flat-pack dining chairs from IKEA Hyderabad, Pepperfry, Urban Ladder and Amazon sellers usually arrive with the backrest, seat and legs separate, and a loosely fitted chair starts creaking within weeks. Our carpenter unpacks each chair, sorts the bolts and Allen screws, joins the backrest to the seat frame, fits the legs and tightens every joint evenly so the chair stands square. Wooden, metal-legged and fully upholstered chairs are all covered. If you are buying a table along with four or more chairs, the dining table with chair option is usually better value. The price is for labour only; missing bolts or felt pads are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, work is covered by a 30-day guarantee, and our carpenters visit homes from Kompally to Kokapet every day between 8 AM and 9:30 PM.",
         inclusions: [
           "Unpacking chairs and sorting fasteners",
           "Joining backrest, seat and legs as per the manual",
@@ -1078,7 +1078,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does it cost to assemble a dining chair?",
-            answer: "Assembling one dining chair costs ₹179 and two chairs cost ₹339. The price covers the full build and a wobble test. For a table with four or more chairs, book the dining table with chair option instead. The ₹149 inspection fee is adjusted in your final bill."
+            answer: "Assembling one dining chair costs ₹199 and two chairs cost ₹379. The price covers the full build and a wobble test. For a table with four or more chairs, book the dining table with chair option instead. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does dining chair assembly take?",
@@ -1101,9 +1101,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "dining-table-with-chair-assembly",
       name: "Dining table with chair assembly",
-      price: "Starts at ₹639",
-      fixedRate: "₹639",
-      numericPrice: 639,
+      price: "Starts at ₹699",
+      fixedRate: "₹699",
+      numericPrice: 699,
       timeEstimate: "55 mins",
       warranty: "30 Days",
       rating: 4.89,
@@ -1127,35 +1127,35 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "2-seater",
               name: "2 seater set",
-              price: 639,
+              price: 699,
               duration: "55 mins"
             },
             {
               id: "4-seater",
               name: "4 seater set",
-              price: 909,
+              price: 999,
               duration: "1 hr 35 mins"
             },
             {
               id: "6-seater",
               name: "6 seater set",
-              price: 1189,
+              price: 1299,
               duration: "2 hrs 20 mins"
             },
             {
               id: "8-seater",
               name: "8 seater set",
-              price: 1369,
+              price: 1499,
               duration: "3 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Dining Set Assembly in Hyderabad | From ₹639",
-        metaDescription: "Dining table with chair assembly in Hyderabad from ₹639. 2, 4, 6 & 8 seater sets from IKEA & Pepperfry built and levelled in one visit. Book now online.",
+        metaTitle: "Dining Set Assembly in Hyderabad | From ₹699",
+        metaDescription: "Dining table with chair assembly in Hyderabad from ₹699. 2, 4, 6 & 8 seater sets from IKEA & Pepperfry built and levelled in one visit. Book now online.",
         h1: "Dining Table with Chair Assembly in Hyderabad",
-        intro: "Our dining set assembly service builds the table and every chair in one visit, starting at ₹639 for a 2 seater set that takes about 55 minutes. A 4 seater set costs ₹909 (about 1 hour 35 minutes), a 6 seater set costs ₹1,189 (about 2 hours 20 minutes) and an 8 seater set costs ₹1,369 (about 3 hours). Booking the set together works out cheaper than paying for the table and each chair separately. Most sets we assemble in Hyderabad come from IKEA, Pepperfry, Urban Ladder, HomeTown or Flipkart and arrive in several heavy cartons, so our carpenter plans the work around your lift or stair access. He unpacks everything, sorts hardware by piece, builds and levels the table, assembles each chair, then arranges the set and checks it for rock on your floor. Prices cover labour only; missing parts are extra. The ₹149 inspection fee is adjusted in the bill, a 30-day guarantee applies, and visits are available from 8 AM to 9:30 PM all week in Kondapur, Tellapur, Uppal and beyond.",
+        intro: "Our dining set assembly service builds the table and every chair in one visit, starting at ₹699 for a 2 seater set that takes about 55 minutes. A 4 seater set costs ₹999 (about 1 hour 35 minutes), a 6 seater set costs ₹1,299 (about 2 hours 20 minutes) and an 8 seater set costs ₹1,499 (about 3 hours). Booking the set together works out cheaper than paying for the table and each chair separately. Most sets we assemble in Hyderabad come from IKEA, Pepperfry, Urban Ladder, HomeTown or Flipkart and arrive in several heavy cartons, so our carpenter plans the work around your lift or stair access. He unpacks everything, sorts hardware by piece, builds and levels the table, assembles each chair, then arranges the set and checks it for rock on your floor. Prices cover labour only; missing parts are extra. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, a 30-day guarantee applies, and visits are available from 8 AM to 9:30 PM all week in Kondapur, Tellapur, Uppal and beyond.",
         inclusions: [
           "Unpacking all cartons and sorting hardware per piece",
           "Full table assembly with leg levelling",
@@ -1171,7 +1171,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does dining set assembly cost in Hyderabad?",
-            answer: "Dining set assembly costs ₹639 for a 2 seater set, ₹909 for 4 seats, ₹1,189 for 6 seats and ₹1,369 for 8 seats. Each price includes the table and all chairs. Hardware is extra if missing, and the ₹149 inspection fee is adjusted in your final bill."
+            answer: "Dining set assembly costs ₹699 for a 2 seater set, ₹999 for 4 seats, ₹1,299 for 6 seats and ₹1,499 for 8 seats. Each price includes the table and all chairs. Hardware is extra if missing, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble a 6 seater dining set?",
@@ -1179,7 +1179,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "Is it cheaper to book the table and chairs together?",
-            answer: "Yes. A 4 seater set costs ₹909 when booked together, which is less than booking a table and four chairs separately. One carpenter builds everything in a single visit, so you also save time and get chairs and table checked for matching height."
+            answer: "Yes. A 4 seater set costs ₹999 when booked together, which is less than booking a table and four chairs separately. One carpenter builds everything in a single visit, so you also save time and get chairs and table checked for matching height."
           },
           {
             question: "Can you assemble an IKEA or Pepperfry dining set?",
@@ -1199,9 +1199,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "utensil-rack-assembly",
       name: "Utensil rack assembly",
-      price: "Starts at ₹239",
-      fixedRate: "₹239",
-      numericPrice: 239,
+      price: "Starts at ₹269",
+      fixedRate: "₹269",
+      numericPrice: 269,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       rating: 4.78,
@@ -1225,17 +1225,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "utensil-rack",
               name: "Utensil rack",
-              price: 239,
+              price: 269,
               duration: "30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Utensil Rack Assembly in Hyderabad | From ₹239",
-        metaDescription: "Utensil rack assembly in Hyderabad from ₹239. Kitchen racks, dish drainers and spice units assembled, levelled or wall-fixed by a carpenter. Book today.",
+        metaTitle: "Utensil Rack Assembly in Hyderabad | From ₹269",
+        metaDescription: "Utensil rack assembly in Hyderabad from ₹269. Kitchen racks, dish drainers and spice units assembled, levelled or wall-fixed by a carpenter. Book today.",
         h1: "Kitchen Utensil Rack Assembly in Hyderabad",
-        intro: "Utensil rack assembly in Hyderabad costs ₹239 and usually takes about 30 minutes. We assemble freestanding steel and wooden kitchen racks, multi-tier dish drainers, corner racks and spice holders bought from IKEA Hyderabad, Amazon, Flipkart or local steel shops. Kitchens in most Hyderabad flats are compact, so a rack that leans or wobbles quickly becomes a hazard near the gas stove. Our carpenter unpacks the rack, sorts the screws and connectors, assembles each tier, levels it on the kitchen floor or counter and, where the design needs it, marks and fixes it to the wall with plugs and screws so it carries a full load of steel vessels. The price is labour only; extra brackets or replacement screws are charged separately. The ₹149 inspection fee is adjusted in your final bill and the work is backed by a 30-day guarantee. We serve homes in Ameerpet, Kukatpally, Gachibowli, LB Nagar and across the city, Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Utensil rack assembly in Hyderabad costs ₹269 and usually takes about 30 minutes. We assemble freestanding steel and wooden kitchen racks, multi-tier dish drainers, corner racks and spice holders bought from IKEA Hyderabad, Amazon, Flipkart or local steel shops. Kitchens in most Hyderabad flats are compact, so a rack that leans or wobbles quickly becomes a hazard near the gas stove. Our carpenter unpacks the rack, sorts the screws and connectors, assembles each tier, levels it on the kitchen floor or counter and, where the design needs it, marks and fixes it to the wall with plugs and screws so it carries a full load of steel vessels. The price is labour only; extra brackets or replacement screws are charged separately. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more and the work is backed by a 30-day guarantee. We serve homes in Ameerpet, Kukatpally, Gachibowli, LB Nagar and across the city, Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and sorting rack parts and screws",
           "Assembly of all tiers, hooks and drip trays",
@@ -1250,7 +1250,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does utensil rack assembly cost?",
-            answer: "Utensil rack assembly costs ₹239 and takes about 30 minutes for a standard rack. The price covers assembly, levelling and wall fixing where the rack is designed for it. Extra brackets or screws are charged separately, and the ₹149 inspection fee is adjusted in your final bill."
+            answer: "Utensil rack assembly costs ₹269 and takes about 30 minutes for a standard rack. The price covers assembly, levelling and wall fixing where the rack is designed for it. Extra brackets or screws are charged separately, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you fix a utensil rack to a tiled kitchen wall?",
@@ -1273,9 +1273,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "study-table-assembly",
       name: "Study table assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       rating: 4.89,
@@ -1299,23 +1299,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "without-drawers",
               name: "Without drawers",
-              price: 409,
+              price: 449,
               duration: "1 hr"
             },
             {
               id: "with-drawers",
               name: "With drawers",
-              price: 639,
+              price: 699,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Study Table Assembly in Hyderabad | From ₹409",
-        metaDescription: "Study table assembly in Hyderabad from ₹409. Computer desks and study tables with or without drawers built and levelled at home. Book a carpenter today.",
+        metaTitle: "Study Table Assembly in Hyderabad | From ₹449",
+        metaDescription: "Study table assembly in Hyderabad from ₹449. Computer desks and study tables with or without drawers built and levelled at home. Book a carpenter today.",
         h1: "Study Table Assembly in Hyderabad",
-        intro: "Study table assembly in Hyderabad starts at ₹409 for a desk without drawers, which takes about an hour. A study table with drawers costs ₹639 and needs around 2 hours, because each drawer runner has to be aligned so the drawers glide and close evenly. Work-from-home desks, kids' study tables and computer tables are among the most common flat-pack orders we see in IT corridors such as Gachibowli, Madhapur, Hitec City and Kondapur, usually delivered by Amazon, Flipkart, Pepperfry, Wakefit or IKEA Hyderabad. Our carpenter unpacks the kit, lays out panels and fittings, joins the desktop to the legs or side panels, fits the modesty panel, keyboard tray or CPU stand if supplied, installs drawers, and levels the desk so your monitor does not tilt. Prices are for labour; missing cams, runners or screws are extra. You pay a ₹149 inspection fee that is adjusted in your final bill, and every assembly carries a 30-day guarantee. Bookings are open every day from 8 AM to 9:30 PM.",
+        intro: "Study table assembly in Hyderabad starts at ₹449 for a desk without drawers, which takes about an hour. A study table with drawers costs ₹699 and needs around 2 hours, because each drawer runner has to be aligned so the drawers glide and close evenly. Work-from-home desks, kids' study tables and computer tables are among the most common flat-pack orders we see in IT corridors such as Gachibowli, Madhapur, Hitec City and Kondapur, usually delivered by Amazon, Flipkart, Pepperfry, Wakefit or IKEA Hyderabad. Our carpenter unpacks the kit, lays out panels and fittings, joins the desktop to the legs or side panels, fits the modesty panel, keyboard tray or CPU stand if supplied, installs drawers, and levels the desk so your monitor does not tilt. Prices are for labour; missing cams, runners or screws are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and every assembly carries a 30-day guarantee. Bookings are open every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and sorting panels, cams, dowels and screws",
           "Desktop, legs or side panel and modesty panel assembly",
@@ -1331,7 +1331,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does study table assembly cost in Hyderabad?",
-            answer: "Study table assembly costs ₹409 for a desk without drawers and ₹639 for a desk with drawers. The price covers full assembly and levelling. Missing hardware is extra, and the ₹149 inspection fee is adjusted in your final bill after the work is complete."
+            answer: "Study table assembly costs ₹449 for a desk without drawers and ₹699 for a desk with drawers. The price covers full assembly and levelling. Missing hardware is extra, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble a computer desk?",
@@ -1355,9 +1355,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "standing-table-assembly",
       name: "Standing desk assembly",
-      price: "Starts at ₹909",
-      fixedRate: "₹909",
-      numericPrice: 909,
+      price: "Starts at ₹999",
+      fixedRate: "₹999",
+      numericPrice: 999,
       timeEstimate: "2 hrs 30 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -1379,17 +1379,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "standing-desk",
               name: "Standing / sit-stand desk",
-              price: 909,
+              price: 999,
               duration: "2 hrs 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Standing Desk Assembly in Hyderabad | From ₹909",
-        metaDescription: "Standing desk assembly in Hyderabad from ₹909. Electric and manual sit-stand desks fitted, wired and height-tested by an expert carpenter. Book a visit now.",
+        metaTitle: "Standing Desk Assembly in Hyderabad | From ₹999",
+        metaDescription: "Standing desk assembly in Hyderabad from ₹999. Electric and manual sit-stand desks fitted, wired and height-tested by an expert carpenter. Book a visit now.",
         h1: "Standing Desk Assembly in Hyderabad",
-        intro: "Standing desk assembly in Hyderabad costs ₹909 and typically takes about 2 hours 30 minutes. A sit-stand desk is heavier and more technical than a regular table: the steel frame, lifting columns, motors, control box and handset must be fitted correctly or the desk will rise unevenly or stop halfway. Our carpenter unpacks both cartons, checks the frame and column parts against the manual, builds the frame, attaches the motor wiring, mounts your desktop with pilot holes so the screws hold, and routes cables away from the moving legs. He then runs the desk through its full height range, sets memory presets if the handset supports them and checks that the top stays level at every height. We handle electric and crank-type desks from brands sold on Amazon, Flipkart and IKEA Hyderabad, common in home offices in Hitec City, Financial District and Kokapet. The price covers labour; replacement motors or missing parts are extra. A ₹149 inspection fee is adjusted in the bill, and the job is covered by a 30-day guarantee. Book any day from 8 AM to 9:30 PM.",
+        intro: "Standing desk assembly in Hyderabad costs ₹999 and typically takes about 2 hours 30 minutes. A sit-stand desk is heavier and more technical than a regular table: the steel frame, lifting columns, motors, control box and handset must be fitted correctly or the desk will rise unevenly or stop halfway. Our carpenter unpacks both cartons, checks the frame and column parts against the manual, builds the frame, attaches the motor wiring, mounts your desktop with pilot holes so the screws hold, and routes cables away from the moving legs. He then runs the desk through its full height range, sets memory presets if the handset supports them and checks that the top stays level at every height. We handle electric and crank-type desks from brands sold on Amazon, Flipkart and IKEA Hyderabad, common in home offices in Hitec City, Financial District and Kokapet. The price covers labour; replacement motors or missing parts are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the job is covered by a 30-day guarantee. Book any day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and checking frame, column and motor parts",
           "Frame assembly and lifting column installation",
@@ -1405,7 +1405,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does standing desk assembly cost in Hyderabad?",
-            answer: "Standing desk assembly costs ₹909, covering frame building, column and motor fitting, desktop mounting and a full height test. Missing parts or replacement motors are charged separately. The ₹149 inspection fee is adjusted in your final bill, and the work carries a 30-day guarantee."
+            answer: "Standing desk assembly costs ₹999 covering frame building, column and motor fitting, desktop mounting and a full height test. Missing parts or replacement motors are charged separately. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work carries a 30-day guarantee."
           },
           {
             question: "How long does it take to assemble an electric standing desk?",
@@ -1428,9 +1428,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "coffee-table-assembly",
       name: "Coffee table assembly",
-      price: "Starts at ₹239",
-      fixedRate: "₹239",
-      numericPrice: 239,
+      price: "Starts at ₹269",
+      fixedRate: "₹269",
+      numericPrice: 269,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 3,
@@ -1452,29 +1452,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "regular",
               name: "Regular coffee table",
-              price: 239,
+              price: 269,
               duration: "30 mins"
             },
             {
               id: "foldable",
               name: "Foldable coffee table",
-              price: 359,
+              price: 399,
               duration: "45 mins"
             },
             {
               id: "nest-of-tables",
               name: "Nest of tables",
-              price: 449,
+              price: 499,
               duration: "1 hr 15 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Coffee Table Assembly in Hyderabad | From ₹239",
-        metaDescription: "Coffee table assembly in Hyderabad from ₹239. Regular, foldable and nest of tables from IKEA & Pepperfry assembled and levelled at home. Book a slot now.",
+        metaTitle: "Coffee Table Assembly in Hyderabad | From ₹269",
+        metaDescription: "Coffee table assembly in Hyderabad from ₹269. Regular, foldable and nest of tables from IKEA & Pepperfry assembled and levelled at home. Book a slot now.",
         h1: "Coffee Table Assembly in Hyderabad",
-        intro: "Coffee table assembly in Hyderabad starts at ₹239 for a regular coffee table and takes about 30 minutes. A foldable or lift-top coffee table costs ₹359 and takes around 45 minutes, while a nest of tables costs ₹449 and takes roughly 1 hour 15 minutes because each table in the set is built and sized to slide under the next. Living-room tables from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit and Amazon usually come flat-packed with cam locks, dowels and storage shelves underneath. Our carpenter unpacks the box, sorts the fittings, joins the top, legs and lower shelf, fits drawers or lift-up hinges if present, and levels the table so it sits flat on tiles or a rug. Foldable designs get a few open-and-close cycles to make sure the mechanism locks properly. The price is for labour only; missing parts are extra. A ₹149 inspection fee is adjusted in your final bill, every job has a 30-day guarantee, and we visit homes in Jubilee Hills, Begumpet, Kompally and nearby areas daily from 8 AM to 9:30 PM.",
+        intro: "Coffee table assembly in Hyderabad starts at ₹269 for a regular coffee table and takes about 30 minutes. A foldable or lift-top coffee table costs ₹399 and takes around 45 minutes, while a nest of tables costs ₹499 and takes roughly 1 hour 15 minutes because each table in the set is built and sized to slide under the next. Living-room tables from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit and Amazon usually come flat-packed with cam locks, dowels and storage shelves underneath. Our carpenter unpacks the box, sorts the fittings, joins the top, legs and lower shelf, fits drawers or lift-up hinges if present, and levels the table so it sits flat on tiles or a rug. Foldable designs get a few open-and-close cycles to make sure the mechanism locks properly. The price is for labour only; missing parts are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, every job has a 30-day guarantee, and we visit homes in Jubilee Hills, Begumpet, Kompally and nearby areas daily from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Top, legs, lower shelf and drawer assembly",
@@ -1490,7 +1490,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does coffee table assembly cost in Hyderabad?",
-            answer: "A regular coffee table costs ₹239 to assemble, a foldable or lift-top coffee table costs ₹359, and a nest of tables costs ₹449. These are labour prices. Missing hardware is extra, and the ₹149 inspection fee is adjusted in your final bill after assembly."
+            answer: "A regular coffee table costs ₹269 to assemble, a foldable or lift-top coffee table costs ₹399 and a nest of tables costs ₹499. These are labour prices. Missing hardware is extra, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more after assembly."
           },
           {
             question: "How long does it take to assemble a coffee table?",
@@ -1498,7 +1498,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "Do you assemble lift-top coffee tables?",
-            answer: "Yes. Lift-top tables are booked under the foldable option at ₹359. The carpenter fits the gas or spring hinges, checks that the top rises evenly and locks at working height, then adjusts the hinges if one side lifts faster than the other."
+            answer: "Yes. Lift-top tables are booked under the foldable option at ₹399. The carpenter fits the gas or spring hinges, checks that the top rises evenly and locks at working height, then adjusts the hinges if one side lifts faster than the other."
           }
         ],
         keywords: [
@@ -1514,9 +1514,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "side-table-assembly",
       name: "Side table assembly",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -1538,23 +1538,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "side-table",
               name: "Side table",
-              price: 179,
+              price: 199,
               duration: "15 mins"
             },
             {
               id: "bedside-table",
               name: "Bedside table",
-              price: 219,
+              price: 249,
               duration: "30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Side Table Assembly in Hyderabad | From ₹179",
-        metaDescription: "Side table assembly in Hyderabad from ₹179. Side, end and bedside tables from IKEA, Pepperfry & Amazon assembled and levelled at home. Book a carpenter now.",
+        metaTitle: "Side Table Assembly in Hyderabad | From ₹199",
+        metaDescription: "Side table assembly in Hyderabad from ₹199. Side, end and bedside tables from IKEA, Pepperfry & Amazon assembled and levelled at home. Book a carpenter now.",
         h1: "Side Table & Bedside Table Assembly in Hyderabad",
-        intro: "Side table assembly in Hyderabad costs ₹179 and takes about 15 minutes for a simple side or end table. A bedside table, which usually has a drawer or a small cabinet, costs ₹219 and takes about 30 minutes. These small pieces often arrive in the same delivery as a bed or sofa from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit or Amazon, so many customers add them to a larger assembly visit. Our carpenter unpacks the box, sorts the screws and cam locks, fixes the legs or side panels to the top, fits the lower shelf, installs the drawer runners and checks that the drawer closes flush. He finishes by levelling the table so lamps and water glasses stay steady. Prices are for labour only; replacement knobs or missing screws cost extra. A ₹149 inspection fee is adjusted in the final bill, the work carries a 30-day guarantee, and we visit flats and villas in Kondapur, Bachupally, Attapur and the rest of Hyderabad every day from 8 AM to 9:30 PM.",
+        intro: "Side table assembly in Hyderabad costs ₹199 and takes about 15 minutes for a simple side or end table. A bedside table, which usually has a drawer or a small cabinet, costs ₹249 and takes about 30 minutes. These small pieces often arrive in the same delivery as a bed or sofa from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit or Amazon, so many customers add them to a larger assembly visit. Our carpenter unpacks the box, sorts the screws and cam locks, fixes the legs or side panels to the top, fits the lower shelf, installs the drawer runners and checks that the drawer closes flush. He finishes by levelling the table so lamps and water glasses stay steady. Prices are for labour only; replacement knobs or missing screws cost extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee, and we visit flats and villas in Kondapur, Bachupally, Attapur and the rest of Hyderabad every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and fastener sorting",
           "Leg, top and lower shelf assembly",
@@ -1569,7 +1569,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does side table assembly cost?",
-            answer: "A side or end table costs ₹179 to assemble and a bedside table with a drawer costs ₹219. Both are labour-only prices. Missing knobs or screws are extra, and the ₹149 inspection fee is adjusted in your final bill once the job is finished."
+            answer: "A side or end table costs ₹199 to assemble and a bedside table with a drawer costs ₹249. Both are labour-only prices. Missing knobs or screws are extra, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does bedside table assembly take?",
@@ -1592,9 +1592,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "office-chair-assembly",
       name: "Office chair assembly",
-      price: "Starts at ₹219",
-      fixedRate: "₹219",
-      numericPrice: 219,
+      price: "Starts at ₹249",
+      fixedRate: "₹249",
+      numericPrice: 249,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       rating: 4.86,
@@ -1618,29 +1618,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "without-wheels",
               name: "Without wheels",
-              price: 219,
+              price: 249,
               duration: "20 mins"
             },
             {
               id: "hydraulic-with-arms",
               name: "Hydraulic with arm support",
-              price: 269,
+              price: 299,
               duration: "30 mins"
             },
             {
               id: "hydraulic-without-arms",
               name: "Hydraulic without arm support",
-              price: 269,
+              price: 299,
               duration: "30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Office Chair Assembly in Hyderabad | From ₹219",
-        metaDescription: "Office chair assembly in Hyderabad from ₹219. Hydraulic, mesh, ergonomic and no-wheel chairs fitted at home in 20–30 mins. 30-day guarantee. Book now.",
+        metaTitle: "Office Chair Assembly in Hyderabad | From ₹249",
+        metaDescription: "Office chair assembly in Hyderabad from ₹249. Hydraulic, mesh, ergonomic and no-wheel chairs fitted at home in 20–30 mins. 30-day guarantee. Book now.",
         h1: "Office Chair Assembly in Hyderabad",
-        intro: "Office chair assembly at your home in Hyderabad starts at ₹219 and usually takes 20 to 30 minutes. A chair without wheels costs ₹219, while a hydraulic chair, with or without arm support, costs ₹269. Our carpenter unboxes the chair, sorts the screws and fits the five-star base, castors, gas-lift cylinder, seat mechanism, backrest and armrests in the right order, then checks height adjustment, tilt tension and swivel before handing it over. Most of our bookings are for chairs delivered flat in a box by Amazon, Flipkart, Green Soul, Featherlite or IKEA Hyderabad for work-from-home setups in Gachibowli, Kondapur, Madhapur and Kukatpally. If you have bought several chairs for a home office or a small startup, each chair is billed separately and assembled one after another. Prices are for labour only; a missing bolt or a damaged cylinder has to come from the seller. A ₹149 inspection fee applies and is adjusted in your final bill. Every job carries a 30-day workmanship guarantee, and you can book any day between 8 AM and 9:30 PM.",
+        intro: "Office chair assembly at your home in Hyderabad starts at ₹249 and usually takes 20 to 30 minutes. A chair without wheels costs ₹249 while a hydraulic chair, with or without arm support, costs ₹299. Our carpenter unboxes the chair, sorts the screws and fits the five-star base, castors, gas-lift cylinder, seat mechanism, backrest and armrests in the right order, then checks height adjustment, tilt tension and swivel before handing it over. Most of our bookings are for chairs delivered flat in a box by Amazon, Flipkart, Green Soul, Featherlite or IKEA Hyderabad for work-from-home setups in Gachibowli, Kondapur, Madhapur and Kukatpally. If you have bought several chairs for a home office or a small startup, each chair is billed separately and assembled one after another. Prices are for labour only; a missing bolt or a damaged cylinder has to come from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. Every job carries a 30-day workmanship guarantee, and you can book any day between 8 AM and 9:30 PM.",
         inclusions: [
           "Unpacking the chair and sorting all screws and parts",
           "Fitting base, castors, gas-lift cylinder, seat, backrest and armrests",
@@ -1655,7 +1655,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does office chair assembly cost in Hyderabad?",
-            answer: "Office chair assembly costs ₹219 for a chair without wheels and ₹269 for a hydraulic chair, with or without arm support. The price covers labour for one chair. A ₹149 inspection fee applies but is adjusted in the final bill, so you do not pay it twice."
+            answer: "Office chair assembly costs ₹249 for a chair without wheels and ₹299 for a hydraulic chair, with or without arm support. The price covers labour for one chair. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble an office chair?",
@@ -1663,7 +1663,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "Can you fix a chair that keeps sinking after I assembled it?",
-            answer: "Often yes. A chair that sinks is usually caused by a cylinder not seated firmly in the base or seat plate. The carpenter refits it during a ₹269 hydraulic chair booking. If the gas cylinder itself is faulty, you will need a replacement from the seller or a hardware store."
+            answer: "Often yes. A chair that sinks is usually caused by a cylinder not seated firmly in the base or seat plate. The carpenter refits it during a ₹299 hydraulic chair booking. If the gas cylinder itself is faulty, you will need a replacement from the seller or a hardware store."
           },
           {
             question: "Do you assemble gaming chairs under this service?",
@@ -1683,9 +1683,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "gaming-chair-assembly",
       name: "Gaming chair assembly",
-      price: "Starts at ₹729",
-      fixedRate: "₹729",
-      numericPrice: 729,
+      price: "Starts at ₹799",
+      fixedRate: "₹799",
+      numericPrice: 799,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       optionsCount: 1,
@@ -1707,17 +1707,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "gaming-chair",
               name: "Gaming chair",
-              price: 729,
+              price: 799,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Gaming Chair Assembly in Hyderabad | From ₹729",
-        metaDescription: "Gaming chair assembly in Hyderabad from ₹729. Recline, armrests, footrest and gas lift fitted and tested at home in about 1 hour. Book a carpenter today.",
+        metaTitle: "Gaming Chair Assembly in Hyderabad | From ₹799",
+        metaDescription: "Gaming chair assembly in Hyderabad from ₹799. Recline, armrests, footrest and gas lift fitted and tested at home in about 1 hour. Book a carpenter today.",
         h1: "Gaming Chair Assembly in Hyderabad",
-        intro: "Gaming chair assembly in Hyderabad costs ₹729 and takes about one hour at your home. Gaming chairs are heavier than regular office chairs, and the backrest has to be held in place while the side brackets are bolted to the seat, which is where most self-assembly attempts go wrong. Our carpenter fits the wheelbase and castors, inserts the gas-lift cylinder, mounts the seat and recline mechanism, attaches the backrest, armrests and any pull-out footrest, then straps in the neck and lumbar pillows. Before leaving, recline angle, rocking lock, armrest adjustment and height lever are each tested. We assemble chairs from Green Soul, Cellbell, Razer, Ant Esports and other brands shipped through Amazon and Flipkart to homes and hostels in Gachibowli, Hitech City, Ameerpet and Dilsukhnagar. The price is for labour; missing parts must be claimed from the seller. A ₹149 inspection fee is adjusted in the bill, the work has a 30-day guarantee, and slots are open Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Gaming chair assembly in Hyderabad costs ₹799 and takes about one hour at your home. Gaming chairs are heavier than regular office chairs, and the backrest has to be held in place while the side brackets are bolted to the seat, which is where most self-assembly attempts go wrong. Our carpenter fits the wheelbase and castors, inserts the gas-lift cylinder, mounts the seat and recline mechanism, attaches the backrest, armrests and any pull-out footrest, then straps in the neck and lumbar pillows. Before leaving, recline angle, rocking lock, armrest adjustment and height lever are each tested. We assemble chairs from Green Soul, Cellbell, Razer, Ant Esports and other brands shipped through Amazon and Flipkart to homes and hostels in Gachibowli, Hitech City, Ameerpet and Dilsukhnagar. The price is for labour; missing parts must be claimed from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work has a 30-day guarantee, and slots are open Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unboxing and laying out every bolt and bracket",
           "Base, castors, gas-lift cylinder and recline mechanism fitting",
@@ -1733,7 +1733,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the gaming chair assembly cost in Hyderabad?",
-            answer: "Gaming chair assembly costs ₹729 per chair, which covers the base, cylinder, recline mechanism, backrest, armrests, footrest and pillows. A ₹149 inspection fee applies and is adjusted in the final bill. Hardware and missing parts are not included and must come from the seller."
+            answer: "Gaming chair assembly costs ₹799 per chair, which covers the base, cylinder, recline mechanism, backrest, armrests, footrest and pillows. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. Hardware and missing parts are not included and must come from the seller."
           },
           {
             question: "How long does a gaming chair take to assemble?",
@@ -1741,7 +1741,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "Why does my gaming chair backrest wobble after assembly?",
-            answer: "A wobbly backrest usually means the side bracket bolts were not fully tightened or were cross-threaded. During a ₹729 booking, the carpenter aligns both brackets, tightens the bolts evenly and checks the recline lever. Bent brackets cannot be repaired on site and need replacement from the seller."
+            answer: "A wobbly backrest usually means the side bracket bolts were not fully tightened or were cross-threaded. During a ₹799 booking, the carpenter aligns both brackets, tightens the bolts evenly and checks the recline lever. Bent brackets cannot be repaired on site and need replacement from the seller."
           }
         ],
         keywords: [
@@ -1756,9 +1756,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "chair-assembly",
       name: "Chair assembly",
-      price: "Starts at ₹219",
-      fixedRate: "₹219",
-      numericPrice: 219,
+      price: "Starts at ₹249",
+      fixedRate: "₹249",
+      numericPrice: 249,
       timeEstimate: "45 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -1780,17 +1780,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "chair",
               name: "Chair (accent, cafe or folding)",
-              price: 219,
+              price: 249,
               duration: "45 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Chair Assembly in Hyderabad | From ₹219 per Chair",
-        metaDescription: "Chair assembly in Hyderabad from ₹219. Accent, cafe, folding and lounge chairs assembled at home in about 45 mins, wobble-checked. Book a carpenter now.",
+        metaTitle: "Chair Assembly in Hyderabad | From ₹249 per Chair",
+        metaDescription: "Chair assembly in Hyderabad from ₹249. Accent, cafe, folding and lounge chairs assembled at home in about 45 mins, wobble-checked. Book a carpenter now.",
         h1: "Chair Assembly Service in Hyderabad",
-        intro: "Chair assembly at home in Hyderabad costs ₹219 per chair and takes about 45 minutes. This booking is for regular chairs that are not office, gaming or dining chairs: accent chairs for the living room, cafe-style chairs for the balcony, folding chairs, lounge chairs and occasional seating that arrives flat-packed from Pepperfry, IKEA Hyderabad, Urban Ladder, Amazon or Flipkart. The carpenter lays out every part, fixes the legs and seat frame, attaches the backrest and arms, tightens all bolts evenly, fits felt or rubber pads and checks the chair for wobble on your actual floor, since Hyderabad flats often have slightly uneven vitrified tiles or marble. If you have several chairs, each is priced separately. The fee covers labour; missing screws or broken parts must be claimed from the seller. A ₹149 inspection fee is adjusted in your bill, and the work carries a 30-day guarantee. Our carpenters have more than 20 years of experience and visit homes across Hyderabad from 8 AM to 9:30 PM, every day of the week.",
+        intro: "Chair assembly at home in Hyderabad costs ₹249 per chair and takes about 45 minutes. This booking is for regular chairs that are not office, gaming or dining chairs: accent chairs for the living room, cafe-style chairs for the balcony, folding chairs, lounge chairs and occasional seating that arrives flat-packed from Pepperfry, IKEA Hyderabad, Urban Ladder, Amazon or Flipkart. The carpenter lays out every part, fixes the legs and seat frame, attaches the backrest and arms, tightens all bolts evenly, fits felt or rubber pads and checks the chair for wobble on your actual floor, since Hyderabad flats often have slightly uneven vitrified tiles or marble. If you have several chairs, each is priced separately. The fee covers labour; missing screws or broken parts must be claimed from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work carries a 30-day guarantee. Our carpenters have more than 20 years of experience and visit homes across Hyderabad from 8 AM to 9:30 PM, every day of the week.",
         inclusions: [
           "Unpacking and sorting fittings",
           "Leg, seat, backrest and armrest assembly",
@@ -1806,7 +1806,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much is chair assembly per chair in Hyderabad?",
-            answer: "Chair assembly costs ₹219 per chair for accent, cafe, folding and lounge chairs. Each additional chair is billed at the same rate. A ₹149 inspection fee applies but is adjusted in the final bill. The price covers labour only, while hardware and missing parts come from the seller."
+            answer: "Chair assembly costs ₹249 per chair for accent, cafe, folding and lounge chairs. Each additional chair is billed at the same rate. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. The price covers labour only, while hardware and missing parts come from the seller."
           },
           {
             question: "Which chairs come under this chair assembly service?",
@@ -1814,7 +1814,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "My new chair wobbles. Can the carpenter fix it?",
-            answer: "Yes. Most wobble comes from bolts tightened in the wrong order or uneven floor tiles. The carpenter loosens the joints, squares the frame, tightens everything evenly and adds pads where needed, all within the ₹219 booking. A bent leg or cracked frame needs a replacement part from the seller."
+            answer: "Yes. Most wobble comes from bolts tightened in the wrong order or uneven floor tiles. The carpenter loosens the joints, squares the frame, tightens everything evenly and adds pads where needed, all within the ₹249 booking. A bent leg or cracked frame needs a replacement part from the seller."
           }
         ],
         keywords: [
@@ -1830,9 +1830,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "stool-assembly",
       name: "Stool assembly",
-      price: "Starts at ₹159",
-      fixedRate: "₹159",
-      numericPrice: 159,
+      price: "Starts at ₹179",
+      fixedRate: "₹179",
+      numericPrice: 179,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -1854,23 +1854,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "foot-stool",
               name: "Foot stool",
-              price: 159,
+              price: 179,
               duration: "30 mins"
             },
             {
               id: "seating-stool",
               name: "Seating stool",
-              price: 219,
+              price: 249,
               duration: "45 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Stool Assembly in Hyderabad | From ₹159",
-        metaDescription: "Stool assembly in Hyderabad from ₹159. Foot stools and seating stools assembled at home in 30–45 mins, levelled and wobble-free. Book a carpenter now.",
+        metaTitle: "Stool Assembly in Hyderabad | From ₹179",
+        metaDescription: "Stool assembly in Hyderabad from ₹179. Foot stools and seating stools assembled at home in 30–45 mins, levelled and wobble-free. Book a carpenter now.",
         h1: "Stool Assembly in Hyderabad",
-        intro: "Stool assembly in Hyderabad starts at ₹159 for a foot stool, which takes about 30 minutes. A seating stool, such as a kitchen, dressing table or plant stool, costs ₹219 and takes about 45 minutes. Small stools seem easy, but a stool with legs that are not square will rock on every floor, so our carpenter assembles the legs and rungs first, checks the diagonals, and then fixes the seat top and tightens everything evenly. Upholstered ottoman-style foot stools have their legs screwed into the base plates at the correct angle. Many customers add a stool to a larger booking, such as a dressing table or sofa, delivered by Pepperfry, IKEA Hyderabad, Wakefit or Amazon. This saves a separate visit to flats in Manikonda, Nizampet, Miyapur or Attapur. Prices cover labour only, and missing hardware comes from the seller. A ₹149 inspection fee is adjusted in your final bill, and each job is covered by a 30-day guarantee. Book any day from 8 AM to 9:30 PM.",
+        intro: "Stool assembly in Hyderabad starts at ₹179 for a foot stool, which takes about 30 minutes. A seating stool, such as a kitchen, dressing table or plant stool, costs ₹249 and takes about 45 minutes. Small stools seem easy, but a stool with legs that are not square will rock on every floor, so our carpenter assembles the legs and rungs first, checks the diagonals, and then fixes the seat top and tightens everything evenly. Upholstered ottoman-style foot stools have their legs screwed into the base plates at the correct angle. Many customers add a stool to a larger booking, such as a dressing table or sofa, delivered by Pepperfry, IKEA Hyderabad, Wakefit or Amazon. This saves a separate visit to flats in Manikonda, Nizampet, Miyapur or Attapur. Prices cover labour only, and missing hardware comes from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and each job is covered by a 30-day guarantee. Book any day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and checking all parts",
           "Leg, rung and seat assembly",
@@ -1885,7 +1885,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does stool assembly cost in Hyderabad?",
-            answer: "Stool assembly costs ₹159 for a foot stool and ₹219 for a seating stool, per stool. These prices cover labour for assembly and levelling. A ₹149 inspection fee applies and is adjusted in the final bill. Any missing screws or damaged legs must be replaced by the seller."
+            answer: "Stool assembly costs ₹179 for a foot stool and ₹249 for a seating stool, per stool. These prices cover labour for assembly and levelling. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. Any missing screws or damaged legs must be replaced by the seller."
           },
           {
             question: "What is the difference between a foot stool and a seating stool?",
@@ -1908,9 +1908,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bench-assembly",
       name: "Bench assembly",
-      price: "Starts at ₹219",
-      fixedRate: "₹219",
-      numericPrice: 219,
+      price: "Starts at ₹249",
+      fixedRate: "₹249",
+      numericPrice: 249,
       timeEstimate: "45 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -1932,23 +1932,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "without-storage",
               name: "Without storage",
-              price: 219,
+              price: 249,
               duration: "45 mins"
             },
             {
               id: "with-storage",
               name: "With storage",
-              price: 289,
+              price: 319,
               duration: "50 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bench Assembly in Hyderabad | From ₹219",
-        metaDescription: "Bench assembly in Hyderabad from ₹219. Dining, entryway and storage benches assembled at home in 45–50 mins with lid hinges aligned. Book a carpenter.",
+        metaTitle: "Bench Assembly in Hyderabad | From ₹249",
+        metaDescription: "Bench assembly in Hyderabad from ₹249. Dining, entryway and storage benches assembled at home in 45–50 mins with lid hinges aligned. Book a carpenter.",
         h1: "Bench Assembly in Hyderabad",
-        intro: "Bench assembly in Hyderabad starts at ₹219 for a bench without storage, which takes about 45 minutes. A storage bench with a lift-up lid or a shoe compartment costs ₹289 and takes about 50 minutes. Benches are popular in compact flats in Kokapet, Narsingi and Bachupally because they combine seating with a place for shoes, blankets or toys. They are usually delivered flat-packed by Pepperfry, IKEA Hyderabad, Wakefit, Amazon or Flipkart. Our carpenter joins the side panels and legs, fixes the seat or box, fits the lid hinges and gas or friction lid stays, and checks that the lid closes evenly without pinching. The bench is then levelled so it does not rock on tiled floors. If the bench is part of a dining set, the matching chairs can be booked in the same visit. Prices cover labour only, and missing parts must be replaced by the seller. A ₹149 inspection fee is adjusted in the bill, and the work has a 30-day guarantee. We serve all of Hyderabad, 8 AM to 9:30 PM daily.",
+        intro: "Bench assembly in Hyderabad starts at ₹249 for a bench without storage, which takes about 45 minutes. A storage bench with a lift-up lid or a shoe compartment costs ₹319 and takes about 50 minutes. Benches are popular in compact flats in Kokapet, Narsingi and Bachupally because they combine seating with a place for shoes, blankets or toys. They are usually delivered flat-packed by Pepperfry, IKEA Hyderabad, Wakefit, Amazon or Flipkart. Our carpenter joins the side panels and legs, fixes the seat or box, fits the lid hinges and gas or friction lid stays, and checks that the lid closes evenly without pinching. The bench is then levelled so it does not rock on tiled floors. If the bench is part of a dining set, the matching chairs can be booked in the same visit. Prices cover labour only, and missing parts must be replaced by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work has a 30-day guarantee. We serve all of Hyderabad, 8 AM to 9:30 PM daily.",
         inclusions: [
           "Unpacking and sorting hardware",
           "Frame, seat and storage box assembly",
@@ -1964,7 +1964,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does bench assembly cost in Hyderabad?",
-            answer: "Bench assembly costs ₹219 for a bench without storage and ₹289 for a storage bench with a lid or compartment. Both prices cover labour for one bench. A ₹149 inspection fee applies and is adjusted in your final bill. Hardware and missing parts are supplied by the seller."
+            answer: "Bench assembly costs ₹249 for a bench without storage and ₹319 for a storage bench with a lid or compartment. Both prices cover labour for one bench. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. Hardware and missing parts are supplied by the seller."
           },
           {
             question: "How long does it take to assemble a storage bench?",
@@ -1972,7 +1972,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "Can you assemble a dining bench with the dining table?",
-            answer: "Yes. You can book the dining bench here at ₹219, or ₹289 if it has storage, and book the dining table under the dining section in the same visit. The carpenter assembles both and checks that the bench height matches the table before leaving."
+            answer: "Yes. You can book the dining bench here at ₹249 or ₹319 if it has storage, and book the dining table under the dining section in the same visit. The carpenter assembles both and checks that the bench height matches the table before leaving."
           }
         ],
         keywords: [
@@ -1987,9 +1987,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "sofa-assembly",
       name: "Sofa assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr 15 mins",
       warranty: "30 Days",
       optionsCount: 4,
@@ -2011,35 +2011,35 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "1-seater",
               name: "1 seater",
-              price: 409,
+              price: 449,
               duration: "1 hr 15 mins"
             },
             {
               id: "2-seater",
               name: "2 seater",
-              price: 549,
+              price: 599,
               duration: "1 hr 50 mins"
             },
             {
               id: "3-seater",
               name: "3 seater",
-              price: 679,
+              price: 749,
               duration: "2 hrs 20 mins"
             },
             {
               id: "4-seater",
               name: "4 seater",
-              price: 779,
+              price: 849,
               duration: "2 hrs 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Sofa Assembly in Hyderabad | From ₹409",
-        metaDescription: "Sofa assembly in Hyderabad from ₹409. 1 to 4 seater sofas from Wakefit, IKEA and Pepperfry assembled at home, levelled and creak-checked. Book today.",
+        metaTitle: "Sofa Assembly in Hyderabad | From ₹449",
+        metaDescription: "Sofa assembly in Hyderabad from ₹449. 1 to 4 seater sofas from Wakefit, IKEA and Pepperfry assembled at home, levelled and creak-checked. Book today.",
         h1: "Sofa Assembly in Hyderabad",
-        intro: "Sofa assembly in Hyderabad starts at ₹409 for a single-seater and takes about 1 hour 15 minutes. A 2-seater costs ₹549 and takes about 1 hour 50 minutes, a 3-seater costs ₹679 and takes about 2 hours 20 minutes, and a 4-seater costs ₹779 and takes about 2 hours 30 minutes. Sofas from Wakefit, Sleepyhead, IKEA Hyderabad, Pepperfry and Urban Ladder often arrive in several cartons, especially when the delivery team has to carry them up stairs or fit them into a small lift in an older Ameerpet or Himayatnagar building. Our carpenter fixes the legs, attaches the arms and backrest, connects the seat modules with their brackets and tightens every bolt so the frame does not creak. The sofa is then placed, aligned and levelled on your floor. Cushions are fitted back into place, and the cartons are stacked together for disposal. Prices cover labour only; missing bolts or torn fabric must be resolved by the seller. A ₹149 inspection fee is adjusted in your bill, and the work has a 30-day guarantee. Bookings are open from 8 AM to 9:30 PM, seven days a week.",
+        intro: "Sofa assembly in Hyderabad starts at ₹449 for a single-seater and takes about 1 hour 15 minutes. A 2-seater costs ₹599 and takes about 1 hour 50 minutes, a 3-seater costs ₹749 and takes about 2 hours 20 minutes, and a 4-seater costs ₹849 and takes about 2 hours 30 minutes. Sofas from Wakefit, Sleepyhead, IKEA Hyderabad, Pepperfry and Urban Ladder often arrive in several cartons, especially when the delivery team has to carry them up stairs or fit them into a small lift in an older Ameerpet or Himayatnagar building. Our carpenter fixes the legs, attaches the arms and backrest, connects the seat modules with their brackets and tightens every bolt so the frame does not creak. The sofa is then placed, aligned and levelled on your floor. Cushions are fitted back into place, and the cartons are stacked together for disposal. Prices cover labour only; missing bolts or torn fabric must be resolved by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work has a 30-day guarantee. Bookings are open from 8 AM to 9:30 PM, seven days a week.",
         inclusions: [
           "Unpacking all cartons and sorting fittings",
           "Leg, arm, backrest and seat module assembly",
@@ -2055,7 +2055,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the sofa assembly cost in Hyderabad?",
-            answer: "Sofa assembly costs ₹409 for a 1-seater, ₹549 for a 2-seater, ₹679 for a 3-seater and ₹779 for a 4-seater. The price covers labour for assembly, alignment and levelling. A ₹149 inspection fee applies and is adjusted in your final bill after the job is completed."
+            answer: "Sofa assembly costs ₹449 for a 1-seater, ₹599 for a 2-seater, ₹749 for a 3-seater and ₹849 for a 4-seater. The price covers labour for assembly, alignment and levelling. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does a 3 seater sofa take to assemble?",
@@ -2063,7 +2063,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "Do you assemble a 3+2 sofa set in one visit?",
-            answer: "Yes. Select the 3-seater at ₹679 and the 2-seater at ₹549 in the same booking, and one carpenter will assemble both during the visit. If you have also bought a recliner or a corner sofa, add it from its own section so the carpenter has enough time planned."
+            answer: "Yes. Select the 3-seater at ₹749 and the 2-seater at ₹599 in the same booking, and one carpenter will assemble both during the visit. If you have also bought a recliner or a corner sofa, add it from its own section so the carpenter has enough time planned."
           }
         ],
         keywords: [
@@ -2079,9 +2079,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "l-shaped-sofa-assembly",
       name: "L-shaped sofa assembly",
-      price: "Starts at ₹549",
-      fixedRate: "₹549",
-      numericPrice: 549,
+      price: "Starts at ₹599",
+      fixedRate: "₹599",
+      numericPrice: 599,
       timeEstimate: "1 hr 15 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -2103,23 +2103,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "2-seats-chaise",
               name: "2 seats & chaise lounger",
-              price: 549,
+              price: 599,
               duration: "1 hr 15 mins"
             },
             {
               id: "3-seats-chaise",
               name: "3 seats & chaise lounger",
-              price: 679,
+              price: 749,
               duration: "1 hr 35 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "L-Shaped Sofa Assembly in Hyderabad | From ₹549",
-        metaDescription: "L-shaped sofa assembly in Hyderabad from ₹549. Seats and chaise lounger joined, bracketed and levelled at home in under 2 hours. Book a carpenter now.",
+        metaTitle: "L-Shaped Sofa Assembly in Hyderabad | From ₹599",
+        metaDescription: "L-shaped sofa assembly in Hyderabad from ₹599. Seats and chaise lounger joined, bracketed and levelled at home in under 2 hours. Book a carpenter now.",
         h1: "L-Shaped Sofa Assembly in Hyderabad",
-        intro: "L-shaped sofa assembly in Hyderabad starts at ₹549 for two seats with a chaise lounger and takes about 1 hour 15 minutes. A larger L-shape with three seats and a chaise costs ₹679 and takes about 1 hour 35 minutes. L-shaped sofas are the default choice for living rooms in 2BHK and 3BHK gated-community flats in Kondapur, Kokapet and Tellapur. They usually arrive as two or three heavy modules from Wakefit, Pepperfry, Urban Ladder, IKEA Hyderabad or online sellers on Amazon and Flipkart. Our carpenter fixes the legs to each module, checks whether your chaise is designed for the left or right side, attaches the arms and backrest, and links the sections with the supplied connector brackets so they do not drift apart when someone sits down. Seat cushions are then aligned flush, and the full L is levelled on your floor. Prices cover labour only; damaged fabric or missing connectors must be claimed from the seller. A ₹149 inspection fee is adjusted in the final bill, and the work is covered by a 30-day guarantee. Bookings are open every day from 8 AM to 9:30 PM.",
+        intro: "L-shaped sofa assembly in Hyderabad starts at ₹599 for two seats with a chaise lounger and takes about 1 hour 15 minutes. A larger L-shape with three seats and a chaise costs ₹749 and takes about 1 hour 35 minutes. L-shaped sofas are the default choice for living rooms in 2BHK and 3BHK gated-community flats in Kondapur, Kokapet and Tellapur. They usually arrive as two or three heavy modules from Wakefit, Pepperfry, Urban Ladder, IKEA Hyderabad or online sellers on Amazon and Flipkart. Our carpenter fixes the legs to each module, checks whether your chaise is designed for the left or right side, attaches the arms and backrest, and links the sections with the supplied connector brackets so they do not drift apart when someone sits down. Seat cushions are then aligned flush, and the full L is levelled on your floor. Prices cover labour only; damaged fabric or missing connectors must be claimed from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work is covered by a 30-day guarantee. Bookings are open every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking modules and sorting fittings",
           "Leg, arm and backrest fitting on each module",
@@ -2135,11 +2135,11 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does L-shaped sofa assembly cost?",
-            answer: "L-shaped sofa assembly costs ₹549 for two seats with a chaise lounger and ₹679 for three seats with a chaise lounger. The price covers labour for joining, bracketing and levelling all modules. A ₹149 inspection fee applies and is adjusted in your final bill after the work is completed."
+            answer: "L-shaped sofa assembly costs ₹599 for two seats with a chaise lounger and ₹749 for three seats with a chaise lounger. The price covers labour for joining, bracketing and levelling all modules. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can the chaise be moved from the left side to the right side?",
-            answer: "Only if the manufacturer made the chaise reversible, which is common in many IKEA and modular sofas. The carpenter checks the bracket positions on site. If the frame supports both sides, it can be assembled the way you want during the same ₹549 or ₹679 booking."
+            answer: "Only if the manufacturer made the chaise reversible, which is common in many IKEA and modular sofas. The carpenter checks the bracket positions on site. If the frame supports both sides, it can be assembled the way you want during the same ₹599 or ₹749 booking."
           },
           {
             question: "Why do the sections of my L-shaped sofa keep separating?",
@@ -2158,9 +2158,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "corner-sofa-assembly",
       name: "Corner sofa assembly",
-      price: "Starts at ₹549",
-      fixedRate: "₹549",
-      numericPrice: 549,
+      price: "Starts at ₹599",
+      fixedRate: "₹599",
+      numericPrice: 599,
       timeEstimate: "50 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -2182,23 +2182,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "corner-sofa",
               name: "Corner sofa",
-              price: 549,
+              price: 599,
               duration: "50 mins"
             },
             {
               id: "corner-sofa-bed",
               name: "Corner sofa bed",
-              price: 789,
+              price: 869,
               duration: "2 hrs 15 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Corner Sofa Assembly in Hyderabad | From ₹549",
-        metaDescription: "Corner sofa assembly in Hyderabad from ₹549. Corner sofas and corner sofa beds assembled at home, bracketed, levelled and tested. Book a carpenter now.",
+        metaTitle: "Corner Sofa Assembly in Hyderabad | From ₹599",
+        metaDescription: "Corner sofa assembly in Hyderabad from ₹599. Corner sofas and corner sofa beds assembled at home, bracketed, levelled and tested. Book a carpenter now.",
         h1: "Corner Sofa Assembly in Hyderabad",
-        intro: "Corner sofa assembly in Hyderabad starts at ₹549 for a standard corner sofa and takes about 50 minutes. A corner sofa bed, with its pull-out or fold-out sleeping section, costs ₹789 and takes about 2 hours 15 minutes because the bed mechanism needs careful fitting and testing. Corner sofas make good use of space in square living rooms and are common in newer flats in Gachibowli, Puppalaguda and Pragathi Nagar. Deliveries from IKEA Hyderabad, Pepperfry, Urban Ladder and online stores usually include a separate corner module and two side sections. Our carpenter fixes the legs, attaches the backrests, joins the corner block to each side with brackets, and positions the unit so it sits squarely in the corner without scraping the wall paint. For sofa beds, the mechanism is opened and closed several times to make sure it runs smoothly, locks in place, and does not catch the fabric. Prices cover labour only. A ₹149 inspection fee is adjusted in your bill, and the work comes with a 30-day guarantee. Book any day between 8 AM and 9:30 PM.",
+        intro: "Corner sofa assembly in Hyderabad starts at ₹599 for a standard corner sofa and takes about 50 minutes. A corner sofa bed, with its pull-out or fold-out sleeping section, costs ₹869 and takes about 2 hours 15 minutes because the bed mechanism needs careful fitting and testing. Corner sofas make good use of space in square living rooms and are common in newer flats in Gachibowli, Puppalaguda and Pragathi Nagar. Deliveries from IKEA Hyderabad, Pepperfry, Urban Ladder and online stores usually include a separate corner module and two side sections. Our carpenter fixes the legs, attaches the backrests, joins the corner block to each side with brackets, and positions the unit so it sits squarely in the corner without scraping the wall paint. For sofa beds, the mechanism is opened and closed several times to make sure it runs smoothly, locks in place, and does not catch the fabric. Prices cover labour only. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work comes with a 30-day guarantee. Book any day between 8 AM and 9:30 PM.",
         inclusions: [
           "Unpacking and sorting fittings",
           "Corner module and side section assembly",
@@ -2214,7 +2214,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does corner sofa assembly cost in Hyderabad?",
-            answer: "Corner sofa assembly costs ₹549 for a standard corner sofa and ₹789 for a corner sofa bed with a pull-out or fold-out mechanism. Both prices are for labour only. A ₹149 inspection fee applies and is adjusted in the final bill after the assembly is completed."
+            answer: "Corner sofa assembly costs ₹599 for a standard corner sofa and ₹869 for a corner sofa bed with a pull-out or fold-out mechanism. Both prices are for labour only. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why does a corner sofa bed take longer to assemble?",
@@ -2237,9 +2237,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "sofa-cum-bed-assembly",
       name: "Sofa cum bed assembly",
-      price: "Starts at ₹499",
-      fixedRate: "₹499",
-      numericPrice: 499,
+      price: "Starts at ₹549",
+      fixedRate: "₹549",
+      numericPrice: 549,
       timeEstimate: "1 hr 35 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -2261,23 +2261,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "pull-out",
               name: "Pull-out sofa cum bed",
-              price: 499,
+              price: 549,
               duration: "1 hr 35 mins"
             },
             {
               id: "convertible",
               name: "Convertible (fold-down) sofa cum bed",
-              price: 679,
+              price: 749,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Sofa Cum Bed Assembly in Hyderabad | From ₹499",
-        metaDescription: "Sofa cum bed assembly in Hyderabad from ₹499. Pull-out and convertible sofa beds assembled at home, mechanism tested open and closed. Book a carpenter.",
+        metaTitle: "Sofa Cum Bed Assembly in Hyderabad | From ₹549",
+        metaDescription: "Sofa cum bed assembly in Hyderabad from ₹549. Pull-out and convertible sofa beds assembled at home, mechanism tested open and closed. Book a carpenter.",
         h1: "Sofa Cum Bed Assembly in Hyderabad",
-        intro: "Sofa cum bed assembly in Hyderabad starts at ₹499 for a pull-out model and takes about 1 hour 35 minutes. A convertible or fold-down sofa cum bed, where the backrest drops flat to form the bed, costs ₹679 and takes about 2 hours. Sofa cum beds are popular in compact 1BHK and 2BHK flats in Ameerpet, Kukatpally and LB Nagar, where the living room also has to work as a guest room. Most arrive flat-packed from Wakefit, Pepperfry, Furny, IKEA Hyderabad, or sellers on Amazon and Flipkart. Our carpenter assembles the base frame and arms, fits the slatted bed platform or click-clack hinge, attaches the backrest and runs the mechanism through several full cycles. It must open flat, lock securely, and close without force or pinching fabric. The legs are then levelled so the sofa does not rock in either position. Prices cover labour only; faulty mechanisms or missing parts must be claimed from the seller. A ₹149 inspection fee is adjusted in your bill, and the work has a 30-day guarantee. Booking hours are 8 AM to 9:30 PM daily.",
+        intro: "Sofa cum bed assembly in Hyderabad starts at ₹549 for a pull-out model and takes about 1 hour 35 minutes. A convertible or fold-down sofa cum bed, where the backrest drops flat to form the bed, costs ₹749 and takes about 2 hours. Sofa cum beds are popular in compact 1BHK and 2BHK flats in Ameerpet, Kukatpally and LB Nagar, where the living room also has to work as a guest room. Most arrive flat-packed from Wakefit, Pepperfry, Furny, IKEA Hyderabad, or sellers on Amazon and Flipkart. Our carpenter assembles the base frame and arms, fits the slatted bed platform or click-clack hinge, attaches the backrest and runs the mechanism through several full cycles. It must open flat, lock securely, and close without force or pinching fabric. The legs are then levelled so the sofa does not rock in either position. Prices cover labour only; faulty mechanisms or missing parts must be claimed from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work has a 30-day guarantee. Booking hours are 8 AM to 9:30 PM daily.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Base frame, arm and backrest assembly",
@@ -2293,7 +2293,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much is sofa cum bed assembly in Hyderabad?",
-            answer: "Sofa cum bed assembly costs ₹499 for a pull-out model and ₹679 for a convertible or fold-down model. The price covers labour for assembly and mechanism testing. A ₹149 inspection fee applies and is adjusted in your final bill once the job is completed."
+            answer: "Sofa cum bed assembly costs ₹549 for a pull-out model and ₹749 for a convertible or fold-down model. The price covers labour for assembly and mechanism testing. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "What is the difference between pull-out and convertible sofa beds?",
@@ -2316,9 +2316,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "recliner-assembly",
       name: "Recliner assembly",
-      price: "Starts at ₹359",
-      fixedRate: "₹359",
-      numericPrice: 359,
+      price: "Starts at ₹399",
+      fixedRate: "₹399",
+      numericPrice: 399,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 3,
@@ -2340,29 +2340,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "1-seater",
               name: "1 seater recliner",
-              price: 359,
+              price: 399,
               duration: "30 mins"
             },
             {
               id: "2-seater",
               name: "2 seater recliner",
-              price: 499,
+              price: 549,
               duration: "45 mins"
             },
             {
               id: "3-seater",
               name: "3 seater recliner",
-              price: 639,
+              price: 699,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Recliner Assembly in Hyderabad | From ₹359",
-        metaDescription: "Recliner assembly in Hyderabad from ₹359. 1, 2 and 3 seater manual and power recliners fitted at home and tested through full recline. Book now.",
+        metaTitle: "Recliner Assembly in Hyderabad | From ₹399",
+        metaDescription: "Recliner assembly in Hyderabad from ₹399. 1, 2 and 3 seater manual and power recliners fitted at home and tested through full recline. Book now.",
         h1: "Recliner Assembly in Hyderabad",
-        intro: "Recliner assembly in Hyderabad starts at ₹359 for a single-seater and takes about 30 minutes. A 2-seater recliner costs ₹499 and takes about 45 minutes, while a 3-seater costs ₹639 and takes about 1 hour. Recliners from Wakefit, Sleepyhead, Pepperfry, Durian and HomeTown usually arrive with the backrests removed so they can fit into lifts and narrow staircases in older buildings in Secunderabad and Begumpet. Our carpenter slides each backrest onto its brackets until it locks, fits the arms and any console sections, connects the seats, and then tests every seat through a full recline and return. Power recliners are connected to their supplied adaptors and checked for smooth motor movement. The final step is positioning: wall-hugger models need only a little clearance, but standard recliners need more space behind them, so the carpenter checks this before you settle in. Prices cover labour only. A ₹149 inspection fee is adjusted in your bill, the work has a 30-day guarantee, and bookings are available every day from 8 AM to 9:30 PM.",
+        intro: "Recliner assembly in Hyderabad starts at ₹399 for a single-seater and takes about 30 minutes. A 2-seater recliner costs ₹549 and takes about 45 minutes, while a 3-seater costs ₹699 and takes about 1 hour. Recliners from Wakefit, Sleepyhead, Pepperfry, Durian and HomeTown usually arrive with the backrests removed so they can fit into lifts and narrow staircases in older buildings in Secunderabad and Begumpet. Our carpenter slides each backrest onto its brackets until it locks, fits the arms and any console sections, connects the seats, and then tests every seat through a full recline and return. Power recliners are connected to their supplied adaptors and checked for smooth motor movement. The final step is positioning: wall-hugger models need only a little clearance, but standard recliners need more space behind them, so the carpenter checks this before you settle in. Prices cover labour only. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work has a 30-day guarantee, and bookings are available every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware check",
           "Backrest, arm and console section fitting",
@@ -2378,7 +2378,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the recliner assembly cost in Hyderabad?",
-            answer: "Recliner assembly costs ₹359 for a 1-seater, ₹499 for a 2-seater and ₹639 for a 3-seater recliner. The price includes backrest fitting, connecting the sections and a full recline test. A ₹149 inspection fee applies and is adjusted in the final bill after the work is completed."
+            answer: "Recliner assembly costs ₹399 for a 1-seater, ₹549 for a 2-seater and ₹699 for a 3-seater recliner. The price includes backrest fitting, connecting the sections and a full recline test. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Do you assemble electric or power recliners?",
@@ -2401,9 +2401,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "chaise-lounger-assembly",
       name: "Chaise lounger assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr 15 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -2425,17 +2425,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "chaise-lounger",
               name: "Chaise lounger",
-              price: 409,
+              price: 449,
               duration: "1 hr 15 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Chaise Lounger Assembly in Hyderabad | From ₹409",
-        metaDescription: "Chaise lounger assembly in Hyderabad from ₹409. Loungers fitted at home in about 1 hr 15 mins, levelled and creak-free. Book a carpenter online today.",
+        metaTitle: "Chaise Lounger Assembly in Hyderabad | From ₹449",
+        metaDescription: "Chaise lounger assembly in Hyderabad from ₹449. Loungers fitted at home in about 1 hr 15 mins, levelled and creak-free. Book a carpenter online today.",
         h1: "Chaise Lounger Assembly in Hyderabad",
-        intro: "Chaise lounger assembly in Hyderabad costs ₹409 and takes about 1 hour 15 minutes. A chaise lounger is a long, single seat with a raised backrest, often used in bedroom corners, reading nooks, or alongside a sofa in larger living rooms in Jubilee Hills, Banjara Hills, and Financial District villas. Most loungers from Pepperfry, Urban Ladder, IKEA Hyderabad, and Amazon arrive with the legs and backrest detached. Some also include a separate arm or bolster. Our carpenter attaches the legs at the correct angle, bolts the backrest and arm to the base frame, and tightens every joint evenly. Because the seat is long, any slight imbalance shows as a rock or creak, so the carpenter levels it on your floor and checks it with a full sitting load. If your chaise is a standalone module from an L-shaped sofa, book L-shaped sofa assembly instead. Prices cover labour only. A ₹149 inspection fee is adjusted in your bill, the work has a 30-day guarantee, and visits are available daily from 8 AM to 9:30 PM.",
+        intro: "Chaise lounger assembly in Hyderabad costs ₹449 and takes about 1 hour 15 minutes. A chaise lounger is a long, single seat with a raised backrest, often used in bedroom corners, reading nooks, or alongside a sofa in larger living rooms in Jubilee Hills, Banjara Hills, and Financial District villas. Most loungers from Pepperfry, Urban Ladder, IKEA Hyderabad, and Amazon arrive with the legs and backrest detached. Some also include a separate arm or bolster. Our carpenter attaches the legs at the correct angle, bolts the backrest and arm to the base frame, and tightens every joint evenly. Because the seat is long, any slight imbalance shows as a rock or creak, so the carpenter levels it on your floor and checks it with a full sitting load. If your chaise is a standalone module from an L-shaped sofa, book L-shaped sofa assembly instead. Prices cover labour only. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work has a 30-day guarantee, and visits are available daily from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and sorting fittings",
           "Leg, backrest and arm assembly",
@@ -2450,7 +2450,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does chaise lounger assembly cost?",
-            answer: "Chaise lounger assembly costs ₹409 per lounger in Hyderabad. This covers fitting the legs, backrest and arm, tightening the frame and levelling it on your floor. A ₹149 inspection fee applies and is adjusted in the final bill. Hardware and missing parts are supplied by the seller."
+            answer: "Chaise lounger assembly costs ₹449 per lounger in Hyderabad. This covers fitting the legs, backrest and arm, tightening the frame and levelling it on your floor. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. Hardware and missing parts are supplied by the seller."
           },
           {
             question: "How long does it take to assemble a chaise lounger?",
@@ -2472,9 +2472,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "tv-unit-assembly",
       name: "TV unit assembly",
-      price: "Starts at ₹639",
-      fixedRate: "₹639",
-      numericPrice: 639,
+      price: "Starts at ₹699",
+      fixedRate: "₹699",
+      numericPrice: 699,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       rating: 4.84,
@@ -2498,29 +2498,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "bench-storage",
               name: "Bench & storage",
-              price: 639,
+              price: 699,
               duration: "1 hr"
             },
             {
               id: "bench-cabinet",
               name: "Bench & cabinet",
-              price: 909,
+              price: 999,
               duration: "3 hrs"
             },
             {
               id: "bench-cabinet-storage",
               name: "Bench, cabinet & storage",
-              price: 1369,
+              price: 1499,
               duration: "4 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "TV Unit Assembly in Hyderabad | From ₹639",
-        metaDescription: "TV unit assembly in Hyderabad from ₹639. Bench, cabinet and storage TV units from IKEA and Pepperfry assembled at home and aligned. Book a carpenter now.",
+        metaTitle: "TV Unit Assembly in Hyderabad | From ₹699",
+        metaDescription: "TV unit assembly in Hyderabad from ₹699. Bench, cabinet and storage TV units from IKEA and Pepperfry assembled at home and aligned. Book a carpenter now.",
         h1: "TV Unit Assembly in Hyderabad",
-        intro: "TV unit assembly in Hyderabad starts at ₹639 for a bench with storage and takes about 1 hour. A bench with a cabinet costs ₹909 and takes about 3 hours, while a full set with a bench, cabinet and storage costs ₹1,369 and takes about 4 hours. These larger entertainment units, sold by IKEA Hyderabad, Pepperfry, Urban Ladder, HomeTown and Wakefit, often arrive in four to eight cartons with hundreds of screws, cam locks and dowels. Our carpenter sorts the hardware by step, builds the carcasses, fits the back panels, mounts the doors on adjustable hinges, installs drawer runners, and then aligns every section so the gaps are even and the top is level. Cable cut-outs are kept clear for the set-top box, soundbar and router. Tall storage towers can be anchored to the wall if you request it. Prices cover labour only; wall drilling for TV brackets is a separate service. A ₹149 inspection fee is adjusted in your bill, and the work has a 30-day guarantee. Bookings are available every day from 8 AM to 9:30 PM.",
+        intro: "TV unit assembly in Hyderabad starts at ₹699 for a bench with storage and takes about 1 hour. A bench with a cabinet costs ₹999 and takes about 3 hours, while a full set with a bench, cabinet and storage costs ₹1,499 and takes about 4 hours. These larger entertainment units, sold by IKEA Hyderabad, Pepperfry, Urban Ladder, HomeTown and Wakefit, often arrive in four to eight cartons with hundreds of screws, cam locks and dowels. Our carpenter sorts the hardware by step, builds the carcasses, fits the back panels, mounts the doors on adjustable hinges, installs drawer runners, and then aligns every section so the gaps are even and the top is level. Cable cut-outs are kept clear for the set-top box, soundbar and router. Tall storage towers can be anchored to the wall if you request it. Prices cover labour only; wall drilling for TV brackets is a separate service. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work has a 30-day guarantee. Bookings are available every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and sorting hardware by step",
           "Carcass, back panel, shelf and drawer assembly",
@@ -2537,7 +2537,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does TV unit assembly cost in Hyderabad?",
-            answer: "TV unit assembly costs ₹639 for a bench with storage, ₹909 for a bench with a cabinet, and ₹1,369 for a full set with a bench, cabinet and storage. The price covers labour for assembly and alignment. A ₹149 inspection fee applies and is adjusted in the final bill."
+            answer: "TV unit assembly costs ₹699 for a bench with storage, ₹999 for a bench with a cabinet, and ₹1,499 for a full set with a bench, cabinet and storage. The price covers labour for assembly and alignment. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble a large TV unit?",
@@ -2561,9 +2561,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "tv-bench-assembly",
       name: "TV bench assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr 30 mins",
       warranty: "30 Days",
       optionsCount: 3,
@@ -2585,29 +2585,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "tv-bench",
               name: "Open TV bench",
-              price: 409,
+              price: 449,
               duration: "1 hr 30 mins"
             },
             {
               id: "2-drawers",
               name: "TV bench with 2 drawers",
-              price: 409,
+              price: 449,
               duration: "1 hr 30 mins"
             },
             {
               id: "3-drawers",
               name: "TV bench with 3 drawers",
-              price: 659,
+              price: 719,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "TV Bench Assembly in Hyderabad | From ₹409",
-        metaDescription: "TV bench assembly in Hyderabad from ₹409. Open and drawer TV benches assembled at home in 1 hr 30 mins to 2 hrs, drawers aligned. Book a carpenter.",
+        metaTitle: "TV Bench Assembly in Hyderabad | From ₹449",
+        metaDescription: "TV bench assembly in Hyderabad from ₹449. Open and drawer TV benches assembled at home in 1 hr 30 mins to 2 hrs, drawers aligned. Book a carpenter.",
         h1: "TV Bench Assembly in Hyderabad",
-        intro: "TV bench assembly in Hyderabad starts at ₹409 and takes about 1 hour 30 minutes. An open TV bench and a TV bench with two drawers are both priced at ₹409, while a bench with three drawers costs ₹659 and takes about 2 hours. A TV bench is the low, single-piece console that sits under a wall-mounted or table-top TV. It is common in rented flats in Madhapur, Kondapur and Manikonda, where tenants want storage without a full wall unit. Most benches come flat-packed from IKEA Hyderabad, Pepperfry, Wakefit, Amazon or Flipkart. Our carpenter builds the frame and shelves, fits the back panel, mounts the drawer runners and drawer boxes, and then adjusts each drawer front so the gaps are even. The top is checked with a level so the TV and soundbar sit straight, and the cable cut-out is positioned where your sockets are. Prices cover labour only. A ₹149 inspection fee is adjusted in your bill, the work has a 30-day guarantee, and bookings are available every day from 8 AM to 9:30 PM.",
+        intro: "TV bench assembly in Hyderabad starts at ₹449 and takes about 1 hour 30 minutes. An open TV bench and a TV bench with two drawers are both priced at ₹449 while a bench with three drawers costs ₹719 and takes about 2 hours. A TV bench is the low, single-piece console that sits under a wall-mounted or table-top TV. It is common in rented flats in Madhapur, Kondapur and Manikonda, where tenants want storage without a full wall unit. Most benches come flat-packed from IKEA Hyderabad, Pepperfry, Wakefit, Amazon or Flipkart. Our carpenter builds the frame and shelves, fits the back panel, mounts the drawer runners and drawer boxes, and then adjusts each drawer front so the gaps are even. The top is checked with a level so the TV and soundbar sit straight, and the cable cut-out is positioned where your sockets are. Prices cover labour only. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work has a 30-day guarantee, and bookings are available every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Frame, shelf and back panel assembly",
@@ -2623,7 +2623,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does TV bench assembly cost?",
-            answer: "TV bench assembly costs ₹409 for an open bench or a bench with two drawers, and ₹659 for a bench with three drawers. These prices cover labour only. A ₹149 inspection fee applies and is adjusted in the final bill after the assembly is completed."
+            answer: "TV bench assembly costs ₹449 for an open bench or a bench with two drawers, and ₹719 for a bench with three drawers. These prices cover labour only. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "What is the difference between a TV bench and a TV unit?",
@@ -2631,7 +2631,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "My TV bench drawers do not close evenly. Can you fix them?",
-            answer: "Yes. Uneven drawers are usually caused by runners that are fitted slightly off level. The carpenter realigns the runners and adjusts the drawer fronts so they close evenly. This adjustment is included when you book the ₹409 or ₹659 option for your bench."
+            answer: "Yes. Uneven drawers are usually caused by runners that are fitted slightly off level. The carpenter realigns the runners and adjusts the drawer fronts so they close evenly. This adjustment is included when you book the ₹449 or ₹719 option for your bench."
           }
         ],
         keywords: [
@@ -2646,9 +2646,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "hanging-screen-divider-assembly",
       name: "Hanging screen & room divider assembly",
-      price: "Starts at ₹589",
-      fixedRate: "₹589",
-      numericPrice: 589,
+      price: "Starts at ₹649",
+      fixedRate: "₹649",
+      numericPrice: 649,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       optionsCount: 1,
@@ -2670,17 +2670,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "screen-divider",
               name: "Hanging screen / room divider",
-              price: 589,
+              price: 649,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Room Divider Installation in Hyderabad | From ₹589",
-        metaDescription: "Room divider and hanging screen installation in Hyderabad from ₹589. Jali panels, folding screens and partitions fitted in about 1 hr. Book a carpenter.",
+        metaTitle: "Room Divider Installation in Hyderabad | From ₹649",
+        metaDescription: "Room divider and hanging screen installation in Hyderabad from ₹649. Jali panels, folding screens and partitions fitted in about 1 hr. Book a carpenter.",
         h1: "Hanging Screen & Room Divider Installation in Hyderabad",
-        intro: "Hanging screen and room divider assembly in Hyderabad costs ₹589 and takes about 1 hour. Use this service for folding screens, decorative MDF or wooden jali panels hung from the ceiling, and freestanding partition units that separate a dining area from the living room or create a pooja corner in an open-plan flat. These dividers are common in newer gated communities in Kokapet, Tellapur and Gopanpally, where living and dining areas are often one long space. Most screens are bought from Pepperfry, Urban Ladder, IKEA Hyderabad or Amazon. Our carpenter joins the panel hinges or frames, marks the ceiling or floor fixing points, drills and fits the hooks, track or base plates, hangs the panels and checks that each one is plumb and evenly spaced. For false ceilings, the fixing is made into the main slab or the supporting framework, not the gypsum board alone. Prices cover labour only; hooks or tracks not supplied with the screen are extra. A ₹149 inspection fee is adjusted in the bill, the work has a 30-day guarantee, and bookings are available daily from 8 AM to 9:30 PM.",
+        intro: "Hanging screen and room divider assembly in Hyderabad costs ₹649 and takes about 1 hour. Use this service for folding screens, decorative MDF or wooden jali panels hung from the ceiling, and freestanding partition units that separate a dining area from the living room or create a pooja corner in an open-plan flat. These dividers are common in newer gated communities in Kokapet, Tellapur and Gopanpally, where living and dining areas are often one long space. Most screens are bought from Pepperfry, Urban Ladder, IKEA Hyderabad or Amazon. Our carpenter joins the panel hinges or frames, marks the ceiling or floor fixing points, drills and fits the hooks, track or base plates, hangs the panels and checks that each one is plumb and evenly spaced. For false ceilings, the fixing is made into the main slab or the supporting framework, not the gypsum board alone. Prices cover labour only; hooks or tracks not supplied with the screen are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work has a 30-day guarantee, and bookings are available daily from 8 AM to 9:30 PM.",
         inclusions: [
           "Panel and hinge assembly",
           "Marking and drilling ceiling or floor fixing points",
@@ -2695,11 +2695,11 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does room divider installation cost in Hyderabad?",
-            answer: "Hanging screen and room divider assembly with installation costs ₹589 and takes about 1 hour. The price includes panel assembly, drilling the fixing points and hanging or positioning the screen. A ₹149 inspection fee applies and is adjusted in the final bill. Additional hardware costs extra."
+            answer: "Hanging screen and room divider assembly with installation costs ₹649 and takes about 1 hour. The price includes panel assembly, drilling the fixing points and hanging or positioning the screen. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. Additional hardware costs extra."
           },
           {
             question: "Can a hanging screen be fixed to a false ceiling?",
-            answer: "Yes, if the carpenter can reach the concrete slab or the metal framework above the gypsum board. Fixing a hanging screen only into gypsum is unsafe. The carpenter checks the ceiling first, so ask about it during your ₹589 booking before the hooks are marked."
+            answer: "Yes, if the carpenter can reach the concrete slab or the metal framework above the gypsum board. Fixing a hanging screen only into gypsum is unsafe. The carpenter checks the ceiling first, so ask about it during your ₹649 booking before the hooks are marked."
           },
           {
             question: "Will a jali divider damage my floor tiles?",
@@ -2718,9 +2718,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bookshelf-assembly",
       name: "Bookshelf / bookcase assembly",
-      price: "Starts at ₹219",
-      fixedRate: "₹219",
-      numericPrice: 219,
+      price: "Starts at ₹249",
+      fixedRate: "₹249",
+      numericPrice: 249,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       rating: 4.87,
@@ -2744,41 +2744,41 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "1-shelf",
               name: "Single shelf",
-              price: 219,
+              price: 249,
               duration: "30 mins"
             },
             {
               id: "3-shelves",
               name: "3 shelves",
-              price: 269,
+              price: 299,
               duration: "45 mins"
             },
             {
               id: "6-shelves",
               name: "6 shelves",
-              price: 359,
+              price: 399,
               duration: "1 hr"
             },
             {
               id: "9-shelves",
               name: "9 shelves",
-              price: 449,
+              price: 499,
               duration: "1 hr 30 mins"
             },
             {
               id: "12-shelves",
               name: "12 shelves",
-              price: 549,
+              price: 599,
               duration: "1 hr 45 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bookshelf Assembly in Hyderabad | From ₹219",
-        metaDescription: "Bookshelf and bookcase assembly in Hyderabad from ₹219. IKEA, Pepperfry and Amazon units, 1 to 12 shelves, 30-day guarantee. Book a carpenter today.",
+        metaTitle: "Bookshelf Assembly in Hyderabad | From ₹249",
+        metaDescription: "Bookshelf and bookcase assembly in Hyderabad from ₹249. IKEA, Pepperfry and Amazon units, 1 to 12 shelves, 30-day guarantee. Book a carpenter today.",
         h1: "Bookshelf & Bookcase Assembly in Hyderabad",
-        intro: "Bookshelf assembly in Hyderabad starts at ₹219 for a single-shelf unit and takes about 30 minutes. Larger open bookcases are priced by shelf count: 3 shelves at ₹269 (45 mins), 6 shelves at ₹359 (1 hr), 9 shelves at ₹449 (1 hr 30 mins) and 12 shelves at ₹549 (1 hr 45 mins). Our carpenter unpacks the carton, sorts the cam locks, dowels and shelf pins, joins the side panels, slides in the back board and checks the frame is square before the shelves go in. Tall units are levelled so books do not lean or slide. We regularly assemble IKEA BILLY and cube-style shelves picked up from IKEA Hyderabad in HITEC City, as well as Pepperfry, Urban Ladder, Wakefit and Amazon flat-pack bookcases delivered to flats in Kondapur, Manikonda and Kukatpally. Prices cover labour only; wall anchoring of tall units is quoted separately if you want it. A ₹149 inspection fee is adjusted in the final bill, and the work carries our 30-day guarantee. Slots run every day from 8 AM to 9:30 PM.",
+        intro: "Bookshelf assembly in Hyderabad starts at ₹249 for a single-shelf unit and takes about 30 minutes. Larger open bookcases are priced by shelf count: 3 shelves at ₹299 (45 mins), 6 shelves at ₹399 (1 hr), 9 shelves at ₹499 (1 hr 30 mins) and 12 shelves at ₹599 (1 hr 45 mins). Our carpenter unpacks the carton, sorts the cam locks, dowels and shelf pins, joins the side panels, slides in the back board and checks the frame is square before the shelves go in. Tall units are levelled so books do not lean or slide. We regularly assemble IKEA BILLY and cube-style shelves picked up from IKEA Hyderabad in HITEC City, as well as Pepperfry, Urban Ladder, Wakefit and Amazon flat-pack bookcases delivered to flats in Kondapur, Manikonda and Kukatpally. Prices cover labour only; wall anchoring of tall units is quoted separately if you want it. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work carries our 30-day guarantee. Slots run every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and sorting of all panels and hardware",
           "Full assembly of side panels, back board and shelves",
@@ -2793,7 +2793,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does bookshelf assembly cost in Hyderabad?",
-            answer: "Bookshelf assembly costs ₹219 for a single shelf, ₹269 for 3 shelves, ₹359 for 6 shelves, ₹449 for 9 shelves and ₹549 for 12 shelves. These are labour charges; any extra hardware you ask for is billed at cost, and the ₹149 inspection fee is adjusted in the final bill."
+            answer: "Bookshelf assembly costs ₹249 for a single shelf, ₹299 for 3 shelves, ₹399 for 6 shelves, ₹499 for 9 shelves and ₹599 for 12 shelves. These are labour charges; any extra hardware you ask for is billed at cost, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble a 6-shelf bookcase?",
@@ -2821,9 +2821,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bookcase-with-door-assembly",
       name: "Bookcase with door assembly",
-      price: "Starts at ₹449",
-      fixedRate: "₹449",
-      numericPrice: 449,
+      price: "Starts at ₹499",
+      fixedRate: "₹499",
+      numericPrice: 499,
       timeEstimate: "1 hr 30 mins",
       warranty: "30 Days",
       optionsCount: 5,
@@ -2845,41 +2845,41 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "6-shelves-glass-door",
               name: "6 shelves with glass door",
-              price: 449,
+              price: 499,
               duration: "1 hr 30 mins"
             },
             {
               id: "2-shelves-single-door",
               name: "2 shelves with single door",
-              price: 469,
+              price: 519,
               duration: "45 mins"
             },
             {
               id: "4-shelves-double-door",
               name: "4 shelves with double door",
-              price: 679,
+              price: 749,
               duration: "2 hrs"
             },
             {
               id: "12-shelves-glass-door",
               name: "12 shelves with glass door",
-              price: 699,
+              price: 769,
               duration: "2 hrs"
             },
             {
               id: "24-shelves-glass-door",
               name: "24 shelves with glass door",
-              price: 1099,
+              price: 1199,
               duration: "4 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bookcase With Door Assembly Hyderabad | From ₹449",
-        metaDescription: "Glass and wooden door bookcase assembly in Hyderabad from ₹449. Hinges aligned, glass seated, unit levelled. 30-day guarantee. Book your slot now.",
+        metaTitle: "Bookcase With Door Assembly Hyderabad | From ₹499",
+        metaDescription: "Glass and wooden door bookcase assembly in Hyderabad from ₹499. Hinges aligned, glass seated, unit levelled. 30-day guarantee. Book your slot now.",
         h1: "Bookcase With Door Assembly in Hyderabad",
-        intro: "Bookcase-with-door assembly in Hyderabad starts at ₹449 for a 6-shelf glass-door unit, which typically takes 1 hour 30 minutes. Other sizes are a 2-shelf single-door bookcase at ₹469 (45 mins), a 4-shelf double-door unit at ₹679 (2 hrs), a 12-shelf glass-door unit at ₹699 (2 hrs) and a large 24-shelf glass-door library unit at ₹1,099 (4 hrs). Door bookcases take more care than open shelves: hinges must be set so doors close flush, magnetic catches line up and glass panels sit in their grooves without stress. Our carpenter unpacks and checks every glass sheet before starting, builds the carcass, hangs the doors and tunes each hinge for even gaps. We handle units from Pepperfry, Urban Ladder, Godrej Interio and IKEA Hyderabad, including heavy cartons carried up by stairs in older Ameerpet or Secunderabad buildings. Charges are for labour only; missing fittings are billed at cost. The ₹149 inspection fee is adjusted in your bill, the job carries a 30-day guarantee and bookings are open 8 AM to 9:30 PM daily.",
+        intro: "Bookcase-with-door assembly in Hyderabad starts at ₹499 for a 6-shelf glass-door unit, which typically takes 1 hour 30 minutes. Other sizes are a 2-shelf single-door bookcase at ₹519 (45 mins), a 4-shelf double-door unit at ₹749 (2 hrs), a 12-shelf glass-door unit at ₹769 (2 hrs) and a large 24-shelf glass-door library unit at ₹1,199 (4 hrs). Door bookcases take more care than open shelves: hinges must be set so doors close flush, magnetic catches line up and glass panels sit in their grooves without stress. Our carpenter unpacks and checks every glass sheet before starting, builds the carcass, hangs the doors and tunes each hinge for even gaps. We handle units from Pepperfry, Urban Ladder, Godrej Interio and IKEA Hyderabad, including heavy cartons carried up by stairs in older Ameerpet or Secunderabad buildings. Charges are for labour only; missing fittings are billed at cost. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job carries a 30-day guarantee and bookings are open 8 AM to 9:30 PM daily.",
         inclusions: [
           "Unpacking with a check of glass panels before assembly",
           "Carcass assembly, shelf placement and back panel fitting",
@@ -2894,7 +2894,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does glass door bookcase assembly cost?",
-            answer: "A 6-shelf glass-door bookcase costs ₹449, a 12-shelf unit ₹699 and a 24-shelf library unit ₹1,099. Wooden-door versions are ₹469 for 2 shelves with a single door and ₹679 for 4 shelves with double doors. All prices are labour only, with the ₹149 inspection fee adjusted."
+            answer: "A 6-shelf glass-door bookcase costs ₹499 a 12-shelf unit ₹769 and a 24-shelf library unit ₹1,199. Wooden-door versions are ₹519 for 2 shelves with a single door and ₹749 for 4 shelves with double doors. All prices are labour only, with a ₹149 visiting charge on jobs under ₹500 (adjusted in the bill for ₹500+)."
           },
           {
             question: "What happens if a glass panel arrives broken?",
@@ -2921,9 +2921,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "shelving-unit-assembly",
       name: "Shelving unit assembly",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 3,
@@ -2945,29 +2945,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "basic-unit",
               name: "Basic shelving unit",
-              price: 179,
+              price: 199,
               duration: "30 mins"
             },
             {
               id: "up-to-4-shelves",
               name: "Up to 4 shelves",
-              price: 269,
+              price: 299,
               duration: "1 hr"
             },
             {
               id: "up-to-16-shelves",
               name: "Up to 16 shelves",
-              price: 639,
+              price: 699,
               duration: "3 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Shelving Unit Assembly in Hyderabad | From ₹179",
-        metaDescription: "Shelving unit assembly in Hyderabad from ₹179. Metal, wooden and modular racks up to 16 shelves, levelled and wobble-free. Book a carpenter today.",
+        metaTitle: "Shelving Unit Assembly in Hyderabad | From ₹199",
+        metaDescription: "Shelving unit assembly in Hyderabad from ₹199. Metal, wooden and modular racks up to 16 shelves, levelled and wobble-free. Book a carpenter today.",
         h1: "Shelving Unit Assembly in Hyderabad",
-        intro: "Shelving unit assembly in Hyderabad starts at ₹179 for a basic rack and takes about 30 minutes. A unit with up to 4 shelves costs ₹269 and takes about an hour, while large units with up to 16 shelves cost ₹639 and take around 3 hours. This covers storage racks for kitchens, utility areas, balconies, storerooms and home offices, whether metal slotted-angle frames, wooden open units or modular plastic shelving bought on Amazon, Flipkart or from IKEA Hyderabad. Our carpenter unpacks the kit, sorts bolts and clips, builds the frame, sets each shelf at the height you want and checks the rack does not rock on uneven tiles. For long multi-bay units in garages or society storerooms in Gachibowli and Miyapur, we join bays carefully so the load spreads evenly. Prices are for labour; extra brackets or wall anchors are charged only if you ask for them. The ₹149 inspection fee is adjusted in your bill, and the work comes with a 30-day guarantee. Book any day between 8 AM and 9:30 PM.",
+        intro: "Shelving unit assembly in Hyderabad starts at ₹199 for a basic rack and takes about 30 minutes. A unit with up to 4 shelves costs ₹299 and takes about an hour, while large units with up to 16 shelves cost ₹699 and take around 3 hours. This covers storage racks for kitchens, utility areas, balconies, storerooms and home offices, whether metal slotted-angle frames, wooden open units or modular plastic shelving bought on Amazon, Flipkart or from IKEA Hyderabad. Our carpenter unpacks the kit, sorts bolts and clips, builds the frame, sets each shelf at the height you want and checks the rack does not rock on uneven tiles. For long multi-bay units in garages or society storerooms in Gachibowli and Miyapur, we join bays carefully so the load spreads evenly. Prices are for labour; extra brackets or wall anchors are charged only if you ask for them. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work comes with a 30-day guarantee. Book any day between 8 AM and 9:30 PM.",
         inclusions: [
           "Unpacking and sorting of frames, shelves and fasteners",
           "Frame assembly and shelf fitting at your chosen heights",
@@ -2982,7 +2982,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does shelving unit assembly cost?",
-            answer: "A basic shelving unit costs ₹179 to assemble, a unit with up to 4 shelves costs ₹269 and a large unit with up to 16 shelves costs ₹639. These are labour charges. The ₹149 inspection fee is adjusted in the final bill, and extra hardware is billed only if used."
+            answer: "A basic shelving unit costs ₹199 to assemble, a unit with up to 4 shelves costs ₹299 and a large unit with up to 16 shelves costs ₹699. These are labour charges. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and extra hardware is billed only if used."
           },
           {
             question: "Do you assemble metal slotted-angle racks?",
@@ -3005,9 +3005,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "cabinet-assembly",
       name: "Cabinet assembly",
-      price: "Starts at ₹449",
-      fixedRate: "₹449",
-      numericPrice: 449,
+      price: "Starts at ₹499",
+      fixedRate: "₹499",
+      numericPrice: 499,
       timeEstimate: "1 hr 20 mins",
       warranty: "30 Days",
       optionsCount: 4,
@@ -3029,35 +3029,35 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "1-door",
               name: "1 door cabinet",
-              price: 449,
+              price: 499,
               duration: "1 hr 20 mins"
             },
             {
               id: "2-doors",
               name: "2 door cabinet",
-              price: 499,
+              price: 549,
               duration: "1 hr 30 mins"
             },
             {
               id: "glass-door",
               name: "Glass door cabinet",
-              price: 499,
+              price: 549,
               duration: "2 hrs"
             },
             {
               id: "3-doors",
               name: "3 door cabinet",
-              price: 549,
+              price: 599,
               duration: "1 hr 40 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Cabinet Assembly in Hyderabad | From ₹449",
-        metaDescription: "Cabinet assembly in Hyderabad from ₹449. 1, 2 and 3 door storage cabinets and glass display units assembled and aligned. Book a carpenter now.",
+        metaTitle: "Cabinet Assembly in Hyderabad | From ₹499",
+        metaDescription: "Cabinet assembly in Hyderabad from ₹499. 1, 2 and 3 door storage cabinets and glass display units assembled and aligned. Book a carpenter now.",
         h1: "Cabinet Assembly in Hyderabad",
-        intro: "Cabinet assembly in Hyderabad starts at ₹449 for a single-door storage cabinet and takes about 1 hour 20 minutes. A 2-door cabinet costs ₹499 (1 hr 30 mins), a 3-door cabinet costs ₹549 (1 hr 40 mins) and a glass-door display cabinet costs ₹499, taking about 2 hours because glass needs careful handling. This service covers freestanding storage, linen, utility and crockery cabinets from Pepperfry, Urban Ladder, Godrej Interio, Nilkamal and IKEA Hyderabad, as well as Amazon and Flipkart flat-pack orders. Our carpenter lays out every panel, joins the carcass with cam locks and dowels, fixes the back board, hangs the doors and adjusts each hinge until the gaps are even. Shelves, handles and knobs are fitted before the cabinet is levelled in place. Wall-mounted kitchen or bathroom cabinets are handled under their own services. Prices cover labour only, the ₹149 inspection fee is adjusted in the final bill and you get a 30-day guarantee on the work. We take bookings from 8 AM to 9:30 PM, Monday to Sunday.",
+        intro: "Cabinet assembly in Hyderabad starts at ₹499 for a single-door storage cabinet and takes about 1 hour 20 minutes. A 2-door cabinet costs ₹549 (1 hr 30 mins), a 3-door cabinet costs ₹599 (1 hr 40 mins) and a glass-door display cabinet costs ₹549 taking about 2 hours because glass needs careful handling. This service covers freestanding storage, linen, utility and crockery cabinets from Pepperfry, Urban Ladder, Godrej Interio, Nilkamal and IKEA Hyderabad, as well as Amazon and Flipkart flat-pack orders. Our carpenter lays out every panel, joins the carcass with cam locks and dowels, fixes the back board, hangs the doors and adjusts each hinge until the gaps are even. Shelves, handles and knobs are fitted before the cabinet is levelled in place. Wall-mounted kitchen or bathroom cabinets are handled under their own services. Prices cover labour only, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more and you get a 30-day guarantee on the work. We take bookings from 8 AM to 9:30 PM, Monday to Sunday.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Carcass, back panel and shelf assembly",
@@ -3072,7 +3072,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does cabinet assembly cost in Hyderabad?",
-            answer: "Cabinet assembly costs ₹449 for a 1-door cabinet, ₹499 for a 2-door cabinet, ₹549 for a 3-door cabinet and ₹499 for a glass-door display cabinet. These are labour charges, and the ₹149 inspection fee is adjusted in the final bill when the job is done."
+            answer: "Cabinet assembly costs ₹499 for a 1-door cabinet, ₹549 for a 2-door cabinet, ₹599 for a 3-door cabinet and ₹549 for a glass-door display cabinet. These are labour charges, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Is a glass-door cabinet harder to assemble?",
@@ -3095,9 +3095,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "shoe-rack-assembly",
       name: "Shoe rack assembly",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -3119,23 +3119,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "regular",
               name: "Regular shoe rack",
-              price: 179,
+              price: 199,
               duration: "30 mins"
             },
             {
               id: "tilt-out",
               name: "Tilt-out shoe rack",
-              price: 319,
+              price: 349,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Shoe Rack Assembly in Hyderabad | From ₹179",
-        metaDescription: "Shoe rack assembly in Hyderabad from ₹179. Regular and tilt-out shoe racks from IKEA, Amazon and Pepperfry assembled and levelled. Book a slot now.",
+        metaTitle: "Shoe Rack Assembly in Hyderabad | From ₹199",
+        metaDescription: "Shoe rack assembly in Hyderabad from ₹199. Regular and tilt-out shoe racks from IKEA, Amazon and Pepperfry assembled and levelled. Book a slot now.",
         h1: "Shoe Rack Assembly in Hyderabad",
-        intro: "Shoe rack assembly in Hyderabad starts at ₹179 for a regular open shoe rack and takes about 30 minutes. A tilt-out shoe rack, the slim kind with flip-down compartments, costs ₹319 and takes around an hour because the pivot fittings and flaps need careful adjustment. Shoe racks are one of the most common flat-pack orders delivered to apartments in Hyderabad, whether from Amazon, Flipkart, Pepperfry, Wakefit or IKEA Hyderabad, and the narrow entrance passages in many gated-community flats leave little room for error. Our carpenter unpacks the rack, sorts the hardware, assembles the frame and shelves, sets tilt-out flaps so they open evenly and stay closed, and levels the unit so it does not rock on the floor. If you want a tall or slim tilt-out rack fixed to the wall for stability, mention it while booking. Pricing is for labour only. The ₹149 inspection fee is adjusted in your bill, the work is covered by our 30-day guarantee and we visit between 8 AM and 9:30 PM daily.",
+        intro: "Shoe rack assembly in Hyderabad starts at ₹199 for a regular open shoe rack and takes about 30 minutes. A tilt-out shoe rack, the slim kind with flip-down compartments, costs ₹349 and takes around an hour because the pivot fittings and flaps need careful adjustment. Shoe racks are one of the most common flat-pack orders delivered to apartments in Hyderabad, whether from Amazon, Flipkart, Pepperfry, Wakefit or IKEA Hyderabad, and the narrow entrance passages in many gated-community flats leave little room for error. Our carpenter unpacks the rack, sorts the hardware, assembles the frame and shelves, sets tilt-out flaps so they open evenly and stay closed, and levels the unit so it does not rock on the floor. If you want a tall or slim tilt-out rack fixed to the wall for stability, mention it while booking. Pricing is for labour only. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work is covered by our 30-day guarantee and we visit between 8 AM and 9:30 PM daily.",
         inclusions: [
           "Unpacking and sorting of all parts",
           "Frame and shelf assembly",
@@ -3150,7 +3150,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does shoe rack assembly cost?",
-            answer: "A regular shoe rack costs ₹179 to assemble and a tilt-out shoe rack costs ₹319. Both prices are for labour only. If any extra hardware is needed it is billed separately, and the ₹149 inspection fee is adjusted in your final bill once the work is complete."
+            answer: "A regular shoe rack costs ₹199 to assemble and a tilt-out shoe rack costs ₹349. Both prices are for labour only. If any extra hardware is needed it is billed separately, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why does my tilt-out shoe rack flap not close?",
@@ -3173,9 +3173,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "shoe-cabinet-assembly",
       name: "Shoe cabinet assembly",
-      price: "Starts at ₹269",
-      fixedRate: "₹269",
-      numericPrice: 269,
+      price: "Starts at ₹299",
+      fixedRate: "₹299",
+      numericPrice: 299,
       timeEstimate: "45 mins",
       warranty: "30 Days",
       optionsCount: 4,
@@ -3197,35 +3197,35 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "2-compartments",
               name: "2 compartments",
-              price: 269,
+              price: 299,
               duration: "45 mins"
             },
             {
               id: "3-compartments",
               name: "3 compartments",
-              price: 319,
+              price: 349,
               duration: "1 hr"
             },
             {
               id: "4-compartments",
               name: "4 compartments",
-              price: 409,
+              price: 449,
               duration: "1 hr 15 mins"
             },
             {
               id: "4-plus-compartments",
               name: "More than 4 compartments",
-              price: 499,
+              price: 549,
               duration: "1 hr 20 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Shoe Cabinet Assembly in Hyderabad | From ₹269",
-        metaDescription: "Shoe cabinet assembly in Hyderabad from ₹269. 2 to 4+ compartment cabinets with doors and drawers aligned, levelled and checked. Book a carpenter.",
+        metaTitle: "Shoe Cabinet Assembly in Hyderabad | From ₹299",
+        metaDescription: "Shoe cabinet assembly in Hyderabad from ₹299. 2 to 4+ compartment cabinets with doors and drawers aligned, levelled and checked. Book a carpenter.",
         h1: "Shoe Cabinet Assembly in Hyderabad",
-        intro: "Shoe cabinet assembly in Hyderabad starts at ₹269 for a 2-compartment cabinet and takes about 45 minutes. A 3-compartment cabinet costs ₹319 (1 hr), a 4-compartment cabinet ₹409 (1 hr 15 mins) and a cabinet with more than 4 compartments ₹499 (1 hr 20 mins). Closed shoe cabinets keep entryways tidy in compact flats across Kukatpally, Nizampet and Kondapur, and many double as a seat or a key-and-mail stand. Our carpenter unpacks the cabinet, checks panels for transit damage, builds the carcass, fits shelves and drawers, hangs the doors and adjusts hinges and runners so everything closes evenly. The finished unit is levelled so doors do not swing open on their own. We assemble cabinets from Pepperfry, Urban Ladder, Wakefit, IKEA Hyderabad and Amazon or Flipkart sellers, and our team handles carrying the carton within your flat. The price covers labour only; wall fixing is optional and quoted separately. The ₹149 inspection fee is adjusted in your bill, and the job has a 30-day guarantee. Book between 8 AM and 9:30 PM.",
+        intro: "Shoe cabinet assembly in Hyderabad starts at ₹299 for a 2-compartment cabinet and takes about 45 minutes. A 3-compartment cabinet costs ₹349 (1 hr), a 4-compartment cabinet ₹449 (1 hr 15 mins) and a cabinet with more than 4 compartments ₹549 (1 hr 20 mins). Closed shoe cabinets keep entryways tidy in compact flats across Kukatpally, Nizampet and Kondapur, and many double as a seat or a key-and-mail stand. Our carpenter unpacks the cabinet, checks panels for transit damage, builds the carcass, fits shelves and drawers, hangs the doors and adjusts hinges and runners so everything closes evenly. The finished unit is levelled so doors do not swing open on their own. We assemble cabinets from Pepperfry, Urban Ladder, Wakefit, IKEA Hyderabad and Amazon or Flipkart sellers, and our team handles carrying the carton within your flat. The price covers labour only; wall fixing is optional and quoted separately. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the job has a 30-day guarantee. Book between 8 AM and 9:30 PM.",
         inclusions: [
           "Unpacking and panel damage check",
           "Carcass, shelf and drawer assembly",
@@ -3240,7 +3240,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does shoe cabinet assembly cost?",
-            answer: "Shoe cabinet assembly costs ₹269 for 2 compartments, ₹319 for 3, ₹409 for 4 and ₹499 for more than 4 compartments. Prices cover labour; hardware is extra only if needed. The ₹149 inspection fee is adjusted in your final bill after the cabinet is assembled."
+            answer: "Shoe cabinet assembly costs ₹299 for 2 compartments, ₹349 for 3, ₹449 for 4 and ₹549 for more than 4 compartments. Prices cover labour; hardware is extra only if needed. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does a 4-compartment shoe cabinet take?",
@@ -3263,9 +3263,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "dresser-assembly",
       name: "Dresser / dressing table assembly",
-      price: "Starts at ₹449",
-      fixedRate: "₹449",
-      numericPrice: 449,
+      price: "Starts at ₹499",
+      fixedRate: "₹499",
+      numericPrice: 499,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       optionsCount: 2,
@@ -3287,23 +3287,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "up-to-4-drawers",
               name: "Up to 4 drawers",
-              price: 449,
+              price: 499,
               duration: "1 hr"
             },
             {
               id: "more-than-4-drawers",
               name: "More than 4 drawers",
-              price: 729,
+              price: 799,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Dresser & Dressing Table Assembly Hyderabad | From ₹449",
-        metaDescription: "Dresser and dressing table assembly in Hyderabad from ₹449. Drawers aligned, mirror fitted, unit levelled. 30-day guarantee. Book a carpenter now.",
+        metaTitle: "Dresser & Dressing Table Assembly Hyderabad | From ₹499",
+        metaDescription: "Dresser and dressing table assembly in Hyderabad from ₹499. Drawers aligned, mirror fitted, unit levelled. 30-day guarantee. Book a carpenter now.",
         h1: "Dresser & Dressing Table Assembly in Hyderabad",
-        intro: "Dresser and dressing table assembly in Hyderabad starts at ₹449 for a unit with up to 4 drawers and takes about an hour. Larger chests and dressers with more than 4 drawers cost ₹729 and take around 2 hours, since every drawer box and runner pair must be built and aligned. Our carpenter unpacks the carton, assembles the carcass, builds each drawer, fits the metal or wooden runners and adjusts them so drawer fronts line up with even gaps. For dressing tables, the mirror frame is attached firmly to the top or back panel and checked for any wobble. We assemble dressers from IKEA Hyderabad, including chest-of-drawers models, plus Pepperfry, Urban Ladder, Wakefit, HomeTown and Amazon flat-pack sets for bedrooms in Jubilee Hills, Tellapur and Manikonda. Prices are for labour only; anti-tip wall straps for tall chests can be fitted on request at extra cost. The ₹149 inspection fee is adjusted in your final bill and the work carries our 30-day guarantee. Bookings open 8 AM to 9:30 PM daily.",
+        intro: "Dresser and dressing table assembly in Hyderabad starts at ₹499 for a unit with up to 4 drawers and takes about an hour. Larger chests and dressers with more than 4 drawers cost ₹799 and take around 2 hours, since every drawer box and runner pair must be built and aligned. Our carpenter unpacks the carton, assembles the carcass, builds each drawer, fits the metal or wooden runners and adjusts them so drawer fronts line up with even gaps. For dressing tables, the mirror frame is attached firmly to the top or back panel and checked for any wobble. We assemble dressers from IKEA Hyderabad, including chest-of-drawers models, plus Pepperfry, Urban Ladder, Wakefit, HomeTown and Amazon flat-pack sets for bedrooms in Jubilee Hills, Tellapur and Manikonda. Prices are for labour only; anti-tip wall straps for tall chests can be fitted on request at extra cost. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more and the work carries our 30-day guarantee. Bookings open 8 AM to 9:30 PM daily.",
         inclusions: [
           "Unpacking and sorting of runners and fittings",
           "Carcass and drawer box assembly",
@@ -3319,7 +3319,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does dresser assembly cost in Hyderabad?",
-            answer: "Dresser assembly costs ₹449 for a unit with up to 4 drawers and ₹729 for one with more than 4 drawers. These are labour charges covering full assembly and drawer alignment. The ₹149 inspection fee is adjusted in the bill, and extra hardware is charged only if used."
+            answer: "Dresser assembly costs ₹499 for a unit with up to 4 drawers and ₹799 for one with more than 4 drawers. These are labour charges covering full assembly and drawer alignment. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and extra hardware is charged only if used."
           },
           {
             question: "Do you assemble IKEA chests of drawers?",
@@ -3342,9 +3342,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "magazine-rack-assembly",
       name: "Magazine & newspaper rack assembly",
-      price: "Starts at ₹269",
-      fixedRate: "₹269",
-      numericPrice: 269,
+      price: "Starts at ₹299",
+      fixedRate: "₹299",
+      numericPrice: 299,
       timeEstimate: "45 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -3366,17 +3366,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "magazine-rack",
               name: "Magazine / newspaper rack",
-              price: 269,
+              price: 299,
               duration: "45 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Magazine Rack Assembly in Hyderabad | From ₹269",
-        metaDescription: "Magazine and newspaper rack assembly in Hyderabad from ₹269. Wooden and metal racks assembled, tightened and levelled at home. Book a carpenter now.",
+        metaTitle: "Magazine Rack Assembly in Hyderabad | From ₹299",
+        metaDescription: "Magazine and newspaper rack assembly in Hyderabad from ₹299. Wooden and metal racks assembled, tightened and levelled at home. Book a carpenter now.",
         h1: "Magazine & Newspaper Rack Assembly in Hyderabad",
-        intro: "Magazine and newspaper rack assembly in Hyderabad costs ₹269 and usually takes about 45 minutes. It covers floor-standing racks for living rooms, study corners and office receptions, made from engineered wood, metal or cane-style frames. Small as they are, these racks often arrive with many tiny screws and slotted dividers, and a rack assembled slightly out of square will lean or wobble once it is loaded with papers. Our carpenter unpacks the kit, sorts the fittings, assembles the sides, dividers and base, tightens every joint and checks the rack stands level on your floor. We assemble racks bought from Pepperfry, Urban Ladder, IKEA Hyderabad, Amazon and Flipkart, and can combine this with other small items in the same visit, such as a side table or shoe rack, to save you a second slot. The price is for labour only; wall-mounted magazine holders that need drilling are quoted separately. A ₹149 inspection fee is adjusted in your bill, the work has a 30-day guarantee and visits run 8 AM to 9:30 PM every day.",
+        intro: "Magazine and newspaper rack assembly in Hyderabad costs ₹299 and usually takes about 45 minutes. It covers floor-standing racks for living rooms, study corners and office receptions, made from engineered wood, metal or cane-style frames. Small as they are, these racks often arrive with many tiny screws and slotted dividers, and a rack assembled slightly out of square will lean or wobble once it is loaded with papers. Our carpenter unpacks the kit, sorts the fittings, assembles the sides, dividers and base, tightens every joint and checks the rack stands level on your floor. We assemble racks bought from Pepperfry, Urban Ladder, IKEA Hyderabad, Amazon and Flipkart, and can combine this with other small items in the same visit, such as a side table or shoe rack, to save you a second slot. The price is for labour only; wall-mounted magazine holders that need drilling are quoted separately. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work has a 30-day guarantee and visits run 8 AM to 9:30 PM every day.",
         inclusions: [
           "Unpacking and sorting of screws and dividers",
           "Assembly of frame, dividers and base",
@@ -3391,7 +3391,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does magazine rack assembly cost?",
-            answer: "Magazine and newspaper rack assembly costs ₹269, which covers labour for a standard floor-standing rack. Any extra hardware is billed only if required. The ₹149 inspection fee is adjusted in your final bill, so you do not pay it on top once the work is done."
+            answer: "Magazine and newspaper rack assembly costs ₹299 which covers labour for a standard floor-standing rack. Any extra hardware is billed only if required. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can I add other small furniture in the same visit?",
@@ -3413,9 +3413,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "wash-basin-cabinet-assembly",
       name: "Wash basin cabinet assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "45 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -3437,23 +3437,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "with-2-drawers",
               name: "With 2 drawers",
-              price: 409,
+              price: 449,
               duration: "45 mins"
             },
             {
               id: "with-shelf",
               name: "With shelf",
-              price: 469,
+              price: 519,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Wash Basin Cabinet Installation Hyderabad | From ₹409",
-        metaDescription: "Wash basin cabinet assembly and installation in Hyderabad from ₹409. Vanity units with drawers or shelf, wall-mounted and levelled. Book now.",
+        metaTitle: "Wash Basin Cabinet Installation Hyderabad | From ₹449",
+        metaDescription: "Wash basin cabinet assembly and installation in Hyderabad from ₹449. Vanity units with drawers or shelf, wall-mounted and levelled. Book now.",
         h1: "Wash Basin Cabinet Assembly & Installation in Hyderabad",
-        intro: "Wash basin cabinet assembly and installation in Hyderabad starts at ₹409 for a vanity unit with 2 drawers and takes about 45 minutes. A vanity cabinet with a shelf costs ₹469 and takes around an hour. The service covers assembling the cabinet, marking and drilling the wall, fixing the unit with suitable anchors and levelling it so the basin top sits flat. Our carpenter also checks that the back cut-outs line up with your waste pipe and inlet points, since misaligned holes are the most common problem with online vanity units. We install PVC, WPC and engineered-wood cabinets from Amazon, Flipkart, IKEA Hyderabad and local bath-fittings stores in bathrooms across Gachibowli, Bachupally and Secunderabad. Tap, trap and waste connections are plumbing work and are not part of this service, so plan a plumber if the basin needs reconnecting. Prices cover labour; screws and anchors for standard walls are brought along. The ₹149 inspection fee is adjusted in the bill, the job carries a 30-day guarantee and we work 8 AM to 9:30 PM, Monday to Sunday.",
+        intro: "Wash basin cabinet assembly and installation in Hyderabad starts at ₹449 for a vanity unit with 2 drawers and takes about 45 minutes. A vanity cabinet with a shelf costs ₹519 and takes around an hour. The service covers assembling the cabinet, marking and drilling the wall, fixing the unit with suitable anchors and levelling it so the basin top sits flat. Our carpenter also checks that the back cut-outs line up with your waste pipe and inlet points, since misaligned holes are the most common problem with online vanity units. We install PVC, WPC and engineered-wood cabinets from Amazon, Flipkart, IKEA Hyderabad and local bath-fittings stores in bathrooms across Gachibowli, Bachupally and Secunderabad. Tap, trap and waste connections are plumbing work and are not part of this service, so plan a plumber if the basin needs reconnecting. Prices cover labour; screws and anchors for standard walls are brought along. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job carries a 30-day guarantee and we work 8 AM to 9:30 PM, Monday to Sunday.",
         inclusions: [
           "Unpacking and assembly of the vanity cabinet",
           "Wall marking, drilling and mounting",
@@ -3469,7 +3469,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does wash basin cabinet installation cost?",
-            answer: "A wash basin cabinet with 2 drawers costs ₹409 to assemble and install, and one with a shelf costs ₹469. Both prices include wall mounting and levelling. The ₹149 inspection fee is adjusted in your final bill, and plumbing connections are not included."
+            answer: "A wash basin cabinet with 2 drawers costs ₹449 to assemble and install, and one with a shelf costs ₹519. Both prices include wall mounting and levelling. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and plumbing connections are not included."
           },
           {
             question: "Will you connect the tap and waste pipe?",
@@ -3492,9 +3492,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "mirror-cabinet-assembly",
       name: "Mirror cabinet assembly & installation",
-      price: "Starts at ₹449",
-      fixedRate: "₹449",
-      numericPrice: 449,
+      price: "Starts at ₹499",
+      fixedRate: "₹499",
+      numericPrice: 499,
       timeEstimate: "1 hr 30 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -3516,23 +3516,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "1-door",
               name: "1 door mirror cabinet",
-              price: 449,
+              price: 499,
               duration: "1 hr 30 mins"
             },
             {
               id: "2-doors",
               name: "2 door mirror cabinet",
-              price: 639,
+              price: 699,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Mirror Cabinet Installation in Hyderabad | From ₹449",
-        metaDescription: "Mirror cabinet assembly and installation in Hyderabad from ₹449. 1 and 2 door bathroom cabinets wall-mounted, levelled and aligned. Book today.",
+        metaTitle: "Mirror Cabinet Installation in Hyderabad | From ₹499",
+        metaDescription: "Mirror cabinet assembly and installation in Hyderabad from ₹499. 1 and 2 door bathroom cabinets wall-mounted, levelled and aligned. Book today.",
         h1: "Mirror Cabinet Assembly & Installation in Hyderabad",
-        intro: "Mirror cabinet assembly and installation in Hyderabad starts at ₹449 for a single-door unit and takes about 1 hour 30 minutes. A double-door mirror cabinet costs ₹639 and takes around 2 hours. The price includes assembling the cabinet, drilling the wall, fixing it with anchors suited to tile or plaster, levelling it above the basin and aligning the mirror doors so they close evenly. Bathroom walls in Hyderabad flats are usually tiled with concealed plumbing behind, so our carpenter marks the position carefully, drills tiles at low speed to prevent cracks and keeps well clear of visible pipe lines. We fit mirror cabinets from Amazon, Flipkart, IKEA Hyderabad and bath-fittings dealers, including units with internal shelves and soft-close hinges. If your cabinet has built-in lights, the carpenter mounts it but wiring is left to an electrician. Prices cover labour; standard screws and anchors come with the carpenter. The ₹149 inspection fee is adjusted in the final bill, the work carries a 30-day guarantee and visits are available 8 AM to 9:30 PM daily.",
+        intro: "Mirror cabinet assembly and installation in Hyderabad starts at ₹499 for a single-door unit and takes about 1 hour 30 minutes. A double-door mirror cabinet costs ₹699 and takes around 2 hours. The price includes assembling the cabinet, drilling the wall, fixing it with anchors suited to tile or plaster, levelling it above the basin and aligning the mirror doors so they close evenly. Bathroom walls in Hyderabad flats are usually tiled with concealed plumbing behind, so our carpenter marks the position carefully, drills tiles at low speed to prevent cracks and keeps well clear of visible pipe lines. We fit mirror cabinets from Amazon, Flipkart, IKEA Hyderabad and bath-fittings dealers, including units with internal shelves and soft-close hinges. If your cabinet has built-in lights, the carpenter mounts it but wiring is left to an electrician. Prices cover labour; standard screws and anchors come with the carpenter. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee and visits are available 8 AM to 9:30 PM daily.",
         inclusions: [
           "Unpacking and assembly of the mirror cabinet",
           "Wall marking, tile-safe drilling and anchoring",
@@ -3548,7 +3548,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of mirror cabinet installation?",
-            answer: "A single-door mirror cabinet costs ₹449 to assemble and install, and a double-door mirror cabinet costs ₹639. Wall drilling, mounting and levelling are included. The ₹149 inspection fee is adjusted in your bill, so there is no separate visit charge once the job is done."
+            answer: "A single-door mirror cabinet costs ₹499 to assemble and install, and a double-door mirror cabinet costs ₹699. Wall drilling, mounting and levelling are included. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, so there is no separate visit charge once the job is done."
           },
           {
             question: "Will drilling crack my bathroom tiles?",
@@ -3571,9 +3571,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "mandir-assembly",
       name: "Mandir assembly & installation",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -3595,17 +3595,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "wall-hanging-mandir",
               name: "Wall-hanging mandir",
-              price: 179,
+              price: 199,
               duration: "20 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Mandir Installation in Hyderabad | From ₹179",
-        metaDescription: "Wall-hanging mandir assembly and installation in Hyderabad from ₹179. Drilled, anchored and levelled at your chosen height. Book a carpenter today.",
+        metaTitle: "Mandir Installation in Hyderabad | From ₹199",
+        metaDescription: "Wall-hanging mandir assembly and installation in Hyderabad from ₹199. Drilled, anchored and levelled at your chosen height. Book a carpenter today.",
         h1: "Mandir Assembly & Installation in Hyderabad",
-        intro: "Wall-hanging mandir assembly and installation in Hyderabad costs ₹179 and usually takes about 20 minutes. The service covers putting together the mandir, including its dome, bell hooks, drawer or shelf where present, then marking the wall, drilling, fixing it with suitable anchors and checking it is perfectly level. Many families prefer a specific direction and height for the pooja space, so our carpenter confirms the spot with you before drilling and keeps the mandir at a comfortable height for lighting the diya. We install engineered-wood, sheesham and MDF wall mandirs bought from Pepperfry, Amazon, Flipkart and local furniture shops, in homes from Dilsukhnagar and LB Nagar to Kondapur and Miyapur. Heavier floor-standing mandirs or carved teak units may need a site check first, and the ₹149 inspection fee is adjusted in your final bill. The price covers labour; standard screws and wall plugs are brought along. The installation carries our 30-day guarantee, and you can book any day between 8 AM and 9:30 PM, including early slots before festivals.",
+        intro: "Wall-hanging mandir assembly and installation in Hyderabad costs ₹199 and usually takes about 20 minutes. The service covers putting together the mandir, including its dome, bell hooks, drawer or shelf where present, then marking the wall, drilling, fixing it with suitable anchors and checking it is perfectly level. Many families prefer a specific direction and height for the pooja space, so our carpenter confirms the spot with you before drilling and keeps the mandir at a comfortable height for lighting the diya. We install engineered-wood, sheesham and MDF wall mandirs bought from Pepperfry, Amazon, Flipkart and local furniture shops, in homes from Dilsukhnagar and LB Nagar to Kondapur and Miyapur. Heavier floor-standing mandirs or carved teak units may need a site check first, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more. The price covers labour; standard screws and wall plugs are brought along. The installation carries our 30-day guarantee, and you can book any day between 8 AM and 9:30 PM, including early slots before festivals.",
         inclusions: [
           "Unpacking and assembly of the mandir",
           "Position and height confirmed with you",
@@ -3620,7 +3620,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does mandir installation cost in Hyderabad?",
-            answer: "Wall-hanging mandir assembly and installation costs ₹179, including drilling, anchoring and levelling. Standard screws and wall plugs are brought by the carpenter. The ₹149 inspection fee is adjusted in your final bill, so you pay only the service price once the mandir is mounted."
+            answer: "Wall-hanging mandir assembly and installation costs ₹199 including drilling, anchoring and levelling. Standard screws and wall plugs are brought by the carpenter. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you install a mandir before a festival or griha pravesh?",
@@ -3643,9 +3643,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "pooja-shelf-assembly",
       name: "Pooja shelf assembly & installation",
-      price: "Starts at ₹249",
-      fixedRate: "₹249",
-      numericPrice: 249,
+      price: "Starts at ₹279",
+      fixedRate: "₹279",
+      numericPrice: 279,
       timeEstimate: "40 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -3667,17 +3667,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "pooja-shelf",
               name: "Pooja shelf",
-              price: 249,
+              price: 279,
               duration: "40 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Pooja Shelf Installation in Hyderabad | From ₹249",
-        metaDescription: "Pooja shelf assembly and wall installation in Hyderabad from ₹249. Drilled, anchored and levelled to hold idols and lamps safely. Book a slot now.",
+        metaTitle: "Pooja Shelf Installation in Hyderabad | From ₹279",
+        metaDescription: "Pooja shelf assembly and wall installation in Hyderabad from ₹279. Drilled, anchored and levelled to hold idols and lamps safely. Book a slot now.",
         h1: "Pooja Shelf Assembly & Installation in Hyderabad",
-        intro: "Pooja shelf assembly and installation in Hyderabad costs ₹249 and takes about 40 minutes. It suits compact flats where a full mandir will not fit, so a wall shelf, sometimes with a back panel, small drawer or bell hooks, becomes the pooja corner. The service includes assembling the shelf, confirming the position and height with you, drilling the wall, fixing brackets with anchors suited to brick, concrete or tiled walls, and levelling the shelf so lamps and idols sit steady. Our carpenter checks the shelf takes the weight of brass idols, diyas and kalash without sagging. We install pooja shelves from Pepperfry, Amazon, Flipkart and local shops in 1BHK and 2BHK apartments across Ameerpet, Kukatpally, Madhapur and Uppal, including kitchen-corner and living-room installations. Pricing is for labour; standard screws and plugs are included. Any lighting inside the unit needs an electrician. The ₹149 inspection fee is adjusted in your bill, the installation is backed by our 30-day guarantee and we visit 8 AM to 9:30 PM, Monday to Sunday.",
+        intro: "Pooja shelf assembly and installation in Hyderabad costs ₹279 and takes about 40 minutes. It suits compact flats where a full mandir will not fit, so a wall shelf, sometimes with a back panel, small drawer or bell hooks, becomes the pooja corner. The service includes assembling the shelf, confirming the position and height with you, drilling the wall, fixing brackets with anchors suited to brick, concrete or tiled walls, and levelling the shelf so lamps and idols sit steady. Our carpenter checks the shelf takes the weight of brass idols, diyas and kalash without sagging. We install pooja shelves from Pepperfry, Amazon, Flipkart and local shops in 1BHK and 2BHK apartments across Ameerpet, Kukatpally, Madhapur and Uppal, including kitchen-corner and living-room installations. Pricing is for labour; standard screws and plugs are included. Any lighting inside the unit needs an electrician. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the installation is backed by our 30-day guarantee and we visit 8 AM to 9:30 PM, Monday to Sunday.",
         inclusions: [
           "Unpacking and assembly of the pooja shelf",
           "Position and height agreed before drilling",
@@ -3692,7 +3692,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of pooja shelf installation?",
-            answer: "Pooja shelf assembly and wall installation costs ₹249, covering assembly, drilling, anchoring and levelling. Standard screws and wall plugs are included. The ₹149 inspection fee is adjusted in your final bill, so you pay only the service price once the shelf is fixed."
+            answer: "Pooja shelf assembly and wall installation costs ₹279 covering assembly, drilling, anchoring and levelling. Standard screws and wall plugs are included. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How much weight can a pooja shelf hold?",
@@ -3715,9 +3715,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "cot-assembly",
       name: "Baby cot / crib assembly",
-      price: "Starts at ₹359",
-      fixedRate: "₹359",
-      numericPrice: 359,
+      price: "Starts at ₹399",
+      fixedRate: "₹399",
+      numericPrice: 399,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -3739,17 +3739,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "cot",
               name: "Baby cot / crib",
-              price: 359,
+              price: 399,
               duration: "30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Baby Cot Assembly in Hyderabad | From ₹359",
-        metaDescription: "Baby cot and crib assembly in Hyderabad from ₹359. Rails, base and castors fitted and safety-checked in about 30 mins. Book a carpenter at home today.",
+        metaTitle: "Baby Cot Assembly in Hyderabad | From ₹399",
+        metaDescription: "Baby cot and crib assembly in Hyderabad from ₹399. Rails, base and castors fitted and safety-checked in about 30 mins. Book a carpenter at home today.",
         h1: "Baby Cot & Crib Assembly in Hyderabad",
-        intro: "Baby cot assembly with us costs ₹359 and usually takes about 30 minutes. Our carpenter unpacks the cot, sorts the bolts and dowels, and builds the frame, side rails and mattress base exactly as the manual describes. Whether your cot came from FirstCry, Mothercare, IKEA Hyderabad or a flat-pack delivery from Amazon or Flipkart, the steps are the same: square frame, tight joints, and a base set at the height you want. Before handing it over we push on every rail to check for wobble, look at the gaps between bars, test drop-side or convertible parts, and lock the castors so the cot does not roll on vitrified tiles. Many parents in Kondapur, Gachibowli, Kukatpally and Manikonda book this a few weeks before the due date so the nursery is ready in time. The price is labour only; missing screws or damaged panels must be replaced by the seller. A ₹149 inspection fee is adjusted in your final bill, and the work carries a 30-day guarantee. Slots run Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Baby cot assembly with us costs ₹399 and usually takes about 30 minutes. Our carpenter unpacks the cot, sorts the bolts and dowels, and builds the frame, side rails and mattress base exactly as the manual describes. Whether your cot came from FirstCry, Mothercare, IKEA Hyderabad or a flat-pack delivery from Amazon or Flipkart, the steps are the same: square frame, tight joints, and a base set at the height you want. Before handing it over we push on every rail to check for wobble, look at the gaps between bars, test drop-side or convertible parts, and lock the castors so the cot does not roll on vitrified tiles. Many parents in Kondapur, Gachibowli, Kukatpally and Manikonda book this a few weeks before the due date so the nursery is ready in time. The price is labour only; missing screws or damaged panels must be replaced by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work carries a 30-day guarantee. Slots run Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and sorting of all hardware",
           "Full cot or crib assembly as per manual",
@@ -3765,7 +3765,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does baby cot assembly cost in Hyderabad?",
-            answer: "Baby cot or crib assembly costs ₹359 for labour. This covers unpacking, building the frame and rails, setting the base height and a safety check. Spare parts, if any are missing, are extra. A ₹149 inspection fee applies but is adjusted against the final bill when the job is done."
+            answer: "Baby cot or crib assembly costs ₹399 for labour. This covers unpacking, building the frame and rails, setting the base height and a safety check. Spare parts, if any are missing, are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble a cot?",
@@ -3793,9 +3793,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "childrens-bed-assembly",
       name: "Children's bed assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       optionsCount: 4,
@@ -3817,35 +3817,35 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "regular-bed",
               name: "Regular kids bed",
-              price: 409,
+              price: 449,
               duration: "1 hr"
             },
             {
               id: "extendable-bed",
               name: "Extendable kids bed",
-              price: 499,
+              price: 549,
               duration: "3 hrs"
             },
             {
               id: "bunk-bed",
               name: "Kids bunk bed",
-              price: 849,
+              price: 929,
               duration: "3 hrs"
             },
             {
               id: "bunk-bed-with-drawers",
               name: "Kids bunk bed with drawers",
-              price: 1369,
+              price: 1499,
               duration: "4 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Kids Bed Assembly in Hyderabad | From ₹409",
-        metaDescription: "Children's bed assembly in Hyderabad from ₹409. Regular, extendable and bunk beds with drawers built and safety-checked at home. Book a carpenter now.",
+        metaTitle: "Kids Bed Assembly in Hyderabad | From ₹449",
+        metaDescription: "Children's bed assembly in Hyderabad from ₹449. Regular, extendable and bunk beds with drawers built and safety-checked at home. Book a carpenter now.",
         h1: "Children's Bed Assembly in Hyderabad",
-        intro: "Children's bed assembly starts at ₹409 for a regular kids bed and takes about an hour. Pick the option that matches your box: regular kids bed ₹409, extendable kids bed ₹499, kids bunk bed ₹849, or kids bunk bed with drawers ₹1,369. Extendable and bunk models take around 3 hours, and a bunk bed with storage drawers can take 4 hours because of the extra runners and fronts. Our carpenter unpacks everything, matches parts to the manual and builds the frame square so slats sit flat. On bunk beds we fix the ladder and guardrails firmly, then climb-test and shake the structure to make sure nothing shifts. If the bed is tall, we can fit an anti-tip bracket to the wall on request. We assemble beds from IKEA Hyderabad, Pepperfry, Wakefit, Urban Ladder and Amazon or Flipkart deliveries for homes in Miyapur, Bachupally, Kompally and Tellapur. Prices cover labour; missing parts are the seller's responsibility. A ₹149 inspection fee is adjusted in your bill, the job has a 30-day guarantee, and we work Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Children's bed assembly starts at ₹449 for a regular kids bed and takes about an hour. Pick the option that matches your box: regular kids bed ₹449 extendable kids bed ₹549 kids bunk bed ₹929 or kids bunk bed with drawers ₹1,499. Extendable and bunk models take around 3 hours, and a bunk bed with storage drawers can take 4 hours because of the extra runners and fronts. Our carpenter unpacks everything, matches parts to the manual and builds the frame square so slats sit flat. On bunk beds we fix the ladder and guardrails firmly, then climb-test and shake the structure to make sure nothing shifts. If the bed is tall, we can fit an anti-tip bracket to the wall on request. We assemble beds from IKEA Hyderabad, Pepperfry, Wakefit, Urban Ladder and Amazon or Flipkart deliveries for homes in Miyapur, Bachupally, Kompally and Tellapur. Prices cover labour; missing parts are the seller's responsibility. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job has a 30-day guarantee, and we work Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and sorting of bolts, dowels and slats",
           "Frame, slat and headboard assembly",
@@ -3861,7 +3861,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does kids bed assembly cost in Hyderabad?",
-            answer: "A regular kids bed costs ₹409 to assemble and an extendable kids bed costs ₹499. A kids bunk bed is ₹849, and a bunk bed with storage drawers is ₹1,369. These are labour charges. A ₹149 inspection fee is adjusted in your final bill after the job."
+            answer: "A regular kids bed costs ₹449 to assemble and an extendable kids bed costs ₹549. A kids bunk bed is ₹929 and a bunk bed with storage drawers is ₹1,499. These are labour charges. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does a kids bunk bed take to assemble?",
@@ -3889,9 +3889,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "high-chair-assembly",
       name: "Baby high chair assembly",
-      price: "Starts at ₹249",
-      fixedRate: "₹249",
-      numericPrice: 249,
+      price: "Starts at ₹279",
+      fixedRate: "₹279",
+      numericPrice: 279,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -3913,17 +3913,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "high-chair",
               name: "High chair",
-              price: 249,
+              price: 279,
               duration: "30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Baby High Chair Assembly in Hyderabad | From ₹249",
-        metaDescription: "Baby high chair assembly in Hyderabad from ₹249. Tray, harness, footrest and locks fitted and tested in about 30 mins. Book a carpenter visit today.",
+        metaTitle: "Baby High Chair Assembly in Hyderabad | From ₹279",
+        metaDescription: "Baby high chair assembly in Hyderabad from ₹279. Tray, harness, footrest and locks fitted and tested in about 30 mins. Book a carpenter visit today.",
         h1: "Baby High Chair Assembly in Hyderabad",
-        intro: "High chair assembly costs ₹249 and is normally done in about 30 minutes. Our carpenter puts together the legs, seat, footrest and tray, threads the harness through the right slots and sets the folding, height and recline locks so they click in properly. We then test each lock, check the tray release, and press down on the frame to confirm it does not wobble on your floor. Wheeled models get their brakes checked; wooden convertible high chairs get every joint tightened. We work on high chairs from FirstCry, Mothercare, IKEA Hyderabad and Amazon or Flipkart deliveries, and we can do it alongside a cot or changing table assembly in the same visit. Families across Kondapur, Nallagandla, Begumpet and Uppal often book this just before a baby starts solids. Hardware is not included; if a screw or buckle is missing, the seller must replace it. The ₹149 inspection fee is adjusted in your final bill and the job carries a 30-day guarantee. Book any day, 8 AM to 9:30 PM.",
+        intro: "High chair assembly costs ₹279 and is normally done in about 30 minutes. Our carpenter puts together the legs, seat, footrest and tray, threads the harness through the right slots and sets the folding, height and recline locks so they click in properly. We then test each lock, check the tray release, and press down on the frame to confirm it does not wobble on your floor. Wheeled models get their brakes checked; wooden convertible high chairs get every joint tightened. We work on high chairs from FirstCry, Mothercare, IKEA Hyderabad and Amazon or Flipkart deliveries, and we can do it alongside a cot or changing table assembly in the same visit. Families across Kondapur, Nallagandla, Begumpet and Uppal often book this just before a baby starts solids. Hardware is not included; if a screw or buckle is missing, the seller must replace it. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more and the job carries a 30-day guarantee. Book any day, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Frame, seat, tray and footrest assembly",
@@ -3939,7 +3939,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does high chair assembly cost?",
-            answer: "High chair assembly costs ₹249 for labour. That covers building the frame, fitting the tray, footrest and harness, and testing the locks. Missing parts are not included. A ₹149 inspection fee is charged at the visit but is adjusted against the final bill once the work is complete."
+            answer: "High chair assembly costs ₹279 for labour. That covers building the frame, fitting the tray, footrest and harness, and testing the locks. Missing parts are not included. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long will the high chair take?",
@@ -3962,9 +3962,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "changing-table-assembly",
       name: "Baby changing table assembly",
-      price: "Starts at ₹269",
-      fixedRate: "₹269",
-      numericPrice: 269,
+      price: "Starts at ₹299",
+      fixedRate: "₹299",
+      numericPrice: 299,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -3986,17 +3986,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "changing-table",
               name: "Changing table",
-              price: 269,
+              price: 299,
               duration: "30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Changing Table Assembly in Hyderabad | From ₹269",
-        metaDescription: "Baby changing table assembly in Hyderabad from ₹269. Shelves, drawers and safety edges fitted and checked in about 30 mins. Book your carpenter now.",
+        metaTitle: "Changing Table Assembly in Hyderabad | From ₹299",
+        metaDescription: "Baby changing table assembly in Hyderabad from ₹299. Shelves, drawers and safety edges fitted and checked in about 30 mins. Book your carpenter now.",
         h1: "Baby Changing Table Assembly in Hyderabad",
-        intro: "Changing table assembly costs ₹269 and typically takes about 30 minutes. Our carpenter unpacks the box, sorts the cam locks and dowels, and builds the frame, top tray, shelves and any drawers. Raised safety edges around the changing surface are fixed firmly, drawers are aligned so they slide without catching, and the finished unit is pushed from each side to check for wobble. Because a baby will lie on top, we pay attention to tip-over: if the table is tall or has heavy drawers, we can anchor it to the wall on request. We assemble changing tables and dresser-style changers from IKEA Hyderabad, FirstCry, Mothercare, Pepperfry and Amazon or Flipkart flat-pack deliveries in flats across Gachibowli, Madhapur, Attapur and Sainikpuri. The price covers labour only; any missing hinge, screw or panel must come from the seller. A ₹149 inspection fee is adjusted in your final bill, the work carries a 30-day guarantee, and visits are available Monday to Sunday between 8 AM and 9:30 PM.",
+        intro: "Changing table assembly costs ₹299 and typically takes about 30 minutes. Our carpenter unpacks the box, sorts the cam locks and dowels, and builds the frame, top tray, shelves and any drawers. Raised safety edges around the changing surface are fixed firmly, drawers are aligned so they slide without catching, and the finished unit is pushed from each side to check for wobble. Because a baby will lie on top, we pay attention to tip-over: if the table is tall or has heavy drawers, we can anchor it to the wall on request. We assemble changing tables and dresser-style changers from IKEA Hyderabad, FirstCry, Mothercare, Pepperfry and Amazon or Flipkart flat-pack deliveries in flats across Gachibowli, Madhapur, Attapur and Sainikpuri. The price covers labour only; any missing hinge, screw or panel must come from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee, and visits are available Monday to Sunday between 8 AM and 9:30 PM.",
         inclusions: [
           "Unpacking and sorting of hardware",
           "Frame, tray, shelf and drawer assembly",
@@ -4012,7 +4012,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of changing table assembly?",
-            answer: "Changing table assembly costs ₹269 for labour, covering frame, tray, shelves, drawers and a stability check. Hardware and missing parts are extra if needed. A ₹149 inspection fee applies at the visit and is adjusted in your final bill, so you do not pay it twice."
+            answer: "Changing table assembly costs ₹299 for labour, covering frame, tray, shelves, drawers and a stability check. Hardware and missing parts are extra if needed. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you fix the changing table to the wall?",
@@ -4035,9 +4035,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "kids-desk-chair-assembly",
       name: "Children's desk & chair assembly",
-      price: "Starts at ₹669",
-      fixedRate: "₹669",
-      numericPrice: 669,
+      price: "Starts at ₹729",
+      fixedRate: "₹729",
+      numericPrice: 729,
       timeEstimate: "1 hr 30 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -4059,17 +4059,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "desk-and-chair",
               name: "Children's desk and chair set",
-              price: 669,
+              price: 729,
               duration: "1 hr 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Kids Study Desk & Chair Assembly Hyderabad | From ₹669",
-        metaDescription: "Children's desk and chair assembly in Hyderabad from ₹669. Height-set desk, chair and drawers built in about 1.5 hrs. Book a carpenter at home today.",
+        metaTitle: "Kids Study Desk & Chair Assembly Hyderabad | From ₹729",
+        metaDescription: "Children's desk and chair assembly in Hyderabad from ₹729. Height-set desk, chair and drawers built in about 1.5 hrs. Book a carpenter at home today.",
         h1: "Children's Desk & Chair Assembly in Hyderabad",
-        intro: "A children's desk and chair set costs ₹669 to assemble and usually takes about 1 hour 30 minutes. That covers the desk, any hutch shelf or drawer pedestal, and the matching chair. Our carpenter builds the frame, fits drawers so they run smoothly, and sets the desk and chair height to suit your child, including the tilt on ergonomic study desks that offer it. Edges and corners are checked for loose trims, and the whole set is levelled so it does not rock on tiles. We regularly assemble kids study sets from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit and Amazon or Flipkart sellers, often just before the new school term in June. Homes in Manikonda, Kokapet, Miyapur and LB Nagar book this with a bookshelf or bed in the same visit. The price is labour only; replacement parts, if any are missing, come from the seller. A ₹149 inspection fee is adjusted in your bill, the job has a 30-day guarantee, and you can book any day from 8 AM to 9:30 PM.",
+        intro: "A children's desk and chair set costs ₹729 to assemble and usually takes about 1 hour 30 minutes. That covers the desk, any hutch shelf or drawer pedestal, and the matching chair. Our carpenter builds the frame, fits drawers so they run smoothly, and sets the desk and chair height to suit your child, including the tilt on ergonomic study desks that offer it. Edges and corners are checked for loose trims, and the whole set is levelled so it does not rock on tiles. We regularly assemble kids study sets from IKEA Hyderabad, Pepperfry, Urban Ladder, Wakefit and Amazon or Flipkart sellers, often just before the new school term in June. Homes in Manikonda, Kokapet, Miyapur and LB Nagar book this with a bookshelf or bed in the same visit. The price is labour only; replacement parts, if any are missing, come from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job has a 30-day guarantee, and you can book any day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Desk, hutch and drawer assembly",
@@ -4085,7 +4085,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does kids desk and chair assembly cost?",
-            answer: "Assembling a children's desk and chair set costs ₹669 for labour. This includes the desk, its drawers or hutch, the chair, height setting and levelling. Hardware is extra only if parts are missing. A ₹149 inspection fee applies and is adjusted in your final bill."
+            answer: "Assembling a children's desk and chair set costs ₹729 for labour. This includes the desk, its drawers or hutch, the chair, height setting and levelling. Hardware is extra only if parts are missing. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you set the desk height for my child?",
@@ -4108,9 +4108,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bar-trolley-assembly",
       name: "Bar trolley assembly",
-      price: "Starts at ₹639",
-      fixedRate: "₹639",
-      numericPrice: 639,
+      price: "Starts at ₹699",
+      fixedRate: "₹699",
+      numericPrice: 699,
       timeEstimate: "1 hr 30 mins",
       warranty: "30 Days",
       rating: 4.83,
@@ -4134,17 +4134,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "bar-trolley",
               name: "Bar trolley",
-              price: 639,
+              price: 699,
               duration: "1 hr 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bar Trolley Assembly in Hyderabad | From ₹639",
-        metaDescription: "Bar trolley assembly in Hyderabad from ₹639. Frame, glass shelves, bottle holders and castors fitted in about 1.5 hrs. Book a carpenter at home now.",
+        metaTitle: "Bar Trolley Assembly in Hyderabad | From ₹699",
+        metaDescription: "Bar trolley assembly in Hyderabad from ₹699. Frame, glass shelves, bottle holders and castors fitted in about 1.5 hrs. Book a carpenter at home now.",
         h1: "Bar Trolley Assembly in Hyderabad",
-        intro: "Bar trolley assembly costs ₹639 and takes about 1 hour 30 minutes. Our carpenter builds the frame, fits the shelves, mounts glass holders and bottle rails, and attaches the castor wheels, then rolls the trolley across your floor to check that it tracks straight and the brakes hold. Tempered glass shelves are seated on their rubber pads or clips so they do not rattle, and metal frames are tightened in the right sequence so the trolley stands square. We assemble bar carts from Pepperfry, Urban Ladder, IKEA Hyderabad, Amazon and Flipkart, as well as imported pieces with metric hardware. Homes in Jubilee Hills, Banjara Hills, Hitech City and Kokapet often book it along with a bar cabinet or bar stools. The price covers labour only; broken glass or missing parts must be replaced by the seller. You pay a ₹149 inspection fee that is adjusted in your final bill, and the work carries a 30-day guarantee. Visits run every day from 8 AM to 9:30 PM.",
+        intro: "Bar trolley assembly costs ₹699 and takes about 1 hour 30 minutes. Our carpenter builds the frame, fits the shelves, mounts glass holders and bottle rails, and attaches the castor wheels, then rolls the trolley across your floor to check that it tracks straight and the brakes hold. Tempered glass shelves are seated on their rubber pads or clips so they do not rattle, and metal frames are tightened in the right sequence so the trolley stands square. We assemble bar carts from Pepperfry, Urban Ladder, IKEA Hyderabad, Amazon and Flipkart, as well as imported pieces with metric hardware. Homes in Jubilee Hills, Banjara Hills, Hitech City and Kokapet often book it along with a bar cabinet or bar stools. The price covers labour only; broken glass or missing parts must be replaced by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work carries a 30-day guarantee. Visits run every day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Frame and shelf assembly",
@@ -4160,7 +4160,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does bar trolley assembly cost?",
-            answer: "Bar trolley assembly costs ₹639 for labour, covering frame, shelves, glass and bottle holders and castor wheels. Replacement glass or hardware is not included. The ₹149 inspection fee charged at the visit is adjusted in your final bill after the trolley is assembled."
+            answer: "Bar trolley assembly costs ₹699 for labour, covering frame, shelves, glass and bottle holders and castor wheels. Replacement glass or hardware is not included. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Do you handle glass shelves carefully?",
@@ -4183,9 +4183,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bar-cabinet-assembly",
       name: "Bar cabinet assembly",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       optionsCount: 1,
@@ -4207,17 +4207,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "bar-cabinet",
               name: "Bar cabinet",
-              price: 409,
+              price: 449,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bar Cabinet Assembly in Hyderabad | From ₹409",
-        metaDescription: "Bar cabinet assembly in Hyderabad from ₹409. Doors, wine racks, glass holders and shelves fitted and aligned in about 1 hr. Book a carpenter today.",
+        metaTitle: "Bar Cabinet Assembly in Hyderabad | From ₹449",
+        metaDescription: "Bar cabinet assembly in Hyderabad from ₹449. Doors, wine racks, glass holders and shelves fitted and aligned in about 1 hr. Book a carpenter today.",
         h1: "Bar Cabinet Assembly in Hyderabad",
-        intro: "Bar cabinet assembly costs ₹409 and takes about an hour for a typical unit. Our carpenter joins the carcass, fits the back panel, places shelves, and mounts the wine rack and stemware holders where your model has them. Doors are hung and the hinges adjusted until they close flush with even gaps, and any internal light channels or glass panels are seated carefully. Once built, the cabinet is levelled on your tiles or wooden floor, and taller units can be anchored to the wall on request so they stay steady when loaded with bottles. We assemble bar cabinets from Pepperfry, Urban Ladder, HomeTown, IKEA Hyderabad and Amazon or Flipkart sellers for apartments and villas in Jubilee Hills, Financial District, Narsingi and Kondapur. Labour is what you pay for; missing hinges or damaged panels must be replaced by the seller. A ₹149 inspection fee is adjusted in your bill, the job is covered by a 30-day guarantee, and you can book any day from 8 AM to 9:30 PM.",
+        intro: "Bar cabinet assembly costs ₹449 and takes about an hour for a typical unit. Our carpenter joins the carcass, fits the back panel, places shelves, and mounts the wine rack and stemware holders where your model has them. Doors are hung and the hinges adjusted until they close flush with even gaps, and any internal light channels or glass panels are seated carefully. Once built, the cabinet is levelled on your tiles or wooden floor, and taller units can be anchored to the wall on request so they stay steady when loaded with bottles. We assemble bar cabinets from Pepperfry, Urban Ladder, HomeTown, IKEA Hyderabad and Amazon or Flipkart sellers for apartments and villas in Jubilee Hills, Financial District, Narsingi and Kondapur. Labour is what you pay for; missing hinges or damaged panels must be replaced by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job is covered by a 30-day guarantee, and you can book any day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Carcass, back panel and shelf assembly",
@@ -4233,7 +4233,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of bar cabinet assembly?",
-            answer: "Bar cabinet assembly costs ₹409 for labour. It covers the carcass, shelves, wine rack and glass holders, door fitting and levelling. Hardware is extra only if something is missing. A ₹149 inspection fee applies and is adjusted against your final bill once the work is complete."
+            answer: "Bar cabinet assembly costs ₹449 for labour. It covers the carcass, shelves, wine rack and glass holders, door fitting and levelling. Hardware is extra only if something is missing. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you fix the bar cabinet to the wall?",
@@ -4256,9 +4256,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bar-stool-assembly",
       name: "Bar stool assembly",
-      price: "Starts at ₹359",
-      fixedRate: "₹359",
-      numericPrice: 359,
+      price: "Starts at ₹399",
+      fixedRate: "₹399",
+      numericPrice: 399,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       optionsCount: 1,
@@ -4280,17 +4280,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "bar-stool",
               name: "Bar stool",
-              price: 359,
+              price: 399,
               duration: "1 hr"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bar Stool Assembly in Hyderabad | From ₹359",
-        metaDescription: "Bar stool assembly in Hyderabad from ₹359. Gas-lift, swivel and fixed-height counter stools built and checked in about 1 hr. Book a carpenter today.",
+        metaTitle: "Bar Stool Assembly in Hyderabad | From ₹399",
+        metaDescription: "Bar stool assembly in Hyderabad from ₹399. Gas-lift, swivel and fixed-height counter stools built and checked in about 1 hr. Book a carpenter today.",
         h1: "Bar Stool Assembly in Hyderabad",
-        intro: "Bar stool assembly costs ₹359 and takes about an hour. That covers gas-lift and swivel stools as well as fixed-height wooden or metal counter stools. Our carpenter fits the base, gas cylinder or legs, footrest ring and seat, tightens each bolt in a cross pattern so the seat sits level, and tests the height lever and swivel before handing over. Floor protector pads are fitted so the stool does not scratch vitrified tiles or wooden flooring. We assemble bar and counter stools from IKEA Hyderabad, Pepperfry, Urban Ladder, Amazon and Flipkart for open kitchens and breakfast counters in Gachibowli, Kokapet, Kondapur and Begumpet apartments. If you have bought a full counter set, you can book the bar table or bar table set in the same visit. The price is for labour; missing screws, cylinders or damaged seats must come from the seller. A ₹149 inspection fee is adjusted in your final bill, the work carries a 30-day guarantee, and we take bookings Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Bar stool assembly costs ₹399 and takes about an hour. That covers gas-lift and swivel stools as well as fixed-height wooden or metal counter stools. Our carpenter fits the base, gas cylinder or legs, footrest ring and seat, tightens each bolt in a cross pattern so the seat sits level, and tests the height lever and swivel before handing over. Floor protector pads are fitted so the stool does not scratch vitrified tiles or wooden flooring. We assemble bar and counter stools from IKEA Hyderabad, Pepperfry, Urban Ladder, Amazon and Flipkart for open kitchens and breakfast counters in Gachibowli, Kokapet, Kondapur and Begumpet apartments. If you have bought a full counter set, you can book the bar table or bar table set in the same visit. The price is for labour; missing screws, cylinders or damaged seats must come from the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee, and we take bookings Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Base, legs or gas-lift cylinder fitting",
@@ -4306,7 +4306,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does bar stool assembly cost?",
-            answer: "Bar stool assembly costs ₹359 for labour. It covers the base or legs, gas-lift cylinder if fitted, seat, backrest and footrest, followed by a height and stability check. Missing parts are extra. A ₹149 inspection fee is charged at the visit and adjusted in your final bill."
+            answer: "Bar stool assembly costs ₹399 for labour. It covers the base or legs, gas-lift cylinder if fitted, seat, backrest and footrest, followed by a height and stability check. Missing parts are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you assemble gas-lift swivel bar stools?",
@@ -4329,9 +4329,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bar-table-assembly",
       name: "Bar table assembly",
-      price: "Starts at ₹639",
-      fixedRate: "₹639",
-      numericPrice: 639,
+      price: "Starts at ₹699",
+      fixedRate: "₹699",
+      numericPrice: 699,
       timeEstimate: "1 hr 30 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -4353,17 +4353,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "bar-table",
               name: "Bar table",
-              price: 639,
+              price: 699,
               duration: "1 hr 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bar Table Assembly in Hyderabad | From ₹639",
-        metaDescription: "Bar table assembly in Hyderabad from ₹639. Pedestal, four-leg and counter-height tables built and levelled in about 1.5 hrs. Book a carpenter today.",
+        metaTitle: "Bar Table Assembly in Hyderabad | From ₹699",
+        metaDescription: "Bar table assembly in Hyderabad from ₹699. Pedestal, four-leg and counter-height tables built and levelled in about 1.5 hrs. Book a carpenter today.",
         h1: "Bar Table Assembly in Hyderabad",
-        intro: "Bar table assembly costs ₹639 and takes about 1 hour 30 minutes. Whether you have a pedestal bar table, a four-leg counter-height table, or a compact unit with a lower shelf or wine rack, our carpenter builds the base, fixes the top square to it, and tightens footrest bars and cross rails so the table does not sway when people lean on it. Adjustable feet are set so the top sits level on your floor, which matters on balcony tiles that slope toward the drain. Tall tables are checked for tip-over, and if you want a wall-folding bar counter fixed instead, we can drill and mount it on request. We assemble bar tables from Pepperfry, IKEA Hyderabad, Urban Ladder, Amazon and Flipkart for flats and villas in Hitech City, Nanakramguda, Tellapur and Banjara Hills. You pay for labour only; missing bolts or damaged tops must be replaced by the seller. A ₹149 inspection fee is adjusted in your final bill, the job carries a 30-day guarantee, and visits are available daily from 8 AM to 9:30 PM.",
+        intro: "Bar table assembly costs ₹699 and takes about 1 hour 30 minutes. Whether you have a pedestal bar table, a four-leg counter-height table, or a compact unit with a lower shelf or wine rack, our carpenter builds the base, fixes the top square to it, and tightens footrest bars and cross rails so the table does not sway when people lean on it. Adjustable feet are set so the top sits level on your floor, which matters on balcony tiles that slope toward the drain. Tall tables are checked for tip-over, and if you want a wall-folding bar counter fixed instead, we can drill and mount it on request. We assemble bar tables from Pepperfry, IKEA Hyderabad, Urban Ladder, Amazon and Flipkart for flats and villas in Hitech City, Nanakramguda, Tellapur and Banjara Hills. You pay for labour only; missing bolts or damaged tops must be replaced by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job carries a 30-day guarantee, and visits are available daily from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Base, legs and top assembly",
@@ -4379,7 +4379,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "What does bar table assembly cost?",
-            answer: "Bar table assembly costs ₹639 for labour, covering the base, top, footrest bars or shelves, and levelling. Bar stools are booked separately. Missing parts are not included. A ₹149 inspection fee applies and is adjusted against your final bill once the table is assembled."
+            answer: "Bar table assembly costs ₹699 for labour, covering the base, top, footrest bars or shelves, and levelling. Bar stools are booked separately. Missing parts are not included. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you level a bar table on a sloping balcony?",
@@ -4402,9 +4402,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "bar-table-set-assembly",
       name: "Bar table set assembly",
-      price: "Starts at ₹1,009",
-      fixedRate: "₹1,009",
-      numericPrice: 1009,
+      price: "Starts at ₹1,099",
+      fixedRate: "₹1,099",
+      numericPrice: 1099,
       timeEstimate: "2 hrs 30 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -4426,23 +4426,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "table-2-chairs",
               name: "Bar table with 2 chairs",
-              price: 1009,
+              price: 1099,
               duration: "2 hrs 30 mins"
             },
             {
               id: "table-4-chairs",
               name: "Bar table with 4 chairs",
-              price: 1189,
+              price: 1299,
               duration: "3 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bar Table Set Assembly in Hyderabad | From ₹1,009",
-        metaDescription: "Bar table set assembly in Hyderabad from ₹1,009. Bar table with 2 or 4 stools built, levelled and height-matched at home. Book a carpenter visit today.",
+        metaTitle: "Bar Table Set Assembly in Hyderabad | From ₹1,099",
+        metaDescription: "Bar table set assembly in Hyderabad from ₹1,099. Bar table with 2 or 4 stools built, levelled and height-matched at home. Book a carpenter visit today.",
         h1: "Bar Table Set Assembly in Hyderabad",
-        intro: "Bar table set assembly starts at ₹1,009 for a table with two stools and takes about 2 hours 30 minutes. A table with four stools costs ₹1,189 and takes around 3 hours. Booking the set together means one carpenter builds the table and every stool in a single visit, matches the stool height to the counter, and levels each piece so the set looks even. The table base, top, footrest and any shelf are fixed first; then each stool is assembled, with gas-lift cylinders tested for height and swivel where present. Floor pads go on before anything is placed on your tiles. We assemble bar sets from Pepperfry, IKEA Hyderabad, Urban Ladder, Amazon and Flipkart for kitchen counters, home bars and balconies in Gachibowli, Kokapet, Puppalaguda and Secunderabad. The charge is labour only; missing parts are the seller's responsibility. A ₹149 inspection fee is adjusted in your final bill, the job carries a 30-day guarantee, and slots are open Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Bar table set assembly starts at ₹1,099 for a table with two stools and takes about 2 hours 30 minutes. A table with four stools costs ₹1,299 and takes around 3 hours. Booking the set together means one carpenter builds the table and every stool in a single visit, matches the stool height to the counter, and levels each piece so the set looks even. The table base, top, footrest and any shelf are fixed first; then each stool is assembled, with gas-lift cylinders tested for height and swivel where present. Floor pads go on before anything is placed on your tiles. We assemble bar sets from Pepperfry, IKEA Hyderabad, Urban Ladder, Amazon and Flipkart for kitchen counters, home bars and balconies in Gachibowli, Kokapet, Puppalaguda and Secunderabad. The charge is labour only; missing parts are the seller's responsibility. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job carries a 30-day guarantee, and slots are open Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting for the full set",
           "Bar table base, top and footrest assembly",
@@ -4458,7 +4458,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does bar table set assembly cost?",
-            answer: "A bar table with two stools costs ₹1,009 to assemble, and a bar table with four stools costs ₹1,189. These prices cover labour for the full set, including levelling. A ₹149 inspection fee is charged at the visit and adjusted against your final bill."
+            answer: "A bar table with two stools costs ₹1,099 to assemble, and a bar table with four stools costs ₹1,299. These prices cover labour for the full set, including levelling. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does a bar table set take?",
@@ -4466,7 +4466,7 @@ export const furnitureAssembly: ServiceCategory = {
           },
           {
             question: "Is it cheaper to book the set than separate items?",
-            answer: "Usually yes. Booking a bar table with two stools at ₹1,009 or four stools at ₹1,189 covers everything in one visit, so you pay for a single trip and the carpenter can match the stool height to the table top while assembling."
+            answer: "Usually yes. Booking a bar table with two stools at ₹1,099 or four stools at ₹1,299 covers everything in one visit, so you pay for a single trip and the carpenter can match the stool height to the table top while assembling."
           }
         ],
         keywords: [
@@ -4481,9 +4481,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "swing-chair-assembly",
       name: "Swing chair assembly & installation",
-      price: "Starts at ₹409",
-      fixedRate: "₹409",
-      numericPrice: 409,
+      price: "Starts at ₹449",
+      fixedRate: "₹449",
+      numericPrice: 449,
       timeEstimate: "1 hr",
       warranty: "30 Days",
       optionsCount: 2,
@@ -4505,23 +4505,23 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "single-seater",
               name: "Single seater swing",
-              price: 409,
+              price: 449,
               duration: "1 hr"
             },
             {
               id: "2-seater",
               name: "2 seater swing",
-              price: 589,
+              price: 649,
               duration: "1 hr 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Swing Chair Installation in Hyderabad | From ₹409",
-        metaDescription: "Swing chair assembly and installation in Hyderabad from ₹409. Stand or ceiling-hook swings fitted on balconies and in living rooms. Book a carpenter now.",
+        metaTitle: "Swing Chair Installation in Hyderabad | From ₹449",
+        metaDescription: "Swing chair assembly and installation in Hyderabad from ₹449. Stand or ceiling-hook swings fitted on balconies and in living rooms. Book a carpenter now.",
         h1: "Swing Chair Assembly & Installation in Hyderabad",
-        intro: "Swing chair assembly starts at ₹409 for a single seater swing and takes about an hour. A 2 seater swing costs ₹589 and takes around 1 hour 30 minutes. We handle stand-type swings, where the carpenter builds the frame, hangs the basket or seat and checks that the stand sits flat, as well as hanging swings that need a ceiling hook. For hanging swings we first check the ceiling on site: the hook is fixed only into a sound RCC slab, not into false ceiling, gypsum or a cracked area, and we tell you honestly if the spot is not suitable. The chain or rope, spring and seat are then set at a comfortable height with clearance from walls and railings. Hyderabad balconies in Kondapur, Kokapet, Manikonda and Kompally, and terraces in independent houses, are the most common spots. We assemble swings from Pepperfry, Amazon, Flipkart and local makers. Labour is charged; hooks or chains not supplied are extra. A ₹149 inspection fee is adjusted in your bill, the job has a 30-day guarantee, and we work daily 8 AM to 9:30 PM.",
+        intro: "Swing chair assembly starts at ₹449 for a single seater swing and takes about an hour. A 2 seater swing costs ₹649 and takes around 1 hour 30 minutes. We handle stand-type swings, where the carpenter builds the frame, hangs the basket or seat and checks that the stand sits flat, as well as hanging swings that need a ceiling hook. For hanging swings we first check the ceiling on site: the hook is fixed only into a sound RCC slab, not into false ceiling, gypsum or a cracked area, and we tell you honestly if the spot is not suitable. The chain or rope, spring and seat are then set at a comfortable height with clearance from walls and railings. Hyderabad balconies in Kondapur, Kokapet, Manikonda and Kompally, and terraces in independent houses, are the most common spots. We assemble swings from Pepperfry, Amazon, Flipkart and local makers. Labour is charged; hooks or chains not supplied are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job has a 30-day guarantee, and we work daily 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Stand frame or seat basket assembly",
@@ -4537,7 +4537,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does swing chair installation cost?",
-            answer: "Swing chair assembly and installation costs ₹409 for a single seater and ₹589 for a 2 seater swing. This covers assembly, hook or stand setup and height adjustment. Hardware not supplied with the swing is extra. A ₹149 inspection fee is adjusted in your final bill."
+            answer: "Swing chair assembly and installation costs ₹449 for a single seater and ₹649 for a 2 seater swing. This covers assembly, hook or stand setup and height adjustment. Hardware not supplied with the swing is extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you hang a swing from my balcony ceiling?",
@@ -4565,9 +4565,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "outdoor-table-chairs-assembly",
       name: "Outdoor table & chairs assembly",
-      price: "Starts at ₹199",
-      fixedRate: "₹199",
-      numericPrice: 199,
+      price: "Starts at ₹219",
+      fixedRate: "₹219",
+      numericPrice: 219,
       timeEstimate: "45 mins",
       warranty: "30 Days",
       optionsCount: 3,
@@ -4589,29 +4589,29 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "chair",
               name: "Outdoor chair",
-              price: 199,
+              price: 219,
               duration: "45 mins"
             },
             {
               id: "table",
               name: "Outdoor table",
-              price: 309,
+              price: 339,
               duration: "45 mins"
             },
             {
               id: "table-2-chairs",
               name: "Table with 2 chairs",
-              price: 589,
+              price: 649,
               duration: "1 hr 30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Outdoor Table & Chairs Assembly Hyderabad | From ₹199",
-        metaDescription: "Outdoor table and chairs assembly in Hyderabad from ₹199. Balcony, terrace and garden furniture built and levelled at home. Book your carpenter now.",
+        metaTitle: "Outdoor Table & Chairs Assembly Hyderabad | From ₹219",
+        metaDescription: "Outdoor table and chairs assembly in Hyderabad from ₹219. Balcony, terrace and garden furniture built and levelled at home. Book your carpenter now.",
         h1: "Outdoor Table & Chairs Assembly in Hyderabad",
-        intro: "Outdoor furniture assembly starts at ₹199 for a single outdoor chair and takes about 45 minutes. An outdoor table costs ₹309, also about 45 minutes, and a table with two chairs costs ₹589 and takes around 1 hour 30 minutes. Our carpenter builds metal, wicker, rope, acacia and plastic-wood balcony sets, tightens the hardware, fits end caps and feet, and levels each piece. Hyderabad balcony and terrace floors usually slope toward the drain, so we adjust feet or position the set so the table top sits flat and chairs do not rock. Glass tops are fitted last and seated on their pads. This suits the compact balcony sets common in gated communities in Gachibowli, Kondapur and Bachupally, and garden furniture in villas around Shamshabad and Kokapet. We assemble sets from IKEA Hyderabad, Pepperfry, Urban Ladder, Amazon and Flipkart. The price is labour only; missing or rusted parts are replaced by the seller. A ₹149 inspection fee is adjusted in your final bill, the job is covered by a 30-day guarantee, and we visit Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "Outdoor furniture assembly starts at ₹219 for a single outdoor chair and takes about 45 minutes. An outdoor table costs ₹339 also about 45 minutes, and a table with two chairs costs ₹649 and takes around 1 hour 30 minutes. Our carpenter builds metal, wicker, rope, acacia and plastic-wood balcony sets, tightens the hardware, fits end caps and feet, and levels each piece. Hyderabad balcony and terrace floors usually slope toward the drain, so we adjust feet or position the set so the table top sits flat and chairs do not rock. Glass tops are fitted last and seated on their pads. This suits the compact balcony sets common in gated communities in Gachibowli, Kondapur and Bachupally, and garden furniture in villas around Shamshabad and Kokapet. We assemble sets from IKEA Hyderabad, Pepperfry, Urban Ladder, Amazon and Flipkart. The price is labour only; missing or rusted parts are replaced by the seller. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the job is covered by a 30-day guarantee, and we visit Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Chair and table frame assembly",
@@ -4627,11 +4627,11 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does outdoor furniture assembly cost?",
-            answer: "An outdoor chair costs ₹199 to assemble, an outdoor table costs ₹309, and a table with two chairs costs ₹589. These are labour charges and include levelling. Missing parts are extra. A ₹149 inspection fee applies and is adjusted against the final bill."
+            answer: "An outdoor chair costs ₹219 to assemble, an outdoor table costs ₹339 and a table with two chairs costs ₹649. These are labour charges and include levelling. Missing parts are extra. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you assemble balcony furniture sets?",
-            answer: "Yes. Compact balcony sets with a small table and two chairs are among the most common jobs. Book the table with two chairs option at ₹589. We build each piece and set it up so it fits comfortably without blocking the balcony door or drain."
+            answer: "Yes. Compact balcony sets with a small table and two chairs are among the most common jobs. Book the table with two chairs option at ₹649. We build each piece and set it up so it fits comfortably without blocking the balcony door or drain."
           },
           {
             question: "Will the table wobble on my balcony floor?",
@@ -4650,9 +4650,9 @@ export const furnitureAssembly: ServiceCategory = {
     {
       id: "patio-dining-set-assembly",
       name: "Patio dining set assembly",
-      price: "Starts at ₹679",
-      fixedRate: "₹679",
-      numericPrice: 679,
+      price: "Starts at ₹749",
+      fixedRate: "₹749",
+      numericPrice: 749,
       timeEstimate: "2 hrs",
       warranty: "30 Days",
       optionsCount: 1,
@@ -4674,17 +4674,17 @@ export const furnitureAssembly: ServiceCategory = {
             {
               id: "patio-dining-set",
               name: "Patio dining set",
-              price: 679,
+              price: 749,
               duration: "2 hrs"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Patio Dining Set Assembly in Hyderabad | From ₹679",
-        metaDescription: "Patio dining set assembly in Hyderabad from ₹679. Outdoor dining table and chairs built and levelled on terraces and lawns. Book a carpenter at home.",
+        metaTitle: "Patio Dining Set Assembly in Hyderabad | From ₹749",
+        metaDescription: "Patio dining set assembly in Hyderabad from ₹749. Outdoor dining table and chairs built and levelled on terraces and lawns. Book a carpenter at home.",
         h1: "Patio Dining Set Assembly in Hyderabad",
-        intro: "Patio dining set assembly costs ₹679 and takes about 2 hours. That covers the outdoor dining table and its matching chairs, whether the set is aluminium, wicker, rope, teak or acacia. Our carpenter builds the table frame, seats the glass or slatted top, aligns the umbrella hole if your table has one, and then assembles each chair and tightens its hardware. Every piece is levelled for the surface it sits on: sloping terrace tiles, garden pavers or lawn stepping stones all need different handling, and we position the set so it stays steady. Villas in Kokapet, Shamshabad, Kompally and Gandipet, and penthouse terraces in Gachibowli and Jubilee Hills, are typical locations for these larger outdoor sets. We assemble sets from IKEA Hyderabad, Pepperfry, Urban Ladder, Amazon and Flipkart. The price is labour only; rusted, missing or damaged parts are the seller's responsibility. A ₹149 inspection fee is adjusted in your final bill, the work carries a 30-day guarantee, and you can book any day from 8 AM to 9:30 PM.",
+        intro: "Patio dining set assembly costs ₹749 and takes about 2 hours. That covers the outdoor dining table and its matching chairs, whether the set is aluminium, wicker, rope, teak or acacia. Our carpenter builds the table frame, seats the glass or slatted top, aligns the umbrella hole if your table has one, and then assembles each chair and tightens its hardware. Every piece is levelled for the surface it sits on: sloping terrace tiles, garden pavers or lawn stepping stones all need different handling, and we position the set so it stays steady. Villas in Kokapet, Shamshabad, Kompally and Gandipet, and penthouse terraces in Gachibowli and Jubilee Hills, are typical locations for these larger outdoor sets. We assemble sets from IKEA Hyderabad, Pepperfry, Urban Ladder, Amazon and Flipkart. The price is labour only; rusted, missing or damaged parts are the seller's responsibility. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, the work carries a 30-day guarantee, and you can book any day from 8 AM to 9:30 PM.",
         inclusions: [
           "Unpacking and hardware sorting",
           "Outdoor table frame and top assembly",
@@ -4700,7 +4700,7 @@ export const furnitureAssembly: ServiceCategory = {
         faqs: [
           {
             question: "How much does patio dining set assembly cost?",
-            answer: "Patio dining set assembly costs ₹679 for labour, covering the outdoor table and its matching chairs, plus levelling. Missing or damaged parts are not included. A ₹149 inspection fee is charged at the visit and adjusted against your final bill once the set is assembled."
+            answer: "Patio dining set assembly costs ₹749 for labour, covering the outdoor table and its matching chairs, plus levelling. Missing or damaged parts are not included. A ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does it take to assemble a patio dining set?",
@@ -4727,15 +4727,15 @@ export const furnitureAssembly: ServiceCategory = {
   faqs: [
     {
       question: "How much does furniture assembly cost in Hyderabad?",
-      answer: "Furniture assembly in Hyderabad starts at ₹159 for a foot stool and ₹179 for a dining chair, side table or shoe rack. Beds start at ₹409, wardrobes at ₹549, sofas at ₹409 and dining sets at ₹639. The largest jobs, such as a hydraulic double bed or a full TV unit, cost ₹1,369. The ₹149 inspection fee is adjusted in your final bill."
+      answer: "Furniture assembly in Hyderabad starts at ₹179 for a foot stool and ₹199 for a dining chair, side table or shoe rack. Beds start at ₹449 wardrobes at ₹599 sofas at ₹449 and dining sets at ₹699. The largest jobs, such as a hydraulic double bed or a full TV unit, cost ₹1,499. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "What is the bed assembly cost in Hyderabad?",
-      answer: "A single bed costs ₹409 without storage and ₹499 with storage. A double bed is ₹549 without storage and ₹819 with storage. Day beds start at ₹499, loft or bunk beds cost ₹849, and hydraulic beds cost ₹1,189 (single) or ₹1,369 (double), including piston fitting and lid calibration."
+      answer: "A single bed costs ₹449 without storage and ₹549 with storage. A double bed is ₹599 without storage and ₹899 with storage. Day beds start at ₹549 loft or bunk beds cost ₹929 and hydraulic beds cost ₹1,299 (single) or ₹1,499 (double), including piston fitting and lid calibration."
     },
     {
       question: "What is the wardrobe assembly cost in Hyderabad?",
-      answer: "Wardrobe assembly costs ₹549 for a single-door unit, ₹729 for a sliding-door wardrobe, ₹779 for a double-door, ₹869 for a three-door and ₹959 for a four-door wardrobe. Most jobs take 2 to 3 hours 30 minutes, including hinge or track adjustment so the doors close evenly."
+      answer: "Wardrobe assembly costs ₹599 for a single-door unit, ₹799 for a sliding-door wardrobe, ₹849 for a double-door, ₹949 for a three-door and ₹1,049 for a four-door wardrobe. Most jobs take 2 to 3 hours 30 minutes, including hinge or track adjustment so the doors close evenly."
     },
     {
       question: "Which furniture do you assemble?",

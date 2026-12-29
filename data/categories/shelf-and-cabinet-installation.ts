@@ -6,9 +6,9 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
   title: "Shelf, TV Console & Wall Cabinet Installation",
   shortTitle: "Shelf & Cabinet",
   metaTitle: "Shelf Installation in Hyderabad | TV Unit & Wall Cabinets",
-  metaDescription: "Shelf installation in Hyderabad from ₹89: corner, glass and wooden shelves, wall cabinets, TV unit and microwave bracket mounting. Book a carpenter now.",
+  metaDescription: "Shelf installation in Hyderabad from ₹99: corner, glass and wooden shelves, wall cabinets, TV unit and microwave bracket mounting. Book a carpenter now.",
   iconName: "LayoutGrid",
-  startingPrice: "₹89",
+  startingPrice: "₹99",
   heroImage: "/images/hero/cat-shelf.webp",
   description: "Maximize your vertical storage with perfectly leveled floating wall shelves, modular display cabinets, and sleek floating TV entertainment centers across Hyderabad.",
   highIntentKeywords: [
@@ -35,9 +35,9 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
     {
       id: "combo-shelves-cabinets",
       name: "Combo for shelves & cabinets",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       rating: 4.88,
@@ -61,21 +61,21 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
             {
               id: "corner-shelf",
               name: "Corner shelf",
-              price: 89,
+              price: 99,
               duration: "15 mins",
               unit: "per shelf"
             },
             {
               id: "glass-floating-shelf",
               name: "Glass floating shelf",
-              price: 129,
+              price: 149,
               duration: "15 mins",
               unit: "per shelf"
             },
             {
               id: "wooden-shelf",
               name: "Wooden shelf",
-              price: 179,
+              price: 199,
               duration: "15 mins",
               unit: "per shelf"
             }
@@ -89,14 +89,14 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
             {
               id: "wall-cabinet-small",
               name: "Small wall cabinet (up to 2 x 2 ft)",
-              price: 179,
+              price: 199,
               duration: "30 mins",
               unit: "per cabinet"
             },
             {
               id: "wall-cabinet-large",
               name: "Large wall cabinet (up to 4 x 3 ft)",
-              price: 269,
+              price: 299,
               duration: "1 hr",
               unit: "per cabinet"
             }
@@ -105,10 +105,10 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Shelf & Wall Cabinet Combo Hyderabad | From ₹89",
-        metaDescription: "Shelf and wall cabinet installation combo in Hyderabad from ₹89: corner, glass and wooden shelves plus wall cabinets in one visit. Book a carpenter now.",
+        metaTitle: "Shelf & Wall Cabinet Combo Hyderabad | From ₹99",
+        metaDescription: "Shelf and wall cabinet installation combo in Hyderabad from ₹99: corner, glass and wooden shelves plus wall cabinets in one visit. Book a carpenter now.",
         h1: "Shelf & Wall Cabinet Installation Combo in Hyderabad",
-        intro: "The shelves and cabinets combo installs all your wall storage in one visit, starting at ₹89 for a corner shelf in about 15 minutes. A glass floating shelf costs ₹129 and a wooden shelf ₹179. You can add wall cabinet assembly and mounting at ₹179 for a small cabinet up to 2 x 2 ft or ₹269 for a large one up to 4 x 3 ft. This suits the first weekend in a new flat in Kollur, Bachupally or Tellapur, where builders hand over bare walls, or a storage upgrade in a compact rental in Ameerpet or SR Nagar where floor space is tight. The carpenter plans the layout with you, checks the wall type, since RCC, red brick and AAC block each need different anchors, marks everything with a level, drills cleanly and fixes each shelf and cabinet firmly. Flat-pack cabinets are assembled before mounting and their doors aligned. Shelves and cabinets are bought by you; standard plugs and screws are included.",
+        intro: "The shelves and cabinets combo installs all your wall storage in one visit, starting at ₹99 for a corner shelf in about 15 minutes. A glass floating shelf costs ₹149 and a wooden shelf ₹199. You can add wall cabinet assembly and mounting at ₹199 for a small cabinet up to 2 x 2 ft or ₹299 for a large one up to 4 x 3 ft. This suits the first weekend in a new flat in Kollur, Bachupally or Tellapur, where builders hand over bare walls, or a storage upgrade in a compact rental in Ameerpet or SR Nagar where floor space is tight. The carpenter plans the layout with you, checks the wall type, since RCC, red brick and AAC block each need different anchors, marks everything with a level, drills cleanly and fixes each shelf and cabinet firmly. Flat-pack cabinets are assembled before mounting and their doors aligned. Shelves and cabinets are bought by you; standard plugs and screws are included.",
         inclusions: [
           "Layout planning and level marking",
           "Drilling and anchoring suited to your wall",
@@ -123,7 +123,7 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         faqs: [
           {
             question: "What does the shelves and cabinets combo cost?",
-            answer: "Shelves cost ₹89 for a corner shelf, ₹129 for a glass floating shelf and ₹179 for a wooden shelf. Wall cabinets can be added at ₹179 for a small cabinet up to 2 x 2 ft and ₹269 for a large cabinet up to 4 x 3 ft."
+            answer: "Shelves cost ₹99 for a corner shelf, ₹149 for a glass floating shelf and ₹199 for a wooden shelf. Wall cabinets can be added at ₹199 for a small cabinet up to 2 x 2 ft and ₹299 for a large cabinet up to 4 x 3 ft."
           },
           {
             question: "Will the carpenter assemble a flat-pack wall cabinet?",
@@ -146,9 +146,9 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
     {
       id: "shelf-installation",
       name: "Shelf installation (Wooden / Glass / Corner)",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       rating: 4.86,
@@ -171,21 +171,21 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
             {
               id: "corner-shelf",
               name: "Corner shelf",
-              price: 89,
+              price: 99,
               duration: "15 mins",
               unit: "per shelf"
             },
             {
               id: "glass-floating-shelf",
               name: "Glass floating shelf",
-              price: 129,
+              price: 149,
               duration: "15 mins",
               unit: "per shelf"
             },
             {
               id: "wooden-shelf",
               name: "Wooden shelf",
-              price: 179,
+              price: 199,
               duration: "15 mins",
               unit: "per shelf"
             }
@@ -194,10 +194,10 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Shelf Installation in Hyderabad | From ₹89",
-        metaDescription: "Shelf installation in Hyderabad from ₹89: corner, glass floating and wooden wall shelves fixed level and secure. 30-day guarantee. Book a carpenter today.",
+        metaTitle: "Shelf Installation in Hyderabad | From ₹99",
+        metaDescription: "Shelf installation in Hyderabad from ₹99: corner, glass floating and wooden wall shelves fixed level and secure. 30-day guarantee. Book a carpenter today.",
         h1: "Wall Shelf Installation in Hyderabad",
-        intro: "Shelf installation mounts a wall shelf level and secure, costing ₹89 for a corner shelf, ₹129 for a glass floating shelf and ₹179 for a wooden shelf, with each taking about 15 minutes. Corner shelves are popular in Hyderabad bathrooms and kitchens for toiletries and spice jars, glass shelves suit washbasin areas and display niches, and wooden shelves are used for books, pooja items and decor in living rooms. Walls in the city vary from hard RCC in Gachibowli towers to softer AAC blocks in many newer buildings, and the right anchor makes the difference between a shelf that lasts and one that sags in a month. The carpenter marks the shelf with a level, checks for concealed wiring and pipes near switches and taps, drills with the correct bit, fixes the brackets and mounts the shelf. Glass shelves are fixed with proper clamps, and tiles are drilled at low speed to avoid cracks. Shelves and brackets are supplied by you; plugs and screws are included.",
+        intro: "Shelf installation mounts a wall shelf level and secure, costing ₹99 for a corner shelf, ₹149 for a glass floating shelf and ₹199 for a wooden shelf, with each taking about 15 minutes. Corner shelves are popular in Hyderabad bathrooms and kitchens for toiletries and spice jars, glass shelves suit washbasin areas and display niches, and wooden shelves are used for books, pooja items and decor in living rooms. Walls in the city vary from hard RCC in Gachibowli towers to softer AAC blocks in many newer buildings, and the right anchor makes the difference between a shelf that lasts and one that sags in a month. The carpenter marks the shelf with a level, checks for concealed wiring and pipes near switches and taps, drills with the correct bit, fixes the brackets and mounts the shelf. Glass shelves are fixed with proper clamps, and tiles are drilled at low speed to avoid cracks. Shelves and brackets are supplied by you; plugs and screws are included.",
         inclusions: [
           "Marking with a level at your chosen height",
           "Tile-safe and wall-appropriate drilling",
@@ -212,11 +212,11 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         faqs: [
           {
             question: "What is the shelf installation charge per shelf?",
-            answer: "A corner shelf costs ₹89, a glass floating shelf ₹129 and a wooden shelf ₹179 to install, each taking about 15 minutes. You can mix types in one visit, and the carpenter fixes them all with matching heights and level lines."
+            answer: "A corner shelf costs ₹99 a glass floating shelf ₹149 and a wooden shelf ₹199 to install, each taking about 15 minutes. You can mix types in one visit, and the carpenter fixes them all with matching heights and level lines."
           },
           {
             question: "Can you fix a glass shelf on bathroom tiles?",
-            answer: "Yes. Glass shelves are booked at ₹129 each. The carpenter drills the tiles slowly with a tile bit to avoid cracks, fixes the clamps or brackets and sets the glass so it sits level. Check that the glass edges are polished before installation."
+            answer: "Yes. Glass shelves are booked at ₹149 each. The carpenter drills the tiles slowly with a tile bit to avoid cracks, fixes the clamps or brackets and sets the glass so it sits level. Check that the glass edges are polished before installation."
           },
           {
             question: "How high should a kitchen or bathroom shelf be fixed?",
@@ -235,9 +235,9 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
     {
       id: "floating-wall-shelf",
       name: "Concealed Floating Wall Shelf Installation",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "25 mins",
       warranty: "30 Days",
       rating: 4.84,
@@ -253,10 +253,10 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
       categorySlug: "shelf-and-cabinet-installation",
       section: "Shelves",
       seo: {
-        metaTitle: "Floating Shelf Installation in Hyderabad | ₹179",
-        metaDescription: "Floating shelf installation in Hyderabad from ₹179: concealed-bracket wooden shelves fixed level with no visible supports. 30-day guarantee. Book now.",
+        metaTitle: "Floating Shelf Installation in Hyderabad | ₹199",
+        metaDescription: "Floating shelf installation in Hyderabad from ₹199: concealed-bracket wooden shelves fixed level with no visible supports. 30-day guarantee. Book now.",
         h1: "Floating Wall Shelf Installation in Hyderabad",
-        intro: "Floating shelf installation fixes a wooden shelf with hidden steel rods so no brackets show, for ₹179 per shelf in about 25 minutes. Floating shelves are the go-to choice in modern Hyderabad apartments in Kokapet, Financial District and Gachibowli, above TV units, beside beds and in study corners, because they look clean and take up little visual space. The trick is in the fixing: the concealed rods must be drilled deep and perfectly parallel into solid wall, and the shelf set with a very slight upward angle so it sits level once loaded. The carpenter checks the wall type first, since RCC and red brick hold best while AAC blocks need special anchors, marks the line with a level, drills the rod holes, fixes the bracket and slides the shelf on. Concealed bracket kits come with most floating shelves sold online; if yours does not, a suitable bracket can be sourced at actual cost. The shelf is checked with a level after a light load test.",
+        intro: "Floating shelf installation fixes a wooden shelf with hidden steel rods so no brackets show, for ₹199 per shelf in about 25 minutes. Floating shelves are the go-to choice in modern Hyderabad apartments in Kokapet, Financial District and Gachibowli, above TV units, beside beds and in study corners, because they look clean and take up little visual space. The trick is in the fixing: the concealed rods must be drilled deep and perfectly parallel into solid wall, and the shelf set with a very slight upward angle so it sits level once loaded. The carpenter checks the wall type first, since RCC and red brick hold best while AAC blocks need special anchors, marks the line with a level, drills the rod holes, fixes the bracket and slides the shelf on. Concealed bracket kits come with most floating shelves sold online; if yours does not, a suitable bracket can be sourced at actual cost. The shelf is checked with a level after a light load test.",
         inclusions: [
           "Wall check and level marking",
           "Drilling and fixing the concealed bracket",
@@ -271,7 +271,7 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         faqs: [
           {
             question: "How much does floating shelf installation cost?",
-            answer: "Installing a floating shelf costs ₹179 per shelf and takes about 25 minutes. That covers checking the wall, drilling for the concealed bracket, mounting the shelf and levelling it. The shelf and bracket kit are supplied by you or sourced at actual cost."
+            answer: "Installing a floating shelf costs ₹199 per shelf and takes about 25 minutes. That covers checking the wall, drilling for the concealed bracket, mounting the shelf and levelling it. The shelf and bracket kit are supplied by you or sourced at actual cost."
           },
           {
             question: "Why do floating shelves sag and how do you prevent it?",
@@ -294,9 +294,9 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
     {
       id: "wall-cabinet-assembly-installation",
       name: "Wall Cabinet Assembly & Mounting",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       rating: 4.85,
@@ -319,14 +319,14 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
             {
               id: "wall-cabinet-small",
               name: "Small wall cabinet (up to 2 x 2 ft)",
-              price: 179,
+              price: 199,
               duration: "30 mins",
               unit: "per cabinet"
             },
             {
               id: "wall-cabinet-large",
               name: "Large wall cabinet (up to 4 x 3 ft)",
-              price: 269,
+              price: 299,
               duration: "1 hr",
               unit: "per cabinet"
             }
@@ -335,10 +335,10 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Wall Cabinet Installation in Hyderabad | ₹179",
-        metaDescription: "Wall cabinet assembly and installation in Hyderabad from ₹179: small and large cabinets mounted level with doors aligned. 30-day guarantee. Book now.",
+        metaTitle: "Wall Cabinet Installation in Hyderabad | ₹199",
+        metaDescription: "Wall cabinet assembly and installation in Hyderabad from ₹199: small and large cabinets mounted level with doors aligned. 30-day guarantee. Book now.",
         h1: "Wall Cabinet Assembly & Installation in Hyderabad",
-        intro: "Wall cabinet installation assembles and mounts a cabinet on your wall, costing ₹179 for a small cabinet up to 2 x 2 ft in about 30 minutes and ₹269 for a large cabinet up to 4 x 3 ft in about 1 hour. Wall-hung storage is a smart fix for compact Hyderabad flats, especially in utility areas, laundry corners and kitchens in apartments across Miyapur, Kukatpally and Manikonda where floor space is limited. Many cabinets now arrive flat-packed from online stores, and the instructions rarely cover how to mount them safely on brick, concrete or AAC block walls. The carpenter assembles the cabinet, marks the position with a level, drills and anchors it with screws suited to your wall and the expected load, then aligns the doors and adjusts hinges and magnetic catches so they close evenly. Cabinets over a washing machine or counter are set at a comfortable height for daily use. Cabinets and special mounting rails are supplied by you; standard anchors are included.",
+        intro: "Wall cabinet installation assembles and mounts a cabinet on your wall, costing ₹199 for a small cabinet up to 2 x 2 ft in about 30 minutes and ₹299 for a large cabinet up to 4 x 3 ft in about 1 hour. Wall-hung storage is a smart fix for compact Hyderabad flats, especially in utility areas, laundry corners and kitchens in apartments across Miyapur, Kukatpally and Manikonda where floor space is limited. Many cabinets now arrive flat-packed from online stores, and the instructions rarely cover how to mount them safely on brick, concrete or AAC block walls. The carpenter assembles the cabinet, marks the position with a level, drills and anchors it with screws suited to your wall and the expected load, then aligns the doors and adjusts hinges and magnetic catches so they close evenly. Cabinets over a washing machine or counter are set at a comfortable height for daily use. Cabinets and special mounting rails are supplied by you; standard anchors are included.",
         inclusions: [
           "Flat-pack cabinet assembly",
           "Level marking and wall anchoring",
@@ -353,7 +353,7 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         faqs: [
           {
             question: "How much does wall cabinet installation cost?",
-            answer: "A small wall cabinet up to 2 x 2 ft costs ₹179 to assemble and mount, taking about 30 minutes. A large cabinet up to 4 x 3 ft costs ₹269 and takes about 1 hour. The price includes assembly, anchoring and door alignment."
+            answer: "A small wall cabinet up to 2 x 2 ft costs ₹199 to assemble and mount, taking about 30 minutes. A large cabinet up to 4 x 3 ft costs ₹299 and takes about 1 hour. The price includes assembly, anchoring and door alignment."
           },
           {
             question: "Can you mount a cabinet above my washing machine?",
@@ -435,9 +435,9 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
     {
       id: "microwave-bracket-installation",
       name: "Microwave Oven Wall Bracket Mounting",
-      price: "Starts at ₹249",
-      fixedRate: "₹249",
-      numericPrice: 249,
+      price: "Starts at ₹279",
+      fixedRate: "₹279",
+      numericPrice: 279,
       timeEstimate: "30 mins",
       warranty: "30 Days",
       rating: 4.87,
@@ -453,10 +453,10 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
       categorySlug: "shelf-and-cabinet-installation",
       section: "TV & appliance mounting",
       seo: {
-        metaTitle: "Microwave Bracket Installation Hyderabad | ₹249",
-        metaDescription: "Microwave wall bracket installation in Hyderabad from ₹249: heavy-duty brackets anchored and levelled to free counter space. 30-day guarantee. Book now.",
+        metaTitle: "Microwave Bracket Installation Hyderabad | ₹279",
+        metaDescription: "Microwave wall bracket installation in Hyderabad from ₹279: heavy-duty brackets anchored and levelled to free counter space. 30-day guarantee. Book now.",
         h1: "Microwave Oven Wall Bracket Installation in Hyderabad",
-        intro: "Microwave bracket installation mounts a steel wall bracket that holds your microwave or OTG above the kitchen counter, starting at ₹249 and taking about 30 minutes. Counter space is tight in most Hyderabad apartment kitchens, from older flats in Ameerpet to new 2BHKs in Bachupally, and lifting the microwave onto a bracket frees up room for cooking. Because a convection microwave can be heavy and the door is pulled open many times a day, the bracket must be anchored firmly. The carpenter checks the wall type and makes sure there are no gas or water lines behind the drilling points, marks both arms with a level, fixes them with suitable heavy anchors, and checks the spacing against your oven's base. The bracket is placed close enough to a power socket, at a height where hot dishes can be removed safely. Brackets are supplied by you or sourced at actual cost, and the oven is placed and tested before the carpenter leaves.",
+        intro: "Microwave bracket installation mounts a steel wall bracket that holds your microwave or OTG above the kitchen counter, starting at ₹279 and taking about 30 minutes. Counter space is tight in most Hyderabad apartment kitchens, from older flats in Ameerpet to new 2BHKs in Bachupally, and lifting the microwave onto a bracket frees up room for cooking. Because a convection microwave can be heavy and the door is pulled open many times a day, the bracket must be anchored firmly. The carpenter checks the wall type and makes sure there are no gas or water lines behind the drilling points, marks both arms with a level, fixes them with suitable heavy anchors, and checks the spacing against your oven's base. The bracket is placed close enough to a power socket, at a height where hot dishes can be removed safely. Brackets are supplied by you or sourced at actual cost, and the oven is placed and tested before the carpenter leaves.",
         inclusions: [
           "Checking wall type and hidden pipes",
           "Level marking and drilling",
@@ -471,7 +471,7 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of microwave bracket installation?",
-            answer: "Microwave wall bracket installation starts at ₹249 and takes about 30 minutes, including checking the wall, marking, drilling, anchoring both arms, and placing and checking the oven. The bracket is supplied by you or sourced for you at actual cost."
+            answer: "Microwave wall bracket installation starts at ₹279 and takes about 30 minutes, including checking the wall, marking, drilling, anchoring both arms, and placing and checking the oven. The bracket is supplied by you or sourced for you at actual cost."
           },
           {
             question: "Is a wall bracket safe for a convection microwave?",
@@ -498,11 +498,11 @@ export const shelfAndCabinetInstallation: ServiceCategory = {
   faqs: [
     {
       question: "How much does shelf installation cost in Hyderabad?",
-      answer: "Shelf installation in Hyderabad costs ₹89 for a corner shelf, ₹129 for a glass floating shelf and ₹179 for a wooden or concealed floating shelf. Wall cabinet assembly and mounting costs ₹179 for a small cabinet and ₹269 for a large one. The ₹149 inspection fee is adjusted in your final bill."
+      answer: "Shelf installation in Hyderabad costs ₹99 for a corner shelf, ₹149 for a glass floating shelf and ₹199 for a wooden or concealed floating shelf. Wall cabinet assembly and mounting costs ₹199 for a small cabinet and ₹299 for a large one. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "What are the charges for TV unit wall mounting in Hyderabad?",
-      answer: "TV unit and console wall mounting in Hyderabad starts at ₹450 and takes about 1 hour, including levelling, anchoring and cable planning. A microwave oven wall bracket starts at ₹249. Both are fixed with anchors chosen for concrete, brick or AAC block walls."
+      answer: "TV unit and console wall mounting in Hyderabad starts at ₹450 and takes about 1 hour, including levelling, anchoring and cable planning. A microwave oven wall bracket starts at ₹279. Both are fixed with anchors chosen for concrete, brick or AAC block walls."
     },
     {
       question: "How long does shelf or cabinet installation take?",

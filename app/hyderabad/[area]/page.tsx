@@ -30,9 +30,9 @@ function areaDescription(area: AreaData) {
   const [l1, l2] = area.landmarks;
   const phone = siteConfig.phone;
   const variants = [
-    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${l1}${l2 ? ` & ${l2}` : ""}. Repairs from ₹89 in ${time}, 30-day guarantee. Call ${phone}.`,
-    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${l1}. Repairs from ₹89 in ${time}, 30-day guarantee. Call ${phone}.`,
-    `Carpenter in ${area.name} (${area.pincode}). Door, wardrobe & kitchen repairs from ₹89, 30-day guarantee. Call ${phone}.`,
+    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${l1}${l2 ? ` & ${l2}` : ""}. Repairs from ₹99 in ${time}, 30-day guarantee. Call ${phone}.`,
+    `Carpenter in ${area.name}, Hyderabad ${area.pincode} near ${l1}. Repairs from ₹99 in ${time}, 30-day guarantee. Call ${phone}.`,
+    `Carpenter in ${area.name} (${area.pincode}). Door, wardrobe & kitchen repairs from ₹99, 30-day guarantee. Call ${phone}.`,
   ];
   return variants.find((v) => v.length <= 160) ?? variants[variants.length - 1];
 }

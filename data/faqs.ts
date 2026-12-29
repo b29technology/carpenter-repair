@@ -15,7 +15,7 @@ export const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What are the carpenter inspection charges in Hyderabad?",
-    answer: "Our standard home visit and inspection fee is ₹149. If you proceed with the suggested repair work, this ₹149 is 100% adjusted into your final bill, effectively making the inspection free."
+    answer: "Our visiting charge is ₹149. It is charged on jobs under ₹500. If the work comes to ₹500 or more, the ₹149 is adjusted in your final bill, so you pay only for the work."
   },
   {
     question: "Do your carpenters carry genuine replacement hardware (Hettich, Godrej, Hafele)?",
@@ -34,7 +34,7 @@ export const HOME_FAQS: FaqEntry[] = [
 export const PRICING_FAQS: FaqEntry[] = [
   {
     question: "What are the carpenter inspection charges in Hyderabad?",
-    answer: "Our standard doorstep inspection charge across Hyderabad is ₹149. If you proceed with the suggested repair work, this entire ₹149 is 100% adjusted into your final bill, effectively making the inspection free."
+    answer: "Our visiting charge across Hyderabad is ₹149. It is charged on jobs under ₹500. If the work comes to ₹500 or more, the ₹149 is adjusted in your final bill, so you pay only for the work."
   },
   {
     question: "Do your carpentry prices include replacement hardware (screws, hinges, channels)?",

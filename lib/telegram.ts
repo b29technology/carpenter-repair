@@ -6,6 +6,7 @@
  */
 
 import { escapeHtml } from "./escape-html";
+import { rupeesIn, visitFeeLine } from "./booking-options";
 import type { TrackEventType } from "./analytics";
 import { INTERIOR_SCOPE_LABELS, type InteriorQuoteData } from "./booking-validation";
 
@@ -156,6 +157,7 @@ export function buildBookingTelegramMessage(data: BookingEventData): string {
     `📦 <b>Task / SKU:</b> <b>${field(data.subService, 100, "Doorstep Inspection")}</b>`,
     data.price ? `💰 <b>Estimated Rate:</b> ${field(data.price, 40)}` : null,
     ...optionLines,
+    `🚪 <b>Visiting charge:</b> ${escapeHtml(visitFeeLine(options.length > 0 ? optionsTotal : rupeesIn(String(data.price ?? ""))))}`,
     `📅 <b>Date:</b> ${field(data.preferredDate, 60, "Today")}`,
     `⏰ <b>Time Slot:</b> ${field(data.preferredSlot, 60, "Immediate")}`,
     `🏠 <b>Property:</b> ${field(data.propertyType, 60, "Not specified")}`,

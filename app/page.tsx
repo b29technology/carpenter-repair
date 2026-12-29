@@ -6,9 +6,9 @@ import { siteConfig } from "@/config/site";
 import { pageMetadata } from "@/app/_lib/seo";
 import { getCustomerReviews } from "@/lib/customer-reviews";
 
-const TITLE = "Carpenter Near Me in Hyderabad | 30-Min Visit, From ₹39";
+const TITLE = "Carpenter Near Me in Hyderabad | 30-Min Visit, From ₹49";
 const DESCRIPTION =
-  "Carpenter at your door in Hyderabad for door, wardrobe, kitchen & furniture repair. Prices from ₹39, 30-day guarantee, open 7 days.";
+  "Carpenter at your door in Hyderabad for door, wardrobe, kitchen & furniture repair. Prices from ₹49, 30-day guarantee, open 7 days.";
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,

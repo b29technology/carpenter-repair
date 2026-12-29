@@ -29,7 +29,7 @@ export const PREMIUM_SKU_LINKS: [string, string, string][] = [
 export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   gachibowli: {
     answer:
-      "Need a carpenter in Gachibowli? We send a verified carpenter to gated towers like Aparna Sarovar, Prestige High Fields and Jayabheri Silicon County in about {time}, 7 days a week. Small fixes start at ₹89, Blum and Hettich parts are quoted before work starts, and every repair has a 30-day guarantee.",
+      "Need a carpenter in Gachibowli? We send a verified carpenter to gated towers like Aparna Sarovar, Prestige High Fields and Jayabheri Silicon County in about {time}, 7 days a week. Small fixes start at ₹99, Blum and Hettich parts are quoted before work starts, and every repair has a 30-day guarantee.",
     homes:
       "Most Gachibowli flats came with a full modular interior, so the work is usually hardware: soft-close drawers that slam, lift-up flaps that drop, sliding wardrobes off their track and digital locks on heavy doors.",
     interiors: ["modular-kitchen-design", "wardrobe-design", "3bhk-interior-design"],
@@ -53,7 +53,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   "hitec-city": {
     answer:
-      "Looking for a carpenter in HITEC City? Our team reaches flats near Mindspace, Shilparamam and Knowledge City in about {time}, from 8 AM to 9:30 PM every day. Small repairs start at ₹89, the ₹149 visit fee is adjusted in your bill, and the work carries a 30-day guarantee.",
+      "Looking for a carpenter in HITEC City? Our team reaches flats near Mindspace, Shilparamam and Knowledge City in about {time}, from 8 AM to 9:30 PM every day. Small repairs start at ₹99, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and the work carries a 30-day guarantee.",
     homes:
       "HITEC City homes are mostly high-rise flats close to the offices, plus a lot of rented and furnished apartments. Typical jobs are wardrobe and drawer hardware, TV mounting, curtain rods and quick move-in or move-out repairs.",
     interiors: ["2bhk-interior-design", "tv-unit-design", "wardrobe-design"],
@@ -77,7 +77,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   kondapur: {
     answer:
-      "Need a carpenter in Kondapur? We reach homes around the Botanical Garden, Kothaguda and Chirec School Road in about {time}, 7 days a week. Small jobs start at ₹89, you see the price before work starts, and repairs come with a 30-day guarantee.",
+      "Need a carpenter in Kondapur? We reach homes around the Botanical Garden, Kothaguda and Chirec School Road in about {time}, 7 days a week. Small jobs start at ₹99, you see the price before work starts, and repairs come with a 30-day guarantee.",
     homes:
       "Kondapur has large gated communities like My Home Mangala and Aparna Serene Park next to older independent houses. Flats need modular kitchen and wardrobe hardware work, while the houses ask for teak door repair, polishing and lock changes.",
     interiors: ["modular-kitchen-design", "wardrobe-design", "custom-furniture"],
@@ -101,7 +101,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   madhapur: {
     answer:
-      "Want a carpenter in Madhapur? We cover Ayyappa Society, the Cyber Towers side and the lanes near Durgam Cheruvu, usually reaching you in {time}. Repairs start at ₹89, the ₹149 visit fee is adjusted in the bill, and every job has a 30-day guarantee.",
+      "Want a carpenter in Madhapur? We cover Ayyappa Society, the Cyber Towers side and the lanes near Durgam Cheruvu, usually reaching you in {time}. Repairs start at ₹99, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and every job has a 30-day guarantee.",
     homes:
       "Madhapur mixes apartment blocks, independent houses in Ayyappa Society and many furnished rentals. Common jobs are door locks, wardrobe and drawer fixes, curtain rods and furniture assembly for people moving in.",
     interiors: ["2bhk-interior-design", "wardrobe-design", "home-renovation-woodwork"],
@@ -125,7 +125,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   "jubilee-hills": {
     answer:
-      "Looking for a carpenter in Jubilee Hills? We send experienced carpenters to villas and bungalows around Road No. 36, Film Nagar and KBR Park, usually in {time}. Solid teak doors, polishing and custom woodwork are quoted after a visit, small repairs start at ₹89, and repairs carry a 30-day guarantee.",
+      "Looking for a carpenter in Jubilee Hills? We send experienced carpenters to villas and bungalows around Road No. 36, Film Nagar and KBR Park, usually in {time}. Solid teak doors, polishing and custom woodwork are quoted after a visit, small repairs start at ₹99, and repairs carry a 30-day guarantee.",
     homes:
       "Jubilee Hills homes are mostly independent villas with solid teak doors, large wardrobes, wood panelling and imported hardware. They need careful repair and polishing that keeps the original wood rather than replacing it.",
     interiors: ["villa-interior-design", "wall-panelling-design", "custom-furniture"],
@@ -149,7 +149,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   "banjara-hills": {
     answer:
-      "Need a carpenter in Banjara Hills? We reach homes around Road No. 10, Road No. 12 and KBR Park Road, usually in {time}, every day of the week. Small repairs start at ₹89, polishing and custom work are quoted after a visit, and repairs have a 30-day guarantee.",
+      "Need a carpenter in Banjara Hills? We reach homes around Road No. 10, Road No. 12 and KBR Park Road, usually in {time}, every day of the week. Small repairs start at ₹99, polishing and custom work are quoted after a visit, and repairs have a 30-day guarantee.",
     homes:
       "Banjara Hills has bungalows and older premium apartments with solid wood doors, built-in wardrobes and antique or heirloom furniture. Most jobs here are careful repairs, hardware upgrades and polishing.",
     interiors: ["villa-interior-design", "wall-panelling-design", "home-renovation-woodwork"],
@@ -173,7 +173,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   "financial-district": {
     answer:
-      "Looking for a carpenter in the Financial District? We cover Nanakramguda and the high-rise communities off the ORR, reaching most towers in about {time}. Small jobs start at ₹89, branded parts are quoted before work starts, and every repair has a 30-day guarantee.",
+      "Looking for a carpenter in the Financial District? We cover Nanakramguda and the high-rise communities off the ORR, reaching most towers in about {time}. Small jobs start at ₹99, branded parts are quoted before work starts, and every repair has a 30-day guarantee.",
     homes:
       "Financial District homes are new luxury high-rises with full modular kitchens, tall wardrobes and glass sliding balcony doors. Typical jobs are hardware adjustment, digital lock fitting and handover snag fixes.",
     interiors: ["3bhk-interior-design", "modular-kitchen-design", "wardrobe-design"],
@@ -197,7 +197,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   narsingi: {
     answer:
-      "Need a carpenter in Narsingi? We cover the gated communities near the ORR junction, Kokapet and Neknampur Lake, usually reaching you in {time}. Small fixes start at ₹89, you see the price before work starts, and repairs come with a 30-day guarantee.",
+      "Need a carpenter in Narsingi? We cover the gated communities near the ORR junction, Kokapet and Neknampur Lake, usually reaching you in {time}. Small fixes start at ₹99, you see the price before work starts, and repairs come with a 30-day guarantee.",
     homes:
       "Narsingi is a fast-growing belt of new high-rise towers and villa communities. Most calls are new-home jobs: curtain rods, TV mounting, wardrobe adjustment and digital locks, plus snags after handover.",
     interiors: ["3bhk-interior-design", "villa-interior-design", "modular-kitchen-design"],
@@ -221,7 +221,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   manikonda: {
     answer:
-      "Looking for a carpenter in Manikonda? We reach Lanco Hills, Puppalaguda and Alkapur Township in about {time}, 7 days a week. Small repairs start at ₹89, the ₹149 visit fee is adjusted in your bill, and every repair carries a 30-day guarantee.",
+      "Looking for a carpenter in Manikonda? We reach Lanco Hills, Puppalaguda and Alkapur Township in about {time}, 7 days a week. Small repairs start at ₹99, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, and every repair carries a 30-day guarantee.",
     homes:
       "Manikonda mixes large towers like Lanco Hills with independent houses and many rentals. Common jobs are door and lock repair, wardrobe and drawer hardware, furniture assembly and move-out fixes.",
     interiors: ["2bhk-interior-design", "wardrobe-design", "modular-kitchen-design"],
@@ -245,7 +245,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   nallagandla: {
     answer:
-      "Need a carpenter in Nallagandla? We cover the Aparna Sarovar towers, the HUDA layout and the Tellapur link road, usually reaching you in {time}. Small repairs start at ₹89, you see the price first, and every repair has a 30-day guarantee.",
+      "Need a carpenter in Nallagandla? We cover the Aparna Sarovar towers, the HUDA layout and the Tellapur link road, usually reaching you in {time}. Small repairs start at ₹99, you see the price first, and every repair has a 30-day guarantee.",
     homes:
       "Nallagandla is mostly large gated towers with modular kitchens and sliding wardrobes, plus some independent houses. The usual jobs are kitchen hardware, wardrobe tracks, digital locks and TV mounting.",
     interiors: ["3bhk-interior-design", "modular-kitchen-design", "tv-unit-design"],
@@ -269,7 +269,7 @@ export const PREMIUM_AREAS: Record<string, PremiumAreaContent> = {
   },
   kokapet: {
     answer:
-      "Looking for a carpenter in Kokapet? We cover the new high-rises and villa communities around Neopolis, the Kokapet ORR exit and the road to Gandipet, usually reaching you in {time}. Small repairs start at ₹89, you see the price before work starts, and repairs carry a 30-day guarantee.",
+      "Looking for a carpenter in Kokapet? We cover the new high-rises and villa communities around Neopolis, the Kokapet ORR exit and the road to Gandipet, usually reaching you in {time}. Small repairs start at ₹99, you see the price before work starts, and repairs carry a 30-day guarantee.",
     homes:
       "Kokapet is one of the newest premium pockets in West Hyderabad, with luxury towers and villa projects still being handed over. Most jobs here are new-home setup and handover snag fixes.",
     interiors: ["villa-interior-design", "3bhk-interior-design", "modular-kitchen-design"],

@@ -5,12 +5,12 @@ export const bathroomFittings: ServiceCategory = {
   slug: "bathroom-fittings",
   title: "Bathroom Fittings Installation – Mirrors, Cabinets, Towel Racks & Shelves",
   shortTitle: "Bathroom Fittings",
-  metaTitle: "Bathroom Fittings Installation in Hyderabad | From ₹89",
-  metaDescription: "Bathroom fittings installation in Hyderabad from ₹89. Towel racks, soap holders, mirrors, mirror cabinets & glass shelves fitted on tiles. Book a carpenter.",
+  metaTitle: "Bathroom Fittings Installation in Hyderabad | From ₹99",
+  metaDescription: "Bathroom fittings installation in Hyderabad from ₹99. Towel racks, soap holders, mirrors, mirror cabinets & glass shelves fitted on tiles. Book a carpenter.",
   iconName: "Bath",
-  startingPrice: "₹89",
+  startingPrice: "₹99",
   heroImage: "/images/hero/cat-bathroom.webp",
-  description: "Doorstep fitting of bathroom accessories, mirrors, mirror cabinets and shelves on glazed and vitrified tiles across Hyderabad. Soap holders and corner shelves start at ₹89, with crack-free tile drilling and rust-resistant fixings.",
+  description: "Doorstep fitting of bathroom accessories, mirrors, mirror cabinets and shelves on glazed and vitrified tiles across Hyderabad. Soap holders and corner shelves start at ₹99 with crack-free tile drilling and rust-resistant fixings.",
   highIntentKeywords: [
     "bathroom fittings installation near me",
     "towel rack installation hyderabad",
@@ -24,7 +24,7 @@ export const bathroomFittings: ServiceCategory = {
     "Crack-free drilling on glazed and vitrified tiles with diamond and tile bits",
     "Concealed pipe check before every hole on wet walls",
     "Stainless steel screws and nylon plugs that resist hard-water corrosion",
-    "Mirror cabinets from ₹449 levelled and anchored to carry toiletries safely",
+    "Mirror cabinets from ₹499 levelled and anchored to carry toiletries safely",
     "Towel racks, grab rods and holders fitted at the height you choose"
   ],
   sections: ["Bath fittings combos", "Mirrors & mirror cabinets", "Bath accessories", "Bathroom shelves"],
@@ -32,9 +32,9 @@ export const bathroomFittings: ServiceCategory = {
     {
       id: "combo-bath-fittings",
       name: "Combo for bath fittings",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       isPackage: true,
@@ -54,10 +54,10 @@ export const bathroomFittings: ServiceCategory = {
           name: "Select bath accessories",
           selection: "multi",
           options: [
-            { id: "soap-holder", name: "Soap holder", price: 89, duration: "15 mins", unit: "per holder" },
-            { id: "small-holder", name: "Small holder (toothbrush / tumbler)", price: 89, duration: "15 mins", unit: "per holder" },
-            { id: "holding-rod", name: "Holding rod / grab rod", price: 129, duration: "20 mins", unit: "per rod" },
-            { id: "towel-rack", name: "Towel rack", price: 129, duration: "20 mins", unit: "per rack" }
+            { id: "soap-holder", name: "Soap holder", price: 99, duration: "15 mins", unit: "per holder" },
+            { id: "small-holder", name: "Small holder (toothbrush / tumbler)", price: 99, duration: "15 mins", unit: "per holder" },
+            { id: "holding-rod", name: "Holding rod / grab rod", price: 149, duration: "20 mins", unit: "per rod" },
+            { id: "towel-rack", name: "Towel rack", price: 149, duration: "20 mins", unit: "per rack" }
           ]
         },
         {
@@ -65,8 +65,8 @@ export const bathroomFittings: ServiceCategory = {
           selection: "single",
           isAddOn: true,
           options: [
-            { id: "mirror-cabinet-1-door", name: "Mirror cabinet – 1 door", price: 449, duration: "20 mins" },
-            { id: "mirror-cabinet-2-door", name: "Mirror cabinet – 2 doors", price: 639, duration: "30 mins" }
+            { id: "mirror-cabinet-1-door", name: "Mirror cabinet – 1 door", price: 499, duration: "20 mins" },
+            { id: "mirror-cabinet-2-door", name: "Mirror cabinet – 2 doors", price: 699, duration: "30 mins" }
           ]
         },
         {
@@ -74,8 +74,8 @@ export const bathroomFittings: ServiceCategory = {
           selection: "single",
           isAddOn: true,
           options: [
-            { id: "mirror-small", name: "Mirror – up to 2×3 ft", price: 129, duration: "15 mins" },
-            { id: "mirror-large", name: "Mirror – up to 2×6 ft", price: 359, duration: "30 mins" }
+            { id: "mirror-small", name: "Mirror – up to 2×3 ft", price: 149, duration: "15 mins" },
+            { id: "mirror-large", name: "Mirror – up to 2×6 ft", price: 399, duration: "30 mins" }
           ]
         },
         {
@@ -83,16 +83,16 @@ export const bathroomFittings: ServiceCategory = {
           selection: "multi",
           isAddOn: true,
           options: [
-            { id: "corner-shelf", name: "Corner shelf", price: 89, duration: "15 mins", unit: "per shelf" },
-            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 129, duration: "15 mins", unit: "per shelf" }
+            { id: "corner-shelf", name: "Corner shelf", price: 99, duration: "15 mins", unit: "per shelf" },
+            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 149, duration: "15 mins", unit: "per shelf" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bathroom Fittings Combo in Hyderabad | From ₹89",
-        metaDescription: "Bathroom fittings combo in Hyderabad from ₹89: soap holders, towel racks, mirrors, mirror cabinets and shelves fitted in one visit. Book your slot today.",
+        metaTitle: "Bathroom Fittings Combo in Hyderabad | From ₹99",
+        metaDescription: "Bathroom fittings combo in Hyderabad from ₹99: soap holders, towel racks, mirrors, mirror cabinets and shelves fitted in one visit. Book your slot today.",
         h1: "Bathroom Fittings Combo in Hyderabad",
-        intro: "Our bathroom fittings combo lets you get every accessory, mirror and shelf in a new or renovated bathroom fitted in a single visit. Prices start at ₹89 for a soap holder or corner shelf, and a simple job takes about 15 minutes per item. You add only what you need: towel racks and grab rods at ₹129, a mirror from ₹129, a glass floating shelf at ₹129, or a mirror cabinet from ₹449. Planning all the holes together gives a cleaner layout, because the technician can line up the towel rack, mirror and shelf at matching heights instead of drilling at random over several visits. Hyderabad bathrooms are mostly finished in glazed or vitrified tiles over concealed CPVC lines, so we check for pipes, mark each point on masking tape and drill with tile bits to avoid cracks. Fixings are stainless steel, which matters with the hard borewell and tanker water common in Gachibowli, Kondapur and Miyapur. Fittings are bought by you; we bring tools, plugs and screws.",
+        intro: "Our bathroom fittings combo lets you get every accessory, mirror and shelf in a new or renovated bathroom fitted in a single visit. Prices start at ₹99 for a soap holder or corner shelf, and a simple job takes about 15 minutes per item. You add only what you need: towel racks and grab rods at ₹149 a mirror from ₹149 a glass floating shelf at ₹149 or a mirror cabinet from ₹499. Planning all the holes together gives a cleaner layout, because the technician can line up the towel rack, mirror and shelf at matching heights instead of drilling at random over several visits. Hyderabad bathrooms are mostly finished in glazed or vitrified tiles over concealed CPVC lines, so we check for pipes, mark each point on masking tape and drill with tile bits to avoid cracks. Fixings are stainless steel, which matters with the hard borewell and tanker water common in Gachibowli, Kondapur and Miyapur. Fittings are bought by you; we bring tools, plugs and screws.",
         inclusions: [
           "Marking and levelling of every fitting before drilling",
           "Tile-safe drilling with masking tape and tile or diamond bits",
@@ -107,7 +107,7 @@ export const bathroomFittings: ServiceCategory = {
         faqs: [
           {
             question: "How much does the bathroom fittings combo cost?",
-            answer: "The combo starts at ₹89 for a soap holder or small holder. A towel rack or grab rod is ₹129, a mirror ₹129 to ₹359, a corner shelf ₹89, a glass shelf ₹129, and a mirror cabinet ₹449 or ₹639. You pay only for the items you pick, plus any hardware you need."
+            answer: "The combo starts at ₹99 for a soap holder or small holder. A towel rack or grab rod is ₹149 a mirror ₹149 to ₹399 a corner shelf ₹99 a glass shelf ₹149 and a mirror cabinet ₹499 or ₹699. You pay only for the items you pick, plus any hardware you need."
           },
           {
             question: "How long does it take to fit a full set of bathroom accessories?",
@@ -119,7 +119,7 @@ export const bathroomFittings: ServiceCategory = {
           },
           {
             question: "Do I need to buy the accessories before the visit?",
-            answer: "Yes, please keep your accessories, mirror or cabinet ready, as the price covers labour. We bring the drill, wall plugs and stainless steel screws. If you are unsure which pieces suit your wall, book a ₹149 inspection and the fee is adjusted in your final bill."
+            answer: "Yes, please keep your accessories, mirror or cabinet ready, as the price covers labour. We bring the drill, wall plugs and stainless steel screws. If you are unsure which pieces suit your wall, book a ₹149 carpenter visit; the fee is adjusted in your bill if the job comes to ₹500 or more."
           }
         ],
         keywords: [
@@ -134,9 +134,9 @@ export const bathroomFittings: ServiceCategory = {
     {
       id: "bath-mirror-cabinet-installation",
       name: "Bathroom Mirror Cabinet Installation",
-      price: "Starts at ₹449",
-      fixedRate: "₹449",
-      numericPrice: 449,
+      price: "Starts at ₹499",
+      fixedRate: "₹499",
+      numericPrice: 499,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -155,16 +155,16 @@ export const bathroomFittings: ServiceCategory = {
           name: "Select cabinet type",
           selection: "single",
           options: [
-            { id: "mirror-cabinet-1-door", name: "Mirror cabinet – 1 door", price: 449, duration: "20 mins" },
-            { id: "mirror-cabinet-2-door", name: "Mirror cabinet – 2 doors", price: 639, duration: "30 mins" }
+            { id: "mirror-cabinet-1-door", name: "Mirror cabinet – 1 door", price: 499, duration: "20 mins" },
+            { id: "mirror-cabinet-2-door", name: "Mirror cabinet – 2 doors", price: 699, duration: "30 mins" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bathroom Mirror Cabinet Installation Hyderabad | ₹449",
-        metaDescription: "Bathroom mirror cabinet installation in Hyderabad from ₹449. Single and double door cabinets levelled and anchored on tiles in 20–30 mins. Book now.",
+        metaTitle: "Bathroom Mirror Cabinet Installation Hyderabad | ₹499",
+        metaDescription: "Bathroom mirror cabinet installation in Hyderabad from ₹499. Single and double door cabinets levelled and anchored on tiles in 20–30 mins. Book now.",
         h1: "Bathroom Mirror Cabinet Installation in Hyderabad",
-        intro: "We install wall-mounted bathroom mirror cabinets above wash basins across Hyderabad. A single door cabinet costs ₹449 and takes about 20 minutes; a double door cabinet costs ₹639 and takes about 30 minutes. A mirror cabinet is heavier than a plain mirror once it is full of bottles, so it needs proper anchors in the brick or concrete behind the tiles, not just short screws in the tile layer. Our technician first decides the height with you, usually so the mirror centre sits at eye level and the base stays clear of the tap swing. Then we check the wall for concealed water lines, mark the hanging points, drill through the tile with a tile bit and fix the cabinet with nylon plugs and stainless steel screws. Finally we adjust the hinges so the mirror doors sit flush and close softly. Stainless fixings are important in Hyderabad, where hard borewell and tanker water leaves salt deposits that rust ordinary screws within months.",
+        intro: "We install wall-mounted bathroom mirror cabinets above wash basins across Hyderabad. A single door cabinet costs ₹499 and takes about 20 minutes; a double door cabinet costs ₹699 and takes about 30 minutes. A mirror cabinet is heavier than a plain mirror once it is full of bottles, so it needs proper anchors in the brick or concrete behind the tiles, not just short screws in the tile layer. Our technician first decides the height with you, usually so the mirror centre sits at eye level and the base stays clear of the tap swing. Then we check the wall for concealed water lines, mark the hanging points, drill through the tile with a tile bit and fix the cabinet with nylon plugs and stainless steel screws. Finally we adjust the hinges so the mirror doors sit flush and close softly. Stainless fixings are important in Hyderabad, where hard borewell and tanker water leaves salt deposits that rust ordinary screws within months.",
         inclusions: [
           "Height planning and level marking over the basin",
           "Concealed pipe check before drilling",
@@ -179,7 +179,7 @@ export const bathroomFittings: ServiceCategory = {
         faqs: [
           {
             question: "What does bathroom mirror cabinet installation cost in Hyderabad?",
-            answer: "Installing a single door bathroom mirror cabinet costs ₹449 and a double door cabinet costs ₹639. The price covers marking, tile drilling, anchors, screws and hinge adjustment. The cabinet itself is not included, and any extra hardware is quoted before work starts so there are no surprises."
+            answer: "Installing a single door bathroom mirror cabinet costs ₹499 and a double door cabinet costs ₹699. The price covers marking, tile drilling, anchors, screws and hinge adjustment. The cabinet itself is not included, and any extra hardware is quoted before work starts so there are no surprises."
           },
           {
             question: "How long does it take to fit a mirror cabinet?",
@@ -206,9 +206,9 @@ export const bathroomFittings: ServiceCategory = {
     {
       id: "bathroom-mirror-installation",
       name: "Bathroom Mirror Installation",
-      price: "Starts at ₹129",
-      fixedRate: "₹129",
-      numericPrice: 129,
+      price: "Starts at ₹149",
+      fixedRate: "₹149",
+      numericPrice: 149,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -227,16 +227,16 @@ export const bathroomFittings: ServiceCategory = {
           name: "Select size",
           selection: "single",
           options: [
-            { id: "mirror-small", name: "Mirror – up to 2×3 ft", price: 129, duration: "15 mins" },
-            { id: "mirror-large", name: "Mirror – up to 2×6 ft", price: 359, duration: "30 mins" }
+            { id: "mirror-small", name: "Mirror – up to 2×3 ft", price: 149, duration: "15 mins" },
+            { id: "mirror-large", name: "Mirror – up to 2×6 ft", price: 399, duration: "30 mins" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bathroom Mirror Installation in Hyderabad | From ₹129",
-        metaDescription: "Bathroom mirror installation in Hyderabad from ₹129. Framed and frameless mirrors fixed level on tiles with rust-free clips in 15–30 mins. Book now.",
+        metaTitle: "Bathroom Mirror Installation in Hyderabad | From ₹149",
+        metaDescription: "Bathroom mirror installation in Hyderabad from ₹149. Framed and frameless mirrors fixed level on tiles with rust-free clips in 15–30 mins. Book now.",
         h1: "Bathroom Mirror Installation in Hyderabad",
-        intro: "We fit framed and frameless mirrors above bathroom wash basins in Hyderabad homes. A mirror up to 2×3 ft costs ₹129 and takes about 15 minutes; a large mirror up to 2×6 ft costs ₹359 and takes about 30 minutes. Bathroom mirrors face steam and splashes every day, so the fixing matters as much as the level. For frameless glass we use mirror clips or a hidden bracket with a small gap behind the glass, which lets moisture dry out and reduces black edge spots. Framed mirrors are hung on two anchored points so they cannot tilt. Before drilling, the technician checks for concealed pipes, places masking tape on the tile and uses a tile bit, then sets stainless steel screws into nylon plugs. This is important with the hard water used in many Hyderabad apartments, from Kukatpally to Manikonda, because standard screws rust and leave brown streaks. For living room and dressing mirrors, see our decor and mirror installation service.",
+        intro: "We fit framed and frameless mirrors above bathroom wash basins in Hyderabad homes. A mirror up to 2×3 ft costs ₹149 and takes about 15 minutes; a large mirror up to 2×6 ft costs ₹399 and takes about 30 minutes. Bathroom mirrors face steam and splashes every day, so the fixing matters as much as the level. For frameless glass we use mirror clips or a hidden bracket with a small gap behind the glass, which lets moisture dry out and reduces black edge spots. Framed mirrors are hung on two anchored points so they cannot tilt. Before drilling, the technician checks for concealed pipes, places masking tape on the tile and uses a tile bit, then sets stainless steel screws into nylon plugs. This is important with the hard water used in many Hyderabad apartments, from Kukatpally to Manikonda, because standard screws rust and leave brown streaks. For living room and dressing mirrors, see our decor and mirror installation service.",
         inclusions: [
           "Centring and level marking over the basin",
           "Tile-safe drilling and nylon wall plugs",
@@ -251,7 +251,7 @@ export const bathroomFittings: ServiceCategory = {
         faqs: [
           {
             question: "How much does it cost to fix a bathroom mirror?",
-            answer: "Fixing a bathroom mirror up to 2×3 ft costs ₹129 and a large mirror up to 2×6 ft costs ₹359. This covers marking, tile drilling, plugs, screws and clips or brackets. If your mirror needs a special mounting kit that is not supplied with it, we quote that before starting."
+            answer: "Fixing a bathroom mirror up to 2×3 ft costs ₹149 and a large mirror up to 2×6 ft costs ₹399. This covers marking, tile drilling, plugs, screws and clips or brackets. If your mirror needs a special mounting kit that is not supplied with it, we quote that before starting."
           },
           {
             question: "Can you fix a frameless mirror without glue?",
@@ -274,9 +274,9 @@ export const bathroomFittings: ServiceCategory = {
     {
       id: "bath-soap-holder-installation",
       name: "Soap Holder Installation",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -295,15 +295,15 @@ export const bathroomFittings: ServiceCategory = {
           name: "Select item",
           selection: "multi",
           options: [
-            { id: "soap-holder", name: "Soap holder installation", price: 89, duration: "15 mins", unit: "per holder" }
+            { id: "soap-holder", name: "Soap holder installation", price: 99, duration: "15 mins", unit: "per holder" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Soap Holder Installation in Hyderabad | From ₹89",
-        metaDescription: "Soap holder installation in Hyderabad from ₹89 per holder. Soap dishes and dispensers fixed on tiles with rust-free screws in 15 mins. Book a carpenter.",
+        metaTitle: "Soap Holder Installation in Hyderabad | From ₹99",
+        metaDescription: "Soap holder installation in Hyderabad from ₹99 per holder. Soap dishes and dispensers fixed on tiles with rust-free screws in 15 mins. Book a carpenter.",
         h1: "Soap Holder Installation in Hyderabad",
-        intro: "We install wall-mounted soap holders, soap dishes and liquid soap dispensers in bathrooms and kitchens across Hyderabad. The price is ₹89 per holder and each one takes about 15 minutes to fit. A soap holder looks like a small job, but it sits in the wettest part of the bathroom and gets knocked every day, so loose plugs and rusted screws are the usual reasons they fall off. Our technician helps you choose a spot that is easy to reach from the shower or basin but out of the direct spray, checks the wall for concealed pipes, and drills through the tile with a tile bit after taping the surface. The holder is then fixed with snug nylon plugs and stainless steel screws, which resist the hard borewell and tanker water common in Hyderabad gated communities. If you are replacing an old holder, we remove it and fill unused holes with white cement or silicone so they do not trap water.",
+        intro: "We install wall-mounted soap holders, soap dishes and liquid soap dispensers in bathrooms and kitchens across Hyderabad. The price is ₹99 per holder and each one takes about 15 minutes to fit. A soap holder looks like a small job, but it sits in the wettest part of the bathroom and gets knocked every day, so loose plugs and rusted screws are the usual reasons they fall off. Our technician helps you choose a spot that is easy to reach from the shower or basin but out of the direct spray, checks the wall for concealed pipes, and drills through the tile with a tile bit after taping the surface. The holder is then fixed with snug nylon plugs and stainless steel screws, which resist the hard borewell and tanker water common in Hyderabad gated communities. If you are replacing an old holder, we remove it and fill unused holes with white cement or silicone so they do not trap water.",
         inclusions: [
           "Position marking at a comfortable height",
           "Concealed pipe check and tile-safe drilling",
@@ -317,7 +317,7 @@ export const bathroomFittings: ServiceCategory = {
         faqs: [
           {
             question: "What is the charge for soap holder installation in Hyderabad?",
-            answer: "Soap holder installation costs ₹89 per holder and takes about 15 minutes. The price includes marking, tile drilling, plugs and stainless steel screws. If you are fitting several accessories at once, the bathroom fittings combo lets you add towel racks, mirrors and shelves in the same visit."
+            answer: "Soap holder installation costs ₹99 per holder and takes about 15 minutes. The price includes marking, tile drilling, plugs and stainless steel screws. If you are fitting several accessories at once, the bathroom fittings combo lets you add towel racks, mirrors and shelves in the same visit."
           },
           {
             question: "Can you fix a soap holder without drilling?",
@@ -339,9 +339,9 @@ export const bathroomFittings: ServiceCategory = {
     {
       id: "bath-accessories-installation",
       name: "Bath Accessories Installation – Towel Rack, Holders & Rods",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 4,
@@ -360,18 +360,18 @@ export const bathroomFittings: ServiceCategory = {
           name: "Select accessories",
           selection: "multi",
           options: [
-            { id: "soap-holder", name: "Soap holder", price: 89, duration: "15 mins", unit: "per item" },
-            { id: "small-holder", name: "Small holder (toothbrush / tumbler)", price: 89, duration: "15 mins", unit: "per item" },
-            { id: "holding-rod", name: "Holding rod / grab rod", price: 129, duration: "20 mins", unit: "per item" },
-            { id: "towel-rack", name: "Towel rack installation", price: 129, duration: "20 mins", unit: "per item" }
+            { id: "soap-holder", name: "Soap holder", price: 99, duration: "15 mins", unit: "per item" },
+            { id: "small-holder", name: "Small holder (toothbrush / tumbler)", price: 99, duration: "15 mins", unit: "per item" },
+            { id: "holding-rod", name: "Holding rod / grab rod", price: 149, duration: "20 mins", unit: "per item" },
+            { id: "towel-rack", name: "Towel rack installation", price: 149, duration: "20 mins", unit: "per item" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Towel Rack & Bath Accessories Fitting Hyderabad | ₹89",
-        metaDescription: "Bath accessories installation in Hyderabad from ₹89. Towel racks, grab rods, toothbrush and soap holders fixed firmly on tiles. Book a carpenter today.",
+        metaTitle: "Towel Rack & Bath Accessories Fitting Hyderabad | ₹99",
+        metaDescription: "Bath accessories installation in Hyderabad from ₹99. Towel racks, grab rods, toothbrush and soap holders fixed firmly on tiles. Book a carpenter today.",
         h1: "Towel Rack & Bath Accessories Installation in Hyderabad",
-        intro: "We fit towel racks, towel rails, grab rods and small bathroom holders on tiled walls across Hyderabad. Soap holders and toothbrush or tumbler holders cost ₹89 each and take about 15 minutes; towel racks and holding or grab rods cost ₹129 each and take about 20 minutes. A towel rack carries wet towels and gets pulled every morning, and a grab rod near the toilet or shower may have to hold a person's weight, so both need deep anchors in the brick or concrete behind the tile. Our technician plans the layout with you so rods and holders sit at matching heights, checks for concealed CPVC lines, tapes the tile and drills with a tile bit before switching to masonry drilling. Everything is fixed with nylon plugs and stainless steel screws, which stand up to the hard water used in most Hyderabad apartments. Grab rods are especially useful for elderly parents in multi-generation homes in areas like Secunderabad, Ameerpet and Kukatpally.",
+        intro: "We fit towel racks, towel rails, grab rods and small bathroom holders on tiled walls across Hyderabad. Soap holders and toothbrush or tumbler holders cost ₹99 each and take about 15 minutes; towel racks and holding or grab rods cost ₹149 each and take about 20 minutes. A towel rack carries wet towels and gets pulled every morning, and a grab rod near the toilet or shower may have to hold a person's weight, so both need deep anchors in the brick or concrete behind the tile. Our technician plans the layout with you so rods and holders sit at matching heights, checks for concealed CPVC lines, tapes the tile and drills with a tile bit before switching to masonry drilling. Everything is fixed with nylon plugs and stainless steel screws, which stand up to the hard water used in most Hyderabad apartments. Grab rods are especially useful for elderly parents in multi-generation homes in areas like Secunderabad, Ameerpet and Kukatpally.",
         inclusions: [
           "Layout planning and level marking for all accessories",
           "Concealed pipe check before drilling",
@@ -386,7 +386,7 @@ export const bathroomFittings: ServiceCategory = {
         faqs: [
           {
             question: "What is the towel rack installation charge in Hyderabad?",
-            answer: "Towel rack installation costs ₹129 per rack and takes about 20 minutes. Grab or holding rods are also ₹129 each, while soap holders and toothbrush or tumbler holders are ₹89 each. Prices cover labour, tile drilling, plugs and screws; the accessories themselves are bought by you."
+            answer: "Towel rack installation costs ₹149 per rack and takes about 20 minutes. Grab or holding rods are also ₹149 each, while soap holders and toothbrush or tumbler holders are ₹99 each. Prices cover labour, tile drilling, plugs and screws; the accessories themselves are bought by you."
           },
           {
             question: "Is a grab rod strong enough to hold an elderly person?",
@@ -414,9 +414,9 @@ export const bathroomFittings: ServiceCategory = {
     {
       id: "bath-shelf-installation",
       name: "Bathroom Shelf Installation – Corner & Glass Shelves",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -435,16 +435,16 @@ export const bathroomFittings: ServiceCategory = {
           name: "Select shelf type",
           selection: "multi",
           options: [
-            { id: "corner-shelf", name: "Corner shelf", price: 89, duration: "15 mins", unit: "per shelf" },
-            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 129, duration: "15 mins", unit: "per shelf" }
+            { id: "corner-shelf", name: "Corner shelf", price: 99, duration: "15 mins", unit: "per shelf" },
+            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 149, duration: "15 mins", unit: "per shelf" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Bathroom Shelf Installation in Hyderabad | From ₹89",
-        metaDescription: "Bathroom shelf installation in Hyderabad from ₹89. Corner shelves and glass floating shelves fixed level on tiles in about 15 mins. Book a carpenter now.",
+        metaTitle: "Bathroom Shelf Installation in Hyderabad | From ₹99",
+        metaDescription: "Bathroom shelf installation in Hyderabad from ₹99. Corner shelves and glass floating shelves fixed level on tiles in about 15 mins. Book a carpenter now.",
         h1: "Bathroom Shelf Installation in Hyderabad",
-        intro: "We install corner shelves and glass floating shelves in bathrooms across Hyderabad. A corner shelf costs ₹89 and a glass floating shelf costs ₹129, and each takes about 15 minutes to fit. Bathroom shelves hold heavy shampoo and toiletry bottles in a wet area, so they fail when the brackets are fixed only into the tile or with plugs that are too short. Our technician marks the shelf position with you, keeping it out of the direct shower spray and clear of the door, then checks for concealed pipes before drilling. Holes are made through the tile with a tile bit after taping the surface, and the brackets are set into nylon plugs in the masonry with stainless steel screws. Glass shelves are levelled carefully so water drains off instead of pooling. Stainless fixings matter in Hyderabad, where hard borewell and tanker water in areas like Gachibowli, Nallagandla and Miyapur quickly rusts ordinary screws and stains the grout below them.",
+        intro: "We install corner shelves and glass floating shelves in bathrooms across Hyderabad. A corner shelf costs ₹99 and a glass floating shelf costs ₹149 and each takes about 15 minutes to fit. Bathroom shelves hold heavy shampoo and toiletry bottles in a wet area, so they fail when the brackets are fixed only into the tile or with plugs that are too short. Our technician marks the shelf position with you, keeping it out of the direct shower spray and clear of the door, then checks for concealed pipes before drilling. Holes are made through the tile with a tile bit after taping the surface, and the brackets are set into nylon plugs in the masonry with stainless steel screws. Glass shelves are levelled carefully so water drains off instead of pooling. Stainless fixings matter in Hyderabad, where hard borewell and tanker water in areas like Gachibowli, Nallagandla and Miyapur quickly rusts ordinary screws and stains the grout below them.",
         inclusions: [
           "Position marking and levelling",
           "Concealed pipe check and tile-safe drilling",
@@ -459,7 +459,7 @@ export const bathroomFittings: ServiceCategory = {
         faqs: [
           {
             question: "How much does bathroom shelf installation cost in Hyderabad?",
-            answer: "A corner shelf costs ₹89 to install and a glass floating shelf costs ₹129. Each takes about 15 minutes. The price includes marking, tile drilling, plugs and stainless steel screws. Shelves and brackets are bought by you, and we confirm the price before starting."
+            answer: "A corner shelf costs ₹99 to install and a glass floating shelf costs ₹149. Each takes about 15 minutes. The price includes marking, tile drilling, plugs and stainless steel screws. Shelves and brackets are bought by you, and we confirm the price before starting."
           },
           {
             question: "Can a glass shelf hold shampoo and toiletry bottles safely?",
@@ -486,7 +486,7 @@ export const bathroomFittings: ServiceCategory = {
   faqs: [
     {
       question: "How much does bathroom fittings installation cost in Hyderabad?",
-      answer: "Bathroom fittings installation in Hyderabad starts at ₹89 for a soap holder, small holder or corner shelf. Towel racks, grab rods, small mirrors and glass shelves are ₹129 each, a large mirror ₹359 and a mirror cabinet ₹449 or ₹639. The ₹149 inspection fee is adjusted in your final bill."
+      answer: "Bathroom fittings installation in Hyderabad starts at ₹99 for a soap holder, small holder or corner shelf. Towel racks, grab rods, small mirrors and glass shelves are ₹149 each, a large mirror ₹399 and a mirror cabinet ₹499 or ₹699. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "Will drilling crack my bathroom tiles?",

@@ -63,7 +63,7 @@ const WHY_POINTS = [
   {
     icon: ShieldCheck,
     title: "Transparent Upfront Pricing",
-    desc: "No surprise bills. All labor rates are listed upfront. Inspection fee ₹149 — 100% adjusted into final bill."
+    desc: "No surprise bills. All labor rates are listed upfront. ₹149 visiting charge on jobs under ₹500; adjusted in the bill for jobs of ₹500 or more."
   },
   {
     icon: Star,
@@ -294,7 +294,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenBooking }) => 
             </span>
           </button>
           <p className="mt-3 text-[11px] text-[#8A7D71]">
-            ₹149 inspection fee • 100% adjusted into your final bill • 30-Day Doorstep Guarantee
+            ₹149 visiting charge on jobs under ₹500 • adjusted in the bill for ₹500+ • 30-Day Doorstep Guarantee
           </p>
         </div>
 

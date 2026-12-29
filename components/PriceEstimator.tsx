@@ -5,6 +5,7 @@ import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { Check, ArrowUpRight, ShieldCheck, Clock, Hammer } from "lucide-react";
+import { VISIT_FEE, VISIT_FEE_WAIVER_MIN } from "@/lib/booking-options";
 
 interface RepairOption {
   id: string;
@@ -75,9 +76,10 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
     const item = REPAIR_OPTIONS.find((r) => r.id === id);
     return sum + (item ? item.basePrice : 0);
   }, 0);
+  const visitFeeDue = calculatedTotal > 0 && calculatedTotal < VISIT_FEE_WAIVER_MIN;
 
   const whatsappText = encodeURIComponent(
-    `Hello, I calculated an estimate of ₹${calculatedTotal.toLocaleString("en-IN")} (starting prices) for ${selectedRepairs.length} carpentry job(s) in ${userArea || "Hyderabad"}. Please confirm booking & technician arrival.`
+    `Hello, I calculated an estimate of ₹${calculatedTotal.toLocaleString("en-IN")} (starting prices${visitFeeDue ? `, plus ₹${VISIT_FEE} visiting charge` : ""}) for ${selectedRepairs.length} carpentry job(s) in ${userArea || "Hyderabad"}. Please confirm booking & technician arrival.`
   );
 
   return (
@@ -227,23 +229,23 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
                     </div>
                   );
                 })}
-                <div className="flex justify-between items-center text-[#4ADE80] text-[11px] pt-1 border-t border-[#3A332C]/60">
-                  <span>Doorstep Inspection Fee (₹149)</span>
-                  <span className="font-bold">100% Adjusted</span>
+                <div className={`flex justify-between items-center text-[11px] pt-1 border-t border-[#3A332C]/60 ${visitFeeDue ? "text-[#FBBF24]" : "text-[#4ADE80]"}`}>
+                  <span>Visiting charge (₹{VISIT_FEE})</span>
+                  <span className="font-bold">{visitFeeDue ? `+ ₹${VISIT_FEE} (job under ₹${VISIT_FEE_WAIVER_MIN})` : "Adjusted in bill"}</span>
                 </div>
               </div>
 
               {/* Total Calculation */}
               <div className="flex justify-between items-baseline mb-6">
                 <div>
-                  <span className="text-xs text-[#A89C8F] block">Total Estimated Labor:</span>
+                  <span className="text-xs text-[#A89C8F] block">{visitFeeDue ? "Estimated total (with visit):" : "Total Estimated Labor:"}</span>
                   <span className="text-3xl font-black text-[#C59B63]">
-                    ₹{calculatedTotal.toLocaleString("en-IN")}
+                    ₹{(calculatedTotal + (visitFeeDue ? VISIT_FEE : 0)).toLocaleString("en-IN")}
                   </span>
                   <span className="text-[10px] text-[#A89C8F] block">Starting prices; final bill after inspection, hardware extra</span>
                 </div>
-                <div className="text-right text-[11px] text-[#4ADE80] font-semibold">
-                  ✓ ₹149 Fee Waived / Adjusted
+                <div className={`text-right text-[11px] font-semibold ${visitFeeDue ? "text-[#FBBF24]" : "text-[#4ADE80]"}`}>
+                  {visitFeeDue ? `Includes ₹${VISIT_FEE} visiting charge` : `✓ ₹${VISIT_FEE} visit charge adjusted`}
                 </div>
               </div>
 

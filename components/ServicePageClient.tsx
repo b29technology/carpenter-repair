@@ -756,7 +756,7 @@ export const ServicePageClient: React.FC<ServicePageClientProps> = ({ service })
                       </td>
                       <td className="py-3.5 px-5 text-[#1F1B18] bg-emerald-50/30">
                         <span className="flex items-center gap-1.5 text-[#07794C] font-bold">
-                          <Check className="w-4 h-4 shrink-0" /> 100% upfront published price card (from {startingPriceLabel}); ₹149 inspection fee adjusted
+                          <Check className="w-4 h-4 shrink-0" /> 100% upfront published price card (from {startingPriceLabel}); ₹149 visiting charge on jobs under ₹500 (adjusted for ₹500+)
                         </span>
                       </td>
                     </tr>

@@ -6,7 +6,7 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
   title: "General Woodwork, Drilling & Wall Mounting",
   shortTitle: "General Drilling",
   metaTitle: "TV Wall Mounting & Drilling in Hyderabad | Carpenter",
-  metaDescription: "Book a carpenter visit in Hyderabad for ₹149. Wall drilling from ₹150, pooja mandir mounting from ₹179, TV wall mount from ₹349. Dust-free work. Book now.",
+  metaDescription: "Book a carpenter visit in Hyderabad for ₹149. Wall drilling from ₹150, pooja mandir mounting from ₹199 TV wall mount from ₹349. Dust-free work. Book now.",
   iconName: "Hammer",
   startingPrice: "₹149",
   heroImage: "/images/hero/cat-drilling.webp",
@@ -20,7 +20,7 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
     "carpenter handyman near me"
   ],
   features: [
-    "Carpenter visit with inspection and written quote for ₹149, adjusted in your bill",
+    "Carpenter visit with inspection and written quote for ₹149, adjusted in your bill if the job is ₹500 or more",
     "Clean dust-collector rotary hammer drilling into concrete and block walls",
     "TV wall mount bracket installation for screens up to 75 inches",
     "Wall-hanging and heavy teak or marble pooja mandir mounting with steel anchors",
@@ -39,10 +39,10 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
       bullets: [
         "A trained carpenter inspects any woodwork, fitting or repair job at your home",
         "Clear written quote for labour and material before any work begins",
-        "The ₹149 visit fee is adjusted in your final bill if you go ahead"
+        "The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more"
       ],
       imageUrl: "/images/carpentry/carpenter-visit-inspection.webp",
-      description: "A carpenter visits your home, inspects any carpentry job and gives you a written quote. The ₹149 visit fee is adjusted in the final bill if you go ahead with the work.",
+      description: "A carpenter visits your home, inspects any carpentry job and gives you a written quote. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more.",
       categoryTitle: "General Drilling",
       categorySlug: "general-woodwork-and-drilling",
       section: "Carpenter visit",
@@ -50,7 +50,7 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
         metaTitle: "Book a Carpenter Visit in Hyderabad | ₹149 Inspection",
         metaDescription: "Book a carpenter visit in Hyderabad from ₹149. On-site inspection and written quote for any repair or fitting; fee adjusted in your bill. Book a slot now.",
         h1: "Book a Carpenter Visit in Hyderabad",
-        intro: "If you are not sure what your job needs or how much it will cost, book a carpenter visit. For ₹149, a trained technician comes to your home, inspects the work and gives you a written quote, usually within about 30 minutes. If you go ahead, the ₹149 is adjusted in your final bill, so the visit costs nothing extra. This suits jobs that are hard to price over the phone: a door that sticks only in the monsoon, a wardrobe shutter that keeps dropping, water damage under a kitchen sink, a custom shelf or a set of mixed repairs across the house. The carpenter checks the wood, hardware and wall type, measures what is needed, and explains the options and their labour and material costs. Many small jobs can be finished during the same visit if you approve the quote. We cover Hyderabad and Secunderabad, from Gachibowli, Kondapur and Miyapur to Dilsukhnagar and LB Nagar, Monday to Sunday, 8 AM to 9:30 PM.",
+        intro: "If you are not sure what your job needs or how much it will cost, book a carpenter visit. For ₹149, a trained technician comes to your home, inspects the work and gives you a written quote, usually within about 30 minutes. If you go ahead and the job comes to ₹500 or more, the ₹149 is adjusted in your bill; for smaller jobs it is charged as the visiting fee. This suits jobs that are hard to price over the phone: a door that sticks only in the monsoon, a wardrobe shutter that keeps dropping, water damage under a kitchen sink, a custom shelf or a set of mixed repairs across the house. The carpenter checks the wood, hardware and wall type, measures what is needed, and explains the options and their labour and material costs. Many small jobs can be finished during the same visit if you approve the quote. We cover Hyderabad and Secunderabad, from Gachibowli, Kondapur and Miyapur to Dilsukhnagar and LB Nagar, Monday to Sunday, 8 AM to 9:30 PM.",
         inclusions: [
           "Home visit by a trained carpenter",
           "Inspection of the job, wood, hardware and wall type",
@@ -64,7 +64,7 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
         faqs: [
           {
             question: "What does a carpenter visit cost in Hyderabad?",
-            answer: "A carpenter visit with inspection and quote costs ₹149. If you approve the quote and go ahead with the work, the ₹149 is adjusted in your final bill. If you decide not to proceed, you only pay the visit fee and there is no other charge."
+            answer: "A carpenter visit with inspection and quote costs ₹149. If you go ahead and the job comes to ₹500 or more, the ₹149 is adjusted in your bill; for jobs under ₹500 it is charged as the visiting fee. If you decide not to proceed, you only pay the visit fee and there is no other charge."
           },
           {
             question: "When should I book a visit instead of a specific service?",
@@ -128,7 +128,7 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
         faqs: [
           {
             question: "What are wall drilling charges in Hyderabad?",
-            answer: "Wall drilling starts at ₹150 and takes about 20 minutes for a typical job. The price includes nylon plugs and screws suited to your wall. For several points or an unclear job, a ₹149 carpenter visit gives you an exact quote, and that fee is adjusted in your bill."
+            answer: "Wall drilling starts at ₹150 and takes about 20 minutes for a typical job. The price includes nylon plugs and screws suited to your wall. For several points or an unclear job, a ₹149 carpenter visit gives you an exact quote, and that fee is adjusted in your bill if the job is ₹500 or more."
           },
           {
             question: "Can you drill into the hard concrete walls of high-rise flats?",
@@ -214,9 +214,9 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
     {
       id: "pooja-mandir-mounting",
       name: "Pooja Mandir Wall Mounting",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       rating: 4.93,
@@ -237,16 +237,16 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
           name: "Select mandir type",
           selection: "single",
           options: [
-            { id: "wall-hanging-mandir", name: "Wall-hanging mandir (small / medium)", price: 179, duration: "20 mins" },
+            { id: "wall-hanging-mandir", name: "Wall-hanging mandir (small / medium)", price: 199, duration: "20 mins" },
             { id: "heavy-mandir", name: "Heavy teak / marble mandir mounting", price: 400, duration: "40 mins" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Pooja Mandir Wall Mounting in Hyderabad | From ₹179",
-        metaDescription: "Pooja mandir wall mounting in Hyderabad from ₹179. Wall-hanging and heavy teak or marble mandirs fixed level with strong anchors. Book a carpenter today.",
+        metaTitle: "Pooja Mandir Wall Mounting in Hyderabad | From ₹199",
+        metaDescription: "Pooja mandir wall mounting in Hyderabad from ₹199. Wall-hanging and heavy teak or marble mandirs fixed level with strong anchors. Book a carpenter today.",
         h1: "Pooja Mandir Wall Mounting in Hyderabad",
-        intro: "We mount pooja mandirs on walls across Hyderabad, from compact wall-hanging units to heavy solid teak and marble mandapams. A small or medium wall-hanging mandir costs ₹179 and takes about 20 minutes; a heavy teak or marble mandir costs ₹400 and takes about 40 minutes. In many apartments the pooja space is a wall corner in the kitchen or living room rather than a separate room, so a wall-mounted mandir is the usual choice. The technician agrees the height and facing direction with you, checks the wall for concealed wiring and pipes, and marks the fixing points level. Light mandirs are hung on nylon plugs and screws, while heavy mandirs get steel expansion anchors set into concrete or brick, because they carry idols, brass lamps and daily offerings. Mounting heavy pieces on AAC block walls needs special anchors, and we check this before drilling. If your mandir also needs polishing, see our teak mandir polish service.",
+        intro: "We mount pooja mandirs on walls across Hyderabad, from compact wall-hanging units to heavy solid teak and marble mandapams. A small or medium wall-hanging mandir costs ₹199 and takes about 20 minutes; a heavy teak or marble mandir costs ₹400 and takes about 40 minutes. In many apartments the pooja space is a wall corner in the kitchen or living room rather than a separate room, so a wall-mounted mandir is the usual choice. The technician agrees the height and facing direction with you, checks the wall for concealed wiring and pipes, and marks the fixing points level. Light mandirs are hung on nylon plugs and screws, while heavy mandirs get steel expansion anchors set into concrete or brick, because they carry idols, brass lamps and daily offerings. Mounting heavy pieces on AAC block walls needs special anchors, and we check this before drilling. If your mandir also needs polishing, see our teak mandir polish service.",
         inclusions: [
           "Height and direction planning with you",
           "Concealed wiring and pipe check",
@@ -261,7 +261,7 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of pooja mandir wall mounting in Hyderabad?",
-            answer: "Mounting a small or medium wall-hanging mandir costs ₹179 and takes about 20 minutes. A heavy teak or marble mandir costs ₹400 and takes about 40 minutes because it needs steel anchors and two people to lift. Plugs and standard anchors are included in the price."
+            answer: "Mounting a small or medium wall-hanging mandir costs ₹199 and takes about 20 minutes. A heavy teak or marble mandir costs ₹400 and takes about 40 minutes because it needs steel anchors and two people to lift. Plugs and standard anchors are included in the price."
           },
           {
             question: "Can a heavy marble mandir be fixed safely on the wall?",
@@ -288,15 +288,15 @@ export const generalWoodworkAndDrilling: ServiceCategory = {
   faqs: [
     {
       question: "What are the charges for TV wall mounting in Hyderabad?",
-      answer: "TV wall mount bracket installation in Hyderabad starts at ₹349 for TVs up to 75 inches and takes about 35 minutes. That includes marking, drilling, anchoring and levelling the bracket. The ₹149 inspection fee is adjusted in your final bill if you go ahead."
+      answer: "TV wall mount bracket installation in Hyderabad starts at ₹349 for TVs up to 75 inches and takes about 35 minutes. That includes marking, drilling, anchoring and levelling the bracket. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "How much does wall drilling and pooja mandir mounting cost in Hyderabad?",
-      answer: "Precision wall drilling in Hyderabad starts at ₹150. A wall-hanging pooja mandir costs ₹179 to mount and a heavy teak or marble mandir ₹400. Wall plugs and screws suited to your wall are included. Curtain rods and balcony cloth hangers now have their own dedicated service pages."
+      answer: "Precision wall drilling in Hyderabad starts at ₹150. A wall-hanging pooja mandir costs ₹199 to mount and a heavy teak or marble mandir ₹400. Wall plugs and screws suited to your wall are included. Curtain rods and balcony cloth hangers now have their own dedicated service pages."
     },
     {
       question: "What does a carpenter visit cost?",
-      answer: "A carpenter visit with inspection and written quote costs ₹149. If you go ahead with the work, the ₹149 is adjusted in your final bill. It is the best choice when you have several jobs or are not sure what a repair needs."
+      answer: "A carpenter visit with inspection and written quote costs ₹149. If you go ahead and the job comes to ₹500 or more, the ₹149 is adjusted in your bill; for jobs under ₹500 it is charged as the visiting fee. It is the best choice when you have several jobs or are not sure what a repair needs."
     },
     {
       question: "How long does drilling and mounting work take?",

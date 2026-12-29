@@ -40,6 +40,8 @@ export const siteConfig = {
   averageResponseTime: "30 Minutes",
   warranty: "30 Days Service Guarantee on all repairs",
   inspectionFee: 149,
+  /** Jobs at or above this total get the visiting charge adjusted in the bill; below it, it is charged. */
+  visitFeeWaiverMin: 500,
 
   // Business track record (true claims, confirmed by owner)
   experienceYears: "20+",

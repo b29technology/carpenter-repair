@@ -532,7 +532,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </button>
 
                   <div className="flex items-center justify-between text-[10px] text-[#8A7D71] pt-1">
-                    <span>* Standard inspection fee ₹149 (100% adjusted into labor bill)</span>
+                    <span>* ₹149 visiting charge on jobs under ₹500 (adjusted in the bill for ₹500+)</span>
                     <span className="font-semibold text-[#1F1B18]">Zero Cancellation Charges</span>
                   </div>
 

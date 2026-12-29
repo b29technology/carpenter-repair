@@ -6,9 +6,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
   title: "Cupboard, Wardrobe & Drawer Repair Services",
   shortTitle: "Cupboard & Drawer",
   metaTitle: "Wardrobe Repair in Hyderabad | Cupboard Carpenter Near Me",
-  metaDescription: "Wardrobe & cupboard repair in Hyderabad from ₹79: hinges, drawer channels, locks, handles and sliding doors fixed at home. 30-day guarantee. Book now.",
+  metaDescription: "Wardrobe & cupboard repair in Hyderabad from ₹89: hinges, drawer channels, locks, handles and sliding doors fixed at home. 30-day guarantee. Book now.",
   iconName: "Archive",
-  startingPrice: "₹79",
+  startingPrice: "₹89",
   heroImage: "/images/hero/cat-wardrobe.webp",
   description: "From stuck 3-door sliding wardrobes and drooping hydraulic soft-close hinges to bent telescopic drawer channels and damaged cupboard locks, our Hyderabad carpenters restore bedroom woodwork flawlessly.",
   highIntentKeywords: [
@@ -36,9 +36,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "combo-cupboard-drawer",
       name: "Combo for cupboard & drawer",
-      price: "Starts at ₹79",
-      fixedRate: "₹79",
-      numericPrice: 79,
+      price: "Starts at ₹89",
+      fixedRate: "₹89",
+      numericPrice: 89,
       timeEstimate: "25 mins",
       warranty: "30 Days",
       rating: 4.87,
@@ -62,31 +62,31 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "handle-repair-replace",
               name: "Handle repair / replacement",
-              price: 79,
+              price: 89,
               duration: "25 mins"
             },
             {
               id: "hinge-repair-replace",
               name: "Hinge repair / replacement (up to 2)",
-              price: 149,
+              price: 169,
               duration: "40 mins"
             },
             {
               id: "regular-channel-repair",
               name: "Regular drawer channel repair",
-              price: 179,
+              price: 199,
               duration: "25 mins"
             },
             {
               id: "soft-close-channel-repair",
               name: "Soft-close drawer channel repair",
-              price: 269,
+              price: 299,
               duration: "40 mins"
             },
             {
               id: "sliding-door-repair",
               name: "Cupboard sliding door repair",
-              price: 319,
+              price: 349,
               duration: "40 mins"
             }
           ],
@@ -99,37 +99,37 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "cupboard-rod-install",
               name: "Cupboard hanging rod installation",
-              price: 89,
+              price: 99,
               duration: "15 mins"
             },
             {
               id: "cupboard-lock-install",
               name: "Cupboard lock installation",
-              price: 129,
+              price: 149,
               duration: "20 mins"
             },
             {
               id: "latch-repair-install",
               name: "Latch repair / install",
-              price: 89,
+              price: 99,
               duration: "15 mins"
             },
             {
               id: "magnet-repair-install",
               name: "Magnet catch repair / install",
-              price: 89,
+              price: 99,
               duration: "15 mins"
             },
             {
               id: "drawer-lock-install",
               name: "Drawer lock installation",
-              price: 129,
+              price: 149,
               duration: "20 mins"
             },
             {
               id: "handle-install",
               name: "Handle installation",
-              price: 89,
+              price: 99,
               duration: "10 mins"
             }
           ],
@@ -137,10 +137,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Cupboard & Drawer Repair Combo Hyderabad | ₹79",
-        metaDescription: "Cupboard and drawer repair combo in Hyderabad from ₹79: handles, hinges, channels, sliding doors, locks and rods in one visit. 30-day guarantee. Book now.",
+        metaTitle: "Cupboard & Drawer Repair Combo Hyderabad | ₹89",
+        metaDescription: "Cupboard and drawer repair combo in Hyderabad from ₹89: handles, hinges, channels, sliding doors, locks and rods in one visit. 30-day guarantee. Book now.",
         h1: "Cupboard & Drawer Repair Combo in Hyderabad",
-        intro: "The cupboard and drawer combo fixes several wardrobe problems in one visit, starting at ₹79 for a handle repair or replacement. Hinge repair or replacement for up to 2 hinges is ₹149 and takes about 40 minutes, a regular drawer channel ₹179, a soft-close channel ₹269 and a sliding cupboard shutter ₹319. On top of the repair, you can add a hanging rod, magnet catch, latch or handle at ₹89 each, and a cupboard or drawer lock at ₹129. Wardrobes in Hyderabad flats take a beating: particle board and MDF carcasses in rented homes in Madhapur and Gachibowli lose their screw grip, kids hang on drawers, and dust from the city's constant construction jams channels. Fixing everything together saves a second visit and a second inspection fee. The carpenter tightens and re-aligns shutters, swaps failed hinges for brands such as Hettich or Ebco where needed, and checks every drawer for smooth travel before leaving. Hardware is billed at actual cost.",
+        intro: "The cupboard and drawer combo fixes several wardrobe problems in one visit, starting at ₹89 for a handle repair or replacement. Hinge repair or replacement for up to 2 hinges is ₹169 and takes about 40 minutes, a regular drawer channel ₹199 a soft-close channel ₹299 and a sliding cupboard shutter ₹349. On top of the repair, you can add a hanging rod, magnet catch, latch or handle at ₹99 each, and a cupboard or drawer lock at ₹149. Wardrobes in Hyderabad flats take a beating: particle board and MDF carcasses in rented homes in Madhapur and Gachibowli lose their screw grip, kids hang on drawers, and dust from the city's constant construction jams channels. Fixing everything together saves a second visit and a second inspection fee. The carpenter tightens and re-aligns shutters, swaps failed hinges for brands such as Hettich or Ebco where needed, and checks every drawer for smooth travel before leaving. Hardware is billed at actual cost.",
         inclusions: [
           "Inspection of every shutter, drawer and fitting you select",
           "Hinge, channel, handle and sliding door repair",
@@ -155,7 +155,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "What does the cupboard and drawer combo cost?",
-            answer: "It starts at ₹79 for a handle repair or replacement. Hinge work for up to 2 hinges is ₹149, a regular channel ₹179, a soft-close channel ₹269 and a sliding cupboard shutter ₹319. Add-ons such as a rod, latch, magnet or handle are ₹89 and a lock ₹129."
+            answer: "It starts at ₹89 for a handle repair or replacement. Hinge work for up to 2 hinges is ₹169 a regular channel ₹199 a soft-close channel ₹299 and a sliding cupboard shutter ₹349. Add-ons such as a rod, latch, magnet or handle are ₹99 and a lock ₹149."
           },
           {
             question: "Why book a combo instead of single repairs?",
@@ -163,7 +163,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
           },
           {
             question: "Can you fix a drawer that has come off its channel?",
-            answer: "Yes. Choose the regular drawer channel repair at ₹179 for ball-bearing channels or the soft-close channel repair at ₹269. The carpenter re-seats or replaces the channel, levels both sides and tests the drawer under load so it does not drop again when you fill it with clothes."
+            answer: "Yes. Choose the regular drawer channel repair at ₹199 for ball-bearing channels or the soft-close channel repair at ₹299. The carpenter re-seats or replaces the channel, levels both sides and tests the drawer under load so it does not drop again when you fill it with clothes."
           }
         ],
         keywords: [
@@ -179,9 +179,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "combo-hinges-channels",
       name: "Combo for hinges & channels",
-      price: "Starts at ₹129",
-      fixedRate: "₹129",
-      numericPrice: 129,
+      price: "Starts at ₹149",
+      fixedRate: "₹149",
+      numericPrice: 149,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       isPackage: true,
@@ -203,26 +203,26 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "cupboard-hinge-repair",
               name: "Cupboard hinge repair / replace (up to 2)",
-              price: 149,
+              price: 169,
               duration: "40 mins"
             },
             {
               id: "window-hinge-repair",
               name: "Window hinge repair / replace",
-              price: 129,
+              price: 149,
               duration: "20 mins"
             },
             {
               id: "door-hinge-repair",
               name: "Door hinge repair",
-              price: 179,
+              price: 199,
               duration: "20 mins",
               unit: "per hinge"
             },
             {
               id: "door-hinge-replace",
               name: "Door hinge replacement",
-              price: 239,
+              price: 269,
               duration: "40 mins",
               unit: "per hinge"
             }
@@ -236,13 +236,13 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "regular-channel-repair",
               name: "Regular drawer channel repair",
-              price: 179,
+              price: 199,
               duration: "25 mins"
             },
             {
               id: "soft-close-channel-repair",
               name: "Soft-close drawer channel repair",
-              price: 269,
+              price: 299,
               duration: "40 mins"
             }
           ],
@@ -250,10 +250,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Hinge & Channel Repair in Hyderabad | From ₹129",
-        metaDescription: "Hinge and drawer channel repair combo in Hyderabad from ₹129: cupboard, window and door hinges plus soft-close channels. 30-day guarantee. Book now.",
+        metaTitle: "Hinge & Channel Repair in Hyderabad | From ₹149",
+        metaDescription: "Hinge and drawer channel repair combo in Hyderabad from ₹149: cupboard, window and door hinges plus soft-close channels. 30-day guarantee. Book now.",
         h1: "Hinge & Drawer Channel Repair Combo in Hyderabad",
-        intro: "The hinges and channels combo repairs every sagging shutter and sticky drawer in one visit, starting at ₹129 for a wooden window hinge repair or replacement that takes about 20 minutes. Cupboard hinge repair or replacement is ₹149 for up to 2 hinges, a door hinge repair ₹179 per hinge and a door hinge replacement ₹239 per hinge. Drawer channels can be added at ₹179 for a regular ball-bearing channel and ₹269 for a soft-close channel. Hinges and channels are the moving parts that wear first in Hyderabad homes: humidity rusts cheap hinges, MDF and particle board loosen around the screws, and grit from nearby construction sites wears out channel bearings in kitchens and wardrobes in Kondapur, Nallagandla and Attapur. The carpenter replaces or re-anchors each hinge, adjusts concealed hinges so shutters line up evenly, and re-levels channels so drawers run straight. Replacement hinges and channels from brands such as Hettich, Ebco or Godrej are billed at actual cost, or you can supply your own.",
+        intro: "The hinges and channels combo repairs every sagging shutter and sticky drawer in one visit, starting at ₹149 for a wooden window hinge repair or replacement that takes about 20 minutes. Cupboard hinge repair or replacement is ₹169 for up to 2 hinges, a door hinge repair ₹199 per hinge and a door hinge replacement ₹269 per hinge. Drawer channels can be added at ₹199 for a regular ball-bearing channel and ₹299 for a soft-close channel. Hinges and channels are the moving parts that wear first in Hyderabad homes: humidity rusts cheap hinges, MDF and particle board loosen around the screws, and grit from nearby construction sites wears out channel bearings in kitchens and wardrobes in Kondapur, Nallagandla and Attapur. The carpenter replaces or re-anchors each hinge, adjusts concealed hinges so shutters line up evenly, and re-levels channels so drawers run straight. Replacement hinges and channels from brands such as Hettich, Ebco or Godrej are billed at actual cost, or you can supply your own.",
         inclusions: [
           "Hinge inspection, adjustment, repair or replacement",
           "Re-anchoring hinges in loose MDF or particle board",
@@ -268,15 +268,15 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does hinge repair cost in this combo?",
-            answer: "A wooden window hinge repair or replacement costs ₹129, cupboard hinges ₹149 for up to 2 hinges, a door hinge repair ₹179 per hinge and a door hinge replacement ₹239 per hinge. Channel repair can be added at ₹179 for regular and ₹269 for soft-close channels."
+            answer: "A wooden window hinge repair or replacement costs ₹149 cupboard hinges ₹169 for up to 2 hinges, a door hinge repair ₹199 per hinge and a door hinge replacement ₹269 per hinge. Channel repair can be added at ₹199 for regular and ₹299 for soft-close channels."
           },
           {
             question: "Can I upgrade normal cupboard hinges to soft-close?",
-            answer: "Yes. Most 35 mm concealed hinges can be swapped for soft-close versions using the existing cup holes, which falls under cupboard hinge replacement at ₹149 for up to 2 hinges. The carpenter adjusts each hinge so the shutter closes quietly and evenly."
+            answer: "Yes. Most 35 mm concealed hinges can be swapped for soft-close versions using the existing cup holes, which falls under cupboard hinge replacement at ₹169 for up to 2 hinges. The carpenter adjusts each hinge so the shutter closes quietly and evenly."
           },
           {
             question: "What is the difference between regular and soft-close channels?",
-            answer: "A regular ball-bearing channel lets the drawer roll out fully but closes as hard as you push it. A soft-close channel slows the drawer in the last few centimetres and pulls it shut gently. Repair costs ₹179 for regular and ₹269 for soft-close channels."
+            answer: "A regular ball-bearing channel lets the drawer roll out fully but closes as hard as you push it. A soft-close channel slows the drawer in the last few centimetres and pulls it shut gently. Repair costs ₹199 for regular and ₹299 for soft-close channels."
           }
         ],
         keywords: [
@@ -291,9 +291,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "cupboard-repair-installation",
       name: "Cupboard repair & installation",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "10 mins",
       warranty: "30 Days",
       rating: 4.85,
@@ -316,37 +316,37 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "handle-repair-replace",
               name: "Handle repair / replacement",
-              price: 89,
+              price: 99,
               duration: "10 mins"
             },
             {
               id: "cupboard-rod-install",
               name: "Cupboard hanging rod installation",
-              price: 89,
+              price: 99,
               duration: "15 mins"
             },
             {
               id: "hinge-repair-replace",
               name: "Hinge repair / replacement (up to 2)",
-              price: 149,
+              price: 169,
               duration: "40 mins"
             },
             {
               id: "regular-channel-repair",
               name: "Regular drawer channel repair",
-              price: 179,
+              price: 199,
               duration: "25 mins"
             },
             {
               id: "soft-close-channel-repair",
               name: "Soft-close drawer channel repair",
-              price: 269,
+              price: 299,
               duration: "40 mins"
             },
             {
               id: "sliding-door-repair",
               name: "Cupboard sliding door repair",
-              price: 319,
+              price: 349,
               duration: "40 mins"
             }
           ],
@@ -354,10 +354,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Cupboard Repair in Hyderabad | Carpenter From ₹89",
-        metaDescription: "Cupboard repair in Hyderabad from ₹89: handles, hanging rods, hinges, drawer channels and sliding shutters fixed at home. 30-day guarantee. Book a carpenter.",
+        metaTitle: "Cupboard Repair in Hyderabad | Carpenter From ₹99",
+        metaDescription: "Cupboard repair in Hyderabad from ₹99: handles, hanging rods, hinges, drawer channels and sliding shutters fixed at home. 30-day guarantee. Book a carpenter.",
         h1: "Cupboard Repair & Installation in Hyderabad",
-        intro: "Cupboard repair covers the common faults that make a wardrobe hard to use, starting at ₹89 for a handle repair or replacement in about 10 minutes. Installing a hanging rod is also ₹89, hinge repair or replacement for up to 2 hinges is ₹149, a regular drawer channel ₹179, a soft-close channel ₹269 and a sliding cupboard shutter ₹319. Built-in wardrobes in Hyderabad apartments are usually made of particle board or MDF with laminate, and after a few years of daily use the screws lose their grip, shutters droop and drawers jam. Homes near the Musi or lakes in Kukatpally and Miyapur also see more humidity, which rusts hinges faster. The carpenter tightens or re-anchors fittings, replaces failed hinges, re-levels channels and adjusts shutters so the gaps are even. This service is also useful when moving into a rented flat in Hitec City or Kondapur and the wardrobe needs a quick fix before you unpack. Hardware is billed at actual cost.",
+        intro: "Cupboard repair covers the common faults that make a wardrobe hard to use, starting at ₹99 for a handle repair or replacement in about 10 minutes. Installing a hanging rod is also ₹99 hinge repair or replacement for up to 2 hinges is ₹169 a regular drawer channel ₹199 a soft-close channel ₹299 and a sliding cupboard shutter ₹349. Built-in wardrobes in Hyderabad apartments are usually made of particle board or MDF with laminate, and after a few years of daily use the screws lose their grip, shutters droop and drawers jam. Homes near the Musi or lakes in Kukatpally and Miyapur also see more humidity, which rusts hinges faster. The carpenter tightens or re-anchors fittings, replaces failed hinges, re-levels channels and adjusts shutters so the gaps are even. This service is also useful when moving into a rented flat in Hitec City or Kondapur and the wardrobe needs a quick fix before you unpack. Hardware is billed at actual cost.",
         inclusions: [
           "Inspection of the shutters, drawers and fittings selected",
           "Handle, rod, hinge, channel or sliding shutter work",
@@ -372,15 +372,15 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does cupboard repair cost in Hyderabad?",
-            answer: "Cupboard repair starts at ₹89 for a handle repair or a hanging rod. Hinge work for up to 2 hinges is ₹149, a regular drawer channel ₹179, a soft-close channel ₹269 and a sliding cupboard shutter ₹319. Hardware is extra if new parts are needed."
+            answer: "Cupboard repair starts at ₹99 for a handle repair or a hanging rod. Hinge work for up to 2 hinges is ₹169 a regular drawer channel ₹199 a soft-close channel ₹299 and a sliding cupboard shutter ₹349. Hardware is extra if new parts are needed."
           },
           {
             question: "My wardrobe shutter is drooping. What should I book?",
-            answer: "Book hinge repair or replacement at ₹149, which covers up to 2 hinges. A drooping shutter usually means a hinge has loosened or its screws have pulled out of the board. The carpenter re-anchors or replaces the hinge and adjusts it so the shutter lines up again."
+            answer: "Book hinge repair or replacement at ₹169 which covers up to 2 hinges. A drooping shutter usually means a hinge has loosened or its screws have pulled out of the board. The carpenter re-anchors or replaces the hinge and adjusts it so the shutter lines up again."
           },
           {
             question: "Can you install a new hanging rod in my wardrobe?",
-            answer: "Yes. Hanging rod installation costs ₹89 and takes about 15 minutes. The carpenter fixes the end brackets into solid board at the right height for shirts or long clothes, and can add a centre support for wide wardrobes so the rod does not bend."
+            answer: "Yes. Hanging rod installation costs ₹99 and takes about 15 minutes. The carpenter fixes the end brackets into solid board at the right height for shirts or long clothes, and can add a centre support for wide wardrobes so the rod does not bend."
           }
         ],
         keywords: [
@@ -396,9 +396,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "drawer-repair-installation",
       name: "Drawer repair & installation",
-      price: "Starts at ₹79",
-      fixedRate: "₹79",
-      numericPrice: 79,
+      price: "Starts at ₹89",
+      fixedRate: "₹89",
+      numericPrice: 89,
       timeEstimate: "10 mins",
       warranty: "30 Days",
       rating: 4.84,
@@ -421,25 +421,25 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "drawer-handle-repair",
               name: "Drawer handle repair / replacement",
-              price: 79,
+              price: 89,
               duration: "10 mins"
             },
             {
               id: "drawer-lock-install",
               name: "Drawer lock installation",
-              price: 129,
+              price: 149,
               duration: "20 mins"
             },
             {
               id: "regular-channel-repair",
               name: "Regular drawer channel repair",
-              price: 179,
+              price: 199,
               duration: "25 mins"
             },
             {
               id: "soft-close-channel-repair",
               name: "Soft-close drawer channel repair",
-              price: 269,
+              price: 299,
               duration: "40 mins"
             }
           ],
@@ -447,10 +447,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Drawer Repair in Hyderabad | From ₹79",
-        metaDescription: "Drawer repair in Hyderabad from ₹79: handles, drawer locks, regular and soft-close channels fixed at home. 30-day guarantee. Book a carpenter visit today.",
+        metaTitle: "Drawer Repair in Hyderabad | From ₹89",
+        metaDescription: "Drawer repair in Hyderabad from ₹89: handles, drawer locks, regular and soft-close channels fixed at home. 30-day guarantee. Book a carpenter visit today.",
         h1: "Drawer Repair & Installation in Hyderabad",
-        intro: "Drawer repair fixes drawers that stick, drop, come off their runners or have broken handles, starting at ₹79 for a drawer handle repair or replacement that takes about 10 minutes. Installing a drawer lock costs ₹129, a regular drawer channel repair ₹179 and a soft-close channel repair ₹269. Drawers in wardrobes, study tables, dressers and TV units carry heavy loads, and in Hyderabad homes the combination of humid monsoons and fine dust wears channel bearings and loosens screws in particle board. A drawer that drags at an angle usually has one side of the channel bent or detached. The carpenter takes the drawer out, checks both runners, re-fixes or replaces the channel, levels the drawer so it runs straight, and tightens or replaces the handle. Drawer locks are popular in home offices and student rooms in areas such as Ameerpet and Dilsukhnagar for keeping documents safe. Channels from brands such as Hettich or Ebco and locks from Godrej are billed at actual cost.",
+        intro: "Drawer repair fixes drawers that stick, drop, come off their runners or have broken handles, starting at ₹89 for a drawer handle repair or replacement that takes about 10 minutes. Installing a drawer lock costs ₹149 a regular drawer channel repair ₹199 and a soft-close channel repair ₹299. Drawers in wardrobes, study tables, dressers and TV units carry heavy loads, and in Hyderabad homes the combination of humid monsoons and fine dust wears channel bearings and loosens screws in particle board. A drawer that drags at an angle usually has one side of the channel bent or detached. The carpenter takes the drawer out, checks both runners, re-fixes or replaces the channel, levels the drawer so it runs straight, and tightens or replaces the handle. Drawer locks are popular in home offices and student rooms in areas such as Ameerpet and Dilsukhnagar for keeping documents safe. Channels from brands such as Hettich or Ebco and locks from Godrej are billed at actual cost.",
         inclusions: [
           "Removing and inspecting the drawer and runners",
           "Channel re-fixing, levelling or replacement",
@@ -465,15 +465,15 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does drawer repair cost?",
-            answer: "Drawer handle repair or replacement costs ₹79, a drawer lock installation ₹129, a regular channel repair ₹179 and a soft-close channel repair ₹269. You choose the jobs in advance, and new hardware is billed separately at actual cost if required."
+            answer: "Drawer handle repair or replacement costs ₹89 a drawer lock installation ₹149 a regular channel repair ₹199 and a soft-close channel repair ₹299. You choose the jobs in advance, and new hardware is billed separately at actual cost if required."
           },
           {
             question: "My drawer is stuck and will not open. Can you fix it?",
-            answer: "Yes. A stuck drawer usually has a derailed or broken channel, or something jammed behind it. The carpenter frees the drawer without damaging the front, then repairs or replaces the channel, which costs ₹179 for regular and ₹269 for soft-close channels."
+            answer: "Yes. A stuck drawer usually has a derailed or broken channel, or something jammed behind it. The carpenter frees the drawer without damaging the front, then repairs or replaces the channel, which costs ₹199 for regular and ₹299 for soft-close channels."
           },
           {
             question: "Can you add a lock to a study table drawer?",
-            answer: "Yes. Drawer lock installation costs ₹129 and takes about 20 minutes. The carpenter drills a neat keyhole in the drawer front, fits the lock body and strike plate, and tests it with the key. Bring your own lock or ask us to source one."
+            answer: "Yes. Drawer lock installation costs ₹149 and takes about 20 minutes. The carpenter drills a neat keyhole in the drawer front, fits the lock body and strike plate, and tests it with the key. Bring your own lock or ask us to source one."
           }
         ],
         keywords: [
@@ -488,9 +488,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "sliding-wardrobe-door-overhaul",
       name: "Sliding Wardrobe Door & Track Overhaul",
-      price: "Starts at ₹319",
-      fixedRate: "₹319",
-      numericPrice: 319,
+      price: "Starts at ₹349",
+      fixedRate: "₹349",
+      numericPrice: 349,
       timeEstimate: "40 mins",
       warranty: "30 Days",
       rating: 4.87,
@@ -513,7 +513,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "sliding-door-repair",
               name: "Cupboard sliding door repair",
-              price: 319,
+              price: 349,
               duration: "40 mins",
               unit: "per shutter"
             }
@@ -522,10 +522,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Sliding Wardrobe Door Repair Hyderabad | ₹319",
-        metaDescription: "Sliding wardrobe door repair in Hyderabad from ₹319: rollers replaced, tracks cleaned, shutters re-levelled in about 40 minutes. 30-day guarantee. Book now.",
+        metaTitle: "Sliding Wardrobe Door Repair Hyderabad | ₹349",
+        metaDescription: "Sliding wardrobe door repair in Hyderabad from ₹349: rollers replaced, tracks cleaned, shutters re-levelled in about 40 minutes. 30-day guarantee. Book now.",
         h1: "Sliding Wardrobe Door Repair in Hyderabad",
-        intro: "Sliding wardrobe door repair costs ₹319 per shutter and takes about 40 minutes, covering roller replacement, track cleaning and height adjustment. Sliding wardrobes are standard in new flats in Gachibowli, Kokapet and Tellapur because they need no swing space, but each tall laminated shutter rides on two small bottom rollers. When those wear flat or crack, the door drags, jumps the track or knocks against the other shutter. Dust and hair collecting in the bottom channel make it worse, and loose top guides let the shutter wobble. The carpenter lifts each shutter out, cleans and straightens the aluminium tracks, replaces worn rollers, tightens the top guides and adjusts the height screws so both doors run parallel with an even gap. Soft-close sliding mechanisms are checked and adjusted if fitted. Rollers and guides from brands such as Hettich, Ebco or Hafele are billed at actual cost, or you can supply matching parts. A smooth-running door also protects the laminate edges from chipping over time.",
+        intro: "Sliding wardrobe door repair costs ₹349 per shutter and takes about 40 minutes, covering roller replacement, track cleaning and height adjustment. Sliding wardrobes are standard in new flats in Gachibowli, Kokapet and Tellapur because they need no swing space, but each tall laminated shutter rides on two small bottom rollers. When those wear flat or crack, the door drags, jumps the track or knocks against the other shutter. Dust and hair collecting in the bottom channel make it worse, and loose top guides let the shutter wobble. The carpenter lifts each shutter out, cleans and straightens the aluminium tracks, replaces worn rollers, tightens the top guides and adjusts the height screws so both doors run parallel with an even gap. Soft-close sliding mechanisms are checked and adjusted if fitted. Rollers and guides from brands such as Hettich, Ebco or Hafele are billed at actual cost, or you can supply matching parts. A smooth-running door also protects the laminate edges from chipping over time.",
         inclusions: [
           "Lifting out and re-hanging each shutter",
           "Track cleaning, straightening and alignment",
@@ -540,7 +540,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "What is the sliding wardrobe repair cost in Hyderabad?",
-            answer: "Sliding wardrobe door repair costs ₹319 per shutter and takes about 40 minutes. That covers lifting the shutter out, cleaning the track, fitting rollers and adjusting the height and gap. Replacement rollers and guides are charged separately at the shop price, or you can supply matching parts."
+            answer: "Sliding wardrobe door repair costs ₹349 per shutter and takes about 40 minutes. That covers lifting the shutter out, cleaning the track, fitting rollers and adjusting the height and gap. Replacement rollers and guides are charged separately at the shop price, or you can supply matching parts."
           },
           {
             question: "Why do my sliding wardrobe doors keep jumping off the track?",
@@ -548,7 +548,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
           },
           {
             question: "Do you repair mirror-fronted sliding wardrobes?",
-            answer: "Yes, the rollers and tracks are the same. The carpenter handles mirror shutters carefully, removing them with two people where needed. Replacing a cracked mirror panel itself is not included in the ₹319 price and is quoted separately if required, before any work begins."
+            answer: "Yes, the rollers and tracks are the same. The carpenter handles mirror shutters carefully, removing them with two people where needed. Replacing a cracked mirror panel itself is not included in the ₹349 price and is quoted separately if required, before any work begins."
           }
         ],
         keywords: [
@@ -563,9 +563,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "soft-close-hydraulic-hinge",
       name: "Soft-Close Hydraulic Hinge Replacement",
-      price: "Starts at ₹149",
-      fixedRate: "₹149",
-      numericPrice: 149,
+      price: "Starts at ₹169",
+      fixedRate: "₹169",
+      numericPrice: 169,
       timeEstimate: "40 mins",
       warranty: "30 Days",
       rating: 4.88,
@@ -588,7 +588,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "cupboard-hinge-repair",
               name: "Cupboard hinge repair / replace (up to 2)",
-              price: 149,
+              price: 169,
               duration: "40 mins"
             }
           ],
@@ -596,10 +596,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Soft-Close Hinge Replacement Hyderabad | ₹149",
-        metaDescription: "Soft-close cupboard hinge replacement in Hyderabad from ₹149 for up to 2 hinges. Shutters re-aligned, stripped holes fixed. 30-day guarantee. Book now.",
+        metaTitle: "Soft-Close Hinge Replacement Hyderabad | ₹169",
+        metaDescription: "Soft-close cupboard hinge replacement in Hyderabad from ₹169 for up to 2 hinges. Shutters re-aligned, stripped holes fixed. 30-day guarantee. Book now.",
         h1: "Soft-Close Cupboard Hinge Replacement in Hyderabad",
-        intro: "Soft-close hinge replacement costs ₹149 for up to 2 cupboard hinges and takes about 40 minutes, covering removal of the old hinges, fitting new ones and aligning the shutter. Concealed hinges are used on almost every modular wardrobe and kitchen cabinet in Hyderabad, and their hydraulic dampers wear out after a few years, so shutters start slamming, drooping or refusing to stay shut. Cheap hinges also rust in humid months, and in particle board carcasses the mounting screws gradually strip their holes. The carpenter removes the failed hinge, checks the 35 mm cup hole and mounting plate, fits a new soft-close hinge from a brand such as Hettich, Ebco or Hafele, and uses a repair plate where the board is damaged. Each hinge is then adjusted for height, depth and side gap so the shutter sits level with its neighbours. Upgrading standard clip-on hinges to soft-close usually fits the same holes. Hinges are billed at actual cost or you can supply your own.",
+        intro: "Soft-close hinge replacement costs ₹169 for up to 2 cupboard hinges and takes about 40 minutes, covering removal of the old hinges, fitting new ones and aligning the shutter. Concealed hinges are used on almost every modular wardrobe and kitchen cabinet in Hyderabad, and their hydraulic dampers wear out after a few years, so shutters start slamming, drooping or refusing to stay shut. Cheap hinges also rust in humid months, and in particle board carcasses the mounting screws gradually strip their holes. The carpenter removes the failed hinge, checks the 35 mm cup hole and mounting plate, fits a new soft-close hinge from a brand such as Hettich, Ebco or Hafele, and uses a repair plate where the board is damaged. Each hinge is then adjusted for height, depth and side gap so the shutter sits level with its neighbours. Upgrading standard clip-on hinges to soft-close usually fits the same holes. Hinges are billed at actual cost or you can supply your own.",
         inclusions: [
           "Removing old or failed hinges",
           "Fitting new concealed or soft-close hinges",
@@ -614,7 +614,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does soft-close hinge replacement cost?",
-            answer: "Replacing or repairing up to 2 cupboard hinges costs ₹149 and takes about 40 minutes. A typical wardrobe shutter has 2 or 3 hinges. The soft-close hinges themselves are billed at actual cost, or you can buy them from a Hettich or Ebco dealer."
+            answer: "Replacing or repairing up to 2 cupboard hinges costs ₹169 and takes about 40 minutes. A typical wardrobe shutter has 2 or 3 hinges. The soft-close hinges themselves are billed at actual cost, or you can buy them from a Hettich or Ebco dealer."
           },
           {
             question: "Can normal hinges be replaced with soft-close hinges?",
@@ -622,7 +622,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
           },
           {
             question: "What if the hinge screws have torn out of the board?",
-            answer: "The carpenter fits a hinge repair plate that spreads the load onto undamaged board, or re-positions the mounting plate on solid material. This restores a firm grip without replacing the whole shutter, and is included in the ₹149 hinge job."
+            answer: "The carpenter fits a hinge repair plate that spreads the load onto undamaged board, or re-positions the mounting plate on solid material. This restores a firm grip without replacing the whole shutter, and is included in the ₹169 hinge job."
           }
         ],
         keywords: [
@@ -637,9 +637,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "telescopic-drawer-channel",
       name: "Telescopic Ball-Bearing Drawer Channel Fitting",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "25 mins",
       warranty: "30 Days",
       rating: 4.86,
@@ -663,23 +663,23 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "regular-channel-repair",
               name: "Regular (ball-bearing) channel repair",
-              price: 179,
+              price: 199,
               duration: "25 mins"
             },
             {
               id: "soft-close-channel-repair",
               name: "Soft-close channel repair",
-              price: 269,
+              price: 299,
               duration: "40 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Drawer Channel Repair in Hyderabad | From ₹179",
-        metaDescription: "Drawer channel repair in Hyderabad from ₹179: telescopic ball-bearing and soft-close channels fixed or replaced. 30-day guarantee. Book a carpenter now.",
+        metaTitle: "Drawer Channel Repair in Hyderabad | From ₹199",
+        metaDescription: "Drawer channel repair in Hyderabad from ₹199: telescopic ball-bearing and soft-close channels fixed or replaced. 30-day guarantee. Book a carpenter now.",
         h1: "Telescopic Drawer Channel Repair in Hyderabad",
-        intro: "Drawer channel repair fixes or replaces the metal runners that let a drawer slide, costing ₹179 for a regular telescopic ball-bearing channel in about 25 minutes and ₹269 for a soft-close channel in about 40 minutes. Channels are the part of a drawer that wears out first. In Hyderabad homes, fine dust gets into the ball bearings, overloaded wardrobe drawers bend the rails, and screws pull out of particle board, so the drawer sags, grinds or falls off when pulled fully open. The carpenter removes the drawer, checks both rails, cleans or replaces the channel, fixes it into solid board and levels both sides so the drawer runs straight and closes flush. Soft-close channels are adjusted so the damper catches the drawer smoothly. This works for bedroom wardrobes, study tables, dressers and kitchen drawers in flats across Kondapur, Bachupally and LB Nagar. Channels from brands such as Hettich, Ebco or Godrej are billed at actual cost, matched to your drawer's length.",
+        intro: "Drawer channel repair fixes or replaces the metal runners that let a drawer slide, costing ₹199 for a regular telescopic ball-bearing channel in about 25 minutes and ₹299 for a soft-close channel in about 40 minutes. Channels are the part of a drawer that wears out first. In Hyderabad homes, fine dust gets into the ball bearings, overloaded wardrobe drawers bend the rails, and screws pull out of particle board, so the drawer sags, grinds or falls off when pulled fully open. The carpenter removes the drawer, checks both rails, cleans or replaces the channel, fixes it into solid board and levels both sides so the drawer runs straight and closes flush. Soft-close channels are adjusted so the damper catches the drawer smoothly. This works for bedroom wardrobes, study tables, dressers and kitchen drawers in flats across Kondapur, Bachupally and LB Nagar. Channels from brands such as Hettich, Ebco or Godrej are billed at actual cost, matched to your drawer's length.",
         inclusions: [
           "Removing the drawer and inspecting both channels",
           "Cleaning, re-fixing or replacing the channel",
@@ -694,7 +694,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of drawer channel replacement in Hyderabad?",
-            answer: "Labour is ₹179 for a regular telescopic ball-bearing channel and ₹269 for a soft-close channel, per drawer. The job takes about 25 to 40 minutes. New channels are billed at the shop price, usually matched to your drawer's existing length."
+            answer: "Labour is ₹199 for a regular telescopic ball-bearing channel and ₹299 for a soft-close channel, per drawer. The job takes about 25 to 40 minutes. New channels are billed at the shop price, usually matched to your drawer's existing length."
           },
           {
             question: "How do I know if my drawer channel needs replacing?",
@@ -702,7 +702,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
           },
           {
             question: "Can I upgrade to soft-close drawer channels?",
-            answer: "Yes, if the drawer has enough side clearance for the new channel. Book the soft-close channel option at ₹269; the carpenter measures the drawer, fits the soft-close runners and adjusts them so the drawer pulls itself shut gently without slamming."
+            answer: "Yes, if the drawer has enough side clearance for the new channel. Book the soft-close channel option at ₹299; the carpenter measures the drawer, fits the soft-close runners and adjusts them so the drawer pulls itself shut gently without slamming."
           }
         ],
         keywords: [
@@ -717,9 +717,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "cupboard-drawer-locks",
       name: "Cupboard & drawer locks",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       rating: 4.81,
@@ -742,25 +742,25 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "magnet-repair-install",
               name: "Magnet catch repair / install",
-              price: 89,
+              price: 99,
               duration: "15 mins"
             },
             {
               id: "latch-repair-install",
               name: "Latch repair / install",
-              price: 89,
+              price: 99,
               duration: "15 mins"
             },
             {
               id: "drawer-lock-install",
               name: "Drawer lock installation",
-              price: 129,
+              price: 149,
               duration: "20 mins"
             },
             {
               id: "cupboard-lock-install",
               name: "Cupboard lock installation",
-              price: 129,
+              price: 149,
               duration: "20 mins"
             }
           ],
@@ -768,10 +768,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Cupboard Lock Installation Hyderabad | From ₹89",
-        metaDescription: "Cupboard and drawer lock installation in Hyderabad from ₹89: magnet catches, latches, drawer and wardrobe locks fitted. 30-day guarantee. Book a carpenter.",
+        metaTitle: "Cupboard Lock Installation Hyderabad | From ₹99",
+        metaDescription: "Cupboard and drawer lock installation in Hyderabad from ₹99: magnet catches, latches, drawer and wardrobe locks fitted. 30-day guarantee. Book a carpenter.",
         h1: "Cupboard & Drawer Lock Installation in Hyderabad",
-        intro: "Cupboard and drawer lock service fits or repairs the small fittings that keep wardrobe shutters and drawers closed, starting at ₹89 for a magnet catch or latch in about 15 minutes. Installing a drawer lock or a cupboard lock costs ₹129 each and takes about 20 minutes. Families in Hyderabad often want locks on one wardrobe for jewellery and documents, on study drawers in student rooms, or on cupboards in shared flats and PG accommodation in areas such as Madhapur, Ameerpet and SR Nagar. Magnet catches and latches matter too, because without them laminated shutters drift open and the hinges take extra strain. The carpenter marks the lock position, drills a clean keyhole without chipping the laminate, fits the lock body and strike plate, and tests the key several times. For magnets and latches, the catch is aligned so the shutter closes with a soft click. Locks from brands such as Godrej, Europa or Ebco are billed at actual cost, or you can supply your own.",
+        intro: "Cupboard and drawer lock service fits or repairs the small fittings that keep wardrobe shutters and drawers closed, starting at ₹99 for a magnet catch or latch in about 15 minutes. Installing a drawer lock or a cupboard lock costs ₹149 each and takes about 20 minutes. Families in Hyderabad often want locks on one wardrobe for jewellery and documents, on study drawers in student rooms, or on cupboards in shared flats and PG accommodation in areas such as Madhapur, Ameerpet and SR Nagar. Magnet catches and latches matter too, because without them laminated shutters drift open and the hinges take extra strain. The carpenter marks the lock position, drills a clean keyhole without chipping the laminate, fits the lock body and strike plate, and tests the key several times. For magnets and latches, the catch is aligned so the shutter closes with a soft click. Locks from brands such as Godrej, Europa or Ebco are billed at actual cost, or you can supply your own.",
         inclusions: [
           "Marking and drilling for the lock or catch",
           "Fitting lock body, cylinder and strike plate",
@@ -786,7 +786,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does cupboard lock installation cost?",
-            answer: "Cupboard lock installation costs ₹129 and a drawer lock installation also ₹129, each taking about 20 minutes. A magnet catch or latch repair or installation costs ₹89 and takes about 15 minutes. The lock is billed separately unless you already have one."
+            answer: "Cupboard lock installation costs ₹149 and a drawer lock installation also ₹149 each taking about 20 minutes. A magnet catch or latch repair or installation costs ₹99 and takes about 15 minutes. The lock is billed separately unless you already have one."
           },
           {
             question: "Can you fit a lock on a laminated wardrobe without chipping it?",
@@ -794,7 +794,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
           },
           {
             question: "My cupboard door keeps opening by itself. What do I book?",
-            answer: "Book a magnet catch or latch repair at ₹89. The carpenter checks whether the catch is missing, weak or misaligned and fixes it so the shutter stays shut. If the cause is a sagging hinge, that is pointed out before any extra work."
+            answer: "Book a magnet catch or latch repair at ₹99. The carpenter checks whether the catch is missing, weak or misaligned and fixes it so the shutter stays shut. If the cause is a sagging hinge, that is pointed out before any extra work."
           }
         ],
         keywords: [
@@ -809,9 +809,9 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
     {
       id: "wardrobe-lock-replacement",
       name: "Wardrobe Multi-Lever Lock Replacement",
-      price: "Starts at ₹129",
-      fixedRate: "₹129",
-      numericPrice: 129,
+      price: "Starts at ₹149",
+      fixedRate: "₹149",
+      numericPrice: 149,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       rating: 4.83,
@@ -834,7 +834,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
             {
               id: "cupboard-lock-install",
               name: "Cupboard lock replacement / installation",
-              price: 129,
+              price: 149,
               duration: "20 mins",
               unit: "per lock"
             }
@@ -843,10 +843,10 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Wardrobe Lock Replacement Hyderabad | From ₹129",
-        metaDescription: "Wardrobe lock replacement in Hyderabad from ₹129: jammed or lost-key cupboard locks swapped for new multi-lever locks. 30-day guarantee. Book a carpenter.",
+        metaTitle: "Wardrobe Lock Replacement Hyderabad | From ₹149",
+        metaDescription: "Wardrobe lock replacement in Hyderabad from ₹149: jammed or lost-key cupboard locks swapped for new multi-lever locks. 30-day guarantee. Book a carpenter.",
         h1: "Wardrobe Lock Replacement in Hyderabad",
-        intro: "Wardrobe lock replacement removes a jammed, broken or lost-key cupboard lock and fits a new one for ₹129 per lock in about 20 minutes. Lock trouble on wardrobes is common in Hyderabad rental flats, where previous tenants leave without handing over keys, and in older steel-hinged wooden almirahs where the lever mechanism has worn out. Moving into a resale home in Kukatpally or Uppal is another reason people change every wardrobe lock on day one. The carpenter removes the old lock, checks whether the new one fits the existing cut-out or needs a small adjustment, fits the lock and strike plate, and tests the key and bolt until the action is smooth. Multi-lever cupboard locks from brands such as Godrej, Europa or Link are common choices, and computerised keys are available on many models. If you already have a lock, the carpenter fits it; otherwise one can be sourced and billed at actual cost. For drawers and magnet catches, see the cupboard and drawer locks service.",
+        intro: "Wardrobe lock replacement removes a jammed, broken or lost-key cupboard lock and fits a new one for ₹149 per lock in about 20 minutes. Lock trouble on wardrobes is common in Hyderabad rental flats, where previous tenants leave without handing over keys, and in older steel-hinged wooden almirahs where the lever mechanism has worn out. Moving into a resale home in Kukatpally or Uppal is another reason people change every wardrobe lock on day one. The carpenter removes the old lock, checks whether the new one fits the existing cut-out or needs a small adjustment, fits the lock and strike plate, and tests the key and bolt until the action is smooth. Multi-lever cupboard locks from brands such as Godrej, Europa or Link are common choices, and computerised keys are available on many models. If you already have a lock, the carpenter fits it; otherwise one can be sourced and billed at actual cost. For drawers and magnet catches, see the cupboard and drawer locks service.",
         inclusions: [
           "Removing the old or damaged lock",
           "Adjusting the cut-out if the new lock differs",
@@ -861,7 +861,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does it cost to change a wardrobe lock?",
-            answer: "Changing a wardrobe lock costs ₹129 per lock in labour and takes about 20 minutes. The new lock is billed at actual cost if we source it. If you are changing several wardrobe locks after moving in, each one is priced the same."
+            answer: "Changing a wardrobe lock costs ₹149 per lock in labour and takes about 20 minutes. The new lock is billed at actual cost if we source it. If you are changing several wardrobe locks after moving in, each one is priced the same."
           },
           {
             question: "I lost my wardrobe key. Can you replace the lock?",
@@ -869,7 +869,7 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
           },
           {
             question: "Will a new lock fit my existing wardrobe cut-out?",
-            answer: "Usually yes, if you choose a lock of the same type and size. Taking a photo of the old lock to the shop helps. If the new lock is slightly different, the carpenter adjusts the cut-out neatly as part of the ₹129 job."
+            answer: "Usually yes, if you choose a lock of the same type and size. Taking a photo of the old lock to the shop helps. If the new lock is slightly different, the carpenter adjusts the cut-out neatly as part of the ₹149 job."
           }
         ],
         keywords: [
@@ -888,11 +888,11 @@ export const wardrobeAndCupboardRepair: ServiceCategory = {
   faqs: [
     {
       question: "What is the wardrobe sliding door repair cost in Hyderabad?",
-      answer: "Sliding wardrobe door repair in Hyderabad costs ₹319 per shutter and takes about 40 minutes, covering roller replacement, track cleaning and height adjustment. Replacement rollers are billed at actual cost, and the ₹149 inspection fee is adjusted in your final bill if you go ahead with the repair."
+      answer: "Sliding wardrobe door repair in Hyderabad costs ₹349 per shutter and takes about 40 minutes, covering roller replacement, track cleaning and height adjustment. Replacement rollers are billed at actual cost, and the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "How much does cupboard hinge or drawer repair cost in Hyderabad?",
-      answer: "A drawer handle repair starts at ₹79 and a cupboard handle at ₹89. Cupboard hinge repair or replacement is ₹149 for up to 2 hinges, a regular drawer channel ₹179 and a soft-close channel ₹269. Drawer and cupboard lock installation costs ₹129, and magnets or latches ₹89."
+      answer: "A drawer handle repair starts at ₹89 and a cupboard handle at ₹99. Cupboard hinge repair or replacement is ₹169 for up to 2 hinges, a regular drawer channel ₹199 and a soft-close channel ₹299. Drawer and cupboard lock installation costs ₹149 and magnets or latches ₹99."
     },
     {
       question: "How long does wardrobe repair take?",

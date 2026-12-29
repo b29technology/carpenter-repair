@@ -108,7 +108,7 @@ export function getSkuFaqs(sku: ServiceSku): SkuFaq[] {
   return [
     {
       question: `How much does ${name} cost in Hyderabad?`,
-      answer: `${sku.name} starts at ${formatINR(low)} in labour${range}. Replacement hardware, if needed, is billed at MRP or you can supply your own. The ₹${siteConfig.inspectionFee} inspection fee is adjusted in the final bill if the work goes ahead.`,
+      answer: `${sku.name} starts at ${formatINR(low)} in labour${range}. Replacement hardware, if needed, is billed at MRP or you can supply your own. A ₹${siteConfig.inspectionFee} visiting charge applies to jobs under ₹${siteConfig.visitFeeWaiverMin}; for jobs of ₹${siteConfig.visitFeeWaiverMin} or more it is adjusted in the bill.`,
     },
     {
       question: `How long does ${name} take?`,

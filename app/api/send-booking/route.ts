@@ -18,6 +18,7 @@ import { escapeHtml } from "@/lib/escape-html";
 import { createRateLimiter, getClientIp, isAllowedOrigin } from "@/lib/request-guard";
 import { dbConfigured } from "@/lib/db";
 import { saveWebsiteLead } from "@/lib/leads";
+import { rupeesIn, visitFeeLine } from "@/lib/booking-options";
 import { audit } from "@/lib/audit";
 import { siteConfig } from "@/config/site";
 
@@ -142,6 +143,7 @@ function buildEmail(b: BookingData, recipient: string) {
                 ${row("Service Category:", e(b.service))}
                 ${row("Required Service:", e(b.subService), "color: #1F1B18; font-weight: 700; background-color: #F8F5EE; padding-left: 8px; border-radius: 4px;")}
                 ${b.price ? row("Estimated Rate:", e(b.price), "color: #16A34A; font-weight: 700;") : ""}
+                ${row("Visiting Charge:", e(visitFeeLine(b.options.length > 0 ? bookingOptionsTotal(b.options) : rupeesIn(b.price))), "color: #9A5B13; font-weight: 700;")}
                 ${row("Preferred Date:", `📅 ${e(b.preferredDate)}`, "color: #1F1B18; font-weight: 600;")}
                 ${row("Preferred Time Slot:", `⏰ ${e(b.preferredSlot)}`, "color: #1F1B18; font-weight: 600;")}
                 ${row("Property Type:", `🏠 ${e(b.propertyType)}`, "color: #1F1B18; font-weight: 600;")}
@@ -183,6 +185,7 @@ function buildEmail(b: BookingData, recipient: string) {
           `Estimated Total: ${inr(bookingOptionsTotal(b.options))} (final after inspection; hardware extra)`,
         ]
       : []),
+    `Visiting Charge: ${visitFeeLine(b.options.length > 0 ? bookingOptionsTotal(b.options) : rupeesIn(b.price))}`,
     `Preferred Date: ${b.preferredDate}`,
     `Time Slot: ${b.preferredSlot}`,
     `Property Type: ${b.propertyType}`,

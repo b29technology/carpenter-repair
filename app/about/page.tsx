@@ -23,7 +23,7 @@ const PROCESS = [
   {
     icon: ClipboardCheck,
     title: "2. Inspection",
-    text: `The carpenter inspects the job at your home. The ₹${siteConfig.inspectionFee} inspection fee is fully adjusted in your final bill if you go ahead with the work.`,
+    text: `The carpenter inspects the job at your home. A ₹${siteConfig.inspectionFee} visiting charge applies to jobs under ₹${siteConfig.visitFeeWaiverMin}; for jobs of ₹${siteConfig.visitFeeWaiverMin} or more it is adjusted in your bill.`,
   },
   {
     icon: IndianRupee,

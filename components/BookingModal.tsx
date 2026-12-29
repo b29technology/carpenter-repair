@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
 import { CARPENTER_SERVICES_MASTER, getAllSkus, ServiceSku } from "@/data/servicesMaster";
 import { trackUserAction, track } from "@/lib/analytics";
-import { selectedOptionsTotal, summarizeSelectedOptions, type SelectedOption } from "@/lib/booking-options";
+import { selectedOptionsTotal, summarizeSelectedOptions, type SelectedOption, estimatedJobTotal, visitFeeFor, visitFeeLine, VISIT_FEE, VISIT_FEE_WAIVER_MIN } from "@/lib/booking-options";
 import {
   NAME_MAX,
   NOTES_MAX,
@@ -364,6 +364,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
   if (!isOpen) return null;
 
   const optionsTotal = selectedOptionsTotal(options);
+  // ₹149 visiting charge: charged when the estimate is under ₹500, adjusted at ₹500+, unknown without a price.
+  const jobTotal = estimatedJobTotal(options, price);
+  const visitFee = visitFeeFor(jobTotal);
   // With options picked, the lead carries the estimated total instead of the SKU's "Starts at" label.
   const effectivePrice = options.length > 0 ? `Est. ${formatInr(optionsTotal)}` : price;
 
@@ -433,7 +436,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       `• *Preferred Visit Date:* ${finalDate}`,
       `• *Arrival Time Slot:* ${preferredSlot}`,
       `• *Society / Landmark / Notes:* ${notes.trim() || "Doorstep visit requested"}`,
-      "• *Visiting Policy:* Rs 149 Inspection Fee (100% adjusted into final repair bill)",
+      `• *Visiting Charge:* ${visitFeeLine(jobTotal)}`,
       "",
       "_Please confirm carpenter dispatch & arrival time._",
     ].join("\n");
@@ -609,6 +612,23 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                       <span className="text-xs font-bold text-[#5A5046]">Estimated total</span>
                       <span className="text-sm font-black text-[#07794C]">{formatInr(optionsTotal)}</span>
                     </div>
+                    {visitFee !== null && visitFee > 0 ? (
+                      <>
+                        <div className="mt-1 flex items-center justify-between">
+                          <span className="text-xs font-semibold text-[#9A5B13]">+ Visiting charge (job under ₹{VISIT_FEE_WAIVER_MIN})</span>
+                          <span className="text-xs font-black text-[#9A5B13]">{formatInr(VISIT_FEE)}</span>
+                        </div>
+                        <div className="mt-1 flex items-center justify-between border-t border-[#EFE8DD] pt-1">
+                          <span className="text-xs font-bold text-[#1F1B18]">Estimate with visit</span>
+                          <span className="text-sm font-black text-[#1F1B18]">{formatInr(optionsTotal + VISIT_FEE)}</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="mt-1 flex items-center justify-between">
+                        <span className="text-xs font-semibold text-[#07794C]">Visiting charge ₹{VISIT_FEE}</span>
+                        <span className="text-xs font-bold text-[#07794C]">Adjusted in bill</span>
+                      </div>
+                    )}
                     <p className="mt-0.5 text-[10.5px] text-[#8A7D71]">Final bill after inspection; hardware extra.</p>
                   </div>
                 </section>
@@ -669,6 +689,15 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     <p className="mt-2 text-xs font-bold text-[#1F1B18]">
                       Estimated: <span className="text-[#07794C]">{formatInr(optionsTotal)}</span>
                       <span className="ml-1 font-normal text-[10.5px] text-[#8A7D71]">· final bill after inspection, hardware extra</span>
+                      {visitFee !== null && visitFee > 0 ? (
+                        <span className="mt-1 block text-[11px] font-bold text-[#9A5B13]">
+                          + Visiting charge {formatInr(VISIT_FEE)} (job under ₹{VISIT_FEE_WAIVER_MIN}) · Estimate with visit {formatInr(optionsTotal + VISIT_FEE)}
+                        </span>
+                      ) : (
+                        <span className="mt-1 block text-[11px] font-bold text-[#07794C]">
+                          Visiting charge {formatInr(VISIT_FEE)}: adjusted in bill
+                        </span>
+                      )}
                     </p>
                   ) : (
                     <p className="mt-2 text-[10.5px] text-[#8A7D71]">Not sure? Skip this — the carpenter will check and quote on visit.</p>
@@ -1120,14 +1149,20 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 </div>
                 <div className="text-xs">
                   <div className="font-bold text-[#1F1B18] flex items-center gap-2 flex-wrap">
-                    <span>Visiting & Inspection Fee Policy</span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#07794C]/15 text-[#07794C] text-[10px] font-black uppercase tracking-wider">
-                      100% Bill Adjusted
-                    </span>
+                    <span>Visiting charge: ₹{VISIT_FEE}</span>
+                    {visitFee !== null && (
+                      <span
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
+                          visitFee > 0 ? "bg-[#9A5B13]/15 text-[#9A5B13]" : "bg-[#07794C]/15 text-[#07794C]"
+                        }`}
+                      >
+                        {visitFee > 0 ? `Applies to this job` : "Adjusted in bill"}
+                      </span>
+                    )}
                   </div>
                   <p className="text-[#5A5046] mt-1 leading-relaxed text-[11px] sm:text-[11.5px]">
-                    Doorstep technician diagnosis is <span className="font-bold text-[#1F1B18]">₹149</span>. When you proceed with any carpentry service or repair, this ₹149 is <span className="font-bold text-[#07794C]">fully deducted</span> from your final labor bill! Zero hidden platform fees.
-                  </p>
+                    Jobs under <span className="font-bold text-[#1F1B18]">₹{VISIT_FEE_WAIVER_MIN}</span>: <span className="font-bold text-[#9A5B13]">₹{VISIT_FEE} visiting charge</span> is added. Jobs of ₹{VISIT_FEE_WAIVER_MIN} or more: the ₹{VISIT_FEE} is <span className="font-bold text-[#07794C]">adjusted in your bill</span>.
+                    </p>
                 </div>
               </div>
 

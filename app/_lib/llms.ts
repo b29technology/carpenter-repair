@@ -18,7 +18,7 @@ import {
 
 const U = siteConfig.url;
 
-const SUMMARY = `${siteConfig.name} is a doorstep carpenter service in Hyderabad and Secunderabad, India (${siteConfig.experienceYears} years in business, ${siteConfig.customersServed} customers served). Door, wardrobe, modular kitchen, shelf, furniture, drilling/mounting and wood polishing work at published prices from ${formatINR(MIN_PRICE)}, with a ₹${siteConfig.inspectionFee} inspection fee adjusted in the bill and a 30-day service guarantee.`;
+const SUMMARY = `${siteConfig.name} is a doorstep carpenter service in Hyderabad and Secunderabad, India (${siteConfig.experienceYears} years in business, ${siteConfig.customersServed} customers served). Door, wardrobe, modular kitchen, shelf, furniture, drilling/mounting and wood polishing work at published prices from ${formatINR(MIN_PRICE)}, prices matching the Urban Company Hyderabad rate card, a ₹${siteConfig.inspectionFee} visiting charge on jobs under ₹${siteConfig.visitFeeWaiverMin} (adjusted in the bill for ₹${siteConfig.visitFeeWaiverMin}+) and a 30-day service guarantee.`;
 
 const FACTS = [
   `- Phone / WhatsApp: ${siteConfig.phone} (https://wa.me/${siteConfig.whatsappNumber})`,
@@ -27,7 +27,7 @@ const FACTS = [
   `- Address: ${siteConfig.address.streetAddress}, ${siteConfig.address.addressLocality}, ${siteConfig.address.addressRegion} ${siteConfig.address.postalCode}`,
   `- Service area: Hyderabad & Secunderabad (${LOCALITIES_COUNT} localities with dedicated pages)`,
   `- Typical arrival: 25–35 minutes after booking`,
-  `- Inspection: ₹${siteConfig.inspectionFee}, fully adjusted in the final bill if the work goes ahead`,
+  `- Visiting charge: ₹${siteConfig.inspectionFee} on jobs under ₹${siteConfig.visitFeeWaiverMin}; adjusted in the final bill for jobs of ₹${siteConfig.visitFeeWaiverMin} or more`,
   `- Guarantee: ${siteConfig.warranty}`,
   `- Payment: UPI, cards, net banking or cash after the job is done`,
 ];
@@ -104,7 +104,7 @@ export function buildLlmsFullTxt() {
     "",
     "1. Book by phone, WhatsApp or the website booking form.",
     "2. A carpenter from the nearest hub visits, usually within 25–35 minutes.",
-    `3. Inspection at home — ₹${siteConfig.inspectionFee}, fully adjusted in the final bill if you go ahead.`,
+    `3. Inspection at home — ₹${siteConfig.inspectionFee} visiting charge on jobs under ₹${siteConfig.visitFeeWaiverMin}; adjusted in the final bill for jobs of ₹${siteConfig.visitFeeWaiverMin} or more.`,
     "4. You get a fixed-price quote based on the published rate card before work starts.",
     "5. The work is done with proper tools; replacement hardware, if needed, is charged at actual MRP (or you can supply your own).",
     "6. 30-day service guarantee: if the same issue recurs within 30 days, the carpenter revisits and fixes it at no extra labour cost.",

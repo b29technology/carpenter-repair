@@ -66,7 +66,7 @@ const HOW_IT_WORKS = [
   },
   {
     title: "Carpenter arrives",
-    desc: `A trained carpenter from the nearest Hyderabad hub reaches you, usually in 25–35 minutes. The ₹${siteConfig.inspectionFee} inspection is adjusted in your bill if you go ahead.`,
+    desc: `A trained carpenter from the nearest Hyderabad hub reaches you, usually in 25–35 minutes. A ₹${siteConfig.inspectionFee} visiting charge applies to jobs under ₹${siteConfig.visitFeeWaiverMin}; for jobs of ₹${siteConfig.visitFeeWaiverMin} or more it is adjusted in your bill.`,
   },
   {
     title: "Fixed quote, then work",
@@ -275,7 +275,7 @@ export const SkuPageClient: React.FC<SkuPageClientProps> = ({ categorySlug, skuI
                   {high > low
                     ? `Labour charges from ${formatINR(low)} to ${formatINR(high)} depending on the job.`
                     : `Labour charge ${formatINR(low)}.`}{" "}
-                  Hardware is billed at MRP. ₹{siteConfig.inspectionFee} inspection adjusted in the bill.
+                  Hardware is billed at MRP. ₹{siteConfig.inspectionFee} visiting charge on jobs under ₹{siteConfig.visitFeeWaiverMin}; adjusted in the bill for ₹{siteConfig.visitFeeWaiverMin}+.
                 </p>
               </div>
               {groups.length > 0 && (

@@ -5,12 +5,12 @@ export const modularKitchenCabinets: ServiceCategory = {
   slug: "modular-kitchen-cabinets",
   title: "Modular Kitchen Repair & Cabinetry Services",
   shortTitle: "Modular Kitchen",
-  metaTitle: "Modular Kitchen Repair in Hyderabad | From ₹89",
-  metaDescription: "Modular kitchen repair in Hyderabad from ₹89. Drawer channels, hinges, lift-up flaps, shelves, utensil racks & sink bases fixed. 30-day guarantee. Book now.",
+  metaTitle: "Modular Kitchen Repair in Hyderabad | From ₹99",
+  metaDescription: "Modular kitchen repair in Hyderabad from ₹99. Drawer channels, hinges, lift-up flaps, shelves, utensil racks & sink bases fixed. 30-day guarantee. Book now.",
   iconName: "Utensils",
-  startingPrice: "₹89",
+  startingPrice: "₹99",
   heroImage: "/images/hero/cat-kitchen.webp",
-  description: "Restore smooth functioning to your kitchen. Cabinet hydraulic repair starts at ₹89, hinge repair at ₹129 and drawer channel repair at ₹179. We also fit kitchen shelves and utensil racks, align wire baskets and rebuild water-damaged sink bases across Hyderabad.",
+  description: "Restore smooth functioning to your kitchen. Cabinet hydraulic repair starts at ₹99 hinge repair at ₹149 and drawer channel repair at ₹199. We also fit kitchen shelves and utensil racks, align wire baskets and rebuild water-damaged sink bases across Hyderabad.",
   highIntentKeywords: [
     "modular kitchen carpenter near me",
     "kitchen carpenter near me",
@@ -22,10 +22,10 @@ export const modularKitchenCabinets: ServiceCategory = {
     "modular carpenter near me"
   ],
   features: [
-    "Kitchen combo from ₹89: hinges, hydraulics, drawer channels, shelves and utensil racks in one visit",
-    "Regular and soft-close drawer channel repair from ₹179 (Blum, Hettich & Ebco tandem boxes)",
-    "Lift-up flap and cabinet hydraulic repair from ₹89 per shutter",
-    "Glass and wooden kitchen shelf installation from ₹129, utensil rack fitting from ₹179",
+    "Kitchen combo from ₹99: hinges, hydraulics, drawer channels, shelves and utensil racks in one visit",
+    "Regular and soft-close drawer channel repair from ₹199 (Blum, Hettich & Ebco tandem boxes)",
+    "Lift-up flap and cabinet hydraulic repair from ₹99 per shutter",
+    "Glass and wooden kitchen shelf installation from ₹149 utensil rack fitting from ₹199",
     "Under-sink moisture-damaged ply replacement with waterproof BWP/HDMR board"
   ],
   sections: [
@@ -39,9 +39,9 @@ export const modularKitchenCabinets: ServiceCategory = {
     {
       id: "combo-kitchen-fittings",
       name: "Combo for kitchen fittings",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       isPackage: true,
@@ -61,10 +61,10 @@ export const modularKitchenCabinets: ServiceCategory = {
           name: "Select drawer & cabinet repair",
           selection: "multi",
           options: [
-            { id: "hinge-repair-replace", name: "Hinge repair / replace (up to 2 hinges)", price: 129, duration: "15 mins" },
-            { id: "cabinet-hydraulic-repair", name: "Cabinet hydraulic repair", price: 89, duration: "20 mins", unit: "per shutter" },
-            { id: "regular-channel-repair", name: "Regular drawer channel repair", price: 179, duration: "25 mins", unit: "per drawer" },
-            { id: "soft-close-channel-repair", name: "Soft-close channel repair", price: 269, duration: "40 mins", unit: "per drawer" }
+            { id: "hinge-repair-replace", name: "Hinge repair / replace (up to 2 hinges)", price: 149, duration: "15 mins" },
+            { id: "cabinet-hydraulic-repair", name: "Cabinet hydraulic repair", price: 99, duration: "20 mins", unit: "per shutter" },
+            { id: "regular-channel-repair", name: "Regular drawer channel repair", price: 199, duration: "25 mins", unit: "per drawer" },
+            { id: "soft-close-channel-repair", name: "Soft-close channel repair", price: 299, duration: "40 mins", unit: "per drawer" }
           ]
         },
         {
@@ -72,7 +72,7 @@ export const modularKitchenCabinets: ServiceCategory = {
           selection: "multi",
           isAddOn: true,
           options: [
-            { id: "utensil-rack-installation", name: "Utensil rack installation", price: 179, duration: "10 mins", unit: "per rack" }
+            { id: "utensil-rack-installation", name: "Utensil rack installation", price: 199, duration: "10 mins", unit: "per rack" }
           ]
         },
         {
@@ -80,16 +80,16 @@ export const modularKitchenCabinets: ServiceCategory = {
           selection: "multi",
           isAddOn: true,
           options: [
-            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 129, duration: "15 mins", unit: "per shelf" },
-            { id: "wooden-shelf", name: "Wooden shelf", price: 179, duration: "15 mins", unit: "per shelf" }
+            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 149, duration: "15 mins", unit: "per shelf" },
+            { id: "wooden-shelf", name: "Wooden shelf", price: 199, duration: "15 mins", unit: "per shelf" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Kitchen Fittings Combo in Hyderabad | From ₹89",
-        metaDescription: "Kitchen fittings combo in Hyderabad from ₹89: hinges, hydraulics, drawer channels, shelves and utensil racks fixed in one visit. Book a carpenter today.",
+        metaTitle: "Kitchen Fittings Combo in Hyderabad | From ₹99",
+        metaDescription: "Kitchen fittings combo in Hyderabad from ₹99: hinges, hydraulics, drawer channels, shelves and utensil racks fixed in one visit. Book a carpenter today.",
         h1: "Kitchen Fittings Combo in Hyderabad",
-        intro: "The kitchen fittings combo lets you fix every small kitchen problem in one carpenter visit, starting at ₹89. Pick the jobs you need: hinge repair or replacement for up to two hinges at ₹129, cabinet hydraulic repair at ₹89 per shutter, regular drawer channel repair at ₹179 or soft-close channel repair at ₹269 per drawer. You can add a utensil rack installation for ₹179, a glass floating shelf for ₹129 or a wooden shelf for ₹179. A single hydraulic repair takes about 20 minutes, and most combined bookings finish within an hour. Hyderabad kitchens take a lot of punishment: heavy steel and brass vessels load the drawers, steam from pressure cookers softens particle board around hinge screws, and monsoon humidity makes shutters swell and rub. In gated communities across Gachibowli, Kondapur and Kukatpally, many builder-fitted kitchens start showing these faults within three or four years. Bundling the work means one visit, one bill and a 30-day guarantee on everything we touch.",
+        intro: "The kitchen fittings combo lets you fix every small kitchen problem in one carpenter visit, starting at ₹99. Pick the jobs you need: hinge repair or replacement for up to two hinges at ₹149 cabinet hydraulic repair at ₹99 per shutter, regular drawer channel repair at ₹199 or soft-close channel repair at ₹299 per drawer. You can add a utensil rack installation for ₹199 a glass floating shelf for ₹149 or a wooden shelf for ₹199. A single hydraulic repair takes about 20 minutes, and most combined bookings finish within an hour. Hyderabad kitchens take a lot of punishment: heavy steel and brass vessels load the drawers, steam from pressure cookers softens particle board around hinge screws, and monsoon humidity makes shutters swell and rub. In gated communities across Gachibowli, Kondapur and Kukatpally, many builder-fitted kitchens start showing these faults within three or four years. Bundling the work means one visit, one bill and a 30-day guarantee on everything we touch.",
         inclusions: [
           "Diagnosis of every hinge, hydraulic and channel you point out",
           "Labour for each option you select at the listed price",
@@ -105,11 +105,11 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "What does the kitchen fittings combo cost in Hyderabad?",
-            answer: "The combo starts at ₹89. Each job is priced separately: cabinet hydraulic repair ₹89, hinge repair for up to two hinges ₹129, regular drawer channel ₹179, soft-close channel ₹269, utensil rack ₹179, glass shelf ₹129 and wooden shelf ₹179. You only pay for what you select."
+            answer: "The combo starts at ₹99. Each job is priced separately: cabinet hydraulic repair ₹99 hinge repair for up to two hinges ₹149 regular drawer channel ₹199 soft-close channel ₹299 utensil rack ₹199 glass shelf ₹149 and wooden shelf ₹199. You only pay for what you select."
           },
           {
             question: "Can I add a shelf or utensil rack to a hinge repair booking?",
-            answer: "Yes. Choose the hinge or channel repair first, then add a utensil rack at ₹179, a glass floating shelf at ₹129 or a wooden shelf at ₹179. The same carpenter does everything in one visit, so you avoid a second trip and a second ₹149 inspection fee."
+            answer: "Yes. Choose the hinge or channel repair first, then add a utensil rack at ₹199 a glass floating shelf at ₹149 or a wooden shelf at ₹199. The same carpenter does everything in one visit, so you avoid a second trip and a second ₹149 inspection fee."
           },
           {
             question: "How long does a kitchen combo visit take?",
@@ -133,9 +133,9 @@ export const modularKitchenCabinets: ServiceCategory = {
     {
       id: "tandem-box-repair",
       name: "Kitchen Drawer Channel & Tandem Box Repair",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "25 mins",
       warranty: "30 Days",
       rating: 4.88,
@@ -156,16 +156,16 @@ export const modularKitchenCabinets: ServiceCategory = {
           name: "Select channel type",
           selection: "multi",
           options: [
-            { id: "regular-channel-repair", name: "Regular drawer channel repair", price: 179, duration: "25 mins", unit: "per drawer" },
-            { id: "soft-close-channel-repair", name: "Soft-close / tandem box channel repair", price: 269, duration: "40 mins", unit: "per drawer" }
+            { id: "regular-channel-repair", name: "Regular drawer channel repair", price: 199, duration: "25 mins", unit: "per drawer" },
+            { id: "soft-close-channel-repair", name: "Soft-close / tandem box channel repair", price: 299, duration: "40 mins", unit: "per drawer" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Kitchen Drawer Channel Repair in Hyderabad | From ₹179",
-        metaDescription: "Kitchen drawer channel and tandem box repair in Hyderabad from ₹179. Stuck, sagging or slamming drawers fixed at home in 25 mins. Book a carpenter now.",
+        metaTitle: "Kitchen Drawer Channel Repair in Hyderabad | From ₹199",
+        metaDescription: "Kitchen drawer channel and tandem box repair in Hyderabad from ₹199. Stuck, sagging or slamming drawers fixed at home in 25 mins. Book a carpenter now.",
         h1: "Kitchen Drawer Channel & Tandem Box Repair in Hyderabad",
-        intro: "Kitchen drawer channel repair fixes drawers that stick, sag, come off their runners or slam shut. Regular ball-bearing channel repair starts at ₹179 per drawer and takes about 25 minutes. Soft-close and tandem box channel repair costs ₹269 per drawer and takes about 40 minutes, because the damper cartridge and the drawer front brackets need careful resetting. Our carpenter removes the drawer, checks both runners for bent ball cages and worn rollers, re-fixes loose screws into fresh wood, and re-aligns the front so the gaps match the shutters around it. In Hyderabad homes the cutlery and thali drawers carry heavy steel vessels every day, and the steam from pressure cookers loosens screws in particle board. Monsoon humidity in July to September makes the carcass swell slightly, which throws the runners out of line. We see this often in builder-fitted kitchens in Kondapur, Kukatpally and Gachibowli gated communities. If a runner pair is broken beyond repair, we quote a matching Hettich, Ebco or Blum replacement before fitting.",
+        intro: "Kitchen drawer channel repair fixes drawers that stick, sag, come off their runners or slam shut. Regular ball-bearing channel repair starts at ₹199 per drawer and takes about 25 minutes. Soft-close and tandem box channel repair costs ₹299 per drawer and takes about 40 minutes, because the damper cartridge and the drawer front brackets need careful resetting. Our carpenter removes the drawer, checks both runners for bent ball cages and worn rollers, re-fixes loose screws into fresh wood, and re-aligns the front so the gaps match the shutters around it. In Hyderabad homes the cutlery and thali drawers carry heavy steel vessels every day, and the steam from pressure cookers loosens screws in particle board. Monsoon humidity in July to September makes the carcass swell slightly, which throws the runners out of line. We see this often in builder-fitted kitchens in Kondapur, Kukatpally and Gachibowli gated communities. If a runner pair is broken beyond repair, we quote a matching Hettich, Ebco or Blum replacement before fitting.",
         inclusions: [
           "Drawer removal, runner inspection and cleaning of the track",
           "Re-fixing loose runners with new screws or wood plugs",
@@ -180,11 +180,11 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "How much does kitchen drawer channel repair cost in Hyderabad?",
-            answer: "Regular drawer channel repair costs ₹179 per drawer and soft-close or tandem box channel repair costs ₹269 per drawer. These prices cover labour. If a runner is bent or broken, a matching replacement is quoted at MRP before we fit it, so there are no surprises on the bill."
+            answer: "Regular drawer channel repair costs ₹199 per drawer and soft-close or tandem box channel repair costs ₹299 per drawer. These prices cover labour. If a runner is bent or broken, a matching replacement is quoted at MRP before we fit it, so there are no surprises on the bill."
           },
           {
             question: "Why does my soft-close kitchen drawer slam or not close fully?",
-            answer: "Usually the soft-close damper has popped out of its seat or the drawer is overloaded, which bends the runner. Sometimes the front bracket has shifted after the carcass swelled in humid weather. We reset the damper, adjust the bracket and test with your normal load for ₹269 per drawer."
+            answer: "Usually the soft-close damper has popped out of its seat or the drawer is overloaded, which bends the runner. Sometimes the front bracket has shifted after the carcass swelled in humid weather. We reset the damper, adjust the bracket and test with your normal load for ₹299 per drawer."
           },
           {
             question: "How long does tandem box repair take?",
@@ -192,7 +192,7 @@ export const modularKitchenCabinets: ServiceCategory = {
           },
           {
             question: "Can you fix a drawer that has come off its channel completely?",
-            answer: "Yes. Most drawers that drop off have stripped screws or a cracked side panel rather than a broken runner. We plug the old holes, re-fix the runner into solid wood and realign it. Regular channels start at ₹179 per drawer; the ₹149 inspection fee is adjusted in the bill."
+            answer: "Yes. Most drawers that drop off have stripped screws or a cracked side panel rather than a broken runner. We plug the old holes, re-fix the runner into solid wood and realign it. Regular channels start at ₹199 per drawer; the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           }
         ],
         keywords: [
@@ -244,7 +244,7 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "How much does wire basket alignment cost in Hyderabad?",
-            answer: "Wire basket alignment starts at ₹300 per basket. That covers removal, runner cleaning and lubrication, screw re-fixing and levelling. If a runner pair or basket is damaged, we show you the problem and quote the part before fitting. The ₹149 inspection fee is adjusted in the final bill."
+            answer: "Wire basket alignment starts at ₹300 per basket. That covers removal, runner cleaning and lubrication, screw re-fixing and levelling. If a runner pair or basket is damaged, we show you the problem and quote the part before fitting. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why does my thali basket tilt to one side?",
@@ -267,9 +267,9 @@ export const modularKitchenCabinets: ServiceCategory = {
     {
       id: "hydraulic-lift-flap",
       name: "Overhead Hydraulic Lift Flap Repair",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       rating: 4.84,
@@ -290,15 +290,15 @@ export const modularKitchenCabinets: ServiceCategory = {
           name: "Select repair",
           selection: "multi",
           options: [
-            { id: "cabinet-hydraulic-repair", name: "Lift-up flap / cabinet hydraulic repair", price: 89, duration: "20 mins", unit: "per shutter" }
+            { id: "cabinet-hydraulic-repair", name: "Lift-up flap / cabinet hydraulic repair", price: 99, duration: "20 mins", unit: "per shutter" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Kitchen Cabinet Hydraulic Repair in Hyderabad | From ₹89",
-        metaDescription: "Kitchen cabinet hydraulic and lift-up flap repair in Hyderabad from ₹89 per shutter. Drooping shutters fixed in 20 mins. Book a carpenter visit today.",
+        metaTitle: "Kitchen Cabinet Hydraulic Repair in Hyderabad | From ₹99",
+        metaDescription: "Kitchen cabinet hydraulic and lift-up flap repair in Hyderabad from ₹99 per shutter. Drooping shutters fixed in 20 mins. Book a carpenter visit today.",
         h1: "Kitchen Cabinet Hydraulic & Lift-Up Flap Repair in Hyderabad",
-        intro: "Cabinet hydraulic repair fixes overhead kitchen shutters that drop down, refuse to stay open or slam shut. It costs ₹89 per shutter and takes about 20 minutes. The carpenter checks both gas struts or flap stays, the mounting brackets and the hinges, re-fixes anything that has pulled loose and adjusts the stay so the shutter lifts lightly and holds at the height you want. If a strut has lost its gas, we match the Newton rating to the weight of your shutter, because a 100N strut that suits a laminate flap is too weak for a frosted glass one. Lift-up shutters are common above the hob in Hyderabad apartments, so the struts take constant heat and oily steam, and the seals give out sooner than the brochure says. In high-rise flats in Gachibowli, Kondapur and Nallagandla we often find the original struts failing within three to five years. A drooping glass shutter is a real hazard to fingers and heads, so it is worth fixing early.",
+        intro: "Cabinet hydraulic repair fixes overhead kitchen shutters that drop down, refuse to stay open or slam shut. It costs ₹99 per shutter and takes about 20 minutes. The carpenter checks both gas struts or flap stays, the mounting brackets and the hinges, re-fixes anything that has pulled loose and adjusts the stay so the shutter lifts lightly and holds at the height you want. If a strut has lost its gas, we match the Newton rating to the weight of your shutter, because a 100N strut that suits a laminate flap is too weak for a frosted glass one. Lift-up shutters are common above the hob in Hyderabad apartments, so the struts take constant heat and oily steam, and the seals give out sooner than the brochure says. In high-rise flats in Gachibowli, Kondapur and Nallagandla we often find the original struts failing within three to five years. A drooping glass shutter is a real hazard to fingers and heads, so it is worth fixing early.",
         inclusions: [
           "Inspection of gas struts, flap stays, brackets and hinges",
           "Re-fixing loose brackets with fresh screws or wood plugs",
@@ -313,7 +313,7 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "What is the cost of kitchen cabinet hydraulic repair in Hyderabad?",
-            answer: "Cabinet hydraulic or lift-up flap repair costs ₹89 per shutter for labour. If a gas strut has lost pressure and must be replaced, we quote the correct Newton-rated strut before fitting it. The ₹149 inspection fee is adjusted in your final bill if you go ahead with the work."
+            answer: "Cabinet hydraulic or lift-up flap repair costs ₹99 per shutter for labour. If a gas strut has lost pressure and must be replaced, we quote the correct Newton-rated strut before fitting it. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why does my overhead kitchen shutter not stay open?",
@@ -321,7 +321,7 @@ export const modularKitchenCabinets: ServiceCategory = {
           },
           {
             question: "How long does lift-up flap repair take?",
-            answer: "About 20 minutes per shutter. That covers removing the old strut or stay, checking the brackets, fitting the repaired or new part and adjusting the opening angle. Several shutters can be done in the same visit, each priced at ₹89 for labour."
+            answer: "About 20 minutes per shutter. That covers removing the old strut or stay, checking the brackets, fitting the repaired or new part and adjusting the opening angle. Several shutters can be done in the same visit, each priced at ₹99 for labour."
           }
         ],
         keywords: [
@@ -337,9 +337,9 @@ export const modularKitchenCabinets: ServiceCategory = {
     {
       id: "kitchen-cabinet-alignment",
       name: "Kitchen Shutter Hinge Repair & Realignment",
-      price: "Starts at ₹129",
-      fixedRate: "₹129",
-      numericPrice: 129,
+      price: "Starts at ₹149",
+      fixedRate: "₹149",
+      numericPrice: 149,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       rating: 4.83,
@@ -360,15 +360,15 @@ export const modularKitchenCabinets: ServiceCategory = {
           name: "Select repair",
           selection: "multi",
           options: [
-            { id: "hinge-repair-replace", name: "Hinge repair / replace (up to 2 hinges)", price: 129, duration: "15 mins", unit: "per shutter" }
+            { id: "hinge-repair-replace", name: "Hinge repair / replace (up to 2 hinges)", price: 149, duration: "15 mins", unit: "per shutter" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Kitchen Hinge Repair in Hyderabad | From ₹129",
-        metaDescription: "Kitchen cabinet hinge repair in Hyderabad from ₹129 for up to 2 hinges. Sagging, rubbing or loose shutters realigned in 15 mins. Book a carpenter now.",
+        metaTitle: "Kitchen Hinge Repair in Hyderabad | From ₹149",
+        metaDescription: "Kitchen cabinet hinge repair in Hyderabad from ₹149 for up to 2 hinges. Sagging, rubbing or loose shutters realigned in 15 mins. Book a carpenter now.",
         h1: "Kitchen Shutter Hinge Repair & Realignment in Hyderabad",
-        intro: "Kitchen hinge repair fixes cabinet shutters that sag, rub against each other, will not close or hang off a loose hinge. It costs ₹129 per shutter for up to two hinges and takes about 15 minutes. The carpenter checks each hinge cup and mounting plate, re-fixes stripped screws into fresh wood, replaces a broken hinge if you approve the part, and then uses the three adjustment screws to set the shutter's height, depth and side gap so it lines up with the shutters beside it. We also tighten loose handles and knobs while we are there. Kitchens in Hyderabad face steady heat and moisture from cooking, and the monsoon months add humidity that makes particle board swell around hinge screws. That is why hinges in builder-supplied kitchens in Kukatpally, Miyapur and Gachibowli apartments often loosen within a few years. Catching a sagging shutter early stops the screws from tearing out the board, which is far more expensive to repair later.",
+        intro: "Kitchen hinge repair fixes cabinet shutters that sag, rub against each other, will not close or hang off a loose hinge. It costs ₹149 per shutter for up to two hinges and takes about 15 minutes. The carpenter checks each hinge cup and mounting plate, re-fixes stripped screws into fresh wood, replaces a broken hinge if you approve the part, and then uses the three adjustment screws to set the shutter's height, depth and side gap so it lines up with the shutters beside it. We also tighten loose handles and knobs while we are there. Kitchens in Hyderabad face steady heat and moisture from cooking, and the monsoon months add humidity that makes particle board swell around hinge screws. That is why hinges in builder-supplied kitchens in Kukatpally, Miyapur and Gachibowli apartments often loosen within a few years. Catching a sagging shutter early stops the screws from tearing out the board, which is far more expensive to repair later.",
         inclusions: [
           "Repair or replacement of up to two hinges on one shutter",
           "Re-plugging of stripped hinge screw holes",
@@ -383,7 +383,7 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "How much does kitchen hinge repair cost in Hyderabad?",
-            answer: "Kitchen hinge repair costs ₹129 per shutter and covers up to two hinges. The price is for labour; if a hinge is broken we quote a matching replacement at MRP before fitting. The ₹149 inspection fee is adjusted in the final bill when you go ahead with the repair."
+            answer: "Kitchen hinge repair costs ₹149 per shutter and covers up to two hinges. The price is for labour; if a hinge is broken we quote a matching replacement at MRP before fitting. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why is my kitchen cabinet door sagging or rubbing?",
@@ -391,7 +391,7 @@ export const modularKitchenCabinets: ServiceCategory = {
           },
           {
             question: "Can you change normal hinges to soft-close hinges?",
-            answer: "Yes. Most modular kitchen shutters accept clip-on soft-close hinges using the same cup hole. We fit and adjust them at ₹129 per shutter for up to two hinges, with the hinges themselves charged separately. The job takes about 15 minutes per shutter."
+            answer: "Yes. Most modular kitchen shutters accept clip-on soft-close hinges using the same cup hole. We fit and adjust them at ₹149 per shutter for up to two hinges, with the hinges themselves charged separately. The job takes about 15 minutes per shutter."
           }
         ],
         keywords: [
@@ -407,9 +407,9 @@ export const modularKitchenCabinets: ServiceCategory = {
     {
       id: "kitchen-shelf-installation",
       name: "Kitchen Shelf Installation",
-      price: "Starts at ₹129",
-      fixedRate: "₹129",
-      numericPrice: 129,
+      price: "Starts at ₹149",
+      fixedRate: "₹149",
+      numericPrice: 149,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -428,16 +428,16 @@ export const modularKitchenCabinets: ServiceCategory = {
           name: "Select shelf type",
           selection: "multi",
           options: [
-            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 129, duration: "15 mins", unit: "per shelf" },
-            { id: "wooden-shelf", name: "Wooden shelf", price: 179, duration: "15 mins", unit: "per shelf" }
+            { id: "glass-floating-shelf", name: "Glass floating shelf", price: 149, duration: "15 mins", unit: "per shelf" },
+            { id: "wooden-shelf", name: "Wooden shelf", price: 199, duration: "15 mins", unit: "per shelf" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Kitchen Shelf Installation in Hyderabad | From ₹129",
-        metaDescription: "Kitchen shelf installation in Hyderabad from ₹129. Glass floating and wooden shelves fitted level on tiled or concrete walls in 15 mins. Book a carpenter.",
+        metaTitle: "Kitchen Shelf Installation in Hyderabad | From ₹149",
+        metaDescription: "Kitchen shelf installation in Hyderabad from ₹149. Glass floating and wooden shelves fitted level on tiled or concrete walls in 15 mins. Book a carpenter.",
         h1: "Kitchen Shelf Installation in Hyderabad",
-        intro: "Kitchen shelf installation means wall-mounting a ready shelf you have bought so it sits level and holds its load safely. A glass floating shelf costs ₹129 and a wooden shelf ₹179 per shelf, and each takes about 15 minutes. The carpenter marks the height with a level, checks for hidden water and electrical lines, drills through the tile with a tile bit so it does not crack, and uses wall plugs suited to the wall behind it. Most Hyderabad apartments have reinforced concrete or solid brick walls in the kitchen, but newer towers in the Financial District and Tellapur often use AAC blocks that need longer anchors. Kitchen shelves carry heavier loads than people expect: steel dabbas of dal and rice, oil bottles and pressure cooker parts. We fit the brackets accordingly and tell you the safe weight limit. Glass shelves near the hob need a little distance from direct heat, and we will suggest the best spot when we see your kitchen.",
+        intro: "Kitchen shelf installation means wall-mounting a ready shelf you have bought so it sits level and holds its load safely. A glass floating shelf costs ₹149 and a wooden shelf ₹199 per shelf, and each takes about 15 minutes. The carpenter marks the height with a level, checks for hidden water and electrical lines, drills through the tile with a tile bit so it does not crack, and uses wall plugs suited to the wall behind it. Most Hyderabad apartments have reinforced concrete or solid brick walls in the kitchen, but newer towers in the Financial District and Tellapur often use AAC blocks that need longer anchors. Kitchen shelves carry heavier loads than people expect: steel dabbas of dal and rice, oil bottles and pressure cooker parts. We fit the brackets accordingly and tell you the safe weight limit. Glass shelves near the hob need a little distance from direct heat, and we will suggest the best spot when we see your kitchen.",
         inclusions: [
           "Marking, levelling and drilling for each shelf",
           "Tile-safe drilling and wall plugs suited to the wall type",
@@ -452,7 +452,7 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "What does kitchen shelf installation cost in Hyderabad?",
-            answer: "A glass floating shelf costs ₹129 and a wooden shelf costs ₹179 per shelf for installation. The price covers marking, drilling, plugs and fixing. The shelf itself is not included. If you book only a shelf, the ₹149 inspection fee is adjusted against the bill."
+            answer: "A glass floating shelf costs ₹149 and a wooden shelf costs ₹199 per shelf for installation. The price covers marking, drilling, plugs and fixing. The shelf itself is not included. If you book only a shelf, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Will drilling crack my kitchen wall tiles?",
@@ -475,9 +475,9 @@ export const modularKitchenCabinets: ServiceCategory = {
     {
       id: "kitchen-utensil-rack-installation",
       name: "Kitchen Utensil Rack Installation",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "10 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -496,15 +496,15 @@ export const modularKitchenCabinets: ServiceCategory = {
           name: "Select service",
           selection: "multi",
           options: [
-            { id: "utensil-rack-installation", name: "Utensil rack installation", price: 179, duration: "10 mins", unit: "per rack" }
+            { id: "utensil-rack-installation", name: "Utensil rack installation", price: 199, duration: "10 mins", unit: "per rack" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Utensil Rack Installation in Hyderabad | From ₹179",
-        metaDescription: "Kitchen utensil rack installation in Hyderabad from ₹179. Plate, cup and ladle racks wall-mounted level on tiled walls in about 10 mins. Book a carpenter.",
+        metaTitle: "Utensil Rack Installation in Hyderabad | From ₹199",
+        metaDescription: "Kitchen utensil rack installation in Hyderabad from ₹199. Plate, cup and ladle racks wall-mounted level on tiled walls in about 10 mins. Book a carpenter.",
         h1: "Kitchen Utensil Rack Installation in Hyderabad",
-        intro: "Utensil rack installation is wall-mounting a ready stainless steel rack for plates, cups, ladles or a drip tray in your kitchen. It costs ₹179 per rack and takes about 10 minutes once the rack is assembled. The carpenter fixes the height with you, checks for hidden pipes and wiring, drills through the tile with a tile bit and fixes the rack with anchors strong enough for a full load of wet steel plates. A rack loaded with washed vessels in a Hyderabad home can weigh far more than it looks, so we do not rely on thin plastic plugs. We also make sure the rack slopes slightly toward the drip tray, so water does not run down the wall and stain the grout. This service is popular in rented flats in Kukatpally, Ameerpet and Madhapur, where tenants want a rack without changing the kitchen. If your rack still needs to be put together from parts, mention it while booking so the carpenter plans the extra time.",
+        intro: "Utensil rack installation is wall-mounting a ready stainless steel rack for plates, cups, ladles or a drip tray in your kitchen. It costs ₹199 per rack and takes about 10 minutes once the rack is assembled. The carpenter fixes the height with you, checks for hidden pipes and wiring, drills through the tile with a tile bit and fixes the rack with anchors strong enough for a full load of wet steel plates. A rack loaded with washed vessels in a Hyderabad home can weigh far more than it looks, so we do not rely on thin plastic plugs. We also make sure the rack slopes slightly toward the drip tray, so water does not run down the wall and stain the grout. This service is popular in rented flats in Kukatpally, Ameerpet and Madhapur, where tenants want a rack without changing the kitchen. If your rack still needs to be put together from parts, mention it while booking so the carpenter plans the extra time.",
         inclusions: [
           "Height marking and level check with you",
           "Tile-safe drilling and heavy-duty wall anchors",
@@ -519,7 +519,7 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "How much does utensil rack installation cost in Hyderabad?",
-            answer: "Utensil rack installation costs ₹179 per rack. That includes marking, tile-safe drilling, anchors and fixing. The rack itself is not included. If this is your only job, the ₹149 inspection fee is adjusted against the bill, so you are not charged twice for the visit."
+            answer: "Utensil rack installation costs ₹199 per rack. That includes marking, tile-safe drilling, anchors and fixing. The rack itself is not included. If this is your only job, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, so you are not charged twice for the visit."
           },
           {
             question: "Can a utensil rack be fixed on a tiled kitchen wall?",
@@ -527,7 +527,7 @@ export const modularKitchenCabinets: ServiceCategory = {
           },
           {
             question: "How long does it take to fix a utensil rack?",
-            answer: "About 10 minutes for a ready rack, including marking and a load check. If several racks or a rack plus shelves are needed, book the kitchen fittings combo so one carpenter does everything in the same visit. Each rack is priced at ₹179."
+            answer: "About 10 minutes for a ready rack, including marking and a load check. If several racks or a rack plus shelves are needed, book the kitchen fittings combo so one carpenter does everything in the same visit. Each rack is priced at ₹199."
           }
         ],
         keywords: [
@@ -579,7 +579,7 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "How much does under-sink cabinet repair cost in Hyderabad?",
-            answer: "Under-sink water damage restoration starts at ₹800. The final price depends on how many panels are rotted and the board you choose, which we quote after inspecting the cabinet. The ₹149 inspection fee is adjusted in your final bill when you go ahead."
+            answer: "Under-sink water damage restoration starts at ₹800. The final price depends on how many panels are rotted and the board you choose, which we quote after inspecting the cabinet. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Do you have to remove the granite countertop?",
@@ -607,9 +607,9 @@ export const modularKitchenCabinets: ServiceCategory = {
     {
       id: "chimney-wooden-duct-enclosure",
       name: "Chimney Wooden Duct Boxing & Vibration Dampening",
-      price: "Starts at ₹499",
-      fixedRate: "₹499",
-      numericPrice: 499,
+      price: "Starts at ₹549",
+      fixedRate: "₹549",
+      numericPrice: 549,
       timeEstimate: "1 hr 15 mins",
       warranty: "30 Days",
       rating: 4.87,
@@ -625,10 +625,10 @@ export const modularKitchenCabinets: ServiceCategory = {
       categorySlug: "modular-kitchen-cabinets",
       section: "Restoration & custom work",
       seo: {
-        metaTitle: "Chimney Duct Boxing in Hyderabad | From ₹499",
-        metaDescription: "Chimney duct boxing in Hyderabad from ₹499. Exposed exhaust pipes hidden in a laminate-matched wooden box with anti-vibration pads. Book a carpenter.",
+        metaTitle: "Chimney Duct Boxing in Hyderabad | From ₹549",
+        metaDescription: "Chimney duct boxing in Hyderabad from ₹549. Exposed exhaust pipes hidden in a laminate-matched wooden box with anti-vibration pads. Book a carpenter.",
         h1: "Chimney Duct Wooden Boxing in Hyderabad",
-        intro: "Chimney duct boxing hides the exposed aluminium or PVC exhaust pipe of your kitchen chimney inside a neat wooden enclosure that matches your cabinets. It starts at ₹499 and takes about 1 hour 15 minutes for a standard straight run. The carpenter measures the duct path from the chimney hood to the wall outlet, builds a box from plywood or board, adds rubber anti-vibration pads where the pipe touches the frame, and finishes it with laminate close to your existing shutters. Besides looking cleaner, the pads cut the hum and rattle that many chimney motors make at high speed. In Hyderabad apartments the chimney is often installed after the kitchen is finished, so the duct runs across the wall in plain view, sometimes through a corner above the cabinets. This is common in newer flats in Gachibowli, Tellapur and Kokapet. We leave an access panel so the duct can be cleaned or replaced later without tearing the box apart, and the finished box is easy to wipe down.",
+        intro: "Chimney duct boxing hides the exposed aluminium or PVC exhaust pipe of your kitchen chimney inside a neat wooden enclosure that matches your cabinets. It starts at ₹549 and takes about 1 hour 15 minutes for a standard straight run. The carpenter measures the duct path from the chimney hood to the wall outlet, builds a box from plywood or board, adds rubber anti-vibration pads where the pipe touches the frame, and finishes it with laminate close to your existing shutters. Besides looking cleaner, the pads cut the hum and rattle that many chimney motors make at high speed. In Hyderabad apartments the chimney is often installed after the kitchen is finished, so the duct runs across the wall in plain view, sometimes through a corner above the cabinets. This is common in newer flats in Gachibowli, Tellapur and Kokapet. We leave an access panel so the duct can be cleaned or replaced later without tearing the box apart, and the finished box is easy to wipe down.",
         inclusions: [
           "Measuring the duct route and planning the enclosure",
           "Building and fixing the wooden box to wall or ceiling",
@@ -643,7 +643,7 @@ export const modularKitchenCabinets: ServiceCategory = {
         faqs: [
           {
             question: "How much does chimney duct boxing cost in Hyderabad?",
-            answer: "Chimney duct boxing starts at ₹499 for a standard straight run. Longer runs, bends or premium laminates are quoted after the carpenter measures the duct. The ₹149 inspection fee is adjusted in your final bill if you go ahead with the work."
+            answer: "Chimney duct boxing starts at ₹549 for a standard straight run. Longer runs, bends or premium laminates are quoted after the carpenter measures the duct. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Will boxing the duct reduce chimney noise?",
@@ -670,15 +670,15 @@ export const modularKitchenCabinets: ServiceCategory = {
   faqs: [
     {
       question: "How much does modular kitchen repair cost in Hyderabad?",
-      answer: "Modular kitchen repair in Hyderabad starts at ₹89 for cabinet hydraulic repair. Hinge repair is ₹129, regular drawer channel repair ₹179 and soft-close channel repair ₹269. Wire basket alignment starts at ₹300, chimney duct boxing at ₹499 and under-sink restoration at ₹800. The ₹149 inspection fee is adjusted in your bill."
+      answer: "Modular kitchen repair in Hyderabad starts at ₹99 for cabinet hydraulic repair. Hinge repair is ₹149 regular drawer channel repair ₹199 and soft-close channel repair ₹299. Wire basket alignment starts at ₹300, chimney duct boxing at ₹549 and under-sink restoration at ₹800. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "What is the tandem box or kitchen drawer channel repair cost in Hyderabad?",
-      answer: "Regular kitchen drawer channel repair costs ₹179 per drawer and soft-close or tandem box channel repair costs ₹269 per drawer. Genuine Blum, Hettich or Ebco runners, if needed, are quoted before work begins."
+      answer: "Regular kitchen drawer channel repair costs ₹199 per drawer and soft-close or tandem box channel repair costs ₹299 per drawer. Genuine Blum, Hettich or Ebco runners, if needed, are quoted before work begins."
     },
     {
       question: "How much does it cost to install a kitchen shelf or utensil rack?",
-      answer: "A glass floating shelf costs ₹129 and a wooden shelf ₹179 per shelf to install. A utensil rack costs ₹179. Combine them with hinge or channel repairs in the kitchen fittings combo, which starts at ₹129, so one carpenter does everything in a single visit."
+      answer: "A glass floating shelf costs ₹149 and a wooden shelf ₹199 per shelf to install. A utensil rack costs ₹199. Combine them with hinge or channel repairs in the kitchen fittings combo, which starts at ₹149 so one carpenter does everything in a single visit."
     },
     {
       question: "How long does kitchen cabinet repair take?",

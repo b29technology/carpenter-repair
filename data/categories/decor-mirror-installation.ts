@@ -6,9 +6,9 @@ export const decorMirrorInstallation: ServiceCategory = {
   title: "Décor, Wall Hangings & Mirror Fitting Services",
   shortTitle: "Décor & Mirror",
   metaTitle: "Mirror Installation in Hyderabad | Wall Decor Fitting",
-  metaDescription: "Mirror installation in Hyderabad from ₹129; photo frames, clocks and wall art from ₹69. Tile-safe drilling, level-checked fitting. 30-day guarantee.",
+  metaDescription: "Mirror installation in Hyderabad from ₹149; photo frames, clocks and wall art from ₹79. Tile-safe drilling, level-checked fitting. 30-day guarantee.",
   iconName: "Maximize2",
-  startingPrice: "₹69",
+  startingPrice: "₹79",
   heroImage: "/images/hero/cat-decor.webp",
   description: "Hang your artwork, heavy vanity mirrors, photo frames, and ceiling swings securely with laser-guided precision and specialized porcelain tile drill bits across Hyderabad homes.",
   highIntentKeywords: [
@@ -36,9 +36,9 @@ export const decorMirrorInstallation: ServiceCategory = {
     {
       id: "combo-decor-installation",
       name: "Combo for decor installation",
-      price: "Starts at ₹69",
-      fixedRate: "₹69",
-      numericPrice: 69,
+      price: "Starts at ₹79",
+      fixedRate: "₹79",
+      numericPrice: 79,
       timeEstimate: "10 mins",
       warranty: "30 Days",
       rating: 4.89,
@@ -63,49 +63,49 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "small-1-item",
               name: "1 item",
-              price: 69,
+              price: 79,
               duration: "10 mins"
             },
             {
               id: "small-2-items",
               name: "2 items",
-              price: 139,
+              price: 158,
               duration: "20 mins"
             },
             {
               id: "small-3-items",
               name: "3 items",
-              price: 209,
+              price: 237,
               duration: "30 mins"
             },
             {
               id: "small-4-items",
               name: "4 items",
-              price: 289,
+              price: 316,
               duration: "40 mins"
             },
             {
               id: "small-5-items",
               name: "5 items",
-              price: 359,
+              price: 395,
               duration: "50 mins"
             },
             {
               id: "small-6-items",
               name: "6 items",
-              price: 429,
+              price: 474,
               duration: "1 hr"
             },
             {
               id: "small-7-items",
               name: "7 items",
-              price: 499,
+              price: 553,
               duration: "1 hr 10 mins"
             },
             {
               id: "small-8-items",
               name: "8 items",
-              price: 579,
+              price: 632,
               duration: "1 hr 20 mins"
             }
           ]
@@ -118,49 +118,49 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "large-1-item",
               name: "1 item",
-              price: 109,
+              price: 129,
               duration: "15 mins"
             },
             {
               id: "large-2-items",
               name: "2 items",
-              price: 229,
+              price: 258,
               duration: "20 mins"
             },
             {
               id: "large-3-items",
               name: "3 items",
-              price: 349,
+              price: 387,
               duration: "30 mins"
             },
             {
               id: "large-4-items",
               name: "4 items",
-              price: 469,
+              price: 516,
               duration: "40 mins"
             },
             {
               id: "large-5-items",
               name: "5 items",
-              price: 589,
+              price: 645,
               duration: "50 mins"
             },
             {
               id: "large-6-items",
               name: "6 items",
-              price: 709,
+              price: 774,
               duration: "1 hr"
             },
             {
               id: "large-7-items",
               name: "7 items",
-              price: 829,
+              price: 903,
               duration: "1 hr 10 mins"
             },
             {
               id: "large-8-items",
               name: "8 items",
-              price: 939,
+              price: 1032,
               duration: "1 hr 20 mins"
             }
           ]
@@ -172,13 +172,13 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "mirror-small",
               name: "Small mirror (up to 2 ft x 3 ft)",
-              price: 129,
+              price: 149,
               duration: "15 mins"
             },
             {
               id: "mirror-large",
               name: "Large mirror (up to 2 ft x 6 ft)",
-              price: 359,
+              price: 399,
               duration: "30 mins"
             }
           ],
@@ -191,21 +191,21 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "corner-shelf",
               name: "Corner shelf",
-              price: 89,
+              price: 99,
               duration: "15 mins",
               unit: "per shelf"
             },
             {
               id: "glass-floating-shelf",
               name: "Glass floating shelf",
-              price: 129,
+              price: 149,
               duration: "15 mins",
               unit: "per shelf"
             },
             {
               id: "wooden-shelf",
               name: "Wooden shelf",
-              price: 179,
+              price: 199,
               duration: "15 mins",
               unit: "per shelf"
             }
@@ -214,10 +214,10 @@ export const decorMirrorInstallation: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Wall Décor Installation Combo Hyderabad | ₹69",
-        metaDescription: "Wall décor combo in Hyderabad from ₹69: frames, clocks, wall art, mirrors and shelves hung in one visit with tile-safe drilling. 30-day guarantee. Book now.",
+        metaTitle: "Wall Décor Installation Combo Hyderabad | ₹79",
+        metaDescription: "Wall décor combo in Hyderabad from ₹79: frames, clocks, wall art, mirrors and shelves hung in one visit with tile-safe drilling. 30-day guarantee. Book now.",
         h1: "Wall Décor & Mirror Installation Combo in Hyderabad",
-        intro: "The décor combo lets you hang everything on your walls in one visit, starting at ₹69 for one small item up to 8 x 8 inches, which takes about 10 minutes. Small items are priced by count, up to ₹579 for 8 pieces. Large items such as canvases and big clocks start at ₹109 for one and go up to ₹939 for 8. You can also add a small mirror at ₹129, a large mirror at ₹359, and corner, glass or wooden shelves from ₹89. This suits the move-in weekend in a new Gachibowli or Kokapet flat, a Diwali or housewarming refresh, or a gallery wall in a Jubilee Hills villa. Hyderabad walls vary a lot: RCC columns, red brick, and AAC blocks in newer towers each need a different plug. The carpenter marks positions with you, checks spacing and level, drills cleanly, fits the right anchors and hangs every piece straight. Bring your frames and art; wall plugs and screws for normal loads are included.",
+        intro: "The décor combo lets you hang everything on your walls in one visit, starting at ₹79 for one small item up to 8 x 8 inches, which takes about 10 minutes. Small items are priced by count, up to ₹579 for 8 pieces. Large items such as canvases and big clocks start at ₹129 for one and go up to ₹939 for 8. You can also add a small mirror at ₹149 a large mirror at ₹399 and corner, glass or wooden shelves from ₹99. This suits the move-in weekend in a new Gachibowli or Kokapet flat, a Diwali or housewarming refresh, or a gallery wall in a Jubilee Hills villa. Hyderabad walls vary a lot: RCC columns, red brick, and AAC blocks in newer towers each need a different plug. The carpenter marks positions with you, checks spacing and level, drills cleanly, fits the right anchors and hangs every piece straight. Bring your frames and art; wall plugs and screws for normal loads are included.",
         inclusions: [
           "Planning positions and spacing with you",
           "Level-checked marking and clean drilling",
@@ -233,7 +233,7 @@ export const decorMirrorInstallation: ServiceCategory = {
         faqs: [
           {
             question: "How is the décor combo priced?",
-            answer: "Small items up to 8 x 8 inches start at ₹69 for one piece and go up to ₹579 for 8. Large items start at ₹109 for one and reach ₹939 for 8. Mirrors cost ₹129 small or ₹359 large, and shelves start at ₹89 each."
+            answer: "Small items up to 8 x 8 inches start at ₹79 for one piece and go up to ₹579 for 8. Large items start at ₹129 for one and reach ₹939 for 8. Mirrors cost ₹149 small or ₹399 large, and shelves start at ₹99 each."
           },
           {
             question: "What counts as a small or large décor item?",
@@ -256,9 +256,9 @@ export const decorMirrorInstallation: ServiceCategory = {
     {
       id: "decor-installation-small",
       name: "Décor installation (Small)",
-      price: "Starts at ₹69",
-      fixedRate: "₹69",
-      numericPrice: 69,
+      price: "Starts at ₹79",
+      fixedRate: "₹79",
+      numericPrice: 79,
       timeEstimate: "10 mins",
       warranty: "30 Days",
       rating: 4.88,
@@ -282,59 +282,59 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "small-1-item",
               name: "1 item (frame, clock or key holder)",
-              price: 69,
+              price: 79,
               duration: "10 mins"
             },
             {
               id: "small-2-items",
               name: "2 items",
-              price: 139,
+              price: 158,
               duration: "20 mins"
             },
             {
               id: "small-3-items",
               name: "3 items",
-              price: 209,
+              price: 237,
               duration: "30 mins"
             },
             {
               id: "small-4-items",
               name: "4 items",
-              price: 289,
+              price: 316,
               duration: "40 mins"
             },
             {
               id: "small-5-items",
               name: "5 items",
-              price: 359,
+              price: 395,
               duration: "50 mins"
             },
             {
               id: "small-6-items",
               name: "6 items",
-              price: 429,
+              price: 474,
               duration: "1 hr"
             },
             {
               id: "small-7-items",
               name: "7 items",
-              price: 499,
+              price: 553,
               duration: "1 hr 10 mins"
             },
             {
               id: "small-8-items",
               name: "8 items",
-              price: 579,
+              price: 632,
               duration: "1 hr 20 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Photo Frame Hanging in Hyderabad | From ₹69",
-        metaDescription: "Photo frame and small décor hanging in Hyderabad from ₹69 per item: frames, clocks and key holders fixed level. 30-day guarantee. Book a carpenter now.",
+        metaTitle: "Photo Frame Hanging in Hyderabad | From ₹79",
+        metaDescription: "Photo frame and small décor hanging in Hyderabad from ₹79 per item: frames, clocks and key holders fixed level. 30-day guarantee. Book a carpenter now.",
         h1: "Photo Frame & Small Décor Installation in Hyderabad",
-        intro: "Small décor installation hangs items up to 8 x 8 inches, such as photo frames, small clocks, key holders and name plates, starting at ₹69 for one item in about 10 minutes. Two items cost ₹139, three ₹209, four ₹289, five ₹359, six ₹429, seven ₹499 and eight ₹579, so a full set of family photos or a row of frames along a staircase is done in one go. Hanging these yourself in a Hyderabad flat is harder than it looks: many newer towers in Gachibowli and Narsingi use AAC block walls that crumble with the wrong plug, while older homes in Dilsukhnagar or Malakpet have hard plastered brick. A frame that is slightly tilted or a clock that falls after a week usually comes down to the wrong anchor. The carpenter marks each position with you, checks it with a level, drills a clean hole, fits a plug and screw suited to your wall and hangs the item straight. Bring the items; standard plugs and screws are included.",
+        intro: "Small décor installation hangs items up to 8 x 8 inches, such as photo frames, small clocks, key holders and name plates, starting at ₹79 for one item in about 10 minutes. Two items cost ₹159 three ₹229 four ₹319 five ₹399 six ₹429, seven ₹549 and eight ₹579, so a full set of family photos or a row of frames along a staircase is done in one go. Hanging these yourself in a Hyderabad flat is harder than it looks: many newer towers in Gachibowli and Narsingi use AAC block walls that crumble with the wrong plug, while older homes in Dilsukhnagar or Malakpet have hard plastered brick. A frame that is slightly tilted or a clock that falls after a week usually comes down to the wrong anchor. The carpenter marks each position with you, checks it with a level, drills a clean hole, fits a plug and screw suited to your wall and hangs the item straight. Bring the items; standard plugs and screws are included.",
         inclusions: [
           "Marking positions and checking level",
           "Drilling with the correct bit for your wall",
@@ -349,7 +349,7 @@ export const decorMirrorInstallation: ServiceCategory = {
         faqs: [
           {
             question: "How much does it cost to hang photo frames?",
-            answer: "One small frame up to 8 x 8 inches costs ₹69, two cost ₹139, four cost ₹289 and eight cost ₹579. Each price includes marking, drilling, a wall plug and screw, and hanging the frame level. Larger frames are booked under large décor installation."
+            answer: "One small frame up to 8 x 8 inches costs ₹79 two cost ₹159 four cost ₹319 and eight cost ₹579. Each price includes marking, drilling, a wall plug and screw, and hanging the frame level. Larger frames are booked under large décor installation."
           },
           {
             question: "Can you hang frames without drilling?",
@@ -372,9 +372,9 @@ export const decorMirrorInstallation: ServiceCategory = {
     {
       id: "decor-installation-large",
       name: "Décor installation (Large)",
-      price: "Starts at ₹109",
-      fixedRate: "₹109",
-      numericPrice: 109,
+      price: "Starts at ₹129",
+      fixedRate: "₹129",
+      numericPrice: 129,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       rating: 4.87,
@@ -398,59 +398,59 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "large-1-item",
               name: "1 item (large frame or painting)",
-              price: 109,
+              price: 129,
               duration: "15 mins"
             },
             {
               id: "large-2-items",
               name: "2 items",
-              price: 229,
+              price: 258,
               duration: "20 mins"
             },
             {
               id: "large-3-items",
               name: "3 items",
-              price: 349,
+              price: 387,
               duration: "30 mins"
             },
             {
               id: "large-4-items",
               name: "4 items",
-              price: 469,
+              price: 516,
               duration: "40 mins"
             },
             {
               id: "large-5-items",
               name: "5 items",
-              price: 589,
+              price: 645,
               duration: "50 mins"
             },
             {
               id: "large-6-items",
               name: "6 items",
-              price: 709,
+              price: 774,
               duration: "1 hr"
             },
             {
               id: "large-7-items",
               name: "7 items",
-              price: 829,
+              price: 903,
               duration: "1 hr 10 mins"
             },
             {
               id: "large-8-items",
               name: "8 items",
-              price: 939,
+              price: 1032,
               duration: "1 hr 20 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Wall Art & Painting Hanging Hyderabad | ₹109",
-        metaDescription: "Large wall art and painting hanging in Hyderabad from ₹109 per item: canvases, big clocks and metal art fixed securely. 30-day guarantee. Book now.",
+        metaTitle: "Wall Art & Painting Hanging Hyderabad | ₹129",
+        metaDescription: "Large wall art and painting hanging in Hyderabad from ₹129 per item: canvases, big clocks and metal art fixed securely. 30-day guarantee. Book now.",
         h1: "Large Wall Art & Painting Installation in Hyderabad",
-        intro: "Large décor installation hangs items bigger than 8 x 8 inches, such as canvas paintings, large clocks, metal wall art and decorative panels, starting at ₹109 for one item in about 15 minutes. Two items cost ₹229, three ₹349, four ₹469, five ₹589, six ₹709, seven ₹829 and eight ₹939. Big pieces need more care than small frames because their weight and width make them tilt or pull out of soft walls. Living rooms in Hyderabad villas in Jubilee Hills and Kokapet often feature large canvases over sofas, while apartments in Kondapur and Manikonda use statement clocks and metal art on feature walls. The carpenter checks what is behind the plaster, places two fixing points on wide pieces so they stay level, uses longer plugs for heavier frames, and hangs each item at a comfortable eye height. Hidden wire and electrical lines are avoided by checking switch positions before drilling. Standard plugs and screws are included; special brackets for very heavy pieces are extra.",
+        intro: "Large décor installation hangs items bigger than 8 x 8 inches, such as canvas paintings, large clocks, metal wall art and decorative panels, starting at ₹129 for one item in about 15 minutes. Two items cost ₹229, three ₹349, four ₹519 five ₹649 six ₹709, seven ₹829 and eight ₹939. Big pieces need more care than small frames because their weight and width make them tilt or pull out of soft walls. Living rooms in Hyderabad villas in Jubilee Hills and Kokapet often feature large canvases over sofas, while apartments in Kondapur and Manikonda use statement clocks and metal art on feature walls. The carpenter checks what is behind the plaster, places two fixing points on wide pieces so they stay level, uses longer plugs for heavier frames, and hangs each item at a comfortable eye height. Hidden wire and electrical lines are avoided by checking switch positions before drilling. Standard plugs and screws are included; special brackets for very heavy pieces are extra.",
         inclusions: [
           "Positioning at eye height and level check",
           "Two-point fixing for wide pieces where needed",
@@ -465,7 +465,7 @@ export const decorMirrorInstallation: ServiceCategory = {
         faqs: [
           {
             question: "What does it cost to hang a large painting?",
-            answer: "One large item costs ₹109 to hang and takes about 15 minutes. Two items cost ₹229, four ₹469 and eight ₹939. The price includes marking, drilling, standard plugs and screws, and levelling. Very heavy pieces may need special brackets at extra cost."
+            answer: "One large item costs ₹129 to hang and takes about 15 minutes. Two items cost ₹229, four ₹519 and eight ₹939. The price includes marking, drilling, standard plugs and screws, and levelling. Very heavy pieces may need special brackets at extra cost."
           },
           {
             question: "How do you stop a large canvas from tilting?",
@@ -488,9 +488,9 @@ export const decorMirrorInstallation: ServiceCategory = {
     {
       id: "mirror-installation",
       name: "Mirror installation",
-      price: "Starts at ₹129",
-      fixedRate: "₹129",
-      numericPrice: 129,
+      price: "Starts at ₹149",
+      fixedRate: "₹149",
+      numericPrice: 149,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       rating: 4.86,
@@ -514,23 +514,23 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "mirror-small",
               name: "Small mirror (up to 2 ft x 3 ft)",
-              price: 129,
+              price: 149,
               duration: "15 mins"
             },
             {
               id: "mirror-large",
               name: "Large mirror (up to 2 ft x 6 ft)",
-              price: 359,
+              price: 399,
               duration: "30 mins"
             }
           ]
         }
       ],
       seo: {
-        metaTitle: "Mirror Installation in Hyderabad | From ₹129",
-        metaDescription: "Mirror installation in Hyderabad from ₹129: bathroom, washbasin and full-length mirrors fixed with tile-safe drilling. 30-day guarantee. Book a carpenter.",
+        metaTitle: "Mirror Installation in Hyderabad | From ₹149",
+        metaDescription: "Mirror installation in Hyderabad from ₹149: bathroom, washbasin and full-length mirrors fixed with tile-safe drilling. 30-day guarantee. Book a carpenter.",
         h1: "Mirror Installation in Hyderabad",
-        intro: "Mirror installation mounts a wall mirror securely and level, costing ₹129 for a small mirror up to 2 ft x 3 ft in about 15 minutes and ₹359 for a large mirror up to 2 ft x 6 ft in about 30 minutes. Most bookings in Hyderabad are for washbasin and bathroom mirrors in new flats in Bachupally, Tellapur and Kollur, where the builder leaves the wall bare, and for full-length dressing mirrors in bedrooms. Bathroom walls are usually tiled with ceramic or vitrified tiles that crack if drilled with hammer action, so the carpenter uses tile bits at low speed and starts the hole carefully through the glaze. The mirror is then fixed with clips, J-channels or brackets depending on whether it is frameless or framed, and checked with a level. Large mirrors are handled by the carpenter with your help, or a second person for big frameless sheets. Standard plugs, screws and clips are included. Mirror cabinets with doors are a separate bathroom service.",
+        intro: "Mirror installation mounts a wall mirror securely and level, costing ₹149 for a small mirror up to 2 ft x 3 ft in about 15 minutes and ₹399 for a large mirror up to 2 ft x 6 ft in about 30 minutes. Most bookings in Hyderabad are for washbasin and bathroom mirrors in new flats in Bachupally, Tellapur and Kollur, where the builder leaves the wall bare, and for full-length dressing mirrors in bedrooms. Bathroom walls are usually tiled with ceramic or vitrified tiles that crack if drilled with hammer action, so the carpenter uses tile bits at low speed and starts the hole carefully through the glaze. The mirror is then fixed with clips, J-channels or brackets depending on whether it is frameless or framed, and checked with a level. Large mirrors are handled by the carpenter with your help, or a second person for big frameless sheets. Standard plugs, screws and clips are included. Mirror cabinets with doors are a separate bathroom service.",
         inclusions: [
           "Marking the height and centre with you",
           "Tile-safe drilling and wall plugs",
@@ -545,7 +545,7 @@ export const decorMirrorInstallation: ServiceCategory = {
         faqs: [
           {
             question: "How much does mirror fitting cost in Hyderabad?",
-            answer: "A small mirror up to 2 ft x 3 ft costs ₹129 to install and takes about 15 minutes. A large mirror up to 2 ft x 6 ft costs ₹359 and takes about 30 minutes. Standard plugs, screws and mirror clips are included in the price."
+            answer: "A small mirror up to 2 ft x 3 ft costs ₹149 to install and takes about 15 minutes. A large mirror up to 2 ft x 6 ft costs ₹399 and takes about 30 minutes. Standard plugs, screws and mirror clips are included in the price."
           },
           {
             question: "Can you fix a mirror on bathroom tiles without cracking them?",
@@ -553,7 +553,7 @@ export const decorMirrorInstallation: ServiceCategory = {
           },
           {
             question: "Do you install full-length mirrors on bedroom walls?",
-            answer: "Yes. A full-length mirror up to 2 ft x 6 ft is booked as a large mirror at ₹359. It can be fixed to the wall or to the back of a wardrobe door, using clips or a channel so the glass sits flat and does not distort."
+            answer: "Yes. A full-length mirror up to 2 ft x 6 ft is booked as a large mirror at ₹399. It can be fixed to the wall or to the back of a wardrobe door, using clips or a channel so the glass sits flat and does not distort."
           }
         ],
         keywords: [
@@ -569,9 +569,9 @@ export const decorMirrorInstallation: ServiceCategory = {
     {
       id: "ceiling-hook-fastener",
       name: "Ceiling Hook/Fastener Installation",
-      price: "Starts at ₹89",
-      fixedRate: "₹89",
-      numericPrice: 89,
+      price: "Starts at ₹99",
+      fixedRate: "₹99",
+      numericPrice: 99,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       rating: 4.83,
@@ -594,7 +594,7 @@ export const decorMirrorInstallation: ServiceCategory = {
             {
               id: "ceiling-hook",
               name: "Ceiling hook / fastener installation",
-              price: 89,
+              price: 99,
               duration: "20 mins",
               unit: "per hook"
             }
@@ -603,10 +603,10 @@ export const decorMirrorInstallation: ServiceCategory = {
         }
       ],
       seo: {
-        metaTitle: "Ceiling Hook Installation in Hyderabad | ₹89",
-        metaDescription: "Ceiling hook installation in Hyderabad from ₹89: hooks for swings, planters, lights and cloth hangers anchored into the slab. 30-day guarantee. Book now.",
+        metaTitle: "Ceiling Hook Installation in Hyderabad | ₹99",
+        metaDescription: "Ceiling hook installation in Hyderabad from ₹99: hooks for swings, planters, lights and cloth hangers anchored into the slab. 30-day guarantee. Book now.",
         h1: "Ceiling Hook Installation in Hyderabad",
-        intro: "Ceiling hook installation fixes a strong hook or fastener into your concrete ceiling for ₹89 per hook in about 20 minutes, ready for a swing, hanging planter, pendant light or pulley cloth hanger. Indoor jhulas are a favourite in Hyderabad homes, from balconies in Kondapur high-rises to living rooms in older Barkatpura and Himayatnagar houses, and hanging planters are popular on west-facing balconies that need shade. The key is anchoring into the structural slab, not the plaster or a false ceiling. The carpenter locates a solid spot away from beam edges and concealed wiring, drills to the right depth, sets an expansion anchor and screws in the hook, then tests it by pulling down firmly before anything is hung. For swings, the hook spacing is matched to the swing's chains so it hangs straight. Hooks and standard anchors are included for normal loads; heavy-duty swing hooks or chain kits can be sourced at actual cost. False ceilings must be opened or bypassed, which is assessed on site.",
+        intro: "Ceiling hook installation fixes a strong hook or fastener into your concrete ceiling for ₹99 per hook in about 20 minutes, ready for a swing, hanging planter, pendant light or pulley cloth hanger. Indoor jhulas are a favourite in Hyderabad homes, from balconies in Kondapur high-rises to living rooms in older Barkatpura and Himayatnagar houses, and hanging planters are popular on west-facing balconies that need shade. The key is anchoring into the structural slab, not the plaster or a false ceiling. The carpenter locates a solid spot away from beam edges and concealed wiring, drills to the right depth, sets an expansion anchor and screws in the hook, then tests it by pulling down firmly before anything is hung. For swings, the hook spacing is matched to the swing's chains so it hangs straight. Hooks and standard anchors are included for normal loads; heavy-duty swing hooks or chain kits can be sourced at actual cost. False ceilings must be opened or bypassed, which is assessed on site.",
         inclusions: [
           "Locating a solid fixing point in the slab",
           "Drilling and setting an expansion anchor",
@@ -621,7 +621,7 @@ export const decorMirrorInstallation: ServiceCategory = {
         faqs: [
           {
             question: "How much does it cost to install a ceiling hook?",
-            answer: "Ceiling hook installation costs ₹89 per hook and takes about 20 minutes, including drilling into the slab, setting the anchor and pull-testing the hook. A swing usually needs two hooks, one for each chain, so it is booked as two hooks and both are fixed in the same visit."
+            answer: "Ceiling hook installation costs ₹99 per hook and takes about 20 minutes, including drilling into the slab, setting the anchor and pull-testing the hook. A swing usually needs two hooks, one for each chain, so it is booked as two hooks and both are fixed in the same visit."
           },
           {
             question: "Can a ceiling hook hold an indoor swing?",
@@ -648,11 +648,11 @@ export const decorMirrorInstallation: ServiceCategory = {
   faqs: [
     {
       question: "What is the mirror installation cost in Hyderabad?",
-      answer: "Mirror installation in Hyderabad costs ₹129 for a small mirror up to 2 ft x 3 ft and ₹359 for a large mirror up to 2 ft x 6 ft, including marking, drilling, anchors and levelling. The ₹149 inspection fee is adjusted in your final bill if you go ahead."
+      answer: "Mirror installation in Hyderabad costs ₹149 for a small mirror up to 2 ft x 3 ft and ₹399 for a large mirror up to 2 ft x 6 ft, including marking, drilling, anchors and levelling. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "How much does it cost to hang wall art, clocks or photo frames in Hyderabad?",
-      answer: "Hanging one small item up to 8 x 8 inches, such as a photo frame, clock or key holder, costs ₹69, and one large item such as a canvas or big clock costs ₹109. Prices step up with the number of items. A ceiling hook costs ₹89."
+      answer: "Hanging one small item up to 8 x 8 inches, such as a photo frame, clock or key holder, costs ₹79 and one large item such as a canvas or big clock costs ₹129. Prices step up with the number of items. A ceiling hook costs ₹99."
     },
     {
       question: "How long does decor or mirror installation take?",

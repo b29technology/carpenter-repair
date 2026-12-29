@@ -44,7 +44,7 @@ export default function ServicesHubPage() {
               Carpenter Services in <span className="text-[#C59B63]">Hyderabad</span>
             </>
           }
-          intro={`Every doorstep carpentry job we do, with transparent starting prices. ${siteConfig.experienceYears} years in Hyderabad, ${siteConfig.customersServed} customers served, ₹${siteConfig.inspectionFee} inspection adjusted in your bill and a 30-day service guarantee on all repairs.`}
+          intro={`Every doorstep carpentry job we do, with transparent starting prices. ${siteConfig.experienceYears} years in Hyderabad, ${siteConfig.customersServed} customers served, a ₹${siteConfig.inspectionFee} visiting charge on jobs under ₹${siteConfig.visitFeeWaiverMin} (adjusted in the bill for ₹${siteConfig.visitFeeWaiverMin}+) and a 30-day service guarantee on all repairs.`}
         >
           <ContactButtons source="Services Hub" />
         </PageHeader>

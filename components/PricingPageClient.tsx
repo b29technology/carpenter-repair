@@ -56,9 +56,9 @@ const PRICING_PILLARS = [
   },
   {
     icon: BadgePercent,
-    title: "₹149 Inspection Fee Adjusted",
-    desc: "Our ₹149 home visit & inspection fee is 100% deducted from your final invoice if you proceed with repair, making inspection free.",
-    badge: "100% WAIVED"
+    title: "₹149 Visiting Charge, Clearly Stated",
+    desc: "Jobs under ₹500 pay a ₹149 visiting charge. For jobs of ₹500 or more, the ₹149 is adjusted in your final bill.",
+    badge: "WAIVED ₹500+"
   },
   {
     icon: Wrench,
@@ -142,7 +142,7 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-[#5A5046]">
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#EFE8DD] shadow-2xs">
                   <CheckCircle2 className="w-4 h-4 text-[#07794C]" />
-                  <span>₹149 Inspection Adjusted into Bill</span>
+                  <span>₹149 Visit Charge Waived on ₹500+ Jobs</span>
                 </div>
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[#EFE8DD] shadow-2xs">
                   <ShieldCheck className="w-4 h-4 text-[#C59B63]" />
@@ -347,10 +347,10 @@ export const PricingPageClient: React.FC<PricingPageClientProps> = ({ faqs }) =>
                     <tr>
                       <td className="py-3.5 px-4 font-bold text-[#1F1B18]">Inspection Charges</td>
                       <td className="py-3.5 px-4 text-red-600 bg-red-50/20">
-                        <span className="flex items-center gap-1.5"><X className="w-3.5 h-3.5 shrink-0" /> Demands ₹200–₹400 visiting charge even if not hired</span>
+                        <span className="flex items-center gap-1.5"><X className="w-3.5 h-3.5 shrink-0" /> Visiting charge often unclear until the carpenter arrives</span>
                       </td>
                       <td className="py-3.5 px-4 text-[#07794C] font-bold bg-emerald-50/30">
-                        <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 shrink-0" /> ₹149 inspection fee is 100% adjusted into final bill</span>
+                        <span className="flex items-center gap-1.5"><Check className="w-3.5 h-3.5 shrink-0" /> ₹149 visiting charge under ₹500, adjusted in the bill for ₹500+</span>
                       </td>
                     </tr>
                     <tr>

@@ -106,10 +106,7 @@ export interface ServiceCategory {
 }
 
 /**
- * Pricing rule versus the Urban Company Hyderabad rate card (Dec 2026):
- * ~8% lower, ending in 9. ₹99 → ₹89, ₹199 → ₹179, ₹299 → ₹269, ₹999 → ₹909.
+ * Pricing rule: labour prices equal the Urban Company Hyderabad rate card
+ * (re-checked 29 Dec 2026). Jobs under ₹500 also pay the ₹149 visiting charge;
+ * see siteConfig.inspectionFee and siteConfig.visitFeeWaiverMin.
  */
-export function priceBelowUc(ucPrice: number): number {
-  if (ucPrice <= 49) return Math.max(39, Math.floor((ucPrice * 0.92) / 10) * 10 - 1);
-  return Math.floor((ucPrice * 0.92) / 10) * 10 - 1;
-}

@@ -335,7 +335,7 @@ export const woodPolishingAndRefurbishing: ServiceCategory = {
   faqs: [
     {
       question: "How much does wood polish cost in Hyderabad?",
-      answer: "Wood polishing in Hyderabad is priced per item: scratch and dent touch-up starts at ₹500, a teak pooja mandir polish at ₹799, French spirit polish for antique teak at ₹900, a 6-seater dining table top at ₹1,300 and a teak main door PU polish at ₹1,500. The ₹149 inspection fee is adjusted in your bill."
+      answer: "Wood polishing in Hyderabad is priced per item: scratch and dent touch-up starts at ₹500, a teak pooja mandir polish at ₹799, French spirit polish for antique teak at ₹900, a 6-seater dining table top at ₹1,300 and a teak main door PU polish at ₹1,500. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "What is the cost of main door PU polish in Hyderabad?",

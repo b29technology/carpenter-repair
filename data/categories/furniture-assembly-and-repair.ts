@@ -5,12 +5,12 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
   slug: "furniture-assembly-and-repair",
   title: "Furniture Repair – Bed, Sofa, Chair & Table Repair",
   shortTitle: "Furniture & Bed",
-  metaTitle: "Furniture Repair in Hyderabad | Bed, Sofa & Chair From ₹39",
-  metaDescription: "Furniture repair in Hyderabad from ₹39. Wobbly chairs, squeaky tables, broken sofa legs, bed headboards and hydraulic beds fixed at home. Book a carpenter.",
+  metaTitle: "Furniture Repair in Hyderabad | Bed, Sofa & Chair From ₹49",
+  metaDescription: "Furniture repair in Hyderabad from ₹49. Wobbly chairs, squeaky tables, broken sofa legs, bed headboards and hydraulic beds fixed at home. Book a carpenter.",
   iconName: "Armchair",
-  startingPrice: "₹39",
+  startingPrice: "₹49",
   heroImage: "/images/hero/cat-furniture-repair.webp",
-  description: "From wobbly dining chairs and uneven tables to broken sofa legs, loose bed headboards, sagging bed supports and hydraulic storage beds that won't lift, our carpenters repair your existing furniture at home across Hyderabad. Table balance fixes start at ₹39 and bed repair at ₹179.",
+  description: "From wobbly dining chairs and uneven tables to broken sofa legs, loose bed headboards, sagging bed supports and hydraulic storage beds that won't lift, our carpenters repair your existing furniture at home across Hyderabad. Table balance fixes start at ₹49 and bed repair at ₹199.",
   highIntentKeywords: [
     "furniture repair near me",
     "furniture carpenter near me",
@@ -22,11 +22,11 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     "furniture repair carpenters near me"
   ],
   features: [
-    "Furniture repair combo from ₹179: bed repair plus sofa, chair and table fixes in one visit",
-    "Wooden chair and table wobble, squeak and balance repair from ₹39",
-    "Sofa leg repair from ₹69 and sofa squeak or wobble repair at ₹89",
-    "Bed headboard repair from ₹179 and bed support repair at ₹269",
-    "Hydraulic bed gas spring replacement from ₹500, plastic buffers from ₹39 and castor wheels at ₹109"
+    "Furniture repair combo from ₹199: bed repair plus sofa, chair and table fixes in one visit",
+    "Wooden chair and table wobble, squeak and balance repair from ₹49",
+    "Sofa leg repair from ₹79 and sofa squeak or wobble repair at ₹99",
+    "Bed headboard repair from ₹199 and bed support repair at ₹299",
+    "Hydraulic bed gas spring replacement from ₹500, plastic buffers from ₹49 and castor wheels at ₹129"
   ],
   sections: [
     "Furniture repair combos",
@@ -40,9 +40,9 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     {
       id: "combo-furniture-repair",
       name: "Combo for furniture repair",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       isPackage: true,
@@ -62,8 +62,8 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           name: "Select wooden bed repair",
           selection: "multi",
           options: [
-            { id: "headboard-repair", name: "Headboard repair", price: 179, duration: "20 mins" },
-            { id: "bed-support-repair", name: "Bed support repair", price: 269, duration: "30 mins" }
+            { id: "headboard-repair", name: "Headboard repair", price: 199, duration: "20 mins" },
+            { id: "bed-support-repair", name: "Bed support repair", price: 299, duration: "30 mins" }
           ]
         },
         {
@@ -71,18 +71,18 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           selection: "multi",
           isAddOn: true,
           options: [
-            { id: "sofa-leg-repair", name: "Sofa leg repair", price: 69, duration: "15 mins", unit: "per leg" },
-            { id: "plastic-buffer", name: "Plastic buffer (chair/table)", price: 39, duration: "15 mins", unit: "per item" },
-            { id: "squeaky-wobbly-fix", name: "Squeaky / wobbly chair or table fix", price: 89, duration: "15 mins", unit: "per item" },
-            { id: "table-chair-wheels", name: "Table / chair wheel fitting", price: 109, duration: "15 mins", unit: "per item" }
+            { id: "sofa-leg-repair", name: "Sofa leg repair", price: 79, duration: "15 mins", unit: "per leg" },
+            { id: "plastic-buffer", name: "Plastic buffer (chair/table)", price: 49, duration: "15 mins", unit: "per item" },
+            { id: "squeaky-wobbly-fix", name: "Squeaky / wobbly chair or table fix", price: 99, duration: "15 mins", unit: "per item" },
+            { id: "table-chair-wheels", name: "Table / chair wheel fitting", price: 129, duration: "15 mins", unit: "per item" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Furniture Repair Combo in Hyderabad | From ₹179",
-        metaDescription: "Furniture repair combo in Hyderabad from ₹179: bed headboard or support repair plus sofa, chair and table fixes in one visit. Book a carpenter today.",
+        metaTitle: "Furniture Repair Combo in Hyderabad | From ₹199",
+        metaDescription: "Furniture repair combo in Hyderabad from ₹199: bed headboard or support repair plus sofa, chair and table fixes in one visit. Book a carpenter today.",
         h1: "Furniture Repair Combo in Hyderabad",
-        intro: "The furniture repair combo lets you fix your wooden bed and several small sofa, chair and table problems in one carpenter visit. It starts at ₹179 for headboard repair, which takes about 20 minutes, and bed support repair costs ₹269. On top of that you can add a sofa leg repair for ₹69, a plastic buffer for ₹39, a squeaky or wobbly chair or table fix for ₹89, or a castor wheel fitting for ₹109 per item. Most combined bookings finish within an hour. In Hyderabad homes, furniture gets loose for familiar reasons: beds and sofas are shifted during house moves between rented flats, humidity in the monsoon swells the joints and the dry summer shrinks them again, and dining chairs get dragged across vitrified tiles every day. Families in gated communities around Kondapur, Kukatpally and Gachibowli often save these small jobs until they have several. Booking them together means one visit, one bill and a 30-day guarantee on every repair we do.",
+        intro: "The furniture repair combo lets you fix your wooden bed and several small sofa, chair and table problems in one carpenter visit. It starts at ₹199 for headboard repair, which takes about 20 minutes, and bed support repair costs ₹299. On top of that you can add a sofa leg repair for ₹79 a plastic buffer for ₹49 a squeaky or wobbly chair or table fix for ₹99 or a castor wheel fitting for ₹129 per item. Most combined bookings finish within an hour. In Hyderabad homes, furniture gets loose for familiar reasons: beds and sofas are shifted during house moves between rented flats, humidity in the monsoon swells the joints and the dry summer shrinks them again, and dining chairs get dragged across vitrified tiles every day. Families in gated communities around Kondapur, Kukatpally and Gachibowli often save these small jobs until they have several. Booking them together means one visit, one bill and a 30-day guarantee on every repair we do.",
         inclusions: [
           "Inspection of the bed, sofa, chairs and tables you point out",
           "Labour for each option you select at the listed price",
@@ -98,7 +98,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "What does the furniture repair combo cost in Hyderabad?",
-            answer: "The combo starts at ₹179 for headboard repair, and bed support repair is ₹269. Add-ons are ₹69 for a sofa leg, ₹39 for a plastic buffer, ₹89 for a squeaky or wobbly chair or table and ₹109 for a wheel. You pay only for the options you select."
+            answer: "The combo starts at ₹199 for headboard repair, and bed support repair is ₹299. Add-ons are ₹79 for a sofa leg, ₹49 for a plastic buffer, ₹99 for a squeaky or wobbly chair or table and ₹129 for a wheel. You pay only for the options you select."
           },
           {
             question: "Can I book only sofa or chair repairs without a bed repair?",
@@ -126,9 +126,9 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     {
       id: "bed-plywood-reinforcement",
       name: "Wooden Bed Repair – Headboard, Support & Base",
-      price: "Starts at ₹179",
-      fixedRate: "₹179",
-      numericPrice: 179,
+      price: "Starts at ₹199",
+      fixedRate: "₹199",
+      numericPrice: 199,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       rating: 4.86,
@@ -149,16 +149,16 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           name: "Select bed repair",
           selection: "multi",
           options: [
-            { id: "headboard-repair", name: "Headboard repair", price: 179, duration: "20 mins" },
-            { id: "bed-support-repair", name: "Bed support / base repair", price: 269, duration: "30 mins" }
+            { id: "headboard-repair", name: "Headboard repair", price: 199, duration: "20 mins" },
+            { id: "bed-support-repair", name: "Bed support / base repair", price: 299, duration: "30 mins" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Wooden Bed Repair in Hyderabad | From ₹179",
-        metaDescription: "Wooden bed repair in Hyderabad from ₹179. Loose headboards, sagging supports, creaking frames and cracked bases fixed at home. Book a carpenter today.",
+        metaTitle: "Wooden Bed Repair in Hyderabad | From ₹199",
+        metaDescription: "Wooden bed repair in Hyderabad from ₹199. Loose headboards, sagging supports, creaking frames and cracked bases fixed at home. Book a carpenter today.",
         h1: "Wooden Bed Repair in Hyderabad",
-        intro: "Wooden bed repair fixes headboards that wobble or knock against the wall, and bed supports or bases that sag, crack or creak when you turn over. Headboard repair costs ₹179 and takes about 20 minutes; bed support or base repair costs ₹269 and takes about 30 minutes. The carpenter tightens or replaces the corner bolts, re-glues loose joints, adds a centre support leg where the middle has dropped, and re-fixes or reinforces the base boards so the mattress lies flat. If the base ply has cracked, we can replace it with thicker plywood or battens, with the material quoted before work starts. Beds in Hyderabad homes take a beating: they are dismantled and reassembled each time a family changes rented flats, the joints loosen as wood swells in the monsoon and shrinks in the summer, and heavy orthopaedic mattresses press on thin factory bases. We repair a lot of beds in Secunderabad, Kukatpally and Kondapur that only needed a proper centre support to stop sagging.",
+        intro: "Wooden bed repair fixes headboards that wobble or knock against the wall, and bed supports or bases that sag, crack or creak when you turn over. Headboard repair costs ₹199 and takes about 20 minutes; bed support or base repair costs ₹299 and takes about 30 minutes. The carpenter tightens or replaces the corner bolts, re-glues loose joints, adds a centre support leg where the middle has dropped, and re-fixes or reinforces the base boards so the mattress lies flat. If the base ply has cracked, we can replace it with thicker plywood or battens, with the material quoted before work starts. Beds in Hyderabad homes take a beating: they are dismantled and reassembled each time a family changes rented flats, the joints loosen as wood swells in the monsoon and shrinks in the summer, and heavy orthopaedic mattresses press on thin factory bases. We repair a lot of beds in Secunderabad, Kukatpally and Kondapur that only needed a proper centre support to stop sagging.",
         inclusions: [
           "Inspection of headboard, side rails, supports and base",
           "Tightening or replacing loose bolts and screws",
@@ -174,11 +174,11 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does wooden bed repair cost in Hyderabad?",
-            answer: "Headboard repair costs ₹179 and bed support or base repair costs ₹269. These prices cover labour. If the base needs new plywood or extra battens, the carpenter quotes the material before starting. The ₹149 inspection fee is adjusted in your final bill when you go ahead."
+            answer: "Headboard repair costs ₹199 and bed support or base repair costs ₹299. These prices cover labour. If the base needs new plywood or extra battens, the carpenter quotes the material before starting. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Why does my wooden bed creak every time I move?",
-            answer: "Creaking usually comes from loose corner bolts, a sagging centre beam or base boards rubbing against the side rails. We tighten the bolts, add or re-fix the middle support and pack the contact points so wood no longer rubs on wood. Bed support repair costs ₹269."
+            answer: "Creaking usually comes from loose corner bolts, a sagging centre beam or base boards rubbing against the side rails. We tighten the bolts, add or re-fix the middle support and pack the contact points so wood no longer rubs on wood. Bed support repair costs ₹299."
           },
           {
             question: "Can you fix a bed base that is sagging in the middle?",
@@ -186,7 +186,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           },
           {
             question: "My headboard is loose and hits the wall. Can it be repaired?",
-            answer: "Yes. Loose headboards usually have stripped screw holes or worn bolts where they join the side rails. We plug and re-drill the holes or fit new bolts so the headboard is firm again. Headboard repair costs ₹179 and takes about 20 minutes."
+            answer: "Yes. Loose headboards usually have stripped screw holes or worn bolts where they join the side rails. We plug and re-drill the holes or fit new bolts so the headboard is firm again. Headboard repair costs ₹199 and takes about 20 minutes."
           }
         ],
         keywords: [
@@ -238,7 +238,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "What is the hydraulic bed repair cost in Hyderabad?",
-            answer: "Hydraulic bed repair starts at ₹500 for gas spring replacement and takes about 45 minutes. The final cost depends on the strut rating your bed and mattress need, which we confirm before starting. The ₹149 inspection fee is adjusted in your final bill."
+            answer: "Hydraulic bed repair starts at ₹500 for gas spring replacement and takes about 45 minutes. The final cost depends on the strut rating your bed and mattress need, which we confirm before starting. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "My hydraulic bed won't stay open. What is wrong?",
@@ -261,9 +261,9 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     {
       id: "dining-table-chair-joint",
       name: "Wooden Chair & Table Repair (Wobbly, Squeaky, Uneven)",
-      price: "Starts at ₹39",
-      fixedRate: "₹39",
-      numericPrice: 39,
+      price: "Starts at ₹49",
+      fixedRate: "₹49",
+      numericPrice: 49,
       timeEstimate: "20 mins",
       warranty: "30 Days",
       rating: 4.84,
@@ -284,24 +284,24 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           name: "Select chair repair",
           selection: "multi",
           options: [
-            { id: "chair-squeaky-wobbly", name: "Chair squeaky / wobbly repair", price: 89, duration: "15 mins", unit: "per chair" },
-            { id: "chair-balance", name: "Chair balance issue", price: 89, duration: "25 mins", unit: "per chair" }
+            { id: "chair-squeaky-wobbly", name: "Chair squeaky / wobbly repair", price: 99, duration: "15 mins", unit: "per chair" },
+            { id: "chair-balance", name: "Chair balance issue", price: 99, duration: "25 mins", unit: "per chair" }
           ]
         },
         {
           name: "Select table repair",
           selection: "multi",
           options: [
-            { id: "table-squeaky-wobbly", name: "Table squeaky / wobbly repair", price: 89, duration: "20 mins", unit: "per table" },
-            { id: "table-balance", name: "Table balance issue", price: 39, duration: "20 mins", unit: "per table" }
+            { id: "table-squeaky-wobbly", name: "Table squeaky / wobbly repair", price: 99, duration: "20 mins", unit: "per table" },
+            { id: "table-balance", name: "Table balance issue", price: 49, duration: "20 mins", unit: "per table" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Wooden Chair & Table Repair in Hyderabad | From ₹39",
-        metaDescription: "Wooden chair and table repair in Hyderabad from ₹39. Wobbly, squeaky or uneven dining chairs and tables fixed at home in minutes. Book a carpenter now.",
+        metaTitle: "Wooden Chair & Table Repair in Hyderabad | From ₹49",
+        metaDescription: "Wooden chair and table repair in Hyderabad from ₹49. Wobbly, squeaky or uneven dining chairs and tables fixed at home in minutes. Book a carpenter now.",
         h1: "Wooden Chair & Table Repair in Hyderabad",
-        intro: "Wooden chair and table repair fixes dining chairs and tables that wobble, squeak or rock on the floor. A table balance fix starts at ₹39 and takes about 20 minutes. Chair squeak or wobble repair costs ₹89 per chair and takes about 15 minutes, and a chair balance issue costs ₹89 and takes about 25 minutes. A squeaky or wobbly table is also ₹89. The carpenter finds which joint is loose, cleans out old dried glue, re-glues and clamps the mortise and tenon or dowel joint, tightens corner blocks and bolts, and trims or packs the legs so the piece stands flat. Dining chairs in Hyderabad homes are dragged across vitrified tiles several times a day, which slowly works the joints loose, and the swing from humid monsoon air to dry summer heat makes wood shrink and swell around the glue. Sets bought for a first flat in Kukatpally or Madhapur often reach this stage after a few years. Fixing joints early prevents a leg from snapping later.",
+        intro: "Wooden chair and table repair fixes dining chairs and tables that wobble, squeak or rock on the floor. A table balance fix starts at ₹49 and takes about 20 minutes. Chair squeak or wobble repair costs ₹99 per chair and takes about 15 minutes, and a chair balance issue costs ₹99 and takes about 25 minutes. A squeaky or wobbly table is also ₹99. The carpenter finds which joint is loose, cleans out old dried glue, re-glues and clamps the mortise and tenon or dowel joint, tightens corner blocks and bolts, and trims or packs the legs so the piece stands flat. Dining chairs in Hyderabad homes are dragged across vitrified tiles several times a day, which slowly works the joints loose, and the swing from humid monsoon air to dry summer heat makes wood shrink and swell around the glue. Sets bought for a first flat in Kukatpally or Madhapur often reach this stage after a few years. Fixing joints early prevents a leg from snapping later.",
         inclusions: [
           "Checking every joint and leg on the chairs or tables you book",
           "Cleaning out old glue and re-gluing loose joints",
@@ -316,7 +316,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does wooden chair repair cost in Hyderabad?",
-            answer: "A squeaky or wobbly chair costs ₹89 per chair and a chair balance issue costs ₹89 per chair. For tables, a squeaky or wobbly table is ₹89 and a balance issue ₹39. The ₹149 inspection fee is adjusted in the bill, so booking several pieces together is better value."
+            answer: "A squeaky or wobbly chair costs ₹99 per chair and a chair balance issue costs ₹99 per chair. For tables, a squeaky or wobbly table is ₹99 and a balance issue ₹49. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more, so booking several pieces together is better value."
           },
           {
             question: "Why does my dining chair wobble even after tightening the screws?",
@@ -324,7 +324,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           },
           {
             question: "How do you fix a table that rocks on the floor?",
-            answer: "We check whether a leg is shorter or the floor is uneven, then trim, pack or fit an adjustable glide so all four legs touch evenly. A table balance fix costs ₹39 and takes about 20 minutes. Loose joints causing the rocking are fixed separately at ₹89."
+            answer: "We check whether a leg is shorter or the floor is uneven, then trim, pack or fit an adjustable glide so all four legs touch evenly. A table balance fix costs ₹49 and takes about 20 minutes. Loose joints causing the rocking are fixed separately at ₹99."
           },
           {
             question: "Can you repair a full dining set in one visit?",
@@ -344,9 +344,9 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     {
       id: "sofa-frame-repair",
       name: "Wooden Sofa Repair – Legs, Frame & Wobble",
-      price: "Starts at ₹69",
-      fixedRate: "₹69",
-      numericPrice: 69,
+      price: "Starts at ₹79",
+      fixedRate: "₹79",
+      numericPrice: 79,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       rating: 4.81,
@@ -367,16 +367,16 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           name: "Select sofa repair",
           selection: "multi",
           options: [
-            { id: "sofa-leg-repair", name: "Sofa leg repair", price: 69, duration: "15 mins", unit: "per leg" },
-            { id: "sofa-squeaky-wobbly", name: "Sofa squeaky / wobbly repair", price: 89, duration: "25 mins" }
+            { id: "sofa-leg-repair", name: "Sofa leg repair", price: 79, duration: "15 mins", unit: "per leg" },
+            { id: "sofa-squeaky-wobbly", name: "Sofa squeaky / wobbly repair", price: 99, duration: "25 mins" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Wooden Sofa Repair in Hyderabad | From ₹69",
-        metaDescription: "Wooden sofa repair in Hyderabad from ₹69. Loose or broken sofa legs and squeaky, wobbly frames fixed at home in 15 to 25 mins. Book a carpenter today.",
+        metaTitle: "Wooden Sofa Repair in Hyderabad | From ₹79",
+        metaDescription: "Wooden sofa repair in Hyderabad from ₹79. Loose or broken sofa legs and squeaky, wobbly frames fixed at home in 15 to 25 mins. Book a carpenter today.",
         h1: "Wooden Sofa Repair in Hyderabad",
-        intro: "Wooden sofa repair fixes sofa legs that are loose or broken and frames that squeak, creak or rock when someone sits down. Sofa leg repair costs ₹69 per leg and takes about 15 minutes. Squeaky or wobbly sofa repair costs ₹89 and takes about 25 minutes. The carpenter tips the sofa, opens the bottom dust cover if needed, tightens the leg plates and bolts, re-glues loose frame joints and adds corner blocks where the frame flexes. If a frame member has cracked or the elastic webbing has sagged, we explain what is needed and quote the material and extra time before doing it. Sofas in Hyderabad homes are moved often, from one rented flat to another or from the living room to a balcony for a function, and dragging a heavy sofa by its legs is the most common cause of breakage. Humid monsoon months also loosen glued joints. We repair many sofas in Kondapur, Manikonda and Secunderabad where a single loose leg had made the whole frame rock.",
+        intro: "Wooden sofa repair fixes sofa legs that are loose or broken and frames that squeak, creak or rock when someone sits down. Sofa leg repair costs ₹79 per leg and takes about 15 minutes. Squeaky or wobbly sofa repair costs ₹99 and takes about 25 minutes. The carpenter tips the sofa, opens the bottom dust cover if needed, tightens the leg plates and bolts, re-glues loose frame joints and adds corner blocks where the frame flexes. If a frame member has cracked or the elastic webbing has sagged, we explain what is needed and quote the material and extra time before doing it. Sofas in Hyderabad homes are moved often, from one rented flat to another or from the living room to a balcony for a function, and dragging a heavy sofa by its legs is the most common cause of breakage. Humid monsoon months also loosen glued joints. We repair many sofas in Kondapur, Manikonda and Secunderabad where a single loose leg had made the whole frame rock.",
         inclusions: [
           "Inspection of legs, frame joints and the underside",
           "Re-fixing or tightening legs with new screws or bolts",
@@ -391,15 +391,15 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does sofa repair cost in Hyderabad?",
-            answer: "Sofa leg repair costs ₹69 per leg and squeaky or wobbly sofa repair costs ₹89. Larger frame or webbing work is quoted after inspection, with the price agreed before we start. The ₹149 inspection fee is adjusted in your final bill when you go ahead."
+            answer: "Sofa leg repair costs ₹79 per leg and squeaky or wobbly sofa repair costs ₹99. Larger frame or webbing work is quoted after inspection, with the price agreed before we start. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you fix a broken sofa leg?",
-            answer: "Yes. If the leg has pulled out, we re-fix it with new screws, a mounting plate or a bolt into solid frame wood. If the leg itself has snapped, we fit a matching replacement that you buy or we source. Leg repair costs ₹69 per leg and takes about 15 minutes."
+            answer: "Yes. If the leg has pulled out, we re-fix it with new screws, a mounting plate or a bolt into solid frame wood. If the leg itself has snapped, we fit a matching replacement that you buy or we source. Leg repair costs ₹79 per leg and takes about 15 minutes."
           },
           {
             question: "Why does my sofa creak when someone sits on it?",
-            answer: "Creaking usually comes from loose frame joints rubbing against each other or a leg that is not fully tight. We open the underside, re-glue and block the loose joints and tighten the legs. Squeaky or wobbly sofa repair costs ₹89 and takes about 25 minutes."
+            answer: "Creaking usually comes from loose frame joints rubbing against each other or a leg that is not fully tight. We open the underside, re-glue and block the loose joints and tighten the legs. Squeaky or wobbly sofa repair costs ₹99 and takes about 25 minutes."
           }
         ],
         keywords: [
@@ -415,9 +415,9 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     {
       id: "plastic-buffer-installation",
       name: "Plastic Buffer Installation (Chair & Table Legs)",
-      price: "Starts at ₹39",
-      fixedRate: "₹39",
-      numericPrice: 39,
+      price: "Starts at ₹49",
+      fixedRate: "₹49",
+      numericPrice: 49,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 2,
@@ -436,16 +436,16 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           name: "Select buffer type",
           selection: "multi",
           options: [
-            { id: "chair-plastic-buffer", name: "Chair plastic buffer", price: 39, duration: "15 mins", unit: "per chair" },
-            { id: "table-plastic-buffer", name: "Table plastic buffer", price: 39, duration: "15 mins", unit: "per table" }
+            { id: "chair-plastic-buffer", name: "Chair plastic buffer", price: 49, duration: "15 mins", unit: "per chair" },
+            { id: "table-plastic-buffer", name: "Table plastic buffer", price: 49, duration: "15 mins", unit: "per table" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Chair & Table Buffer Fitting in Hyderabad | From ₹39",
-        metaDescription: "Plastic buffer fitting for chair and table legs in Hyderabad from ₹39. Protect vitrified floors and stop scraping noise in 15 mins. Book a carpenter now.",
+        metaTitle: "Chair & Table Buffer Fitting in Hyderabad | From ₹49",
+        metaDescription: "Plastic buffer fitting for chair and table legs in Hyderabad from ₹49. Protect vitrified floors and stop scraping noise in 15 mins. Book a carpenter now.",
         h1: "Plastic Buffer Installation for Chair & Table Legs in Hyderabad",
-        intro: "Plastic buffer installation fits protective caps or pads under the legs of your chairs and tables, so they slide quietly and stop scratching the floor. It costs ₹39 per chair or ₹39 per table and takes about 15 minutes for each piece. The carpenter cleans the leg ends, removes worn or missing buffers, trims rough edges and fixes new buffers with nails, screws or a press fit depending on the leg. We also check that all legs touch the floor evenly afterwards, because a missing buffer is often the reason a chair rocks. Most Hyderabad apartments have glossy vitrified tiles or marble that scratch easily when bare wooden or metal legs are dragged across them, and the scraping sound carries to the flat below in concrete high-rises. Families in gated communities in Gachibowli and Kondapur often ask for buffers right after buying a new dining set, or before handing back a rented flat. You can supply your own buffers, or we can bring standard sizes.",
+        intro: "Plastic buffer installation fits protective caps or pads under the legs of your chairs and tables, so they slide quietly and stop scratching the floor. It costs ₹49 per chair or ₹49 per table and takes about 15 minutes for each piece. The carpenter cleans the leg ends, removes worn or missing buffers, trims rough edges and fixes new buffers with nails, screws or a press fit depending on the leg. We also check that all legs touch the floor evenly afterwards, because a missing buffer is often the reason a chair rocks. Most Hyderabad apartments have glossy vitrified tiles or marble that scratch easily when bare wooden or metal legs are dragged across them, and the scraping sound carries to the flat below in concrete high-rises. Families in gated communities in Gachibowli and Kondapur often ask for buffers right after buying a new dining set, or before handing back a rented flat. You can supply your own buffers, or we can bring standard sizes.",
         inclusions: [
           "Cleaning and preparing each leg end",
           "Removing old or broken buffers",
@@ -460,7 +460,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does chair or table buffer fitting cost in Hyderabad?",
-            answer: "Plastic buffer fitting costs ₹39 per chair and ₹39 per table for labour. Buffers you supply are fitted at that price; if we bring them, they are charged separately. If this is your only job, the ₹149 inspection fee is adjusted against the final bill."
+            answer: "Plastic buffer fitting costs ₹49 per chair and ₹49 per table for labour. Buffers you supply are fitted at that price; if we bring them, they are charged separately. If this is your only job, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Will buffers stop my chairs from scratching the tiles?",
@@ -483,9 +483,9 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     {
       id: "table-chair-wheel-fitting",
       name: "Table / Chair Wheel Fitting",
-      price: "Starts at ₹109",
-      fixedRate: "₹109",
-      numericPrice: 109,
+      price: "Starts at ₹119",
+      fixedRate: "₹119",
+      numericPrice: 119,
       timeEstimate: "15 mins",
       warranty: "30 Days",
       optionsCount: 1,
@@ -504,15 +504,15 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
           name: "Select service",
           selection: "multi",
           options: [
-            { id: "wheels-fitting", name: "Wheel / castor fitting", price: 109, duration: "15 mins", unit: "per item" }
+            { id: "wheels-fitting", name: "Wheel / castor fitting", price: 119, duration: "15 mins", unit: "per item" }
           ]
         }
       ],
       seo: {
-        metaTitle: "Table & Chair Wheel Fitting in Hyderabad | From ₹109",
-        metaDescription: "Table and chair castor wheel fitting in Hyderabad from ₹109. Broken or jammed wheels replaced so furniture rolls smoothly in 15 mins. Book a carpenter.",
+        metaTitle: "Table & Chair Wheel Fitting in Hyderabad | From ₹119",
+        metaDescription: "Table and chair castor wheel fitting in Hyderabad from ₹119. Broken or jammed wheels replaced so furniture rolls smoothly in 15 mins. Book a carpenter.",
         h1: "Table & Chair Wheel Fitting in Hyderabad",
-        intro: "Table and chair wheel fitting adds castor wheels to a piece of furniture or replaces wheels that have cracked, jammed or fallen off. It costs ₹109 per item and takes about 15 minutes. The carpenter removes the old wheels, checks the mounting plate or socket, re-drills and plugs stripped holes, and fits the new castors so the table, chair or trolley rolls straight and sits level. Where you want the piece to stay put, we fit locking castors on the front. This service suits study tables, computer chairs with wooden bases, kitchen trolleys, TV units and under-bed storage boxes. In Hyderabad homes many families move furniture around for cleaning, festivals and guests, and cheap plastic castors split under the weight on hard vitrified tiles. Rented flats in Madhapur, Hitec City and Kukatpally often come with furniture whose wheels have long since broken. Bring wheels you like, or the carpenter can suggest rubber-tread castors that are quieter and gentler on floors.",
+        intro: "Table and chair wheel fitting adds castor wheels to a piece of furniture or replaces wheels that have cracked, jammed or fallen off. It costs ₹119 per item and takes about 15 minutes. The carpenter removes the old wheels, checks the mounting plate or socket, re-drills and plugs stripped holes, and fits the new castors so the table, chair or trolley rolls straight and sits level. Where you want the piece to stay put, we fit locking castors on the front. This service suits study tables, computer chairs with wooden bases, kitchen trolleys, TV units and under-bed storage boxes. In Hyderabad homes many families move furniture around for cleaning, festivals and guests, and cheap plastic castors split under the weight on hard vitrified tiles. Rented flats in Madhapur, Hitec City and Kukatpally often come with furniture whose wheels have long since broken. Bring wheels you like, or the carpenter can suggest rubber-tread castors that are quieter and gentler on floors.",
         inclusions: [
           "Removal of old or broken wheels",
           "Repairing stripped mounting holes",
@@ -527,7 +527,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does wheel fitting for a table or chair cost?",
-            answer: "Castor wheel fitting costs ₹109 per item, which covers removing the old wheels, fixing stripped holes and fitting the new set. The wheels themselves are extra. If this is your only job, the ₹149 inspection fee is adjusted in the final bill."
+            answer: "Castor wheel fitting costs ₹119 per item, which covers removing the old wheels, fixing stripped holes and fitting the new set. The wheels themselves are extra. If this is your only job, the ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "Can you add wheels to furniture that never had them?",
@@ -586,7 +586,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
         faqs: [
           {
             question: "How much does IKEA furniture assembly cost in Hyderabad?",
-            answer: "Flat-pack furniture assembly starts at ₹400 for a standard item such as a study table or bookshelf. Large wardrobes, beds and multi-box units take longer and are quoted after we see the product. The ₹149 inspection fee is adjusted in the final bill."
+            answer: "Flat-pack furniture assembly starts at ₹400 for a standard item such as a study table or bookshelf. Large wardrobes, beds and multi-box units take longer and are quoted after we see the product. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
           },
           {
             question: "How long does flat-pack assembly take?",
@@ -613,7 +613,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
   faqs: [
     {
       question: "How much does furniture repair cost in Hyderabad?",
-      answer: "Furniture repair in Hyderabad starts at ₹39 for a table balance fix or a plastic buffer. A wobbly chair costs ₹89, a sofa leg ₹69, castor wheel fitting ₹109, headboard repair ₹179, bed support repair ₹269 and hydraulic bed gas spring replacement from ₹500. The ₹149 inspection fee is adjusted in your bill."
+      answer: "Furniture repair in Hyderabad starts at ₹49 for a table balance fix or a plastic buffer. A wobbly chair costs ₹99 a sofa leg ₹79 castor wheel fitting ₹119 headboard repair ₹199 bed support repair ₹299 and hydraulic bed gas spring replacement from ₹500. The ₹149 visiting charge applies to jobs under ₹500 and is adjusted in the bill for jobs of ₹500 or more."
     },
     {
       question: "What is the hydraulic bed repair cost in Hyderabad?",
@@ -621,7 +621,7 @@ export const furnitureAssemblyAndRepair: ServiceCategory = {
     },
     {
       question: "How much does sofa, bed or chair repair cost in Hyderabad?",
-      answer: "Sofa leg repair costs ₹69 per leg and a squeaky or wobbly sofa ₹89. Chair squeak, wobble or balance repair costs ₹89 per chair. Bed headboard repair costs ₹179 and bed support repair ₹269. Material such as plywood or webbing is quoted before work begins."
+      answer: "Sofa leg repair costs ₹79 per leg and a squeaky or wobbly sofa ₹99. Chair squeak, wobble or balance repair costs ₹99 per chair. Bed headboard repair costs ₹199 and bed support repair ₹299. Material such as plywood or webbing is quoted before work begins."
     },
     {
       question: "How long does furniture repair take?",

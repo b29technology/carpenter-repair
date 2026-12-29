@@ -7,7 +7,7 @@ import { MIN_PRICE, formatINR } from "@/app/_lib/catalog";
 import { pageMetadata } from "@/app/_lib/seo";
 
 const TITLE = "Carpenter Charges Hyderabad – Rate Card | Carpenter Repair";
-const DESCRIPTION = `Carpenter rate card for Hyderabad: door, wardrobe, kitchen & furniture work from ${formatINR(MIN_PRICE)}. ₹${siteConfig.inspectionFee} visit fee adjusted in bill. 30-day guarantee. Book now.`;
+const DESCRIPTION = `Carpenter rate card for Hyderabad: door, wardrobe, kitchen & furniture work from ${formatINR(MIN_PRICE)}. ₹${siteConfig.inspectionFee} visit charge under ₹${siteConfig.visitFeeWaiverMin}. 30-day guarantee. Book now.`;
 
 export const metadata: Metadata = pageMetadata({
   title: TITLE,
