@@ -69,7 +69,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function LocalityPage({ params }: Props) {
   const { area: a, locality: s } = await params;
   const found = load(a, s);
-  if (!found) notFound();
+  if (!found) {
+    // Places we no longer list go to their area page instead of a 404.
+    const parent = getAreaBySlug(a.toLowerCase());
+    if (parent) permanentRedirect(`/hyderabad/${parent.slug}`);
+    notFound();
+  }
   const { area, locality } = found;
   if (a !== area.slug || s !== locality.slug) permanentRedirect(localityPath(locality));
 

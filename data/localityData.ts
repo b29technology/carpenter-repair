@@ -965,22 +965,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Manjeera Trinity Homes is listed with about 200 flats of 3 and 4 BHK, sized roughly 1,740 to 2,200 sq ft. Listed amenities include a swimming pool, tennis court and sewage treatment plant. It is near Kukatpally and JNTU metro stations and next to Manjeera Trinity Corporate offices."
   },
   {
-    "slug": "rainbow-vistas-rock-garden",
-    "area": "kukatpally",
-    "name": "Rainbow Vistas Rock Garden",
-    "kind": "society",
-    "builder": "Cybercity Builders and Developers",
-    "homeType": "high-rise flats",
-    "pincode": "500018",
-    "landmarks": [
-      "Green Hills Road",
-      "Moosapet",
-      "Borabanda"
-    ],
-    "fact": "Rainbow Vistas Rock Garden is a large gated high-rise community on Green Hills Road, Moosapet, on the Kukatpally side, listed with about 2,500 flats in 12 blocks.",
-    "details": "Rainbow Vistas at Rock Garden stands on about 22 acres and is RERA-registered (P02200000619), with towers of about 19 to 25 floors. The project is IGBC Gold-rated and has a clubhouse on a rocky hilltop inside the campus. Other listed amenities include a swimming pool, skating rink and amphitheatre. Possession of the later blocks was listed for the end of 2022."
-  },
-  {
     "slug": "kphb-1st-phase",
     "area": "kphb",
     "name": "KPHB 1st Phase",
@@ -1528,38 +1512,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Tirumalagiri (Trimulgherry) is a locality and mandal of Secunderabad. The Military Hospital, built in the British period, now serves the armed forces. Lal Bazar, one of the area's busiest markets, grew up to serve the soldiers stationed nearby. Churches include Holy Family Church and Wesley Garrison Church, and the area also has a Surya (Sun God) temple."
   },
   {
-    "slug": "alwal",
-    "area": "secunderabad",
-    "name": "Alwal",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500010",
-    "landmarks": [
-      "Alwal Railway Station",
-      "Alwal Venkateswara temple",
-      "Alwal Rythu Bazaar",
-      "Lothkunta"
-    ],
-    "fact": "Alwal is a residential area north of Secunderabad. It has independent houses and a growing number of apartment projects.",
-    "details": "Alwal has a Venkateswara temple near the municipal office that is said to be over 400 years old. Its yearly jatara draws crowds in November and December. Alwal railway station, built in the British period, is on the Secunderabad–Medchal line next to the Rythu Bazaar. Lothkunta, on the national highway to the south, is part of the old Alwal area."
-  },
-  {
-    "slug": "tarnaka",
-    "area": "secunderabad",
-    "name": "Tarnaka",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500017",
-    "landmarks": [
-      "Osmania University",
-      "Tarnaka Metro Station",
-      "National Institute of Nutrition",
-      "Aradhana Theatre"
-    ],
-    "fact": "Tarnaka is an established residential locality near Osmania University in east Secunderabad. It has independent houses and apartment buildings.",
-    "details": "Tarnaka's name is said to mean 'wired checkpost', and Osmania University lies in this area. Tarnaka metro station on the Blue Line opened in 2017. The National Institute of Nutrition (NIN) is about 1.4 km from the station, and IICT is towards Habsiguda. Aradhana Theatre is a well-known local landmark."
-  },
-  {
     "slug": "sitaphalmandi",
     "area": "secunderabad",
     "name": "Sitaphalmandi",
@@ -1665,36 +1617,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Sindhi Colony was set up to house Sindhi refugees who came from Sindh after Partition in 1947. It has since become a busy commercial street of traders and professionals. Paradise Hotel stands at the entrance of the colony on MG Road. Sindhu Bhavan, home of the Sree Sindhi Satsang Darbar Association, is in the colony, and its street food stalls are well known."
   },
   {
-    "slug": "as-rao-nagar",
-    "area": "sainikpuri",
-    "name": "AS Rao Nagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500062",
-    "landmarks": [
-      "ECIL X Roads",
-      "Radhika X Roads",
-      "Kapra Municipal Park"
-    ],
-    "fact": "Dr AS Rao Nagar is a residential and commercial area next to ECIL in north-east Hyderabad, with independent houses and apartment buildings.",
-    "details": "The locality is named after Dr Ayyagari Sambasiva Rao, who founded the Electronics Corporation of India (ECIL) in Hyderabad. Landmarks include Radhika X Roads, Homi J Bhabha Community Hall and Kapra Municipal Park. Roads from here lead to Ghatkesar, Keesara, Sainikpuri and Malkajgiri. ECIL X Roads, with its bus terminal, is next door."
-  },
-  {
-    "slug": "kapra",
-    "area": "sainikpuri",
-    "name": "Kapra",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500062",
-    "landmarks": [
-      "Kapra Lake",
-      "ECIL X Roads",
-      "Sainikpuri"
-    ],
-    "fact": "Kapra is a residential area near ECIL and Kapra Lake, with independent houses and apartment projects.",
-    "details": "Kapra is in Medchal-Malkajgiri district and is run as Circle No. 1 of the GHMC. Kapra Lake, also called Oora Cheruvu, is a natural lake near Sainikpuri. A 2002 survey put the lake at 113 acres, but encroachment has shrunk it to about 70 acres."
-  },
-  {
     "slug": "neredmet",
     "area": "sainikpuri",
     "name": "Neredmet",
@@ -1711,22 +1633,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Neredmet is home to the police commissionerate headquarters building for the Rachakonda area, inaugurated in February 2019. Local landmarks include the Neredmet Moodu Gullu temple, a Sai Baba temple and Hyderabad Kalibari in Vivekanandapuram Colony. Safilguda Lake (Nadimi Cheruvu) is close by."
   },
   {
-    "slug": "malkajgiri",
-    "area": "sainikpuri",
-    "name": "Malkajgiri",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500047",
-    "landmarks": [
-      "Malkajgiri Railway Station",
-      "Safilguda Lake",
-      "Anand Bagh",
-      "Safilguda railway station"
-    ],
-    "fact": "Malkajgiri is a large residential area north-east of Secunderabad, with independent houses and apartment buildings.",
-    "details": "Malkajgiri Junction is a hub on the MMTS suburban rail network. Safilguda Lake (Nadimi Cheruvu) was restored under the HUDA lake conservation programme. Its boundary road, called the mini Tank Bund, is used for walking and jogging. Safilguda railway station got a new building, inaugurated in September 2024, and the Mallikarjuna Swamy and Lakshmi Narasimha Swamy temples are old local landmarks."
-  },
-  {
     "slug": "yapral",
     "area": "sainikpuri",
     "name": "Yapral",
@@ -1740,52 +1646,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Yapral is a residential area next to Sainikpuri in north Secunderabad, with independent houses and apartment buildings.",
     "details": "Yapral is a residential neighbourhood in north-eastern Secunderabad. The Yapral lake was once the village's main source of water for farming. Schools in the area include a Kendriya Vidyalaya, Valerian Grammar High School and Pragathi High School. The MCEME museum is about 4 km away."
-  },
-  {
-    "slug": "kushaiguda",
-    "area": "sainikpuri",
-    "name": "Kushaiguda",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500062",
-    "landmarks": [
-      "ECIL",
-      "ECIL bus station",
-      "Kushaiguda Market",
-      "Kapra"
-    ],
-    "fact": "Kushaiguda is a residential area next to ECIL, with independent houses and apartment buildings.",
-    "details": "Kushaiguda is in Kapra mandal of Medchal-Malkajgiri district, under the 500062 (ECIL) PIN code. Kushaiguda Market is one of the biggest markets in the district. The Medchal-Malkajgiri district court complex is also here. The ECIL bus station, built in 2010, is in Kamala Nagar, Kushaiguda, and offices of ECIL and NFC are close by."
-  },
-  {
-    "slug": "moula-ali",
-    "area": "sainikpuri",
-    "name": "Moula Ali",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500040",
-    "landmarks": [
-      "Moula Ali Dargah",
-      "Moula Ali Railway Station",
-      "Moula Ali hill"
-    ],
-    "fact": "Moula Ali is a residential area between Malkajgiri and ECIL, with independent houses and apartment buildings.",
-    "details": "Moula Ali is named after the Moula Ali hill, which has a dargah and mosque dedicated to Ali at the top. The shrine dates to the Qutb Shahi period under Ibrahim Quli Qutb Shah. The Moula Ali Dargah is one of 11 heritage sites listed by the HUDA heritage conservation committee. Its annual festival continued under the Nizams."
-  },
-  {
-    "slug": "janapriya-lakefront",
-    "area": "sainikpuri",
-    "name": "Janapriya Lakefront",
-    "kind": "society",
-    "builder": "Janapriya",
-    "homeType": "high-rise flats",
-    "landmarks": [
-      "Sainikpuri Main Road",
-      "ECIL X Roads",
-      "Kapra Lake"
-    ],
-    "fact": "Janapriya Lakefront is a multi-block apartment community near ECIL, listed under both Sainikpuri and Kapra, with 2 and 3 BHK flats.",
-    "details": "Janapriya Lakefront is near Kapra Lake in Malla Reddy Colony, Sainikpuri. Flats are 2 and 3 BHK of about 810 to 1,200 sq ft. Listings give 800 to 920 flats, most often on about 5.8 acres, with the project registered with RERA in separate blocks. It is one of Janapriya's apartment projects in north-east Hyderabad."
   },
   {
     "slug": "ramanthapur",
@@ -1944,38 +1804,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Chaitanyapuri is served by its own elevated Red Line metro station, opened in September 2018, between Dilsukhnagar and Victoria Memorial stations. The Narasimhaswamy temple stands on a rocky hill here on the bank of the Musi river. Omni Hospitals and the Kothapet shopping stretch are within walking distance of the metro station. The colony has independent houses and three- to five-storey apartment blocks."
   },
   {
-    "slug": "saroornagar",
-    "area": "dilsukhnagar",
-    "name": "Saroornagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500035",
-    "landmarks": [
-      "Saroornagar Lake",
-      "Victoria Memorial Home",
-      "Saroornagar Indoor Stadium",
-      "Victoria Memorial Metro Station"
-    ],
-    "fact": "Saroornagar is a large residential area south of Dilsukhnagar around Saroornagar Lake, with independent houses and apartment buildings.",
-    "details": "Saroornagar is named after Suroor Afza Bai and is part of the GHMC; the 2011 Census put its population at about 69,400. Saroornagar Lake is an artificial lake of about 99 acres, often dated to 1626. The Victoria Memorial Home, a Nizam-era palace that opened as an orphanage in 1905, stands on about 65 acres near the lake, and Victoria Memorial metro station is named after it. The Saroornagar Indoor Stadium, built for the 2003 Afro-Asian Games, is on NH 65 opposite the Rangareddy District Court."
-  },
-  {
-    "slug": "malakpet",
-    "area": "dilsukhnagar",
-    "name": "Malakpet",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500036",
-    "landmarks": [
-      "Hyderabad Race Club",
-      "Malakpet Metro Station",
-      "Malakpet MMTS Station",
-      "Yashoda Hospitals Malakpet"
-    ],
-    "fact": "Malakpet is an old residential and commercial area west of Dilsukhnagar, with independent houses and apartment buildings.",
-    "details": "Malakpet is best known for the Hyderabad Race Club, which moved here from Moula Ali in 1886. The area has a Red Line metro station and the Malakpet MMTS railway station. Yashoda Hospitals has a large multi-speciality hospital here, and the historic Mahbub Mansion market is nearby. Housing is mostly older independent houses with newer apartment buildings on the side roads."
-  },
-  {
     "slug": "moosarambagh",
     "area": "dilsukhnagar",
     "name": "Moosarambagh",
@@ -2005,70 +1833,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Saidabad is named after Syed Mir Mommin, the Golconda prime minister, around 1591. It borders Malakpet to the north. Local landmarks include the Qutub Shahi Qadeem Eid Gah, the Saidabad Colony Ramalayam and Matrusri Engineering College. Most homes are independent houses with some small apartment buildings."
   },
   {
-    "slug": "karmanghat",
-    "area": "dilsukhnagar",
-    "name": "Karmanghat",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500079",
-    "landmarks": [
-      "Karmanghat Hanuman Temple",
-      "Sagar Road",
-      "Gleneagles Aware Global Hospital",
-      "LB Nagar Metro Station"
-    ],
-    "fact": "Karmanghat is a residential area south of Dilsukhnagar, known for the Karmanghat Hanuman Temple.",
-    "details": "The Karmanghat Hanuman Temple is one of the oldest temples in the city, usually dated to the 12th century and the Kakatiya period. Karmanghat lies off Nagarjuna Sagar Road between Champapet and LB Nagar. Hospitals nearby include Gleneagles Aware Global Hospital at LB Nagar. The area is mostly independent houses with some apartment buildings."
-  },
-  {
-    "slug": "vanasthalipuram",
-    "area": "lb-nagar",
-    "name": "Vanasthalipuram",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500070",
-    "landmarks": [
-      "Harini Vanasthali Deer Park",
-      "Vijayawada Highway",
-      "Panama Godowns",
-      "LB Nagar Metro Station"
-    ],
-    "fact": "Vanasthalipuram is a large residential township east of LB Nagar on the Vijayawada highway, with independent houses and apartment buildings.",
-    "details": "In 1985 HUDA developed the Vanasthalipuram Residential Complex on about 367 acres, mainly for state secretariat and city government employees. The name comes from the Harini Vanasthali deer park beside the highway. The area falls under Hayathnagar mandal and is a GHMC ward. It has HUDA-era independent houses alongside newer apartment buildings."
-  },
-  {
-    "slug": "hayathnagar",
-    "area": "lb-nagar",
-    "name": "Hayathnagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "501505",
-    "landmarks": [
-      "Ramoji Film City",
-      "Kummari Kunta Lake",
-      "Vijayawada Highway",
-      "Outer Ring Road"
-    ],
-    "fact": "Hayathnagar is a growing residential area east of Vanasthalipuram on the Vijayawada highway, with independent houses and apartment projects.",
-    "details": "Hayathnagar is on NH 65 and is the built-up area on the route to Ramoji Film City, which falls in Hayathnagar mandal. LB Nagar is the nearest metro station. Local landmarks include the Hayathnagar bus stop, Kummari Kunta lake and Ravishankar Colony park. Housing is a mix of independent houses, plotted layouts and newer apartment projects."
-  },
-  {
-    "slug": "nagole",
-    "area": "lb-nagar",
-    "name": "Nagole",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500068",
-    "landmarks": [
-      "Nagole Metro Station",
-      "Uppal RTA Office",
-      "Metro Cash and Carry",
-      "Mini Shilparamam"
-    ],
-    "fact": "Nagole is a residential area north of LB Nagar and the end of the Blue Line metro, with independent houses and apartment buildings.",
-    "details": "Nagole metro station is the eastern end of the Blue Line, which runs 27 km to Raidurg; it opened in November 2017. The station is on the Inner Ring Road opposite the Uppal RTA office, next to the HMR Uppal metro depot. A 5 km Blue Line extension from Nagole to LB Nagar has been proposed. The area has independent houses and apartment buildings on both sides of the Musi."
-  },
-  {
     "slug": "mansoorabad",
     "area": "lb-nagar",
     "name": "Mansoorabad",
@@ -2083,22 +1847,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Mansoorabad is a residential area between LB Nagar and Nagole, with independent houses and apartment buildings.",
     "details": "Mansoorabad lies between LB Nagar and Nagole, and LB Nagar metro station is about 4 km away. Sahara Estates, a large residential layout, is part of the locality, and Sahara Road has several schools including Chaitanya Bharathi High School. Other landmarks include the Sahara Gate bus stop and Sahaara Hospital. Housing is mostly independent houses and small apartment buildings."
-  },
-  {
-    "slug": "bn-reddy-nagar",
-    "area": "lb-nagar",
-    "name": "BN Reddy Nagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500070",
-    "landmarks": [
-      "Sagar Ring Road",
-      "Vanasthalipuram",
-      "Kamineni Hospital LB Nagar",
-      "DAV Public School"
-    ],
-    "fact": "BN Reddy Nagar is a residential area near Vanasthalipuram, south-east of LB Nagar.",
-    "details": "BN Reddy Nagar lies along Sagar Ring Road and borders Vanasthalipuram, Hastinapuram, Badangpet and Gurram Guda. LB Nagar metro station is about 6 to 7 km away. Kamineni Hospital and DAV Public School are among nearby landmarks. The area has independent houses, plotted layouts and newer apartment buildings."
   },
   {
     "slug": "hastinapuram",
@@ -2229,38 +1977,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Hyderguda here is the pocket of Attapur along the PVNR Expressway, the 11.6 km elevated road from Mehdipatnam to Aramgarh. Hyderguda Cross Roads is the local bus stop and junction. Mushk Mahal, a palace built in 1681, and the Anantha Padmanabhaswamy temple are in Attapur. Housing is a mix of independent houses and apartment buildings."
   },
   {
-    "slug": "upparpally",
-    "area": "attapur",
-    "name": "Upparpally",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500048",
-    "landmarks": [
-      "PVNR Expressway",
-      "Mantra Mall Attapur",
-      "D-Mart Upparpally",
-      "Attapur"
-    ],
-    "fact": "Upparpally is a residential area next to Attapur along the PVNR Expressway, with independent houses and new high-rise projects.",
-    "details": "Upparpally lies next to Attapur along the PVNR Expressway, and the Upparpally ramp near pillar 170 links it with Rajendranagar and Attapur. Mantra Mall and a D-Mart are nearby. There is no metro station in the area yet. The area has independent houses and newer apartment projects."
-  },
-  {
-    "slug": "rajendranagar",
-    "area": "attapur",
-    "name": "Rajendranagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500030",
-    "landmarks": [
-      "Agricultural University",
-      "NIRD",
-      "Himayat Sagar",
-      "Outer Ring Road"
-    ],
-    "fact": "Rajendranagar is a large area south of Attapur, home to the agricultural university campus, with independent houses and apartments.",
-    "details": "Rajendranagar is home to Professor Jayashankar Telangana Agricultural University, the National Institute of Rural Development (NIRD) and ICAR's NAARM. The Outer Ring Road, the airport road (NH 44) and the PVNR Expressway all pass through the area, and the airport is about 18 km away. Himayat Sagar lake is to the south-west. Housing ranges from independent houses to newer gated communities."
-  },
-  {
     "slug": "hydershakote",
     "area": "attapur",
     "name": "Hydershakote",
@@ -2274,21 +1990,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Hydershakote is a residential area north-west of Attapur near Sun City, with independent houses and apartment buildings.",
     "details": "Hydershakote lies next to Sun City and Langar Houz, on the way to Bandlaguda Jagir. Sun City and Raghuram Nagar bus stops serve the area, and Shadan Medical College is nearby. Housing is mainly independent houses and small apartment buildings."
-  },
-  {
-    "slug": "bandlaguda-jagir",
-    "area": "attapur",
-    "name": "Bandlaguda Jagir",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Sun City",
-      "Kali Mandir",
-      "Hydershakote",
-      "Outer Ring Road"
-    ],
-    "fact": "Bandlaguda Jagir is a residential municipality west of Attapur near Sun City, with independent houses and apartment projects.",
-    "details": "Bandlaguda Jagir became a municipal corporation in Rangareddy district, with about 22 wards. Sun City and Kali Mandir are its main residential areas. The Kali temple there is also known as Aarra Maisamma temple. Housing is a mix of independent houses, plotted layouts and newer apartment projects."
   },
   {
     "slug": "neopolis",
@@ -3595,34 +3296,6 @@ export const LOCALITY_DATA: Locality[] = [
       "Shanthi Nagar"
     ],
     "fact": "A residential colony in Patancheru."
-  },
-  {
-    "slug": "muthangi",
-    "area": "patancheru",
-    "name": "Muthangi",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "ORR Muthangi junction",
-      "Patancheru",
-      "Manjeera High School"
-    ],
-    "fact": "A village next to Patancheru at the Outer Ring Road junction, with gated apartments, villas and independent houses.",
-    "details": "Muthangi sits at the Outer Ring Road junction about 8 km from Patancheru Industrial Estate. Schools here include Manjeera High School at Rajiv Nagar, and RRS College of Engineering and Technology is in Muthangi. Housing is a mix of villa projects, gated apartments and village houses."
-  },
-  {
-    "slug": "isnapur",
-    "area": "patancheru",
-    "name": "Isnapur",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Mumbai Highway (NH 65)",
-      "Patancheru",
-      "Isnapur Lake"
-    ],
-    "fact": "A town just west of Patancheru on the Mumbai Highway, with newer gated apartment projects and plotted layouts.",
-    "details": "Isnapur is a census town in Patancheru mandal of Sangareddy district, about 8 km from Patancheru Industrial Area. The Isnapur lake has been affected by industrial waste. Newer apartment projects and plotted layouts have come up along the highway."
   },
   {
     "slug": "incor-lake-city",
@@ -5201,21 +4874,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Janapriya Utopia was built in phases. Block 2 alone has about 375 flats in 6 towers of 5 floors on about 5.2 acres. Phase 1 has received its occupancy certificate and is occupied. Its 3 BHK flats are around 1,625 sq ft."
   },
   {
-    "slug": "vaishnavi-oasis",
-    "area": "attapur",
-    "name": "Vaishnavi Oasis",
-    "kind": "society",
-    "builder": "Vaishnavi Infracon",
-    "homeType": "high-rise flats",
-    "landmarks": [
-      "APPA Junction",
-      "Bandlaguda Jagir",
-      "Outer Ring Road"
-    ],
-    "fact": "Vaishnavi Oasis is a gated apartment complex in Bandlaguda Jagir near APPA Junction, with 2 to 4 bedroom flats in 3 buildings on about 3 acres.",
-    "details": "Vaishnavi Oasis has about 336 flats on roughly 3 acres. It was launched in July 2016 with possession given around December 2020. Flats range from about 1,200 to 2,770 sq ft across 2, 2.5, 3 and 4 BHK layouts. Residents mention a gym, swimming pool and children's play area."
-  },
-  {
     "slug": "radha-krishna-nagar",
     "area": "attapur",
     "name": "Radha Krishna Nagar",
@@ -5508,36 +5166,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Kamalaprasad Nagar is a colony in Kukatpally next to Allwyn Colony and Tulasi Nagar, with independent houses and apartment buildings.",
     "details": "The colony is usually written Kamalaprasad Nagar in listings, with PIN code 500072. It is about 2 km from Jagathgirigutta and about 3.4 km from Kukatpally. Pockets such as Madhavaram Colony and Anjaiah Nagar fall within it."
-  },
-  {
-    "slug": "moosapet",
-    "area": "kukatpally",
-    "name": "Moosapet",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500018",
-    "landmarks": [
-      "Moosapet Metro Station",
-      "Kukatpally Y Junction",
-      "Balanagar",
-      "Kamuni Cheruvu"
-    ],
-    "fact": "Moosapet is a residential and commercial area between Kukatpally and Balanagar, around the Kukatpally Y Junction, with houses, apartment buildings and shops.",
-    "details": "Moosapet is GHMC Ward No. 117, about 3 km from KPHB Colony and 5 km from Madhapur, with PIN code 500018. NH 65 runs through it, and the Kukatpally bus depot is located here. Kamuni Cheruvu is the main lake in the area. Homes are a mix of older independent houses and apartment buildings."
-  },
-  {
-    "slug": "allapur",
-    "area": "kukatpally",
-    "name": "Allapur",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Moosapet",
-      "Borabanda",
-      "Borabanda MMTS Station"
-    ],
-    "fact": "Allapur is a residential area near Moosapet and Borabanda, with colonies such as Padmavathi Nagar and independent houses and small apartment buildings.",
-    "details": "Allapur lies next to Borabanda, with the Borabanda–Allapur road linking it toward Madhapur. Borabanda MMTS station is the nearest railway station. Homes are mostly independent houses and small apartment buildings."
   },
   {
     "slug": "jagathgirigutta",
@@ -6204,20 +5832,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Vision Urjith was built by Vision Avenues Private Limited on Osman Nagar Road, Tellapur, PIN 502032. Its villas are large 3 and 4 BHK homes, and rentals are listed at about 2,700 to 5,200 sq ft. The community has a clubhouse, gym, children's park and garden."
   },
   {
-    "slug": "kollur",
-    "area": "osman-nagar",
-    "name": "Kollur",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Kollur ORR junction",
-      "Outer Ring Road",
-      "KCR Nagar 2BHK Colony"
-    ],
-    "fact": "Kollur is a village west of Osman Nagar and Tellapur, where the Outer Ring Road has a major junction. It has village houses and newer apartment and villa projects along the ORR.",
-    "details": "Kollur has the state's 2BHK Dignity Housing colony, known as KCR Nagar, with about 15,600 flats. The government called it Asia's largest community housing project when it opened in 2023. The colony has walking and cycling tracks, open-air gyms, an indoor sports complex and community halls, and it won a HUDCO best-practice award. Kollur is in Ramachandrapuram mandal of Sangareddy district."
-  },
-  {
     "slug": "magna-majestic-meadows",
     "area": "osman-nagar",
     "name": "Magna Majestic Meadows",
@@ -6247,79 +5861,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "CMG Halcyon Homes is a gated villa community in Osman Nagar near Tellapur, about 3.5 km from Kollur, with 4 and 5 BHK villas, a clubhouse and swimming pool.",
     "details": "CMG Halcyon Homes is a small community of 49 villas on about 5.5 acres. The villas are about 3,429 to 4,600 sq ft. It is close to Osman Nagar Road, roughly 1.4 km from the Outer Ring Road, and its RERA number is P01100001034."
-  },
-  {
-    "slug": "beeramguda",
-    "area": "ameenpur",
-    "name": "Beeramguda",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Beeramguda Kaman",
-      "Beeramguda Gutta temple",
-      "Beeramguda Lake",
-      "Symphony Park Homes"
-    ],
-    "fact": "Beeramguda is a town in Ameenpur mandal on NH 65 between Chandanagar and Patancheru, known for the Mallikarjuna Swamy temple on Beeramguda Gutta. It has independent houses, villa layouts and apartment blocks.",
-    "details": "Beeramguda is part of Ameenpur and falls within HMDA limits. The Bhramarambika Mallikarjuna Swamy temple on Beeramguda Gutta draws large crowds at Maha Shivaratri and is open from about 6 am to 9 pm. Large villa projects nearby include Symphony Park Homes, Safeway Swarovsky Villas and Krushi Defence Colony."
-  },
-  {
-    "slug": "kistareddypet",
-    "area": "ameenpur",
-    "name": "Kistareddypet",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "502319",
-    "landmarks": [
-      "Kistareddypet Lake",
-      "Outer Ring Road",
-      "Bollaram Industrial Area"
-    ],
-    "fact": "Kistareddypet is a residential suburb inside the Outer Ring Road, with Ilapur and Patelguda as its sub-villages and villa layouts such as BSR Colony and Lakeview Enclave.",
-    "details": "Kistareddypet is a village in Ameenpur mandal of Sangareddy district, with Ilapur and Patelguda as its sub-villages. Villa layouts here include Sri Mytri Villas, BSR Colony, BHEL 3BHK Villas, BDL villas, Meher Villas and Lakeview Enclave. It is just inside the Outer Ring Road, very near the Bollaram Industrial Area, and its PIN code is 502319."
-  },
-  {
-    "slug": "patelguda",
-    "area": "ameenpur",
-    "name": "Patelguda",
-    "kind": "colony",
-    "homeType": "independent houses",
-    "pincode": "502319",
-    "landmarks": [
-      "BHEL Metro Enclave Road",
-      "Kistareddypet"
-    ],
-    "fact": "Patelguda is a sub-village of Kistareddypet in Ameenpur mandal, reached by BHEL Metro Enclave Road, with mostly independent houses.",
-    "details": "Patelguda comes under Kistareddypet Gram Panchayat in Ameenpur mandal, with PIN 502319. The 2011 census counted 1,074 people."
-  },
-  {
-    "slug": "durga-nagar",
-    "area": "ameenpur",
-    "name": "Durga Nagar",
-    "kind": "colony",
-    "homeType": "independent houses",
-    "pincode": "502319",
-    "landmarks": [
-      "Kistareddypet",
-      "SadaShiva International School"
-    ],
-    "fact": "Durga Nagar is a colony in Kistareddypet near the Ameenpur branch of SadaShiva International School, with independent houses including larger 4 BHK homes.",
-    "details": "Durga Nagar is listed as one of the residential ventures of Kistareddypet, alongside BSR Colony, Meher Villas and Lakeview Enclave Villas. Kistareddypet is in Ameenpur mandal, just inside the Outer Ring Road."
-  },
-  {
-    "slug": "symphony-park-homes",
-    "area": "ameenpur",
-    "name": "Symphony Park Homes",
-    "kind": "society",
-    "builder": "Safeway Infra",
-    "homeType": "villas",
-    "landmarks": [
-      "Beeramguda Kaman",
-      "Lingampally",
-      "Kistareddypet"
-    ],
-    "fact": "Symphony Park Homes is a large gated villa community in Beeramguda near Lingampally, with close to 1,000 G+1 villas on about 55 acres.",
-    "details": "Symphony Park Homes was developed by Safeway Infra, with 984 villas planned on about 55 acres. Its villas are mostly 3 BHK of around 1,780 sq ft. The project is RERA registered and has its occupancy certificate. Some listings place it in Kistareddypet (Krishna Reddy Pet)."
   },
   {
     "slug": "krushi-defence-colony",
@@ -6366,20 +5907,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "JP Colony is a residential colony in Patancheru with its own bus stop, next to Anand Nagar Colony, with villas and apartment blocks.",
     "details": "JP Colony and Anand Nagar Colony share the same Patancheru address, PIN 502319. The area is reached by NH 65, the Outer Ring Road and the Patancheru–Shankarpalli Road, and it has its own JP Colony bus stop. Most homes for sale are flats, with a few villas."
-  },
-  {
-    "slug": "rudraram",
-    "area": "patancheru",
-    "name": "Rudraram",
-    "kind": "colony",
-    "homeType": "independent houses",
-    "landmarks": [
-      "GITAM University Hyderabad Campus",
-      "Ganesh Gadda temple",
-      "NH 65"
-    ],
-    "fact": "Rudraram is a village in Patancheru mandal and home of the GITAM University Hyderabad campus, mainly independent houses.",
-    "details": "Rudraram is a village panchayat in Patancheru mandal of Sangareddy district. GITAM University's Hyderabad campus opened there in 2009, with the address Rudraram, PIN 502329. The old Sri Siddhi Vinayaka temple at Ganesh Gadda, near Rudraram, is known for its yearly Ganesh laddu auction."
   },
   {
     "slug": "ilapur",
@@ -6436,36 +5963,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Brundavan Colony is on the Kompally side near Bolarum, about 3.5 km from Bolarum railway station, with 1 to 3 BHK flats and some independent houses.",
     "details": "Brundavan Colony is close to Bolarum and Suchitra Circle. Aparna Serenity is one of the bigger apartment projects nearby, and there are also residential plots of about 160 sq yd. Sources give its PIN as either 500014 or 500100."
-  },
-  {
-    "slug": "gundlapochampally",
-    "area": "kompally",
-    "name": "Gundlapochampally",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500100",
-    "landmarks": [
-      "Kandlakoya",
-      "Outer Ring Road",
-      "Kandlakoya Oxygen Park"
-    ],
-    "fact": "Gundlapochampally is a residential municipality north of Kompally, formed in 2018 by merging Gundlapochampally, Kandlakoya and nearby villages, with apartments, villas and independent houses.",
-    "details": "Gundlapochampally Municipality was formed on 2 August 2018 by merging Gundlapochampally with the nearby gram panchayats of Kandlakoya, Gnanapur, Arkelaguda and others. The CMR group of engineering and pharmacy colleges and the Kandlakoya Oxygen Park fall within the municipality."
-  },
-  {
-    "slug": "kandlakoya",
-    "area": "kompally",
-    "name": "Kandlakoya",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Kandlakoya Oxygen Park",
-      "ORR Kandlakoya junction",
-      "Medchal Road (NH 44)",
-      "CMR College of Engineering & Technology"
-    ],
-    "fact": "Kandlakoya is on Medchal Road about 3 km north of Kompally, where the road meets the Outer Ring Road, and is home to the Kandlakoya Oxygen Park.",
-    "details": "Kandlakoya has several CMR colleges, including CMR College of Engineering & Technology, CMR Institute of Technology, CMR Technical Campus, CMR Engineering College and CMR College of Pharmacy, PIN 501401. The Oxygen Park has dense tree cover, walking and cycling tracks and an open-air gym. Kandlakoya became part of Gundlapochampally Municipality in 2018."
   },
   {
     "slug": "prajay-jamuna-gruhatara",
@@ -6558,22 +6055,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Sikh Village is also known locally as Sikhul Thota or Chickthota, and it falls under the Secunderabad Cantonment Board with PIN code 500009. The area has a gurudwara, an old dhobi ghat, and the wholesale Monda Market, which was shifted here from Secunderabad. It also has several function halls such as Imperial Gardens and Jewel Gardens. City buses link it to Secunderabad."
   },
   {
-    "slug": "lalaguda",
-    "area": "secunderabad",
-    "name": "Lalaguda",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500017",
-    "landmarks": [
-      "Central Railway Hospital Lallaguda",
-      "Rail Nilayam",
-      "Mettuguda Metro Station",
-      "Lallaguda Railway Station"
-    ],
-    "fact": "Lalaguda is a railway-linked locality in Secunderabad near Rail Nilayam, the South Central Railway headquarters. It includes Shanthinagar, Vijayapuri Colony and Mirzalaguda, with railway quarters, houses and flats.",
-    "details": "Lalaguda (also spelt Lallaguda) is split into North and South Lallaguda by several railway lines, and large parts of it house railway employees. The South Central Railway Central Hospital here began in 1927 under the Nizam's railways and is now a referral hospital mainly for railway staff and families. The area has PIN code 500017, and Mettuguda Metro Station on the Blue Line and Sitaphalmandi MMTS station are the nearest stations."
-  },
-  {
     "slug": "mettuguda",
     "area": "secunderabad",
     "name": "Mettuguda",
@@ -6636,21 +6117,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Patigadda Road links Begumpet with the Rasoolpura side. Indian Airlines Colony is one of the colonies within Patigadda. Begumpet Airport, Begumpet railway station and Begumpet Metro Station are all close by."
   },
   {
-    "slug": "balkampet",
-    "area": "begumpet",
-    "name": "Balkampet",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Balkampet Yellamma Temple",
-      "Ameerpet Metro Station",
-      "Sanjeeva Reddy Nagar",
-      "Fateh Nagar"
-    ],
-    "fact": "Balkampet is a residential area west of Begumpet, between Begumpet and Sanjeeva Reddy Nagar. It is known for the Balkampet Yellamma Temple and has houses and apartment buildings.",
-    "details": "The Balkampet Yellamma Temple dates back several centuries and draws large crowds for its annual Yellamma Kalyanam festival and during Bonalu. The temple has been included in the central PRASHAD scheme for development works. Ameerpet Metro interchange is about 2 km away. The area connects to Ameerpet through the Ameerpet–Balkampet main road and to Fateh Nagar."
-  },
-  {
     "slug": "greenlands",
     "area": "begumpet",
     "name": "Greenlands",
@@ -6665,85 +6131,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Greenlands is the area around the Greenlands flyover, which links Begumpet to Panjagutta, with offices, hotels and residential buildings along the Raj Bhavan Road belt.",
     "details": "The Greenlands flyover, about 1.1 km long with four lanes, was completed around 2009 and carries traffic between Begumpet and Panjagutta. The Greenlands bus stop is within walking distance of Begumpet railway station. Pace Hospitals and Maxivision Eye Hospital are among the hospitals in this belt."
-  },
-  {
-    "slug": "somajiguda",
-    "area": "begumpet",
-    "name": "Somajiguda",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500082",
-    "landmarks": [
-      "Raj Bhavan",
-      "Yashoda Hospital Somajiguda",
-      "Raj Bhavan Road",
-      "Kundanbagh"
-    ],
-    "fact": "Somajiguda lies on both sides of Raj Bhavan Road, between Begumpet and Panjagutta. It includes pockets such as BS Maqta, Durga Nagar and Matha Nagar, with apartments, houses and offices.",
-    "details": "Somajiguda takes its name from Sonaji Pandit, a revenue officer in the estate of Raja Rai Rayan in the 1850s. Raj Bhavan, the Telangana Governor's residence, is in Somajiguda. Yashoda Hospital's Somajiguda branch is on Raj Bhavan Road in Matha Nagar, PIN code 500082."
-  },
-  {
-    "slug": "ameerpet",
-    "area": "begumpet",
-    "name": "Ameerpet",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500016",
-    "landmarks": [
-      "Ameerpet Metro Station",
-      "HUDA Maitrivanam",
-      "Aster Prime Hospital",
-      "Nizamia Observatory"
-    ],
-    "fact": "Ameerpet is a busy commercial and residential area next to Begumpet and Sanjeeva Reddy Nagar, around the Ameerpet metro interchange, with apartment buildings, older houses and many paying-guest hostels.",
-    "details": "Ameerpet metro station is the interchange between the Red Line and Blue Line of the Hyderabad Metro, opened in November 2017, and is one of the busiest stations on the network. Since the 1990s Ameerpet has been known across the city for software training and coaching institutes, including the SAP Street lane. Local landmarks include the Nizamia Observatory, HUDA Maitrivanam, Aditya Trade Centre and Aster Prime Hospital."
-  },
-  {
-    "slug": "srinivasa-nagar",
-    "area": "begumpet",
-    "name": "Srinivasa Nagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Ameerpet Metro Station",
-      "Sanjeeva Reddy Nagar",
-      "Aster Prime Hospital",
-      "Ameerpet"
-    ],
-    "fact": "Srinivasa Nagar is a residential colony between Ameerpet and Sanjeeva Reddy Nagar, with apartment buildings and independent houses.",
-    "details": "Srinivasa Nagar is split into East and West parts, with Srinivasa Nagar West carrying PIN code 500038. It sits between Ameerpet and SR Nagar, within walking or short auto distance of Ameerpet Metro Station. Hospitals in the surrounding belt include Aster Prime Hospital in Ameerpet and the ESIC hospital at Sanathnagar."
-  },
-  {
-    "slug": "sanjeeva-reddy-nagar",
-    "area": "begumpet",
-    "name": "Sanjeeva Reddy Nagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500038",
-    "landmarks": [
-      "SR Nagar Metro Station",
-      "BK Guda Park",
-      "Government General and Chest Hospital",
-      "Ameerpet"
-    ],
-    "fact": "Sanjeeva Reddy Nagar (SR Nagar) is a residential area next to Ameerpet and Balkampet with its own metro station on the Red Line, with apartment buildings, houses and many hostels.",
-    "details": "Sanjeeva Reddy Nagar is named after Neelam Sanjeeva Reddy, the sixth President of India, and is mainly residential. It has parks such as BK Guda Park and the SR Nagar small park, and the Sri Yellamma Pochamma Devasthanam. The Government General and Chest Hospital and the ESIC hospital at Sanathnagar are close by."
-  },
-  {
-    "slug": "vengal-rao-nagar",
-    "area": "begumpet",
-    "name": "Vengal Rao Nagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500038",
-    "landmarks": [
-      "Krishna Kanth Park",
-      "A.G. Colony",
-      "Government General and Chest Hospital",
-      "Ameerpet"
-    ],
-    "fact": "Vengal Rao Nagar is a residential colony near Ameerpet and Sanjeeva Reddy Nagar, with apartment buildings and independent houses.",
-    "details": "Vengal Rao Nagar (VR Nagar) has PIN code 500038. Vengal Rao Nagar Road connects it with Yousufguda, Ameerpet, Erragadda and Sanjeeva Reddy Nagar. A.G. Colony and Vikaspuri Colony are neighbouring pockets, Krishna Kanth Park is nearby, and the Government General and Chest Hospital is about a kilometre away."
   },
   {
     "slug": "vayupuri",
@@ -6776,38 +6163,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Defence Colony is a planned residential colony next to Sainikpuri, set up in 1968. It is mostly independent houses with some apartment buildings.",
     "details": "Defence Colony is about as old as Sainikpuri and was settled largely by retired armed-forces personnel. Until the late 1980s a small police outpost served Sainikpuri, Vayupuri and Defence Colony together, with the main police station at Kushaiguda. A mosque is located in the Defence Colony area."
-  },
-  {
-    "slug": "saket",
-    "area": "sainikpuri",
-    "name": "Saket",
-    "kind": "society",
-    "builder": "Saket Engineers",
-    "homeType": "mixed",
-    "landmarks": [
-      "Kapra",
-      "ECIL X Roads",
-      "Sainikpuri",
-      "Kushaiguda"
-    ],
-    "fact": "Saket is a gated township in Kapra near ECIL, built by Saket Engineers from the late 1990s, with plots, houses and apartment blocks; a 2015 report put it at over 150 acres.",
-    "details": "A 2015 report said more than 1,500 families lived in Saket township. Projects inside it include Saket Mithila villas, Saket Pranaam senior living, Saket Sriyam apartments and Saket Swarna villas, a 42-villa project on plots of about 198 to 341 sq yd. Flats listed in the township are mostly 2 BHK (around 1,200 sq ft) and 3 BHK (around 1,900 sq ft)."
-  },
-  {
-    "slug": "ecil",
-    "area": "sainikpuri",
-    "name": "ECIL",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500062",
-    "landmarks": [
-      "ECIL X Roads",
-      "ECIL Bus Station",
-      "AS Rao Nagar",
-      "Kamala Nagar"
-    ],
-    "fact": "ECIL is the area around the Electronics Corporation of India campus and ECIL X Roads, next to AS Rao Nagar and Kapra, with apartment buildings, independent houses and shops.",
-    "details": "The ECIL area is named after the Electronics Corporation of India factory, and neighbouring A.S. Rao Nagar is named after Dr. A.S. Rao, ECIL's founder. ECIL X Roads is a major commercial junction with a TSRTC bus station right beside it. Kamala Nagar, next to the junction, has an Ayyappa temple and a police station."
   },
   {
     "slug": "kakatiya-nagar",
@@ -7028,37 +6383,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "P&T Colony has its own post office and shares PIN code 500060 with Dilsukhnagar. The colony has a community park, and branches of Indian Bank, HDFC Bank and an LIC office are on its roads."
   },
   {
-    "slug": "santoshnagar",
-    "area": "dilsukhnagar",
-    "name": "Santoshnagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500059",
-    "landmarks": [
-      "Owaisi Hospital",
-      "Deccan College of Medical Sciences",
-      "Saidabad",
-      "Champapet"
-    ],
-    "fact": "Santoshnagar is a residential and commercial area near Saidabad and Champapet, with independent houses, apartment buildings and shops.",
-    "details": "Santoshnagar has an old and a new colony. Owaisi Hospital and Deccan College of Medical Sciences are in the area, and the Owaisi Junction flyover opened in late 2021. The 3.2 km Chanchalguda–Santoshnagar steel flyover, built at about Rs 620 crore, now runs through the area towards Champapet."
-  },
-  {
-    "slug": "champapet",
-    "area": "dilsukhnagar",
-    "name": "Champapet",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Karmanghat Hanuman Temple",
-      "Inner Ring Road",
-      "Santoshnagar",
-      "Saroornagar"
-    ],
-    "fact": "Champapet is a residential area near Saroornagar, Santoshnagar and Karmanghat, with independent houses and apartment buildings.",
-    "details": "Champapet was a small village until the 1990s and has since grown into a city neighbourhood. It is connected by the Inner Ring Road and Sagar Road, close to Santoshnagar X Roads. The Karmanghat Hanuman Temple, an old temple on the Inner Ring Road, is at the Champapet–Karmanghat border."
-  },
-  {
     "slug": "mohan-nagar",
     "area": "dilsukhnagar",
     "name": "Mohan Nagar",
@@ -7105,38 +6429,6 @@ export const LOCALITY_DATA: Locality[] = [
     "details": "Vasavi Colony has PIN code 500035 and lies between Kothapet and LB Nagar, close to Telephone Colony. Kamineni Hospitals and St. Alphonsa are each about 1 km away. LB Nagar Metro Station is the nearest metro, and the HUDA Complex and Chaitanyapuri junction are in nearby Kothapet."
   },
   {
-    "slug": "bandlaguda",
-    "area": "lb-nagar",
-    "name": "Bandlaguda",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500068",
-    "landmarks": [
-      "Nagole-Bandlaguda Road",
-      "DMart Bandlaguda",
-      "Nagole Metro Station",
-      "Jaipuri Colony"
-    ],
-    "fact": "Bandlaguda is a residential area in Nagole along Nagole-Bandlaguda Road, with pockets such as Anand Nagar, Krushi Nagar, Ajay Nagar and Fathullaguda.",
-    "details": "Bandlaguda's sub-localities also include Jaya Puri Colony and Arunodaya Nagar. DMart Bandlaguda, Gandhi Park and the Anand Nagar bus stop are well-known local landmarks. Nagole Metro Station on the Blue Line is the nearest metro, with LB Nagar station also within reach."
-  },
-  {
-    "slug": "jaipuri-colony",
-    "area": "lb-nagar",
-    "name": "Jaipuri Colony",
-    "kind": "colony",
-    "homeType": "mixed",
-    "pincode": "500068",
-    "landmarks": [
-      "Nagole",
-      "Bandlaguda",
-      "Jaipuri Colony Community Hall",
-      "Nagole Metro Station"
-    ],
-    "fact": "Jaipuri Colony is a residential colony in Ajay Nagar, Nagole, near Bandlaguda, with independent houses and apartment buildings.",
-    "details": "Jaipuri Colony is next to Krushi Nagar and the Geological Survey of India Colony. The colony has its own community hall. Flats here are mostly 2 and 3 BHK, and the area is close to the Inner Ring Road and Nagole Metro Station."
-  },
-  {
     "slug": "chintalkunta",
     "area": "lb-nagar",
     "name": "Chintalkunta",
@@ -7150,36 +6442,6 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Chintalkunta is a residential area on the Vijayawada highway next to LB Nagar, close to Agamaiah Nagar and Saraswathi Nagar Colony.",
     "details": "Chintalkunta was a small village on the city's outskirts in the 1980s. The Chintalkunta checkpost on the highway is the main local landmark, and the area has PIN code 500074. LB Nagar Metro Station is about 2 km away, and Kamineni Hospitals is nearby."
-  },
-  {
-    "slug": "sahebnagar",
-    "area": "lb-nagar",
-    "name": "Sahebnagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Vanasthalipuram",
-      "LB Nagar",
-      "Trinetra Hanuman Temple",
-      "Hayathnagar"
-    ],
-    "fact": "Sahebnagar is a residential area in the Vanasthalipuram and LB Nagar belt, with independent houses and apartment buildings.",
-    "details": "Sahebnagar (Sahebnagar Kalan) is the revenue village on which HUDA built the Vanasthalipuram residential complex in the 1980s. Saheb Nagar Road and Vanasthalipuram Road are its main roads, and the Trinetra Hanuman Temple is in Saheb Nagar."
-  },
-  {
-    "slug": "vaidehi-nagar",
-    "area": "lb-nagar",
-    "name": "Vaidehi Nagar",
-    "kind": "colony",
-    "homeType": "mixed",
-    "landmarks": [
-      "Vanasthalipuram",
-      "LB Nagar Metro Station",
-      "Harini Vanasthali Deer Park",
-      "Chintalkunta"
-    ],
-    "fact": "Vaidehi Nagar is a residential colony in Vanasthalipuram, with independent houses and apartment buildings.",
-    "details": "Vaidehi Nagar lies along Vanasthalipuram Road, near Kamala Nagar and Chintalkunta, and includes part of Sahebnagar Kalan. The Kamineni flyover and NH 65 are its main road links, and LB Nagar Metro Station is about 3.7 km away. Vanasthalipuram takes its name from the Harini Vanasthali deer park nearby."
   },
   {
     "slug": "vasavi-sri-nilayam",
