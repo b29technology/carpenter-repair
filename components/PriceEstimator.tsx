@@ -3,9 +3,12 @@
 import React, { useState } from "react";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
+import { sortByPriority } from "@/data/priorityAreas";
 import { CARPENTER_SERVICES_MASTER } from "@/data/servicesMaster";
 import { Check, ArrowUpRight, ShieldCheck, Clock, Hammer } from "lucide-react";
 import { VISIT_FEE, VISIT_FEE_WAIVER_MIN } from "@/lib/booking-options";
+
+const AREAS_BY_PRIORITY = sortByPriority(HYDERABAD_AREAS);
 
 interface RepairOption {
   id: string;
@@ -209,7 +212,7 @@ export const PriceEstimator: React.FC<PriceEstimatorProps> = ({
                   className="w-full px-3 py-2.5 rounded-xl bg-[#2D2621] border border-[#4A3E35] text-xs font-medium text-white focus:outline-hidden focus:ring-2 focus:ring-[#C59B63]"
                 >
                   <option value="">Select Locality (Optional)</option>
-                  {HYDERABAD_AREAS.map((a) => (
+                  {AREAS_BY_PRIORITY.map((a) => (
                     <option key={a.slug} value={a.name}>
                       {a.name} ({a.responseTime})
                     </option>

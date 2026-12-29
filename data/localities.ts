@@ -156,7 +156,7 @@ export function localityFaqs(l: Locality, area: AreaData, time: string): { quest
     },
     {
       question: `How much does a carpenter cost in ${l.name}?`,
-      answer: `The same as the rest of Hyderabad: small repairs start at ₹49 to ₹99 per item on our published rate card. The ₹149 visiting charge applies to jobs under ₹500; for jobs of ₹500 or more it is adjusted in the bill. Parts are quoted before fitting.`,
+      answer: `The same as the rest of Hyderabad: small repairs start at ₹49 to ₹99 per item on our published rate card. The ₹149 visiting charge applies to jobs under ₹500; for jobs of ₹500 or more it is adjusted in the bill. If you decide not to go ahead after the inspection, the ₹149 is still payable. Parts are quoted before fitting.`,
     },
   ];
   if (l.kind === "society") {

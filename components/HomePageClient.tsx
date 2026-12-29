@@ -11,7 +11,7 @@ import { AboutSection } from "@/components/AboutSection";
 import { ServicesGrid } from "@/components/ServicesGrid";
 import { PriceEstimator } from "@/components/PriceEstimator";
 import { RotatingReviews } from "@/components/RotatingReviews";
-import { AreaDirectoryGrid } from "@/components/AreaDirectoryGrid";
+import { AreaDirectoryGrid, type TopAreaCard } from "@/components/AreaDirectoryGrid";
 import { InteriorsTeaser } from "@/components/InteriorsTeaser";
 import { FaqSection } from "@/components/FaqSection";
 import { Footer } from "@/components/Footer";
@@ -23,7 +23,13 @@ import type { SelectedOption } from "@/lib/booking-options";
 
 const NO_REVIEWS: ReviewItem[] = [];
 
-export function HomePageClient({ customerReviews = NO_REVIEWS }: { customerReviews?: ReviewItem[] }) {
+export function HomePageClient({
+  customerReviews = NO_REVIEWS,
+  topAreas,
+}: {
+  customerReviews?: ReviewItem[];
+  topAreas?: TopAreaCard[];
+}) {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
   const [selectedService, setSelectedService] = useState<string>("");
   const [selectedSubService, setSelectedSubService] = useState<string>("");
@@ -90,7 +96,7 @@ export function HomePageClient({ customerReviews = NO_REVIEWS }: { customerRevie
         <RotatingReviews reviews={homepageReviews} areaName="Hyderabad" />
 
         {/* 7. Hyderabad Area Directory Grid (Crucial for Internal Linking) */}
-        <AreaDirectoryGrid />
+        <AreaDirectoryGrid topAreas={topAreas} />
 
         {/* 8. Frequently Asked Questions */}
         <FaqSection faqs={HOME_FAQS} areaName="Hyderabad" heading="Carpenter in Hyderabad – FAQs" />

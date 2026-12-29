@@ -392,11 +392,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500081",
     "landmarks": [
       "Vittal Rao Nagar",
+      "Madhapur Metro Station",
       "Inorbit Mall",
       "Raidurg Metro Station"
     ],
     "fact": "Arunodaya Colony is a residential colony in Madhapur, within Vittal Rao Nagar.",
-    "details": "Property listings place Arunodaya Colony within Vittal Rao Nagar, close to Madhapur and HITEC City. A new RERA-registered apartment project, Solitaire PLF, was approved here in 2025."
+    "details": "Property listings place Arunodaya Colony within Vittal Rao Nagar, close to the HITEC City offices. A RERA-registered apartment project, Solitaire PLF, was approved here in 2025. Madhapur station on the Metro Blue Line is the nearest metro stop, and TSRTC buses run through the area. EuroKids pre-school Madhapur is listed a short walk away, and Inorbit Mall is a short drive."
   },
   {
     "slug": "gaffur-nagar",
@@ -406,12 +407,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500081",
     "landmarks": [
-      "Chanda Naik Nagar",
       "Vittal Rao Nagar",
-      "Hegde Hospital"
+      "Chanda Naik Nagar",
+      "Hegde Hospital",
+      "ZPHS School Madhapur"
     ],
     "fact": "Gaffur Nagar is a residential area of Madhapur; Chanda Naik Nagar is grouped under it.",
-    "details": "Listings group Gaffur Nagar with Vittal Rao Nagar in Madhapur, pin code 500081. Listed homes are mostly 3 and 4 BHK flats in small apartment buildings, along with older houses. Hegde Hospital is about 1.6 km away."
+    "details": "Listings group Gaffur Nagar with Vittal Rao Nagar in Madhapur, pin code 500081. Homes are mostly 3 and 4 BHK flats in small apartment buildings, such as Apurupa Sree and DSR Fortune Prime, along with older houses. ZPHS School Madhapur is about 0.9 km away and Hegde Hospital about 1.6 km."
   },
   {
     "slug": "mega-hills",
@@ -516,13 +518,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500084",
     "landmarks": [
-      "Kothaguda",
-      "Siddiq Nagar",
+      "Raidurg Metro Station",
       "Sarath City Capital Mall",
+      "Kothaguda",
       "Gachibowli–Miyapur Road"
     ],
     "fact": "Whitefields is a residential sub-locality of Kondapur with apartment complexes and houses.",
-    "details": "Whitefields is a Kondapur sub-locality in Serilingampally mandal, reached mainly by the Gachibowli–Miyapur Road. Apollo Spectra Hospital is the nearest large hospital, and Sarath City Capital Mall is the nearest mall. Housing here is a mix of apartment complexes and independent houses rented to IT staff."
+    "details": "Whitefields is in Serilingampally mandal and is reached mainly by the Gachibowli–Miyapur Road. Raidurg metro station is about 2 km away, with HITEC City station a little farther. Apartment complexes here include Aparna Luxor Park, alongside independent houses rented to IT staff. Schools in the area include Vidya Talent School and Santosh Reddy International School, and Sarath City Capital Mall is the nearest mall."
   },
   {
     "slug": "raghavendra-colony",
@@ -533,11 +535,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500084",
     "landmarks": [
       "Kondapur Main Road",
-      "Hafeezpet Road",
+      "KIMS Hospitals Kondapur",
+      "Hafeezpet MMTS Station",
       "Gachibowli–Miyapur Road"
     ],
     "fact": "Raghavendra Colony is a residential sub-locality of Kondapur with mid-size apartment buildings and houses.",
-    "details": "Raghavendra Colony has the 500084 pin code and is reached by Kondapur Main Road, Hafeezpet Road and the Gachibowli–Miyapur Road. Hafeezpet, Kothaguda, Miyapur and HITEC City are the neighbouring areas. Many small apartment projects of 2 and 3 BHK flats stand here alongside older houses."
+    "details": "Raghavendra Colony has the 500084 pin code and is reached by Kondapur Main Road, Hafeezpet Road and the Gachibowli–Miyapur Road. Small apartment buildings of 2 and 3 BHK flats stand here alongside older houses. KIMS Hospitals Kondapur is about 1 km away, and Hafeezpet and HITEC City MMTS stations are the nearest railway stations. Sri Rama High School is inside the neighbourhood."
   },
   {
     "slug": "masjid-banda",
@@ -563,12 +566,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500084",
     "landmarks": [
-      "Kondapur",
       "KIMS Hospitals Kondapur",
-      "Kothaguda"
+      "Kothaguda",
+      "Hafeezpet",
+      "GSM Mall"
     ],
     "fact": "Shilpa Park (also spelt Silpa Park) is a residential sub-locality of Kondapur.",
-    "details": "Silpa Park has the 500084 pin code and is near Kondapur, Kothaguda and Hafeezpet. KIMS Hospitals Kondapur and the GSM and NSL Centrum malls are listed nearby. Housing is mostly 2 and 3 BHK flats in mid-size apartment buildings, including several Silpa Homes projects."
+    "details": "Silpa Park has the 500084 pin code and sits between Kondapur, Kothaguda and Hafeezpet. Housing is mostly 2 and 3 BHK flats in mid-size apartment buildings, including Silpa Homes projects such as Silpa Signature (launched 2012) and Silpa Cyber View. KIMS Hospitals Kondapur and the GSM and NSL Centrum malls are listed nearby, and HITEC City is roughly 6 km away."
   },
   {
     "slug": "sri-ram-nagar",
@@ -642,11 +646,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500084",
     "landmarks": [
       "Masjid Banda",
-      "Gachibowli",
-      "SMR Vinay Iconia"
+      "Westfield International School",
+      "Sri Sri Holistic Hospitals",
+      "Gachibowli"
     ],
     "fact": "Aparna Serene Park is a gated apartment community in Kondapur near Gachibowli, with 1,680 flats (2 and 3 BHK) in 14 towers on about 19 acres.",
-    "details": "Aparna Serene Park's 14 towers are about 20 floors each. Possession began around late 2019. Listed amenities include a clubhouse, swimming pool, gym, indoor games and a multipurpose hall."
+    "details": "Aparna Serene Park stands in Masjid Banda, Kondapur (pin 500084), and its towers are about 20 floors each. Possession began around late 2019, and the layout is listed as HMDA approved. Amenities include a clubhouse, swimming pool, gym and indoor games. Westfield International School and Ryan International School are under 0.5 km away, and Sri Sri Holistic Hospitals is close by."
   },
   {
     "slug": "aparna-luxor-park",
@@ -690,11 +695,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500084",
     "landmarks": [
       "Kothaguda",
+      "Kothaguda junction",
       "HITEC City Road",
-      "Kothaguda junction"
+      "Kondapur"
     ],
     "fact": "Jayabheri Silicon County is a gated apartment community at Kothaguda, Kondapur; some portals list it under Madhapur.",
-    "details": "Jayabheri Silicon County is listed with about 162 flats of 3 and 4 BHK, sized roughly 1,925 to 3,010 sq ft. The flats are completed and lived in. It is close to Kothaguda junction and the HITEC City offices."
+    "details": "Jayabheri Silicon County is listed with about 162 flats of 3 and 4 BHK, sized roughly 1,925 to 3,010 sq ft. One listing gives the launch as 2010 with possession from 2013. The flats are completed and lived in. It is close to Kothaguda junction and the HITEC City offices."
   },
   {
     "slug": "nanakramguda",
@@ -721,13 +727,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "high-rise flats",
     "pincode": "500032",
     "landmarks": [
-      "Nanakramguda",
       "Wipro junction",
-      "ISB Road",
-      "Financial District"
+      "Continental Hospitals",
+      "The Gaudium School",
+      "ISB Road"
     ],
     "fact": "Mantri Celestia is a gated apartment community in Nanakramguda, Financial District, with 1,152 flats (2 and 3 BHK) in six towers.",
-    "details": "Mantri Celestia has 6 towers of 24 floors each, mostly 2 and 3 BHK flats. It stands near Wipro junction on ISB Road. Listed amenities include a clubhouse, swimming pool, gym, jogging track, yoga areas and indoor games."
+    "details": "Each of Mantri Celestia's towers is 24 floors, on a site most listings give as about 8 acres. It stands near Wipro junction on ISB Road and is ready and lived in. Amenities include a clubhouse, swimming pool, gym, jogging track and indoor games. Continental Hospitals is about 0.7 km away, and The Gaudium School and The Shri Ram Universal School are about 1 km away."
   },
   {
     "slug": "pacifica-hillcrest",
@@ -740,10 +746,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "Nanakramguda",
       "Khajaguda",
+      "Raidurg Metro Station",
       "Financial District"
     ],
     "fact": "Pacifica Hillcrest is a large multi-phase gated apartment community in Nanakramguda, Financial District.",
-    "details": "Pacifica Hillcrest is being built in phases; Phase 1 has towers of about 18 floors with roughly 530 flats. Phase 2 adds five towers of about 21–22 floors with around 1,000 more flats, with possession listed for December 2027. Flats are mainly 2 and 3 BHK."
+    "details": "Housing.com lists the full Pacifica Hillcrest complex at about 40 acres. Phase 1 has towers of about 18 floors with roughly 530 flats. Phase 2 adds five towers of about 21–22 floors with around 1,000 more flats, with possession listed for December 2027. Flats are mainly 2 and 3 BHK, and Raidurg is the nearest metro station, about 4 km away."
   },
   {
     "slug": "prestige-high-fields",
@@ -2079,13 +2086,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "high-rise flats",
     "pincode": "500075",
     "landmarks": [
-      "Kokapet",
+      "Phoenix Greens International School",
       "Outer Ring Road",
       "Narsingi",
       "Golden Mile Road"
     ],
     "fact": "A gated apartment community in Kokapet by Prestige Group, listed on about 7.85 acres with 3 BHK flats.",
-    "details": "Prestige Tranquil is listed as four towers of B+G+34/35 floors with about 906 flats on 7.85 acres. Flats are mostly 3 and 3.5 BHK, about 1,390 to 2,049 sq ft. The RERA number is P02400002236, with possession listed from September 2026."
+    "details": "Prestige Tranquil is listed as four towers of B+G+34/35 floors with about 906 flats. Flats are mostly 3 and 3.5 BHK, about 1,390 to 2,049 sq ft. The RERA number is P02400002236, with possession listed from September 2026. The clubhouse is listed with a pool, gym, squash and badminton courts, and Phoenix Greens International School and Sattva Academy are within about 400 m."
   },
   {
     "slug": "rajapushpa-atria",
@@ -2136,7 +2143,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Outer Ring Road"
     ],
     "fact": "A gated villa community by Legend Estates in Kokapet with 4 BHK villas.",
-    "details": "Legend Chimes is listed on about 45 acres with around 316 villas. The villas are 4 BHK, about 2,600 to 4,500 sq ft. The project was completed around 2015."
+    "details": "Legend Chimes is listed on about 45 acres with around 316 villas, each with its own garden. The villas are 4 BHK, about 2,600 to 4,500 sq ft, and the project was completed around 2015. Residents list a clubhouse, gym, swimming pool, table tennis, badminton, a football court and two parks inside the community."
   },
   {
     "slug": "narsingi-village",
@@ -2168,7 +2175,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Outer Ring Road"
     ],
     "fact": "Manchirevula is a village area beside Narsingi with villa projects, independent houses and newer apartments.",
-    "details": "Manchirevula is a village just downstream of the Osman Sagar dam, with the Musi river running through its northern part. Gated villa projects line the Appa–Manchirevula–Narsingi road, including EIPL River Edge and Hallmark Sunnyside. The ORR and Narsingi are a few minutes away."
+    "details": "Manchirevula is a village in Gandipet mandal, Ranga Reddy district, just downstream of the Osman Sagar dam, with the Musi river running through its northern part. Gated villa projects line the Appa–Manchirevula–Narsingi road, including EIPL River Edge and Hallmark Sunnyside. The village has a Shiva temple and a Venugopala temple, and Pavithra International School and a government school are local."
   },
   {
     "slug": "peeramcheruvu",
@@ -2179,11 +2186,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "PBEL City",
       "Appa Junction",
-      "Outer Ring Road",
+      "Shadan Hospital",
       "Police Academy"
     ],
     "fact": "Peeramcheruvu is a locality south of Narsingi best known for the large PBEL City apartment township.",
-    "details": "Peeramcheruvu (also spelt Peerancheru) is near Appa Junction on the Outer Ring Road. Schools nearby include The Indian Public School and Krishnaveni Talent School. Besides the PBEL City township, the area has smaller apartment buildings, villa projects and independent houses."
+    "details": "Peeramcheruvu (also spelt Peerancheru) is a village in Gandipet mandal near Appa Junction on the Outer Ring Road, with NH 163 about 1 km away. PBEL City is listed as 13 towers on about 25 acres. The area also has smaller apartment buildings, villa projects and independent houses. The Indian Public School and Shadan Hospital are nearby."
   },
   {
     "slug": "my-home-avatar",
@@ -2214,10 +2221,10 @@ export const LOCALITY_DATA: Locality[] = [
       "Narsingi–Nanakramguda Service Road",
       "Puppalaguda",
       "Outer Ring Road",
-      "Financial District"
+      "Gowtham Model School"
     ],
     "fact": "A gated high-rise community by Rajapushpa in Narsingi; the developer describes it as about 23.75 acres with 2 and 3 BHK flats.",
-    "details": "Rajapushpa Provincia is listed as 11 towers of G+39 floors on about 23.75 acres. Flats are 2 and 3 BHK, about 1,370 to 2,660 sq ft. The RERA number is P02400002487, with possession listed in 2026–2027."
+    "details": "Rajapushpa Provincia is listed as 11 towers of G+39 floors, with about 3,498 flats in one listing. Flats are about 1,370 to 2,660 sq ft. The RERA number is P02400002487, with possession listed in 2026–2027. Listings mention a clubhouse of about 1.2 lakh sq ft and a podium-level swimming pool, and Gowtham Model School is a nearby landmark."
   },
   {
     "slug": "pbel-city",
@@ -2244,13 +2251,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "villas",
     "pincode": "500075",
     "landmarks": [
-      "Narsingi",
       "Ibrahim Bagh",
-      "Outer Ring Road",
+      "Bhashyam Blooms School",
+      "Rex Super Speciality Hospital",
       "Neknampur Lake"
     ],
     "fact": "A gated villa community by Vessella Group in Narsingi.",
-    "details": "Vessella Meadows is a gated villa community listed on about 38 to 43 acres with around 285 villas. Villas are 3, 4 and 5 BHK, and some listings place the project in Ibrahim Bagh near Narsingi. It is listed as ready to move, with RERA number P02500000031."
+    "details": "Vessella Meadows is listed on about 38 to 43 acres with around 285 villas of 3, 4 and 5 BHK, and some listings place it in Ibrahim Bagh. It is ready to move, with RERA number P02500000031. Amenities include a clubhouse, pool, gym, and tennis, squash and badminton courts. Bhashyam Blooms School is about 0.3 km away and Rex Super Speciality Hospital about 1.8 km."
   },
   {
     "slug": "puppalaguda",
@@ -2277,12 +2284,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500089",
     "landmarks": [
       "Puppalaguda",
-      "Manikonda",
       "Manikonda Gardens",
+      "Rex Super Speciality Hospital",
       "Outer Ring Road"
     ],
     "fact": "A planned township in Puppalaguda, Manikonda, with apartments and some independent houses and villas.",
-    "details": "Alkapur Township is a planned layout in the Puppalaguda part of Manikonda. It started as a plotted layout and now has wide internal roads, schools and high-rise apartment buildings. Manikonda Gardens is close by, and the Outer Ring Road is a short drive away."
+    "details": "Alkapur Township started as a plotted layout and now has wide internal roads, schools and high-rise apartment buildings alongside houses. Schools inside or next to it include Sanskriti School, Sai Pallavi International School and Gowtham Model School. Rex Super Speciality Hospital is about 2 km away. Manikonda Gardens is close by, and the Outer Ring Road is a short drive."
   },
   {
     "slug": "panchavati-colony",
@@ -2292,13 +2299,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500089",
     "landmarks": [
-      "Manikonda main road",
       "Panchavati Park",
       "Khajaguda X Roads",
-      "Puppalaguda"
+      "Puppalaguda Market",
+      "Manikonda main road"
     ],
     "fact": "A residential colony in Manikonda with independent houses and small apartment buildings.",
-    "details": "Panchavati Colony (also called Muppas Panchavati) is a residential colony in Manikonda with independent houses and small apartment buildings. Panchavati Park is one of the colony's local parks. Khajaguda Cross Roads and the Anjali Gardens bus stop are nearby."
+    "details": "Panchavati Colony is also called Muppas Panchavati, and KPR Colony and Shirdi Sai Nagar are listed as its sub-localities. Panchavati Colony Park and Rock Park are the local parks. The Muppas Panchavati and Anjali Gardens bus stops are within about 0.5 km, and Puppalaguda Market and Khajaguda Cross Roads are nearby. Triveni Talent School is among the local schools."
   },
   {
     "slug": "neknampur",
@@ -2309,12 +2316,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500089",
     "landmarks": [
       "Neknampur Lake",
-      "Manikonda",
-      "Ibrahim Bagh",
-      "Puppalaguda"
+      "Rex Super Speciality Hospital",
+      "Puppalaguda",
+      "Manikonda"
     ],
     "fact": "Neknampur is a locality next to Manikonda around Neknampur Lake, with apartments and independent houses.",
-    "details": "Neknampur Lake, also called Ibrahim Bagh Cheruvu, has been restored since 2016 using floating treatment wetlands, and NITI Aayog has listed the project as a best practice. The lake is in Manikonda municipality. Apartment projects such as EIPL Floatilla are close to the lake."
+    "details": "Neknampur Lake, also called Ibrahim Bagh Cheruvu, dates back to the Qutb Shahi period. Floating treatment wetlands were first set up on it in 2018, and NITI Aayog has listed the restoration as a best practice. The lake is in Manikonda municipality, and EIPL Floatilla is close by. Listings name Rex Super Speciality Hospital and Scholars Academy nearby. The nearest metro stations, Raidurg and Peddamma Gudi, are about 6 km away."
   },
   {
     "slug": "chitrapuri-colony",
@@ -2347,7 +2354,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Khajaguda"
     ],
     "fact": "A large gated high-rise apartment complex in Manikonda developed by Lanco Hills Technology Park.",
-    "details": "Lanco Hills is a large high-rise apartment complex in Manikonda, usually listed as about 12 towers of over 30 floors. Listings put the number of flats between about 1,400 and 1,700. A villa enclave, Hanging Gardens, is part of the same development."
+    "details": "Listings describe about 12 towers of roughly 33 to 35 floors, with between about 1,400 and 1,700 flats. The clubhouse is listed at about 1,50,000 sq ft. A villa enclave, Hanging Gardens, is part of the same development."
   },
   {
     "slug": "lanco-hills-hanging-gardens-villas",
@@ -2364,7 +2371,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Shaikpet"
     ],
     "fact": "A small gated villa enclave of 4 BHK villas inside the Lanco Hills development in Manikonda.",
-    "details": "Hanging Gardens Villas is listed on about 6 acres with about 56 to 57 villas. The villas are 4 BHK, about 5,800 sq ft. The enclave is part of the larger Lanco Hills development."
+    "details": "Listings put the enclave on about 6 acres with 52 to 57 villas. The villas are 4 BHK, about 5,800 sq ft, and the project is listed as HMDA approved. Listed amenities include a swimming pool and indoor games. The villas share the larger Lanco Hills development with its high-rise towers."
   },
   {
     "slug": "floatilla",
@@ -2375,11 +2382,12 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "high-rise flats",
     "pincode": "500089",
     "landmarks": [
+      "Neknampur Lake",
       "Neknampur",
       "Manikonda"
     ],
     "fact": "A gated apartment project by EIPL in the Neknampur part of Manikonda, listed with 282 flats of 2 and 3 BHK on about 4.5 acres.",
-    "details": "EIPL Floatilla is listed as six low-rise blocks with about 282 flats on about 4.5 acres. Listings place it at Neknampur, close to Neknampur Lake. It was completed around 2020."
+    "details": "Listings describe six low-rise blocks with about 276 to 282 flats of roughly 1,300 to 3,260 sq ft, completed around 2020. It is close to Neknampur Lake. Listed amenities include a swimming pool, tennis court, jogging track and library."
   },
   {
     "slug": "eipl-cornerstone",
@@ -2391,12 +2399,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500089",
     "landmarks": [
       "Puppalaguda",
-      "Manikonda",
-      "Narsingi",
-      "Alkapur Township"
+      "AMVI Hospital",
+      "Oakridge International School",
+      "Narsingi"
     ],
     "fact": "A gated apartment community by EIPL in Manikonda / Puppalaguda.",
-    "details": "EIPL Cornerstone is listed as 10 towers of G+14 floors with about 989 flats on roughly 9.8 acres. Flats are 2.5 and 3 BHK, about 1,370 to 2,350 sq ft. The RERA number is P02400005057, with possession listed around 2026."
+    "details": "EIPL Cornerstone is listed as 10 towers of G+14 floors with about 989 flats on roughly 9.8 acres. Flats are 2.5 and 3 BHK, about 1,370 to 2,350 sq ft, under RERA P02400005057, with possession listed around 2026. Listed amenities include a clubhouse, swimming pool, amphitheatre, tennis court and cricket practice net. Listings put Sloka The School and AMVI Hospital within about a kilometre, and Oakridge International School, Gachibowli, about 2 km away."
   },
   {
     "slug": "film-nagar",
@@ -2423,12 +2431,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500033",
     "landmarks": [
       "Road No. 70",
-      "Peddamma Gudi",
-      "Jubilee Hills Public School",
-      "Film Nagar"
+      "Peddamma Gudi Metro Station",
+      "Jubilee Hills Check Post Metro Station",
+      "Jubilee Hills Public School"
     ],
     "fact": "A residential colony in Jubilee Hills near Road No. 70, with independent houses and apartment buildings.",
-    "details": "Journalist Colony is one of the planned colonies of Jubilee Hills, which follows a numbered-road layout. Jubilee Hills Public School is about 2 km away. The colony has independent houses and low-rise apartment buildings."
+    "details": "Journalist Colony is one of the planned colonies of Jubilee Hills, which follows a numbered-road layout. Peddamma Gudi metro station is about 1.4 km away, and Jubilee Hills Check Post metro station also serves the colony. Jubilee Hills Public School is about 2 km away, and Apollo Hospitals is in Jubilee Hills. Homes are independent houses and low-rise apartment buildings."
   },
   {
     "slug": "prashasan-nagar",
@@ -2438,13 +2446,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "independent houses",
     "pincode": "500033",
     "landmarks": [
-      "Film Nagar",
       "Central Silk Board office",
-      "Jubilee Hills Check Post",
-      "Peddamma Gudi"
+      "Peddamma Gudi Metro Station",
+      "Bharatiya Vidya Bhavan's Public School",
+      "Film Nagar"
     ],
     "fact": "A quiet residential colony in Jubilee Hills known for large independent houses.",
-    "details": "Prashasan Nagar is a residential colony in Jubilee Hills, listed alongside Film Nagar in the Jubilee Hills constituency. The regional office of the Central Silk Board is located here. Most homes are large independent houses on wide plots."
+    "details": "Prashasan Nagar has the PIN code 500033. The regional office of the Central Silk Board is located here. Peddamma Gudi metro station is about 3 km away and Jubilee Hills Check Post metro station about 3.2 km. Bharatiya Vidya Bhavan's Public School and G. Narayanamma Institute of Technology and Science are nearby. Most homes are large independent houses on wide plots."
   },
   {
     "slug": "jubilee-hills-road-no-36",
@@ -2503,10 +2511,10 @@ export const LOCALITY_DATA: Locality[] = [
       "Krishna Nagar",
       "Yousufguda Checkpost",
       "Madhura Nagar",
-      "Jubilee Hills Check Post"
+      "Gayatri Hills"
     ],
     "fact": "A residential colony in the Jubilee Hills constituency with independent houses and small apartment buildings.",
-    "details": "Venkatagiri Colony is listed with Krishna Nagar and Madhura Nagar among the colonies of the Jubilee Hills constituency. It lies near Yousufguda. Homes are mostly independent houses and small apartment buildings."
+    "details": "Venkatagiri Colony is listed with Krishna Nagar and Madhura Nagar among the colonies of the Jubilee Hills constituency, and it lies near Yousufguda. Yousufguda metro station on the Blue Line serves the area. Property portals list mostly 2 and 3 BHK flats here, with Gayatri Hills as a neighbouring pocket. Homes are mostly independent houses and small apartment buildings."
   },
   {
     "slug": "aparna-senor-valley",
@@ -2522,7 +2530,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Jubilee Hills Check Post"
     ],
     "fact": "A small gated villa project by Aparna Constructions in the Film Nagar part of Jubilee Hills, at Ambedkar Nagar, launched in 2004.",
-    "details": "Aparna Constructions launched Senor Valley in 2004 as a villa project. Listings place it at Ambedkar Nagar, Film Nagar. Phase I is listed with 29 villas."
+    "details": "Phase I of Senor Valley is listed with 29 villas. Listings describe them as 4 BHK independent villas of about 3,700 to 3,750 sq ft. Film Nagar Cultural Centre and Jubilee Hills Check Post are nearby."
   },
   {
     "slug": "banjara-hills-road-no-12",
@@ -2580,10 +2588,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500034",
     "landmarks": [
+      "Road No. 10",
       "Road No. 12",
-      "Road No. 13"
+      "Banjara Green Colony",
+      "Sri Sai Rama High School"
     ],
-    "fact": "A residential colony off Road No. 12 / 13 in Banjara Hills with apartments and houses."
+    "fact": "NBT Nagar is a residential colony in Banjara Hills with apartments and independent houses.",
+    "details": "NBT Nagar has the PIN code 500034 and appears in the Khairatabad constituency locality lists. Road No. 10 in NBT Nagar is described as a residential street lined with trees. Sri Sai Rama High School, running since 1990, is in Banjara Green Colony, NBT Nagar. Property portals list mostly 3 and 4 BHK flats here."
   },
   {
     "slug": "nandi-nagar",
@@ -2611,9 +2622,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "Road No. 12",
       "Nandi Nagar",
-      "Sri Fortune One"
+      "Sri Fortune One",
+      "Mehfil Restaurant"
     ],
-    "fact": "A residential colony off Road No. 12 in Banjara Hills, near Nandi Nagar."
+    "fact": "A residential colony off Road No. 12 in Banjara Hills, near Nandi Nagar.",
+    "details": "The colony sits on Road No. 12, Banjara Hills, with the PIN code 500034. Apartment projects listed here include Sri Fortune One, with 3 and 4 BHK flats, Kesineni RYSE and Citizen Park Square. An Awfis coworking centre and Mehfil restaurant also have addresses in the colony."
   },
   {
     "slug": "sri-fortune-one",
@@ -3007,10 +3020,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "Citizens Hospital",
       "Nallagandla Lake",
-      "Nallagandla"
+      "Epistemo Global Vikas Leadership School",
+      "Lingampally Railway Station"
     ],
     "fact": "A lakeside gated high-rise apartment community by Aparna Constructions in Nallagandla, near Citizens Hospital.",
-    "details": "Aparna describes it as 13 towers with 2,475 apartments on 24-plus acres, with about 14 acres of open space. Units are 2, 3 and 4 BHK, and the community is occupied."
+    "details": "Aparna describes it as 13 towers with 2,475 apartments on 24-plus acres, with about 14 acres of open space. The tallest blocks reach 24 floors. Units are 2, 3 and 4 BHK, and the community is occupied. Epistemo Global Vikas Leadership School is about 1 km away, and Lingampally railway station is the nearest rail link."
   },
   {
     "slug": "aparna-sarovar-grande",
@@ -3022,10 +3036,11 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500019",
     "landmarks": [
       "Nallagandla",
-      "Gopanpally"
+      "Gopanpally",
+      "Aparna Sarovar Zenith"
     ],
     "fact": "A gated apartment community by Aparna Constructions in Nallagandla with 3 and 4 BHK flats; its RERA record lists 720 units.",
-    "details": "Listings give about 9 towers on about 10 acres with 720 flats of 3 and 4 BHK. The community is complete and occupied."
+    "details": "Listings give about 9 towers of up to 19 floors on about 10 acres. Listed amenities include a clubhouse, swimming pool, gym and sports courts. The community is complete and occupied, and listings place it on the Gopanpally side of Nallagandla."
   },
   {
     "slug": "aparna-sarovar-towers",
@@ -3037,10 +3052,11 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500019",
     "landmarks": [
       "Nallagandla Hi-Street",
-      "Neo Mall"
+      "Neo Mall",
+      "Lingampally Railway Station"
     ],
     "fact": "A high-rise apartment project by Aparna Constructions on Nallagandla Hi-Street, next to Neo Mall.",
-    "details": "The builder lists 3 towers of 50 floors on 5.25 acres, with 585 flats of 3 and 4 BHK (about 2,880 to 3,700 sq ft). It was launched in January 2024 and is under construction, with possession listed for August 2028 (RERA P02400007148)."
+    "details": "The builder lists 3 towers of 50 floors on 5.25 acres, with 585 flats of 3 and 4 BHK (about 2,880 to 3,700 sq ft) and a clubhouse of about 52,932 sq ft. It was launched in January 2024 and is under construction, with possession listed for August 2028 (RERA P02400007148)."
   },
   {
     "slug": "aparna-sarovar-zicon",
@@ -3056,7 +3072,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Lingampally Railway Station"
     ],
     "fact": "A large gated high-rise community by Aparna Constructions in Gulmohar Park Colony, next to Nallagandla.",
-    "details": "The builder lists 14 towers of ground plus 26 floors on about 25.5 acres, with 3,024 flats. It was announced in 2021 as Aparna's 58th residential project, under RERA P02400002673."
+    "details": "The builder lists 14 towers of ground plus 26 floors on about 25.5 acres, with 3,024 flats of about 1,240 to 2,875 sq ft. It was announced in 2021 as Aparna's 58th residential project, under RERA P02400002673. Listings give possession around December 2026 to January 2027."
   },
   {
     "slug": "aparna-cyber-commune",
@@ -3067,10 +3083,12 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "high-rise flats",
     "pincode": "500019",
     "landmarks": [
-      "Nallagandla"
+      "Nallagandla",
+      "Lingampally Railway Station",
+      "Gulmohar Colony"
     ],
     "fact": "A completed gated apartment community by Aparna Constructions in Nallagandla with 2 and 3 BHK flats.",
-    "details": "Listings give 11 towers of about 10 floors on about 10 acres, with 730 flats. The project was completed in 2012, so it is now one of the older gated communities in Nallagandla."
+    "details": "Listings give 11 towers of about 10 floors on about 10 acres, with 730 flats, completed in 2012. The clubhouse is a ground-plus-two building with a swimming pool beside it, and there is a temple area inside the community. Lingampally railway station is about 1.6 km away."
   },
   {
     "slug": "aparna-cyber-county",
@@ -3082,10 +3100,11 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500019",
     "landmarks": [
       "Nallagandla",
-      "Gopanpally"
+      "Gopanpally",
+      "Nallagandla Road"
     ],
     "fact": "A villa community by Aparna Constructions in Nallagandla.",
-    "details": "Listings give 59 villas on about 11 acres, 3 BHK villas of roughly 2,360 to 4,000 sq ft. The community is complete and occupied."
+    "details": "Listings give 59 villas on about 11 acres, 3 BHK villas of roughly 2,360 to 4,000 sq ft. Possession was in June 2011, and the community has its occupancy certificate. Housing.com places it on Nallagandla Road towards Gopanpally, making it one of the older gated villa communities in the area."
   },
   {
     "slug": "aparna-cyberscape",
@@ -3097,11 +3116,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500019",
     "landmarks": [
       "Gulmohar Park Colony",
-      "Serilingampally",
-      "Lingampally Railway Station"
+      "Lingampally Railway Station",
+      "Citizens Specialty Hospital",
+      "Rao's International School"
     ],
     "fact": "An apartment community by Aparna Constructions in Gulmohar Park Colony, Serilingampally, next to Nallagandla.",
-    "details": "Listings give 4 towers of 22-23 floors on about 5.2 acres, with about 612 flats. It was launched in October 2020, and the RERA record (P02400002127) shows completion in December 2025."
+    "details": "Listings give 4 towers of 22-23 floors on about 5.2 acres, with about 612 flats. It was launched in October 2020, and the RERA record (P02400002127) shows completion in December 2025. Listings describe a clubhouse of about 34,000 sq ft with a mini-theatre, along with a swimming pool, gym and sports courts. Citizens Specialty Hospital is roughly 3 km away."
   },
   {
     "slug": "ramky-one-galaxia",
@@ -3735,10 +3755,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "high-rise flats",
     "pincode": "500032",
     "landmarks": [
+      "Indira Nagar",
+      "Kendriya Vidyalaya Gachibowli",
+      "Continental Hospitals",
       "Gachibowli"
     ],
     "fact": "SMR Vinay Symphony is a gated apartment community in Gachibowli with about 189 flats, ready since 2013.",
-    "details": "SMR Vinay Symphony was launched in August 2011 and handed over from April 2013. It stands on about 2 acres. Most flats are 3 BHK, starting at about 1,690 sq ft."
+    "details": "SMR Vinay Symphony was launched in August 2011 and handed over from April 2013. It stands on about 2 acres in the Indira Nagar part of Gachibowli, and most listings give 3 towers. Most flats are 3 BHK, starting at about 1,690 sq ft. Kendriya Vidyalaya Gachibowli is about 4.4 km away and Continental Hospitals about 5 km."
   },
   {
     "slug": "sumadhura-acropolis",
@@ -3856,9 +3879,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500081",
     "landmarks": [
-      "Ayyappa Society Main Road"
+      "Ayyappa Society Main Road",
+      "Durgam Cheruvu Metro Station",
+      "HITEC City Metro Station",
+      "Durga Temple"
     ],
-    "fact": "Sai Nagar is a colony off Ayyappa Society Main Road in Madhapur, with small apartment buildings and independent houses."
+    "fact": "Sai Nagar is a colony off Ayyappa Society Main Road in Madhapur, with small apartment buildings and independent houses.",
+    "details": "Sai Nagar uses PIN 500081, and listed addresses place it opposite the Indian Oil petrol pump on Ayyappa Society Main Road. Durgam Cheruvu and HITEC City metro stations are the nearest. Its buildings hold mostly 2 and 3 BHK flats, and a Durga Temple stands on Ayyappa Society Main Road."
   },
   {
     "slug": "sri-rama-colony",
@@ -3885,11 +3912,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500081",
     "landmarks": [
       "VIP Hills",
-      "Madhapur",
-      "RS Silicon Park"
+      "Jaihind Enclave",
+      "RS Silicon Park",
+      "Madhapur"
     ],
     "fact": "Silicon Valley is a residential layout in Madhapur, next to VIP Hills, with independent houses and small apartment buildings.",
-    "details": "The Silicon Valley layout uses PIN 500081. Plots are mostly 200 to 300 sq yards, and many have been rebuilt as small office buildings, such as RS Silicon Park and Silicon Heights, alongside homes."
+    "details": "The Silicon Valley layout uses PIN 500081. Plots are mostly 200 to 300 sq yards, and many have been rebuilt as small office buildings, such as RS Silicon Park and Silicon Heights, alongside homes. Property sites list VIP Hills and Jaihind Enclave as pockets within Silicon Valley."
   },
   {
     "slug": "vip-hills",
@@ -3901,10 +3929,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "Silicon Valley",
       "Madhapur",
-      "RS Silicon Park"
+      "RS Silicon Park",
+      "Jaihind Enclave"
     ],
     "fact": "VIP Hills is a residential pocket inside the Silicon Valley layout in Madhapur, with independent houses and apartment buildings.",
-    "details": "VIP Hills uses PIN 500081. Its plots, mostly 200 to 300 sq yards, hold a mix of family homes and small office buildings; RS Silicon Park, for example, stands on a VIP Hills plot."
+    "details": "VIP Hills uses PIN 500081 and is often written as VIP Hills, Silicon Valley. Its plots, mostly 200 to 300 sq yards, hold a mix of family homes and small office buildings; RS Silicon Park, for example, stands on a VIP Hills plot. Housing.com lists both ready flats and new projects with possession as late as 2029."
   },
   {
     "slug": "jaihind-enclave",
@@ -3916,10 +3945,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "HITEC City Road",
       "Cyber Towers",
-      "Narayana e-Techno School"
+      "Narayana e-Techno School",
+      "Surya Enclave"
     ],
     "fact": "Jaihind Enclave is a residential enclave off HITEC City Road in Madhapur, near Cyber Towers, with apartment buildings and independent houses.",
-    "details": "HITEC City Road runs through the Jaihind Enclave area, which uses PIN 500081. Narayana e-Techno School is about 0.4 km away."
+    "details": "HITEC City Road runs through the Jaihind Enclave area, which uses PIN 500081 and is listed as part of the Silicon Valley layout. Narayana e-Techno School is about 0.4 km away. A Jai Hind Enclave apartment project here has about 40 units, mostly 3 BHK flats of around 1,450 sq ft. Surya Enclave and Rohini Layout are neighbouring pockets."
   },
   {
     "slug": "siddhi-vinayak-nagar",
@@ -3931,10 +3961,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "HITEC City Metro Station",
       "Balaji Temple",
-      "Madhapur"
+      "TIMS Hospital",
+      "Prerana Waldorf School"
     ],
     "fact": "Siddhi Vinayak Nagar is a colony in Madhapur on the HITEC City side, with apartment buildings and independent houses.",
-    "details": "Siddhi Vinayak Nagar uses PIN 500081 and has its own Balaji Temple. HITEC City metro station is about a 16-minute walk away. Homes include 3 BHK flats and independent builder floors of up to 4 BHK, around 5,200 sq ft."
+    "details": "Siddhi Vinayak Nagar uses PIN 500081 and has its own Balaji Temple. HITEC City metro station is about a 16-minute walk away. Homes include 3 BHK flats and independent builder floors of up to 4 BHK, around 5,200 sq ft. TIMS hospital is about 1.4 km away, Prerana Waldorf School about 1.3 km and Yashoda Hospitals HITEC City about 2.5 km."
   },
   {
     "slug": "amar-society",
@@ -3961,10 +3992,11 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500081",
     "landmarks": [
       "Doctors Colony",
-      "Madhapur Metro Station"
+      "Madhapur Metro Station",
+      "Madhapur"
     ],
     "fact": "Nectar Gardens is an apartment community in Doctor's Colony, Madhapur, with several towers of large 3 and 4 BHK flats and its own owners' association.",
-    "details": "Flats are 3 and 4 BHK of about 2,500 sq ft, in buildings around 15 years old that hold an occupancy certificate. NoBroker lists a borewell as the water source."
+    "details": "NoBroker lists it as built by Nectar Infratech on about 2 acres, with 95 flats in 6 towers. Flats are 3 and 4 BHK of about 2,450 to 2,500 sq ft, in buildings around 15 years old that hold an occupancy certificate. NoBroker lists a borewell as the water source, and the colony often relies on tankers in summer."
   },
   {
     "slug": "nandagiri-hills",
@@ -3980,7 +4012,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Gayatri Hills"
     ],
     "fact": "Nandagiri Hills is a residential layout in Jubilee Hills, next to CBI Colony and Journalist Colony, with independent houses and apartment buildings.",
-    "details": "Nandagiri Hills is a road of about 0.85 km inside Jubilee Hills and uses PIN 500033. Peddamma Gudi metro station is about 0.67 km away, about a 9-minute walk. Gayatri Hills is next door."
+    "details": "Nandagiri Hills is a road of about 0.85 km inside Jubilee Hills and uses PIN 500033. Peddamma Gudi metro station is about 0.67 km away, about a 9-minute walk. Gayatri Hills is next door. Homes listed here are mostly 3 and 4 BHK flats, along with some villas."
   },
   {
     "slug": "cbi-colony",
@@ -4007,12 +4039,12 @@ export const LOCALITY_DATA: Locality[] = [
     "pincode": "500033",
     "landmarks": [
       "Road No. 36",
-      "Road No. 5",
       "Nandagiri Hills",
+      "Kamalapuri Colony",
       "Borabanda Railway Station"
     ],
     "fact": "Gayatri Hills is a residential pocket in Jubilee Hills near Road No. 5, 10 and 36, with independent houses and apartment buildings.",
-    "details": "Gayatri Hills is a road of about 2.6 km in Shaikpet subdistrict, linking parts of Jubilee Hills, next to Nandagiri Hills. It uses PIN 500033, and the nearest railway station is Borabanda, about 2.4 km away."
+    "details": "Gayatri Hills is a road of about 2.6 km in Shaikpet subdistrict, linking parts of Jubilee Hills, next to Nandagiri Hills. Road No. 36 meets it alongside Kamalapuri Colony. It uses PIN 500033, and the nearest railway station is Borabanda, about 2.4 km away. Flats are mostly 2 and 3 BHK, including the 15-unit Rohini Pride building."
   },
   {
     "slug": "jubilee-hills-road-no-10",
@@ -4060,7 +4092,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Virinchi Hospital"
     ],
     "fact": "MLA Colony is a residential colony on Road No. 12, Banjara Hills, near NBT Nagar, with independent houses and apartment buildings.",
-    "details": "MLA Colony uses PIN 500034. Road No. 12 has the Sri Jagannath Temple, built of sandstone, and Virinchi Hospital, and there is a Road No. 12 bus stop."
+    "details": "MLA Colony uses PIN 500034. Road No. 12 has the Sri Jagannath Temple, built of sandstone, and Virinchi Hospital, and there is a Road No. 12 bus stop. Newer apartment buildings such as the RERA-registered Shanthi Nilayam carry MLA Colony addresses, and listings show mostly 2 and 3 BHK flats."
   },
   {
     "slug": "zahara-nagar",
@@ -4072,10 +4104,11 @@ export const LOCALITY_DATA: Locality[] = [
     "landmarks": [
       "Road No. 7",
       "Taj Krishna",
-      "Resham Bagh"
+      "Resham Bagh",
+      "Hasan Towers"
     ],
     "fact": "Zahara Nagar (also written Zehera Nagar) is a colony along Road No. 7, Banjara Hills, toward Taj Krishna, with independent houses and small apartment buildings.",
-    "details": "Zahara Nagar uses PIN 500034. Brigade At No 7, a newer apartment project, has the address Road No. 7, Resham Bagh, Zahara Nagar. Taj Krishna is on the same side of Banjara Hills."
+    "details": "Zahara Nagar uses PIN 500034 and has its own Zehera Nagar bus stop. Brigade At No 7, a newer apartment project, has the address Road No. 7, Resham Bagh, Zahara Nagar, with Hasan Towers as its nearest landmark. Office buildings such as Uma Aishwarya House also stand on Road No. 7. Taj Krishna is on the same side of Banjara Hills."
   },
   {
     "slug": "venkateswara-colony",
@@ -4129,11 +4162,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500034",
     "landmarks": [
+      "JVR Park",
       "Road No. 1",
-      "JVR Park"
+      "Lamakaan",
+      "Banjara Hills Police Station"
     ],
     "fact": "Green Valley is a residential pocket on Road No. 1, Banjara Hills, near JVR Park, with apartment buildings and independent houses.",
-    "details": "Jalagam Vengal Rao Park, a GHMC park used for morning walks, has the address Road No. 1, Green Valley, Banjara Hills. The area uses PIN 500034."
+    "details": "Jalagam Vengal Rao Park, a 10-acre GHMC park used for morning walks, has the address Road No. 1, Green Valley, Banjara Hills. Road No. 1 is officially Mehdi Nawaz Jung Road, and the Lamakaan cultural centre has been on it since 2010. The area uses PIN 500034, and Banjara Hills Police Station on Road No. 3 is listed under Green Valley."
   },
   {
     "slug": "gaffar-khan-colony",
@@ -4162,7 +4197,7 @@ export const LOCALITY_DATA: Locality[] = [
       "Road No. 7",
       "Zahara Nagar"
     ],
-    "fact": "Gouri Shankar Nagar is a colony in Banjara Hills near Road No. 7 and Zahara Nagar, with its own park, independent houses and apartment buildings.",
+    "fact": "Gouri Shankar Nagar is a colony in Banjara Hills near Road No. 7 and Zahara Nagar, with independent houses and apartment buildings.",
     "details": "Property listed in the colony includes 5 BHK independent villas, open residential plots and apartment buildings such as Gowri Shanker Residency. It uses PIN 500034."
   },
   {
@@ -4729,10 +4764,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500089",
     "landmarks": [
+      "Alkapoor Township",
+      "Puppalaguda",
       "Manikonda Municipal Office",
       "Marri Chettu Junction"
     ],
-    "fact": "KPR Colony is a residential colony in Manikonda next to Sri Ram Nagar Colony, where the Manikonda Municipal Office is."
+    "fact": "KPR Colony is a residential colony in Manikonda next to Alkapoor Township.",
+    "details": "KPR Colony lies on the Puppalaguda side of Manikonda, beside Alkapoor Township, and uses PIN 500089. Older apartment buildings such as Anusha Residency carry KPR Colony addresses. Housing.com counts more than 18 under-construction projects here, including Aparna Zenon, with possession due in September 2027."
   },
   {
     "slug": "shivapuri-colony",
@@ -4761,7 +4799,8 @@ export const LOCALITY_DATA: Locality[] = [
       "Puppalaguda–Manikonda Main Road",
       "Marri Chettu Junction"
     ],
-    "fact": "Laxmi Priya Colony is a residential colony in Manikonda, mostly independent houses on internal colony roads."
+    "fact": "Laxmi Priya Colony is a residential colony in Manikonda, mostly independent houses on internal colony roads.",
+    "details": "Laxmi Priya Colony comes under Manikonda Municipality. Its internal roads were dug up in 2023 to lay pipelines and were not relaid afterwards, so residents ran a 'No Road, No Tax' campaign asking the municipality for new roads, as reported by Telangana Today."
   },
   {
     "slug": "dollar-hills",
@@ -4849,13 +4888,13 @@ export const LOCALITY_DATA: Locality[] = [
     "homeType": "mixed",
     "pincode": "500019",
     "landmarks": [
-      "Adarsh Nagar Colony bus stop",
       "Lingampally Railway Station",
       "Citizens Hospital",
-      "Rail Vihar"
+      "Rail Vihar",
+      "Old Mumbai Highway"
     ],
     "fact": "Adarsh Nagar Colony is a residential colony near Nallagandla in Serilingampally, with independent houses and small apartment buildings.",
-    "details": "Adarsh Nagar Colony is on the Lingampally side of Serilingampally. Lingampally railway station, Lingampally bus stand and the police station are about a kilometre away. Rail Vihar and Gulmohar Colony are among the nearby pockets."
+    "details": "Adarsh Nagar Colony is on the Lingampally side of Serilingampally and uses PIN 500019. Lingampally railway station, Lingampally bus stand and the police station are about a kilometre away, and the Old Mumbai Highway links the area to Kondapur and HITEC City. Rail Vihar and Gulmohar Colony are among the nearby pockets. Apartment buildings include Shree Meridian Apartments."
   },
   {
     "slug": "janapriya-utopia",
@@ -6473,5 +6512,100 @@ export const LOCALITY_DATA: Locality[] = [
     ],
     "fact": "Sahara States is a gated apartment community on the LB Nagar and Saroornagar side with 2 BHK flats.",
     "details": "Sahara States is listed under PIN code 500074 as a ready-to-move gated community. Its 2 BHK flats measure about 1,000 to 1,500 sq ft, and some listings also show 3 BHK units. Listed amenities include a swimming pool, gym, clubhouse, community hall and garden."
+  },
+  {
+    "slug": "my-home-krishe",
+    "area": "gachibowli",
+    "name": "My Home Krishe",
+    "kind": "society",
+    "builder": "My Home Constructions",
+    "homeType": "high-rise flats",
+    "pincode": "500046",
+    "landmarks": [
+      "My Home Vihanga",
+      "Gopanpally",
+      "University of Hyderabad"
+    ],
+    "fact": "My Home Krishe is a gated apartment community by My Home Constructions on My Home Vihanga Road at Gopanpally, Gachibowli.",
+    "details": "My Home Krishe has about 650 flats on roughly 6.7 to 6.9 acres. Its address is Survey Nos. 38 to 41, Gopanpally village, Serilingampally mandal. The flats are 2 and 3 BHK, from about 1,275 to 2,780 sq ft. RERA records list the project as completed, with possession from February 2024. It sits next to My Home Vihanga, and the University of Hyderabad campus is nearby."
+  },
+  {
+    "slug": "ncc-nagarjuna-residency",
+    "area": "gachibowli",
+    "name": "NCC Nagarjuna Residency",
+    "kind": "society",
+    "builder": "NCC Urban Infrastructure",
+    "homeType": "high-rise flats",
+    "pincode": "500032",
+    "landmarks": [
+      "Lumbini Avenue",
+      "Diamond Hills",
+      "NCC Urban Gardenia",
+      "Raidurg metro station"
+    ],
+    "fact": "NCC Nagarjuna Residency is a gated apartment community by NCC Urban at Diamond Hills, Lumbini Avenue, in Gachibowli.",
+    "details": "NCC Nagarjuna Residency has 460 flats in 10 blocks on about 9.24 acres. The blocks have about 9 to 10 floors each. The flats are large 3 and 4 BHK homes, from about 2,430 to 3,170 sq ft. The project was completed around 2014 to 2015. It is in the Diamond Hills pocket of Lumbini Avenue, next to NCC Urban Gardenia, and Raidurg metro station is the nearest metro."
+  },
+  {
+    "slug": "jayabheri-pine-valley",
+    "area": "gachibowli",
+    "name": "Jayabheri Pine Valley",
+    "kind": "colony",
+    "builder": "Jayabheri Group",
+    "homeType": "mixed",
+    "landmarks": [
+      "Jayabheri Whistling Court",
+      "Alekhya Pine Woods",
+      "Gachibowli"
+    ],
+    "fact": "Jayabheri Pine Valley is a gated layout in Gachibowli developed by Jayabheri Group, made up of several smaller apartment and villa projects.",
+    "details": "Several projects stand inside Jayabheri Pine Valley. Jayabheri Whistling Court has 40 apartments on 4,450 sq yards, including duplex and triplex units, and some have private gardens. Alekhya Pine Woods has 3 BHK flats of about 1,570 to 1,615 sq ft, handed over from March 2013. Listings show 2, 3 and 4 BHK homes, some as large as 3,200 sq ft, and Square Yards notes an occupancy certificate for the layout."
+  },
+  {
+    "slug": "sumadhura-acropolis",
+    "area": "gachibowli",
+    "name": "Sumadhura Acropolis",
+    "kind": "society",
+    "builder": "Sumadhura Infracon",
+    "homeType": "high-rise flats",
+    "pincode": "500032",
+    "landmarks": [
+      "Fairfield by Marriott",
+      "Nanakramguda Road",
+      "Gachibowli"
+    ],
+    "fact": "Sumadhura Acropolis is a twin-tower gated apartment complex by Sumadhura Infracon on the Gachibowli and Nanakramguda side, near Fairfield by Marriott.",
+    "details": "Sumadhura Acropolis has 2 towers of about 31 floors on roughly 4 acres. Listings count 564 flats, though one gives 576. The flats are 2 and 3 BHK. Possession began around December 2019, and Square Yards lists it as ready to move. Fairfield by Marriott is close by, and the offices of Gachibowli and Nanakramguda are a short drive away."
+  },
+  {
+    "slug": "sumadhura-horizon",
+    "area": "kondapur",
+    "name": "Sumadhura Horizon",
+    "kind": "society",
+    "builder": "Sumadhura Infracon",
+    "homeType": "high-rise flats",
+    "pincode": "500084",
+    "landmarks": [
+      "Gachibowli-Miyapur Road",
+      "Kondapur",
+      "Botanical Garden"
+    ],
+    "fact": "Sumadhura Horizon is a gated high-rise apartment project by Sumadhura Infracon on the Gachibowli-Miyapur Road in Kondapur.",
+    "details": "Sumadhura Horizon has about 486 flats in 4 towers on roughly 5 acres. RERA registration P02400001051 shows the project completed on 27 June 2025. The flats are 2 and 3 BHK. It stands on the Gachibowli-Miyapur Road, with Kondapur's hospitals and schools and the Botanical Garden nearby."
+  },
+  {
+    "slug": "trishala-luxor-apartments",
+    "area": "kondapur",
+    "name": "Trishala Luxor Apartments",
+    "kind": "society",
+    "builder": "Trishala Infrastructure",
+    "homeType": "high-rise flats",
+    "pincode": "500084",
+    "landmarks": [
+      "CHIREC Public School",
+      "Kondapur"
+    ],
+    "fact": "Trishala Luxor Apartments is a gated apartment complex by Trishala Infrastructure near CHIREC Public School in Kondapur.",
+    "details": "Trishala Luxor Apartments has 474 flats in 5 towers on about 4 to 5 acres. Trishala Infrastructure completed it in 2017. The towers are mid-rise. It is near CHIREC Public School in Kondapur, and the IT offices of HITEC City and Gachibowli are a short drive away."
   }
 ];

@@ -19,7 +19,7 @@ import { dashboardData, hasDemoData, inr, LEAD_SOURCES, listLeads, type LeadSour
 import { deleteDemoAction, loadDemoAction } from "@/app/admin/actions";
 import { BarChart } from "@/app/admin/_components/BarChart";
 import { SubmitButton } from "@/app/admin/_components/SubmitButton";
-import { Card, DbMissing, fmtDate, Page, StatusBadge } from "@/app/admin/_components/ui";
+import { Card, DbMissing, fmtDate, Page, PriorityBadge, StatusBadge } from "@/app/admin/_components/ui";
 
 function Kpi({
   label,
@@ -102,6 +102,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const bookings14 = d.days.reduce((s, p) => s + p.bookings, 0);
   const revenue14 = d.days.reduce((s, p) => s + p.revenue, 0);
   const sourceMax = Math.max(1, ...d.sources.map((s) => s.n));
+  const prio = d.areas.filter((a) => a.tier > 0);
+  const prioBookings = prio.reduce((s, a) => s + a.bookings, 0);
+  const prioRevenue = prio.reduce((s, a) => s + a.revenue, 0);
+  const areaMax = Math.max(1, ...d.areas.map((a) => a.revenue));
 
   return (
     <Page>
@@ -172,6 +176,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                     <div className="flex items-center gap-2">
                       <span className="truncate text-sm font-bold">{l.name}</span>
                       <StatusBadge status={l.status} />
+                      <PriorityBadge area={l.area} />
                     </div>
                     <div className="truncate text-xs text-[#8A7D71]">
                       {l.visit_slot || "Time not set"} · {l.area || "Area not set"} · {l.sub_service || l.service || ""}
@@ -221,7 +226,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
               {newList.slice(0, 6).map((l) => (
                 <Link key={l.id} href={`/admin/leads/${l.id}`} className="flex items-center justify-between gap-3 py-2.5 hover:bg-[#FAF6EF]">
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-bold">{l.name}</div>
+                    <div className="flex items-center gap-2">
+                      <span className="truncate text-sm font-bold">{l.name}</span>
+                      <PriorityBadge area={l.area} />
+                    </div>
                     <div className="truncate text-xs text-[#8A7D71]">
                       {LEAD_SOURCES[l.source as LeadSource] ?? l.source} · {l.area || ""} · {l.sub_service || l.service || ""}
                     </div>
@@ -259,6 +267,42 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           )}
         </Card>
       </div>
+
+      {/* Areas */}
+      <Card className="mt-4">
+        <SectionHead title="Area-wise this month" href="/admin/bookings?view=priority" linkText="Open priority bookings" />
+        <p className="-mt-2 mb-3 text-xs text-[#8A7D71]">
+          Bookings made this month and the bill of those already done. Priority + premium areas:{" "}
+          <span className="font-bold text-[#1F1B18]">
+            {prioBookings} booking{prioBookings === 1 ? "" : "s"} · {inr(prioRevenue)}
+          </span>
+        </p>
+        {d.areas.length === 0 ? (
+          <p className="py-6 text-center text-sm text-[#8A7D71]">No bookings this month.</p>
+        ) : (
+          <ul className="grid grid-cols-1 gap-x-6 gap-y-2.5 md:grid-cols-2">
+            {d.areas.slice(0, 12).map((a) => (
+              <li key={a.area}>
+                <div className="mb-1 flex items-center justify-between gap-2 text-xs">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <span className="truncate font-semibold text-[#5A5046]">{a.area}</span>
+                    <PriorityBadge area={a.area} />
+                  </span>
+                  <span className="shrink-0 text-[#8A7D71]">
+                    {a.bookings} · <span className="font-bold text-[#1F1B18]">{inr(a.revenue)}</span>
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-[#F3ECE1]">
+                  <div
+                    className={`h-2 rounded-full ${a.tier === 1 ? "bg-[#B07A2A]" : a.tier === 2 ? "bg-[#D2A867]" : "bg-[#CFC4B6]"}`}
+                    style={{ width: `${Math.max(2, (a.revenue / areaMax) * 100)}%` }}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Card>
 
       {/* Demo data */}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-[#D9C3A1] bg-[#FBF7F0] p-4">

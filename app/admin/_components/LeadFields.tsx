@@ -1,4 +1,5 @@
 import { HYDERABAD_AREAS } from "@/data/areas";
+import { sortByPriority } from "@/data/priorityAreas";
 import { CARPENTER_SERVICES } from "@/data/services";
 import type { Carpenter } from "@/lib/leads";
 import { Combobox } from "./Combobox";
@@ -7,7 +8,7 @@ import { inputCls, labelCls } from "./ui";
 
 export const SLOT_SUGGESTIONS = ["Immediate", "9 AM - 12 PM", "12 PM - 3 PM", "3 PM - 6 PM", "6 PM - 9 PM"];
 
-const AREA_OPTIONS = HYDERABAD_AREAS.map((a) => ({ value: a.name, label: a.name, hint: a.pincode ? `${a.pincode}` : undefined }));
+const AREA_OPTIONS = sortByPriority(HYDERABAD_AREAS).map((a) => ({ value: a.name, label: a.name, hint: a.pincode ? `${a.pincode}` : undefined }));
 const SERVICE_OPTIONS = [
   ...CARPENTER_SERVICES.map((s) => ({ value: s.title, label: s.title, hint: `From ${s.startingPrice}` })),
   { value: "Interior quote", label: "Interior quote" },

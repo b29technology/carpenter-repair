@@ -15,7 +15,7 @@ export const HOME_FAQS: FaqEntry[] = [
   },
   {
     question: "What are the carpenter inspection charges in Hyderabad?",
-    answer: "Our visiting charge is ₹149. It is charged on jobs under ₹500. If the work comes to ₹500 or more, the ₹149 is adjusted in your final bill, so you pay only for the work."
+    answer: "Our visiting charge is ₹149. It is charged on jobs under ₹500. If the work comes to ₹500 or more, the ₹149 is adjusted in your final bill, so you pay only for the work. If you decide not to go ahead after the carpenter has inspected the job, the ₹149 visiting charge is still payable."
   },
   {
     question: "Do your carpenters carry genuine replacement hardware (Hettich, Godrej, Hafele)?",
@@ -34,7 +34,7 @@ export const HOME_FAQS: FaqEntry[] = [
 export const PRICING_FAQS: FaqEntry[] = [
   {
     question: "What are the carpenter inspection charges in Hyderabad?",
-    answer: "Our visiting charge across Hyderabad is ₹149. It is charged on jobs under ₹500. If the work comes to ₹500 or more, the ₹149 is adjusted in your final bill, so you pay only for the work."
+    answer: "Our visiting charge across Hyderabad is ₹149. It is charged on jobs under ₹500. If the work comes to ₹500 or more, the ₹149 is adjusted in your final bill, so you pay only for the work. If you decide not to go ahead after the carpenter has inspected the job, the ₹149 visiting charge is still payable."
   },
   {
     question: "Do your carpentry prices include replacement hardware (screws, hinges, channels)?",

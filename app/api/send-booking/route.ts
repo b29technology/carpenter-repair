@@ -21,6 +21,7 @@ import { saveWebsiteLead } from "@/lib/leads";
 import { rupeesIn, visitFeeLine } from "@/lib/booking-options";
 import { audit } from "@/lib/audit";
 import { siteConfig } from "@/config/site";
+import { priorityTier } from "@/data/priorityAreas";
 
 export const runtime = "nodejs";
 
@@ -86,7 +87,7 @@ function buildEmail(b: BookingData, recipient: string) {
   const callLink = `tel:+91${b.phone}`;
   const waLink = `https://wa.me/91${b.phone}`;
 
-  const subject = `🔨 New Booking: ${b.name} (${b.area}) - ${b.subService || b.service}`;
+  const subject = `${priorityTier(b.area) === 1 ? "⭐ PRIORITY · " : ""}🔨 New Booking: ${b.name} (${b.area}) - ${b.subService || b.service}`;
 
   const html = `<!DOCTYPE html>
 <html>

@@ -4,6 +4,7 @@ import React, { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
+import { sortByPriority } from "@/data/priorityAreas";
 import { CARPENTER_SERVICES } from "@/data/services";
 import { CustomDropdown, DropdownOption } from "@/components/CustomDropdown";
 import { trackUserAction } from "@/lib/analytics";
@@ -26,6 +27,8 @@ import {
   Send,
   Wrench
 } from "lucide-react";
+
+const AREAS_BY_PRIORITY = sortByPriority(HYDERABAD_AREAS);
 
 interface HeroSectionProps {
   title?: React.ReactNode;
@@ -96,7 +99,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
   // 1. Prepare Area Options for Custom Searchable Dropdown
   const areaDropdownOptions: DropdownOption[] = useMemo(() => {
-    return HYDERABAD_AREAS.map((a) => ({
+    return AREAS_BY_PRIORITY.map((a) => ({
       value: a.slug,
       label: a.name,
       sublabel: `PIN ${a.pincode} • ${a.landmarks.slice(0, 2).join(", ")}`,
@@ -532,8 +535,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   </button>
 
                   <div className="flex items-center justify-between text-[10px] text-[#8A7D71] pt-1">
-                    <span>* ₹149 visiting charge on jobs under ₹500 (adjusted in the bill for ₹500+)</span>
-                    <span className="font-semibold text-[#1F1B18]">Zero Cancellation Charges</span>
+                    <span>* ₹149 visit charge under ₹500 or if no work is done (adjusted for ₹500+)</span>
+                    <span className="font-semibold text-[#1F1B18]">Free cancel before visit</span>
                   </div>
 
                 </form>

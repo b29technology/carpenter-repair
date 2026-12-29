@@ -37,7 +37,7 @@ export const VISIT_FEE_WAIVER_MIN = siteConfig.visitFeeWaiverMin;
 const inrPlain = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
 /** The general rule, for places where the job total is not known. */
-export const VISIT_FEE_RULE = `${inrPlain(VISIT_FEE)} visiting charge on jobs under ${inrPlain(VISIT_FEE_WAIVER_MIN)}. For jobs of ${inrPlain(VISIT_FEE_WAIVER_MIN)} or more, the ${inrPlain(VISIT_FEE)} is adjusted in the bill.`;
+export const VISIT_FEE_RULE = `${inrPlain(VISIT_FEE)} visiting charge on jobs under ${inrPlain(VISIT_FEE_WAIVER_MIN)}. For jobs of ${inrPlain(VISIT_FEE_WAIVER_MIN)} or more, the ${inrPlain(VISIT_FEE)} is adjusted in the bill. If no work is done after the inspection, the ${inrPlain(VISIT_FEE)} is still payable.`;
 
 /** First ₹ amount in a label such as "Starts at ₹99" or "Est. ₹1,299"; null when there is none. */
 export function rupeesIn(label?: string | null): number | null {
@@ -63,5 +63,5 @@ export function visitFeeLine(total: number | null): string {
   if (fee === null) return VISIT_FEE_RULE;
   if (fee > 0)
     return `${inrPlain(VISIT_FEE)} visiting charge applies (job under ${inrPlain(VISIT_FEE_WAIVER_MIN)}). Estimate with visit: ${inrPlain((total ?? 0) + fee)}.`;
-  return `${inrPlain(VISIT_FEE)} visiting charge adjusted in the bill (job is ${inrPlain(VISIT_FEE_WAIVER_MIN)} or more).`;
+  return `${inrPlain(VISIT_FEE)} visiting charge adjusted in the bill (job is ${inrPlain(VISIT_FEE_WAIVER_MIN)} or more). Payable if no work is done after the inspection.`;
 }

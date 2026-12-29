@@ -6,6 +6,7 @@
  */
 
 import { escapeHtml } from "./escape-html";
+import { priorityTier } from "@/data/priorityAreas";
 import { rupeesIn, visitFeeLine } from "./booking-options";
 import type { TrackEventType } from "./analytics";
 import { INTERIOR_SCOPE_LABELS, type InteriorQuoteData } from "./booking-validation";
@@ -147,8 +148,17 @@ export function buildBookingTelegramMessage(data: BookingEventData): string {
         ]
       : [];
 
+  const tier = priorityTier(data.area);
+  const priorityLine =
+    tier === 1
+      ? `⭐⭐ <b>PRIORITY AREA: send a carpenter first</b>`
+      : tier === 2
+        ? `⭐ <b>Premium area</b>`
+        : null;
+
   const lines = [
     `🚨 <b>NEW CARPENTER BOOKING!</b>`,
+    priorityLine,
     `━━━━━━━━━━━━━━━━━━━━`,
     `👤 <b>Customer:</b> <code>${field(data.name, 60, "Customer")}</code>`,
     `📱 <b>Phone:</b> <code>${validPhone ? `+91 ${digits}` : "Not provided"}</code>`,

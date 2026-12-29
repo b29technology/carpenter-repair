@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import { LEAD_STATUSES, type LeadStatus } from "@/lib/leads";
+import { priorityTier } from "@/data/priorityAreas";
 
 export function Page({ children }: { children: React.ReactNode }) {
   return <div className="mx-auto max-w-6xl">{children}</div>;
@@ -22,6 +23,19 @@ export function StatusBadge({ status }: { status: LeadStatus }) {
     <span className={`inline-block rounded-full border px-2 py-0.5 text-[11px] font-bold ${STATUS_STYLE[status] ?? ""}`}>
       {LEAD_STATUSES[status] ?? status}
     </span>
+  );
+}
+
+/** Shows "Priority" (HITEC City, Gachibowli, Kondapur) or "Premium" (rest of the West belt) next to a booking. */
+export function PriorityBadge({ area }: { area?: string | null }) {
+  const tier = priorityTier(area);
+  if (!tier) return null;
+  return tier === 1 ? (
+    <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-100 px-2 py-0.5 text-[11px] font-black text-amber-900">
+      <Star className="h-3 w-3 fill-amber-500 text-amber-500" /> Priority
+    </span>
+  ) : (
+    <span className="inline-block rounded-full border border-[#E6DCCD] bg-[#F9F6F0] px-2 py-0.5 text-[11px] font-bold text-[#7A4B1A]">Premium</span>
   );
 }
 

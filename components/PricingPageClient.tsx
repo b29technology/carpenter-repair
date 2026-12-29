@@ -57,7 +57,7 @@ const PRICING_PILLARS = [
   {
     icon: BadgePercent,
     title: "₹149 Visiting Charge, Clearly Stated",
-    desc: "Jobs under ₹500 pay a ₹149 visiting charge. For jobs of ₹500 or more, the ₹149 is adjusted in your final bill.",
+    desc: "Jobs under ₹500 pay a ₹149 visiting charge. For jobs of ₹500 or more, the ₹149 is adjusted in your final bill. If no work is done after the inspection, the ₹149 is still payable.",
     badge: "WAIVED ₹500+"
   },
   {

@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { execute, query } from "@/lib/db";
 import type { BookingData, InteriorQuoteData } from "@/lib/booking-validation";
+import { priorityLikePatterns, priorityTier } from "@/data/priorityAreas";
 
 /* ---------- Labels (shown in the admin panel) ---------- */
 
@@ -239,7 +240,13 @@ const LIST_SELECT = `
     (SELECT r.rating FROM reviews r WHERE r.lead_id = l.id) AS review_rating
   FROM leads l LEFT JOIN carpenters c ON c.id = l.carpenter_id`;
 
-export type LeadView = "today" | "upcoming" | "new" | "done" | "all";
+export type LeadView = "today" | "upcoming" | "new" | "priority" | "done" | "all";
+
+/** SQL condition: area is one of the priority areas (tier 1 and 2). */
+function priorityAreaSql(col: string): { sql: string; params: string[] } {
+  const pats = priorityLikePatterns();
+  return { sql: `(${pats.map(() => `LOWER(${col}) LIKE ?`).join(" OR ")})`, params: pats };
+}
 
 export async function listLeads(view: LeadView, search: string): Promise<LeadListRow[]> {
   const where: string[] = [];
@@ -257,6 +264,11 @@ export async function listLeads(view: LeadView, search: string): Promise<LeadLis
     order = "l.visit_date ASC, l.id ASC";
   } else if (view === "new") {
     where.push("l.status = 'new'");
+  } else if (view === "priority") {
+    const p = priorityAreaSql("l.area");
+    where.push("l.status IN ('new','scheduled')", p.sql);
+    params.push(...p.params);
+    order = "COALESCE(l.visit_date, DATE(l.created_at)) ASC, l.id ASC";
   } else if (view === "done") {
     where.push("l.status = 'done'");
     order = "COALESCE(l.visit_date, DATE(l.created_at)) DESC, l.id DESC";
@@ -294,17 +306,24 @@ export async function listCarpenters(activeOnly = false): Promise<Carpenter[]> {
   );
 }
 
-export async function countsForDashboard(): Promise<{ today: number; upcoming: number; fresh: number }> {
+export async function countsForDashboard(): Promise<{ today: number; upcoming: number; fresh: number; priority: number }> {
   const today = istToday();
-  const [row] = await query<{ today: number; upcoming: number; fresh: number }>(
+  const p = priorityAreaSql("area");
+  const [row] = await query<{ today: number; upcoming: number; fresh: number; priority: number }>(
     `SELECT
       SUM(visit_date = ? AND status IN ('new','scheduled','done','not_done')) AS today,
       SUM(visit_date > ? AND status IN ('new','scheduled')) AS upcoming,
-      SUM(status = 'new') AS fresh
+      SUM(status = 'new') AS fresh,
+      SUM(status IN ('new','scheduled') AND ${p.sql}) AS priority
      FROM leads`,
-    [today, today]
+    [today, today, ...p.params]
   );
-  return { today: Number(row?.today ?? 0), upcoming: Number(row?.upcoming ?? 0), fresh: Number(row?.fresh ?? 0) };
+  return {
+    today: Number(row?.today ?? 0),
+    upcoming: Number(row?.upcoming ?? 0),
+    fresh: Number(row?.fresh ?? 0),
+    priority: Number(row?.priority ?? 0),
+  };
 }
 
 /* ---------- Report ---------- */
@@ -380,6 +399,8 @@ export interface DashboardData {
   days: DayPoint[];
   sources: { source: string; n: number }[];
   carpenters: { name: string; jobs: number; charged: number; expenses: number }[];
+  /** Bookings made this month, grouped by area; revenue = bill of those that are done. */
+  areas: { area: string; tier: 0 | 1 | 2; bookings: number; revenue: number }[];
 }
 
 export async function dashboardData(): Promise<DashboardData> {
@@ -387,7 +408,7 @@ export async function dashboardData(): Promise<DashboardData> {
   const from14 = addDays(today, -13);
   const mStart = monthStart(today);
 
-  const [counts, monthRows, dueRow, ratingRow, bookingDays, revenueDays, sources, carpenters] = await Promise.all([
+  const [counts, monthRows, dueRow, ratingRow, bookingDays, revenueDays, sources, carpenters, areaRows] = await Promise.all([
     countsForDashboard(),
     query<{ amount_charged: number; amount_received: number; expense_total: number }>(
       `SELECT l.amount_charged, l.amount_received,
@@ -423,7 +444,24 @@ export async function dashboardData(): Promise<DashboardData> {
        GROUP BY c.id, c.name ORDER BY charged DESC LIMIT 6`,
       [mStart, today]
     ),
+    query<{ area: string | null; n: number; revenue: number }>(
+      `SELECT area, COUNT(*) AS n, COALESCE(SUM(CASE WHEN status = 'done' THEN amount_charged ELSE 0 END), 0) AS revenue
+       FROM leads WHERE DATE(created_at) BETWEEN ? AND ? GROUP BY area`,
+      [mStart, today]
+    ),
   ]);
+
+  // Group spellings of one area together ("Kondapur", "kondapur ") under the first name seen.
+  const areaMap = new Map<string, { area: string; tier: 0 | 1 | 2; bookings: number; revenue: number }>();
+  for (const r of areaRows) {
+    const name = String(r.area ?? "").trim() || "Area not set";
+    const k = name.toLowerCase();
+    const cur = areaMap.get(k) ?? { area: name, tier: priorityTier(name), bookings: 0, revenue: 0 };
+    cur.bookings += Number(r.n);
+    cur.revenue += Number(r.revenue);
+    areaMap.set(k, cur);
+  }
+  const areas = [...areaMap.values()].sort((a, b) => b.revenue - a.revenue || b.bookings - a.bookings);
 
   const bMap = new Map(bookingDays.map((r) => [String(r.day).slice(0, 10), Number(r.n)]));
   const rMap = new Map(revenueDays.map((r) => [String(r.day).slice(0, 10), Number(r.total)]));
@@ -448,6 +486,7 @@ export async function dashboardData(): Promise<DashboardData> {
     },
     days,
     sources: sources.map((s) => ({ source: s.source, n: Number(s.n) })),
+    areas,
     carpenters: carpenters.map((c) => ({
       name: c.name,
       jobs: Number(c.jobs),

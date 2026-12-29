@@ -5,6 +5,7 @@
  * Prices are never typed here: they are read from the live catalog.
  */
 import { HYDERABAD_AREAS, type AreaData } from "@/data/areas";
+import { PRIORITY_AREAS } from "./priorityAreas";
 
 export interface PremiumAreaContent {
   /** 40–60 word direct answer shown under the H1 area. */
@@ -297,20 +298,8 @@ export function getPremiumArea(slug: string): PremiumAreaContent | undefined {
   return PREMIUM_AREAS[slug];
 }
 
-/** Order used for "Top localities" in the footer and the areas menu: premium belt first. */
-const FEATURED_ORDER = [
-  "gachibowli",
-  "hitec-city",
-  "kondapur",
-  "madhapur",
-  "jubilee-hills",
-  "banjara-hills",
-  "financial-district",
-  "kokapet",
-  "narsingi",
-  "manikonda",
-  "nallagandla",
-];
+/** Order used for "Top localities" in the footer and the areas menu: priority areas first. */
+const FEATURED_ORDER = PRIORITY_AREAS;
 
 export function featuredAreas(limit: number): AreaData[] {
   const bySlug = new Map(HYDERABAD_AREAS.map((a) => [a.slug, a]));

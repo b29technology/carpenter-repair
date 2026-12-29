@@ -9,12 +9,13 @@ import {
   listLeads,
   type LeadView,
 } from "@/lib/leads";
-import { Card, DbMissing, fmtDate, inputCls, Page, Stars, StatusBadge, iconCls } from "@/app/admin/_components/ui";
+import { Card, DbMissing, fmtDate, inputCls, Page, PriorityBadge, Stars, StatusBadge, iconCls } from "@/app/admin/_components/ui";
 
 const VIEWS: { id: LeadView; label: string }[] = [
   { id: "today", label: "Today's visits" },
   { id: "upcoming", label: "Upcoming" },
   { id: "new", label: "New" },
+  { id: "priority", label: "Priority areas" },
   { id: "done", label: "Work done" },
   { id: "all", label: "All" },
 ];
@@ -30,7 +31,12 @@ export default async function AdminHome({
   const q = (sp.q ?? "").slice(0, 60);
   const view: LeadView = q ? "all" : (VIEWS.find((v) => v.id === sp.view)?.id ?? "today");
   const [counts, leads] = await Promise.all([countsForDashboard(), listLeads(view, q)]);
-  const badge: Partial<Record<LeadView, number>> = { today: counts.today, upcoming: counts.upcoming, new: counts.fresh };
+  const badge: Partial<Record<LeadView, number>> = {
+    today: counts.today,
+    upcoming: counts.upcoming,
+    new: counts.fresh,
+    priority: counts.priority,
+  };
 
   return (
     <>
@@ -73,6 +79,7 @@ export default async function AdminHome({
                         <div className="flex flex-wrap items-center gap-2">
                           <span className="font-black">{l.name}</span>
                           <StatusBadge status={l.status} />
+                          <PriorityBadge area={l.area} />
                           <span className="text-[11px] text-[#8A7D71]">
                             #{l.id} · {LEAD_SOURCES[l.source] ?? l.source}
                           </span>

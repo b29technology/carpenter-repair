@@ -1,7 +1,18 @@
 import React from "react";
 import Link from "next/link";
 import { AreaData, HYDERABAD_AREAS } from "@/data/areas";
-import { Clock, ArrowUpRight, Hammer } from "lucide-react";
+import { Clock, ArrowUpRight, Hammer, Star } from "lucide-react";
+import { sortByPriority } from "@/data/priorityAreas";
+
+/** A priority area shown as a large card on the homepage (built on the server from locality data). */
+export interface TopAreaCard {
+  slug: string;
+  name: string;
+  responseTime: string;
+  landmarks: string[];
+  placeCount: number;
+  places: { name: string; href: string }[];
+}
 
 interface AreaDirectoryGridProps {
   currentAreaSlug?: string;
@@ -12,6 +23,8 @@ interface AreaDirectoryGridProps {
    * "View all areas" link to /hyderabad.
    */
   nearbyLimit?: number;
+  /** Large cards shown above the zones (homepage only). */
+  topAreas?: TopAreaCard[];
 }
 
 type Zone = AreaData["zone"];
@@ -82,7 +95,8 @@ const AreaCard: React.FC<{ area: AreaData; isCurrent: boolean }> = ({ area, isCu
 export const AreaDirectoryGrid: React.FC<AreaDirectoryGridProps> = ({
   currentAreaSlug,
   title,
-  nearbyLimit
+  nearbyLimit,
+  topAreas
 }) => {
   const nearbyAreas =
     currentAreaSlug && nearbyLimit ? getNearbyAreas(currentAreaSlug, nearbyLimit) : null;
@@ -109,6 +123,48 @@ export const AreaDirectoryGrid: React.FC<AreaDirectoryGridProps> = ({
           </p>
         </div>
 
+        {!nearbyAreas && topAreas && topAreas.length > 0 && (
+          <div className="mb-8">
+            <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-[#1F1B18]">
+              <Star className="h-4 w-4 fill-[#C59B63] text-[#C59B63]" />
+              Top areas: HITEC City, Gachibowli &amp; Kondapur
+            </h3>
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {topAreas.map((t) => (
+                <div key={t.slug} className="flex flex-col rounded-3xl border border-[#E6D6BE] bg-[#FBF7F0] p-5">
+                  <Link
+                    href={`/hyderabad/${t.slug}`}
+                    className="group flex items-center justify-between gap-2 text-lg font-black text-[#1F1B18] hover:text-[#9A6B2B]"
+                  >
+                    <span>Carpenter in {t.name}</span>
+                    <span aria-hidden="true" className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C59B63] text-white">
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </Link>
+                  <div className="mt-1 flex items-center gap-1 text-xs font-semibold text-[#9A6B2B]">
+                    <Clock className="h-3.5 w-3.5" /> {t.responseTime} · {t.landmarks.slice(0, 2).join(", ")}
+                  </div>
+                  <div className="mt-4 text-[11px] font-bold uppercase tracking-wide text-[#8A7D71]">
+                    {t.placeCount} colonies &amp; societies covered, including
+                  </div>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {t.places.map((p) => (
+                      <li key={p.href}>
+                        <Link
+                          href={p.href}
+                          className="inline-block rounded-full border border-[#E6DCCD] bg-white px-3 py-1.5 text-xs font-semibold text-[#5A5046] hover:border-[#C59B63] hover:text-[#1F1B18]"
+                        >
+                          {p.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {nearbyAreas ? (
           /* Nearby localities only (area pages) */
           <div className="bg-[#F9F6F0] p-6 sm:p-8 rounded-3xl border border-[#EFE8DD]">
@@ -131,7 +187,7 @@ export const AreaDirectoryGrid: React.FC<AreaDirectoryGridProps> = ({
           /* Zones and Localities */
           <div className="space-y-8">
             {ZONES.map((zone) => {
-              const areaInZone = HYDERABAD_AREAS.filter((a) => a.zone === zone);
+              const areaInZone = sortByPriority(HYDERABAD_AREAS.filter((a) => a.zone === zone));
               if (areaInZone.length === 0) return null;
 
               return (

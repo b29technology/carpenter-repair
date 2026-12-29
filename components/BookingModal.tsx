@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo } from "react";
 import { siteConfig } from "@/config/site";
 import { HYDERABAD_AREAS } from "@/data/areas";
+import { sortByPriority } from "@/data/priorityAreas";
 import { CARPENTER_SERVICES_MASTER, getAllSkus, ServiceSku } from "@/data/servicesMaster";
 import { trackUserAction, track } from "@/lib/analytics";
 import { selectedOptionsTotal, summarizeSelectedOptions, type SelectedOption, estimatedJobTotal, visitFeeFor, visitFeeLine, VISIT_FEE, VISIT_FEE_WAIVER_MIN } from "@/lib/booking-options";
@@ -33,6 +34,8 @@ import {
   Trash2,
   ListChecks
 } from "lucide-react";
+
+const AREAS_BY_PRIORITY = sortByPriority(HYDERABAD_AREAS);
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -255,9 +258,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
   // Filtered areas for search
   const filteredAreas = useMemo(() => {
-    if (!areaSearch.trim()) return HYDERABAD_AREAS;
+    if (!areaSearch.trim()) return AREAS_BY_PRIORITY;
     const q = areaSearch.toLowerCase();
-    return HYDERABAD_AREAS.filter(
+    return AREAS_BY_PRIORITY.filter(
       (a) => a.name.toLowerCase().includes(q) || a.zone.toLowerCase().includes(q) || a.pincode.includes(q)
     );
   }, [areaSearch]);
@@ -1161,7 +1164,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                     )}
                   </div>
                   <p className="text-[#5A5046] mt-1 leading-relaxed text-[11px] sm:text-[11.5px]">
-                    Jobs under <span className="font-bold text-[#1F1B18]">₹{VISIT_FEE_WAIVER_MIN}</span>: <span className="font-bold text-[#9A5B13]">₹{VISIT_FEE} visiting charge</span> is added. Jobs of ₹{VISIT_FEE_WAIVER_MIN} or more: the ₹{VISIT_FEE} is <span className="font-bold text-[#07794C]">adjusted in your bill</span>.
+                    Jobs under <span className="font-bold text-[#1F1B18]">₹{VISIT_FEE_WAIVER_MIN}</span>: <span className="font-bold text-[#9A5B13]">₹{VISIT_FEE} visiting charge</span> is added. Jobs of ₹{VISIT_FEE_WAIVER_MIN} or more: the ₹{VISIT_FEE} is <span className="font-bold text-[#07794C]">adjusted in your bill</span>. If no work is done after the inspection, the ₹{VISIT_FEE} is still payable.
                     </p>
                 </div>
               </div>
